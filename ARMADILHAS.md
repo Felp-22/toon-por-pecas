@@ -17,3 +17,6 @@ Problemas que já custaram tempo, com a correção. Número entre colchetes = in
 - [I-07] Personagem `worker2`: a mão direita é o grupo `H` (diamante dentro, em `userData.dia`); os braços são reconstruídos a cada quadro por `userData.arms(pulsoDireito, pulsoEsquerdo, rotacaoDaMao)`, em coordenadas locais do personagem.
 - [I-09] Horizonte: com a câmera inclinada para baixo mais do que metade do campo de visão vertical, o céu some. Para a abertura com céu, alvo da câmera mais alto e campo de visão maior.
 - [I-09] Morros gigantes ao fundo cobrem o céu: altura moderada (6 a 9 unidades) e distância grande (80 a 120).
+- [I-10] Cortes da referência: `ffmpeg -i ref.mp4 -an -vf "select='gt(scene,0.25)',showinfo" -f null -` e ler `pts_time`.
+- [I-10] ElevenLabs: o container não acessa elevenlabsusercontent.com. Baixar no PC com Invoke-WebRequest e trazer para o container pela ponte (arquivo pequeno passa sem problema).
+- [I-10] Narração mais longa que o take: `atempo=1.04,apad,atrim=0:DUR,afade=t=out` e dividir os tempos das palavras por 1,04 na legenda.

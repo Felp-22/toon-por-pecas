@@ -136,3 +136,20 @@ Formato de cada entrada: feedback do Felipe nas palavras dele, o que foi entregu
 **Regra nova:** antes do render completo, quadros de teste em resolução reduzida nos momentos de maior risco (início, cruzamentos de objetos, pega, close final), conferindo o que está na frente da câmera.
 
 **Verificação:** a série de testes vira uma tira horizontal e é olhada inteira antes do render.
+
+## I-10 — O take de 2 s virou 4 s
+
+**Feedback do Felipe:** "o clipe de referencia tem 2 takes, o primeiro tem 1 take. o take de 2 segundos na referencia virou 4 segundos no original, o movimento de camera da referencia está diferente do nosso e eu entendo q a tradução foi o que causou tudo isso, mas para o nosso experimento vamos manter o tempo da referencia correto, pra isso podemos simplificar o texto para encaixar."
+
+**O que foi entregue antes:** take 1 com 3,66 s (duração da frase traduzida) e câmera própria.
+
+**Autoanálise**
+- Erro: duração e câmera diferentes da referência.
+- Causa raiz: tirei o tempo da narração em português, não da referência. E inventei o caminho da câmera, contrariando o alvo combinado na I-01 (tempo e câmera iguais aos da referência).
+- Por que não vi antes: não medi a referência; uma detecção de corte resolve isso em segundos.
+
+**O que foi feito:** detecção de corte (corte em 2,567 s); grade da referência a 10 quadros por segundo para ler o caminho da câmera e as ações; texto novo "Sua mina achou um diamante enorme." gravado com a mesma voz (2,64 s de fala) e acelerado 4% para caber; teclas de câmera refeitas a partir da grade; grade referência × nosso nos mesmos instantes.
+
+**Regra nova:** o tempo de cada take vem da referência medida. O texto é reescrito para caber nesse tempo; aceleração da fala só até 5%.
+
+**Verificação:** `select='gt(scene,0.25)'` para achar os cortes; grade referência × nosso em 8 instantes iguais antes do render.

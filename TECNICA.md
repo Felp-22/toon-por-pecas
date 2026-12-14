@@ -15,3 +15,5 @@ Este arquivo cresce a cada insight. As regras estão em ordem de chegada; o núm
 - [I-07] Antes de enviar, close de todo ponto de contato: nada flutuando, nada atravessando.
 - [I-08] Depois de cada feedback, autoanálise registrada (RITUAL.md) antes da próxima tarefa.
 - [I-09] Antes do render completo, quadros de teste em 540x960 nos momentos de maior risco, olhando principalmente o que fica entre a câmera e o personagem.
+- [I-10] Medir a referência antes de construir: cortes (detecção de cena), duração de cada take, caminho da câmera e ações por momento (grade a 10 quadros por segundo).
+- [I-10] O tempo do take vem da referência; o texto é reescrito para caber; aceleração da narração no máximo 5%.
