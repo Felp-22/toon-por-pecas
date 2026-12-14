@@ -63,3 +63,18 @@ Formato de cada entrada: feedback do Felipe nas palavras dele, o que foi entregu
 **Regra nova:** antes de modelar, fazer o inventário exaustivo do take: cada item com forma, proporção, cor, peças e detalhes visíveis na referência.
 
 **Verificação:** nada entra na cena sem estar no inventário.
+
+## I-05 — Elementos separados numa galeria
+
+**Pedido do Felipe:** "faça todos separadamente e me mostre."
+
+**O que foi entregue:** galeria em grade (4 colunas de 420x420 com rótulo), fundo neutro, sombra no chão, cada peça sozinha.
+
+**Autoanálise**
+- O que funcionou: cada peça isolada é julgada sem o resto da cena mascarando o defeito.
+- Problemas que eu achei: o chão das bancadas da cava tinha frestas (anel interno calculado errado) e o caixote e a guarita ficavam perto demais da câmera.
+- Causa: enquadramento único para tudo.
+
+**Regra nova:** galeria de elementos com fundo neutro, sombra e enquadramento por tipo (personagem, cava, objeto pequeno, céu, brilho), antes de qualquer montagem.
+
+**Verificação:** a galeria é aprovada antes de o take ser montado.

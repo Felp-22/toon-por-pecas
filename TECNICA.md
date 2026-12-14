@@ -9,3 +9,4 @@ Este arquivo cresce a cada insight. As regras estão em ordem de chegada; o núm
 - [I-02] Fatia vertical: um take no nível da referência, aprovado, antes de escalar para o vídeo inteiro.
 - [I-03] Revisar em duas perguntas: está quebrado? está no nível da referência? A segunda exige a grade referência × nosso nos mesmos instantes.
 - [I-04] Antes de modelar, inventariar tudo o que aparece no take: forma, proporção, cor, peças e detalhes de cada item. Nada entra na cena sem estar no inventário.
+- [I-05] Galeria de elementos isolados (fundo neutro, sombra no chão, enquadramento por tipo, rótulo) aprovada antes de montar o take.

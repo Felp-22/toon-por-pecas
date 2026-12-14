@@ -10,3 +10,5 @@ Problemas que já custaram tempo, com a correção. Número entre colchetes = in
 - [I-03] ffmpeg 8: `-filter_complex_script` saiu; usar `-/filter_complex arquivo`. Áudio de segunda entrada é `[1:a]`, não `[0:a]`; completar com `apad` até a duração do vídeo.
 - [I-03] Ponte com o PC: arquivos de texto pequenos passam; vídeos grandes falham. Montar comparativos no container e mandar só o resultado.
 - [I-03] Velocidade de render 1080x1920: GPU do PC (Chrome com `--use-angle=d3d11`) 25 a 40 ms por quadro; container (SwiftShader) cerca de 550 ms por quadro.
+- [I-05] Enquadramento da galeria: raio R = max(dimensões, diagonal × 0,62, 0,5); distância R × 1,7 para personagem, × 1,9 para cava, × 4,2 para objeto pequeno, × 2,5 para o resto.
+- [I-05] Cava em degraus: o anel interno de cada bancada é `r - fw × flat`, e a parede liga esse anel ao raio da bancada seguinte. Calcular errado deixa frestas.
