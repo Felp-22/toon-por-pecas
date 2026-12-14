@@ -21,7 +21,7 @@ function pose(t) {
   ladraoSentado(lad, assento, t * (1 + 2 * susto), 0.16 - 0.06 * susto);
   /* mãos no tampo, na borda de lá, palmas para baixo, dedos para a frente */
   const fr = V(Math.sin(ry), 0, Math.cos(ry)), dx = V(Math.cos(ry), 0, -Math.sin(ry));
-  const borda = M.noTampo(0.02, 1.0);
+  const borda = M.noTampo(Math.atan2(lad.position.x, lad.position.z + M.raio) / 0.4, 1.0);
   const naBorda = (lat) => V(borda.x, 0, borda.z).addScaledVector(dx, lat).setY(tampoY + 0.06);
   maosLadrao(lad, { c: naBorda(0.2), q: qBase(fr, V(0, 1, 0)) }, { c: naBorda(-0.2), q: qBase(fr, V(0, -1, 0)) }, { H: tampoY + 0.002, L: tampoY + 0.002 });
   u.gota(t >= 0.15); u.cabeca(-0.08 * susto + 0.005 * Math.sin(t * 9), 0, 0); u.olhar(0, 0.2 * susto);

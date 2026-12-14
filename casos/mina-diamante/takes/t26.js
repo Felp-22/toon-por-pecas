@@ -22,8 +22,8 @@ const ES = u.escala;
 const VEL = -0.9, ESTEIRA = transportador({ velocidade: VEL, comprimento: 14, inicio: -7 });
 const pedras = pc.pedras.map(m => ({ m, x0: m.position.x, y: m.position.y, z: m.position.z, rot: m.rotation.clone() }));
 /* pegas: [lado, instante da pega, instante da devolução, ponto de pega no mundo, deslocamento em z] */
-const PEGAS = [['E', 0.12, 0.34, V(0.35, 1.15, -0.2), 0.3], ['D', 0.3, 0.48, V(-0.4, 1.15, -0.2), 0.28]].map(([lado, tg, tr, alvo, dz]) => {
-  const it = maisPerto(pedras, (p) => [ESTEIRA.x(p.x0, tg) - alvo.x, 0, p.z - alvo.z], (p) => p.z < 0.1 && !p.pega);
+const PEGAS = [['E', 0.12, 0.34, V(0.35, 1.15, -0.32), 0.3], ['D', 0.3, 0.48, V(-0.4, 1.15, -0.32), 0.28]].map(([lado, tg, tr, alvo, dz]) => {
+  const it = maisPerto(pedras, (p) => [ESTEIRA.x(p.x0, tg) - alvo.x, 0, p.z - alvo.z], (p) => p.z < -0.1 && !p.pega);
   it.pega = { lado, tg, tr, dz }; return it.pega && { lado, tg, tr, dz, it }; });
 /* devolução: a pedra volta ao sistema na faixa nova, com o x0 que dá a posição da devolução nesse instante */
 for (const g of PEGAS) { const xr = ESTEIRA.x(g.it.x0, g.tg) + 0.05; g.xr = xr; g.zNovo = g.it.z + g.dz; g.x0Novo = ESTEIRA.x0Para(xr, g.tr); }
@@ -54,7 +54,7 @@ function atuar(t) {
   u.arms(pulsoMao(u, 'E', aE), pulsoMao(u, 'D', aD), L3([0.6, 0, 0], [-0.2, 0, -0.3], susto), L3([0.6, 0, 0], [-0.2, 0, 0.3], susto));
 }
 
-window.contatos = (t) => { window.frame(t, true); const m = maosNoMundo(lad); const out = {};
+window.contatos = (t) => { window.frame(t, true); scene.updateMatrixWorld(true); const m = maosNoMundo(lad); const out = {};
   for (const g of PEGAS) if (t >= g.tg - 0.01 && t <= g.tg + 0.01 || t >= g.tr - 0.01 && t <= g.tr + 0.01) out[`mao${g.lado}_pedra`] = folga([g.it.m], m[g.lado], 0.07 * ES);
   out.mao_vidro = +(0.8 - Math.max(m.E.z, m.D.z)).toFixed(3); return out; };
 

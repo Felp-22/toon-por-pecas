@@ -1,9 +1,10 @@
 /* Sala de compra dos takes 42 a 46 e 50 (caso mina-diamante, papel Atuação): quem senta onde e as mãos na mesa.
    Cada personagem senta numa cadeira real do ambiente (a mais perto da marca de Elementos), com a posição e o giro
    da própria cadeira; sentar() de pecas_personagens põe a coxa no assento (0,54) e os pés no chão.
-   SUPORTE DO LADRÃO: no ambiente ele fica no meio do tampo (noTampo(0,02; 0,5)), a cerca de 1,2 m do ombro do ladrão
-   sentado, fora do alcance do braço (0,56 m). Para a pega e a troca do take 46 o suporte fica no tampo à frente dele,
-   a 0,1 m da borda de lá (noTampo(0,02; 1,0)), nos takes 45, 46 e 50 (decisão da Atuação, relatada).
+   SUPORTE DO LADRÃO: no ambiente ele fica no meio do tampo (noTampo(0,17; 0,5)), a cerca de 1,2 m do ombro do ladrão
+   sentado, fora do alcance do braço (0,56 m). Para a pega e a troca do take 46 o suporte fica no tampo à frente dele
+   (mesmo ângulo da marca ladraoSentado), a 0,1 m da borda de lá (fl = 1,0), nos takes 45, 46 e 50 (decisão da
+   Atuação, relatada).
    Mãos na mesa: o ladrão (worker2) apoia a mão H e a luva medindo o ponto mais baixo da malha de cada uma (encostam
    no tampo, sem afundar); os bonecos (compradores, guarda) usam palmaNoPonto (t02_t03_atuacao.js). */
 import { THREE } from '../../../nucleo/core.js';
@@ -15,10 +16,14 @@ export { palmaNoPonto, olharPara };
 
 /* medidas de braço dos bonecos (pecas_personagens: PROP_TRAB e guarda) para palmaNoPonto */
 export const CFG_BONECO = { maoK: 1.0, braco1: 0.34, braco2: 0.32 }, CFG_GUARDA = { maoK: 1.12, braco1: 0.355, braco2: 0.335 };
-export const SUPORTE_LADRAO = [0.02, 1.0];
+export const SUPORTE_FL = 1.0; /* fração da largura do tampo: 1 = 0,1 m da borda de lá */
 
 export function cadeiraPerto(amb, pos) { const cs = [...amb.pecas.cadeirasLa, ...amb.pecas.cadeirasCa]; let b = null, bd = 1e9; for (const c of cs) { const d = c.position.distanceTo(V(pos.x, 0, pos.z)); if (d < bd) { bd = d; b = c; } } return b; }
-export function sentarNaCadeira(P, ch, cadeira, mesa) { ch.position.copy(cadeira.position); ch.rotation.y = cadeira.rotation.y; const s = P.sentar(ch, cadeira.userData.assento); if (mesa) afastarDaMesa(ch, cadeira, s, mesa); return s; }
+/* As costas encostam no encosto: o quadril fica a COSTAS m (meia espessura do tronco do worker2 e dos bonecos: raio 0,27 ×
+   0,8 × escala 0,845) à frente da face do encosto (userData.encostoZ da cadeira). */
+const COSTAS = 0.19;
+export function sentarNaCadeira(P, ch, cadeira, mesa) { ch.rotation.y = cadeira.rotation.y; const ez = cadeira.userData.encostoZ;
+  ch.position.copy(cadeira.position).add(V(0, 0, ez !== undefined ? ez + COSTAS : 0).applyAxisAngle(V(0, 1, 0), cadeira.rotation.y)); const s = P.sentar(ch, cadeira.userData.assento); if (mesa) afastarDaMesa(ch, cadeira, s, mesa); return s; }
 /* JOELHO NA MESA: com a cadeira na marca de Elementos (0,55 do ponto do tampo), o joelho do personagem sentado (coxa a
    0,65 m de altura, raio ~0,1) fica dentro do tampo, que não tem vão para as pernas (por baixo dele, a frente de madeira
    vai até o chão). Personagem e cadeira recuam juntos, na direção do centro da curva da mesa, até a frente do joelho
@@ -37,7 +42,7 @@ export function afastarDaMesa(ch, cadeira, s, mesa) {
   }
   return recuo;
 }
-export function moverSuporte(amb) { const M = amb.pecas.mesa.userData; const q = M.noTampo(...SUPORTE_LADRAO); amb.pecas.suporteLadrao.position.set(q.x, q.y, q.z); return q; }
+export function moverSuporte(amb) { const M = amb.pecas.mesa.userData; const p = amb.marcas.ladraoSentado.pos; const q = M.noTampo(Math.atan2(p.x, p.z + M.raio) / 0.4, SUPORTE_FL); amb.pecas.suporteLadrao.position.set(q.x, q.y, q.z); return q; }
 
 /* menor y (mundo) das malhas de um grupo, sem os contornos */
 const _v = V();

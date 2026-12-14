@@ -18,12 +18,13 @@ const TX = (await import('../estilo.js')).t21_TEXTOS;
 const BOCA = amb.marcas.linhaDeQueda.pos;
 /* diamante a y = 1,88 em 0,8 s */
 const T_DIA = 0.8 - (BOCA.y - 0.15 - 1.88) / VEL_QUEDA;
-const Q = quedaDePedras(A, scene, { boca: BOCA, tDiamante: T_DIA });
+const cac = pc.cacamba; const monte = (x, z) => cac.position.y + cac.userData.monte(x - cac.position.x, z - cac.position.z);
+const Q = quedaDePedras(A, scene, { boca: BOCA, tDiamante: T_DIA, superficie: monte });
 const dia = A.diamond(0.06); scene.add(dia);
 const brilho = A.sparkle2(0.35); scene.add(brilho);
 const FEIXE_Y = pc.feixe.position.y;
 
-window.contatos = (t) => { window.frame(t, true); const p = Q.diamante(t); return { diamante_y: p ? +p.y.toFixed(3) : null, diamante_ate_feixe: p ? +(p.y - FEIXE_Y).toFixed(3) : null }; };
+window.contatos = (t) => { window.frame(t, true); scene.updateMatrixWorld(true); const p = Q.diamante(t); return { diamante_y: p ? +p.y.toFixed(3) : null, diamante_ate_feixe: p ? +(p.y - FEIXE_Y).toFixed(3) : null }; };
 window.frame = (t, semDesenho) => {
   CAM(camera, t);
   Q.atualizar(t);

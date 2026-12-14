@@ -5,13 +5,13 @@
    0,3 s e de 0,7 s e sumindo entre os prédios em 1,2 a 1,3 s. Sistema "rota pintada" (uma regra): o trecho que o carro
    já percorreu fica amarelo a partir da traseira dele; rotaAmarela.ate(s_traseira), nada pintado à frente.
    Posição do carro na rota (s = metros da traseira desde o começo da rota): 0 (0 s), 14,5 (1ª esquina, 0,3 s),
-   33,3 (2ª esquina, 0,7 s), 80 (1,25 s, o mesmo tempo assumido pelo papel Câmera), 93 (1,533 s, entrando na
-   cidade, freando). Rótulo de tela SEDE de 0,1 a 1,45 s. */
+   33,3 (2ª esquina, 0,7 s), 95 (1,25 s, no último trecho da rotaCarro, que atravessa a frente da cidade),
+   108 (1,533 s, freando, perto do fim da rota, 110,5 m). Rótulo de tela SEDE de 0,1 a 1,45 s. */
 import { THREE } from '../../../nucleo/core.js';
 import { pagina, curvaMonotona, rumo, entraSai } from './t37_t52_atuacao.js';
 
 const DUR = 1.533;
-const S_CARRO = curvaMonotona([[0, 0], [0.3, 14.5], [0.7, 33.3], [1.25, 80], [DUR, 93]]);
+const S_CARRO = curvaMonotona([[0, 0], [0.3, 14.5], [0.7, 33.3], [1.25, 95], [DUR, 108]]);
 const ESC = 0.75, TRASEIRA = 2.1 * ESC; /* carro-forte: baú de 4,2 m centrado na origem; maquete em escala 0,75 */
 let E, S, amb, carro, rota;
 

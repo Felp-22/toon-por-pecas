@@ -43,7 +43,7 @@ function andaEscolta(t) {
 }
 
 const malhasLata = malhasDe(lata), malhasCarro = malhasDe(pc.carroForte);
-window.contatos = (t) => { window.frame(t, true); gl.updateMatrixWorld(true);
+window.contatos = (t) => { window.frame(t, true); scene.updateMatrixWorld(true); gl.updateMatrixWorld(true);
   return { palmaE_lata: folgaPalma(gl, 'E', malhasLata), palmaD_lata: folgaPalma(gl, 'D', malhasLata), lata_x_carro: +Math.min(...malhasCarro.map(o => sobreposicao(lata, o))).toFixed(3) , lata_carro_max: +Math.max(...malhasCarro.map(o => sobreposicao(lata, o))).toFixed(3), guardas: sobreposicao(gl, ge) }; };
 
 window.frame = (t, semDesenho) => {

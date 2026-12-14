@@ -39,7 +39,7 @@ function atuar(t) {
   /* luva lg: segurando o diamante (centro da luva 5 cm abaixo e à frente dele) até T_SOLTA; depois vai para baixo da luva H */
   const dW = dia.getWorldPosition(V());
   const naPedra = paraRaiz(lad, dW.clone().add(V(-0.05, -0.04, 0.03))).toArray();
-  const baixoH = paraRaiz(lad, H.getWorldPosition(V()).add(V(-0.02, -0.12, 0))).toArray();
+  const baixoH = paraRaiz(lad, H.getWorldPosition(V()).add(V(-0.02, -0.2, 0.02))).toArray();
   const chega = seg(t, 0, 0.12), vai = seg(t, T_SOLTA, T_SOLTA + 0.25);
   let alvo = L3(L3([-0.3, 1.3, 0.4], naPedra, chega), baixoH, vai);
   /* torce o nó: pequenas voltas da mão */
@@ -47,7 +47,7 @@ function atuar(t) {
   u.arms(PULSO_H, pulsoMao(u, 'D', alvo), [0, 0, 0], [0.6 + 0.4 * torce * Math.sin(t * 26), 0, -0.6]);
 }
 
-window.contatos = (t) => { window.frame(t, true); lad.updateMatrixWorld(true);
+window.contatos = (t) => { window.frame(t, true); scene.updateMatrixWorld(true); lad.updateMatrixWorld(true);
   return { pes_pombo_luvaH: folga(malhasH, pb.position.clone().add(V(0, 0.002, 0))), luva_lg_diamante: t < T_SOLTA ? folga(malhasLg, dia.getWorldPosition(V()), 0.022) : null,
     luva_lg_baixoH: t > 1.1 ? folga(malhasH, lg.getWorldPosition(V()), 0.07) : null }; };
 

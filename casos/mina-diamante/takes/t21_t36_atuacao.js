@@ -93,21 +93,23 @@ export function pomboParado(pb, t, o = {}) { const u = pb.userData; u.asas(0, 0)
 /* ---------------- sistemas da sala da máquina (takes 28, 29 e 34) [I-12] ---------------- */
 /* Queda de pedras da calha de despejo: as pedras saem da boca uma a cada INTERVALO s e caem na vertical, TODAS a
    VEL_QUEDA m/s (queda em câmera lenta, como na referência, onde as pedras quase param no quadro); o diamante é só
-   mais um item da fila, na mesma regra. Ao chegar no monte da caçamba a pedra para e fica (o monte cresce).
+   mais um item da fila, na mesma regra. Ao chegar no monte da caçamba a pedra para e fica (o monte cresce); a altura
+   do monte vem da própria caçamba (userData.monte), passada em superficie(x, z) no mundo.
    A mesma regra vale nos takes 28 e 29: a fase da fila (tDiamante = instante em que o diamante saiu da boca) é de cada
    take, escolhida para o diamante estar logo abaixo do feixe no take 28 e na altura dos bocais no 29. */
 export const VEL_QUEDA = 0.25, INTERVALO = 0.9;
-export function quedaDePedras(A, scene, { boca, tDiamante, fundo = 0.97, n = 14 }) {
+export function quedaDePedras(A, scene, { boca, tDiamante, superficie = () => 0.97, n = 14 }) {
   let s = 91; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
   const itens = [];
   for (let k = -n; k <= n; k++) { if (k === 0) continue; const rr = 0.075 + r() * 0.06; const m = A.rock(rr, A.C.rock, 400 + k + n); scene.add(m);
-    itens.push({ m, t0: tDiamante + k * INTERVALO, dx: (r() - 0.5) * 0.36, dz: (r() - 0.5) * 0.4, rr, rot: [r() * 6, r() * 6, 0], pouso: fundo + rr * 0.6 + r() * 0.06, espalha: (r() - 0.5) * 0.5 }); }
+    itens.push({ m, t0: tDiamante + k * INTERVALO, dx: (r() - 0.5) * 0.36, dz: (r() - 0.5) * 0.4, rr, rot: [r() * 6, r() * 6, 0], espalha: (r() - 0.5) * 0.5 }); }
+  for (const it of itens) it.pouso = superficie(boca.x + it.dx + it.espalha, boca.z + it.dz) + it.rr * 0.7;
   /* posição de um item da fila no instante t (null = ainda dentro da calha) */
   const pos = (it, t) => { const y = boca.y - 0.15 - VEL_QUEDA * (t - it.t0); if (y > boca.y - 0.1) return null;
     if (y <= it.pouso) return V(boca.x + it.dx + it.espalha, it.pouso, boca.z + it.dz); return V(boca.x + it.dx, y, boca.z + it.dz); };
   const atualizar = (t) => { for (const it of itens) { const p = pos(it, t); it.m.visible = !!p; if (p) { it.m.position.copy(p); it.m.rotation.set(it.rot[0] + 0.6 * (t - it.t0), it.rot[1], 0); } } };
   /* o diamante, na mesma regra (sem espalhar no monte) */
-  const diamante = (t) => pos({ t0: tDiamante, dx: 0, dz: 0.12, pouso: fundo + 0.05, espalha: 0 }, t);
+  const diamante = (t) => pos({ t0: tDiamante, dx: 0, dz: 0.12, pouso: superficie(boca.x, boca.z + 0.12) + 0.04, espalha: 0 }, t);
   return { itens, pos, atualizar, diamante };
 }
 /* Calha inclinada: tudo o que cai nela escorrega com a mesma aceleração ESCORREGA (m/s², ao longo da calha), a partir da

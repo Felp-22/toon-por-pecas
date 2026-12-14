@@ -34,7 +34,7 @@ let tr = null;
 function montarVoo() { atuar(T_POUSO); const pouso = topoCapacete();
   tr = trajeto([[0.1, [pouso.x - 1.6, pouso.y + 1.5, pouso.z - 0.6]], [0.4, [pouso.x - 0.7, pouso.y + 0.7, pouso.z - 0.1]], [0.65, [pouso.x - 0.12, pouso.y + 0.2, pouso.z]], [T_POUSO, [pouso.x, pouso.y, pouso.z]]]); }
 
-window.contatos = (t) => { window.frame(t, true); const pe = pb.position.clone(); return { pes_pombo_capacete: t >= T_POUSO ? folga(malhasCab, pe.clone().add(V(0, 0.002, 0))) : null }; };
+window.contatos = (t) => { window.frame(t, true); scene.updateMatrixWorld(true); const pe = pb.position.clone(); return { pes_pombo_capacete: t >= T_POUSO ? folga(malhasCab, pe.clone().add(V(0, 0.002, 0))) : null }; };
 
 window.frame = (t, semDesenho) => {
   CAM(camera, t); atuar(t); if (!tr) montarVoo();

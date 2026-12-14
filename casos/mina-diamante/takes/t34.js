@@ -32,7 +32,7 @@ lata.rotation.y = LUGAR.giro; lata.visible = false; lu.soldar(0);
 const dia = A.diamond(0.06); scene.add(dia);
 const T_PONTA = 0.6, T_INI = T_PONTA - Math.sqrt(2 * LC / ESCORREGA);
 
-window.contatos = (t) => { window.frame(t, true); lata.updateMatrixWorld(true); const f = lata.localToWorld(lu.fenda.clone());
+window.contatos = (t) => { window.frame(t, true); scene.updateMatrixWorld(true); lata.updateMatrixWorld(true); const f = lata.localToWorld(lu.fenda.clone());
   return { fenda_lata_x_ponta_calha: +Math.hypot(f.x - PONTA.x, f.z - PONTA.z).toFixed(3), folga_tampa_calha: +(PONTA.y - 0.02 - (lata.position.y + lu.tampa.position.y + 0.05)).toFixed(3), lata_y: +lata.position.y.toFixed(3) }; };
 
 window.frame = (t, semDesenho) => {

@@ -61,7 +61,7 @@ function atuar(t) {
 for (let i = 0; i < 4; i++) { atuar(0.6); QUEDA += (menorY(u.pernas[0]) - 0.003) / ES * 0.9; atuar(0.6); SOBE_PE -= (Math.min(menorY(u.botas[0]), menorY(u.botas[1])) - 0.003) / ES; }
 
 const malhasCaixa = malhasDe(caixa);
-window.contatos = (t) => { window.frame(t, true); const m = maosNoMundo(lad);
+window.contatos = (t) => { window.frame(t, true); scene.updateMatrixWorld(true); const m = maosNoMundo(lad);
   return { joelho_min: +Math.min(menorY(u.pernas[0]), menorY(u.pernas[1])).toFixed(4), bota_min: +Math.min(menorY(u.botas[0]), menorY(u.botas[1])).toFixed(4),
     luvaH_caixa: folga(malhasCaixa, m.E, 0.065), luvaLg_caixa: folga(malhasCaixa, m.D, 0.065) }; };
 

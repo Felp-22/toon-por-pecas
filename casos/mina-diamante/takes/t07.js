@@ -7,9 +7,8 @@
    Monitor: a tela acende em 2,5 s com o esqueleto de quem passa no pórtico, andando da direita para a esquerda com
    a mesma regra da fila do take 8 (fila.js não existe: a regra está em FILA, abaixo, igual à do t08.js).
    Trabalhador de capacete branco: entra pela borda direita do quadro em ~2,9 s, de três-quartos de costas, andando
-   para a frente e para a esquerda do quadro (rumo ao balcão). O ponto de entrada é calculado da câmera do papel
-   Câmera em 3,0 s (0,5 m à direita do eixo, 0,8 m à frente): se a câmera mudar, ele continua entrando pela borda
-   direita. Desvio da ficha ("rumo ao pórtico"): com a câmera atravessando o pórtico, o pórtico fica atrás dela no
+   ao longo do balcão para a esquerda do quadro. Ele parte da parede do fundo, à direita (W0, fora do quadro até
+   andar), e chega em 3,0 s a um ponto calculado da câmera do papel Câmera (0,65 m à frente, 0,33 m à direita). Desvio da ficha ("rumo ao pórtico"): com a câmera atravessando o pórtico, o pórtico fica atrás dela no
    fim do take; andar para ele seria andar de frente para a câmera, e a ficha pede três-quartos de costas.
    Contato [I-07]: a palma do guarda encosta no tampo da coluna (palmaNoPonto, normal +y).
    Desvio da marca: balcao.userData.pontoMao fica no tampo baixo (y = 1,0), fora do alcance do guarda em pé na marca
@@ -35,8 +34,12 @@ const TOPO_COLUNA = bal.localToWorld(V(0.56, 1.345, -0.22)); /* tampo da coluna 
 const coluna = malhasDe(bal);
 /* trabalhador de capacete branco: entra pela borda direita em 2,9 s */
 const br = P.trabalhadorBranco(); scene.add(br); const ub = br.userData;
-const c3 = eixosCamera(K.camEm(3.0)); const ENTRA = c3.pos.clone().addScaledVector(c3.fh, 0.8).addScaledVector(c3.d, 0.5).setY(0);
-const DIR_BR = V().addScaledVector(c3.d, -0.75).addScaledVector(c3.fh, 0.66).setY(0).normalize(); const VEL_BR = 1.2, CAD_BR = VEL_BR / (0.8 * (ub.escala || 0.845));
+/* ponto de chegada em 3,0 s: 0,65 m à frente da câmera do papel Câmera e 0,33 m à direita (o corpo cobre o quarto
+   direito do quadro); ponto de partida W0, perto da parede do fundo à direita, fora do quadro em todo o take até ele
+   andar (conferido nos quadros de teste); anda em linha reta, 1,4 m/s, e chega em 3,0 s. */
+const c3 = eixosCamera(K.camEm(3.0)); const ENTRA = c3.pos.clone().addScaledVector(c3.fh, 0.65).addScaledVector(c3.d, 0.33).setY(0);
+const W0 = V(0.8, 0, 2.4); const DIR_BR = ENTRA.clone().sub(W0).normalize(); const DIST_BR = ENTRA.distanceTo(W0);
+const VEL_BR = 1.4, T_ANDA = 3.0 - DIST_BR / VEL_BR, CAD_BR = VEL_BR / (0.8 * (ub.escala || 0.845));
 /* monitor: fila do raio-X (mesma regra do take 8: x = 1,175 - 0,875 (t - t0), passo 0,74 da largura por ciclo) */
 const FILA = { v: 0.875, x0: 1.175, passo: 0.74 };
 
@@ -50,13 +53,13 @@ function atuarGuarda(t) {
   const ol = olharPara(gd, alvoOlhar, 1, [0.8, 0.5]); ug.cabeca(ol[0], ol[1], 0); ug.olhar(0, -0.1);
   /* susto pequeno no pouso */
   const susto = Math.max(0, 1 - Math.abs(t - 1.5) / 0.15); ug.boca(0.25 * susto, 0, 0);
-  const pe = palmaNoPonto(gd, 'E', TOPO_COLUNA, V(0, 1, 0), BR_GUARDA, 0);
+  const pe = palmaNoPonto(gd, 'E', TOPO_COLUNA, V(0, 1, 0), BR_GUARDA, 0.027); /* folga: com 0 a palma entrava 2,5 cm no tampo (medido) */
   ug.arms(pe.pulso, [-0.33, 0.9 + 0.005 * Math.sin(t * 3), 0.08], pe.palma, null); ug.mao('E', 0.25);
 }
 function atuarBranco(t) {
-  /* parado até 2,4 s (fora do quadro, à direita da câmera); daí anda a 1,2 m/s e cruza a borda direita em ~2,9 s */
-  const ta = Math.max(t, 2.4); const p = ENTRA.clone().addScaledVector(DIR_BR, VEL_BR * (ta - 3.0)); br.position.copy(p); br.rotation.y = Math.atan2(DIR_BR.x, DIR_BR.z);
-  const f = P.passada(Math.max(0, t - 2.4) * CAD_BR, { passo: 0.2 }); ub.legs(f.pe, f.pd); ub.arms(f.pulsoE, f.pulsoD); ub.tronco(0.05, 0, 0);
+  /* parado em W0 até T_ANDA (fora do quadro); daí anda até a borda direita, onde entra em ~2,9 s */
+  const d = VEL_BR * Math.max(0, t - T_ANDA); br.position.copy(W0).addScaledVector(DIR_BR, d); br.rotation.y = Math.atan2(DIR_BR.x, DIR_BR.z);
+  const f = P.passada(Math.max(0, t - T_ANDA) * CAD_BR, { passo: 0.2 }); ub.legs(f.pe, f.pd); ub.arms(f.pulsoE, f.pulsoD); ub.tronco(0.05, 0, 0);
   const r = respira(t); ub.cabeca(r.x, r.y, 0);
 }
 function atuar(t) {

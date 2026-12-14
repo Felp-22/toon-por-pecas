@@ -20,7 +20,7 @@ const T_SOLTA = 0.27;
 const P0 = lad.position.clone().add(V(0, 1.22, -0.42)), P1 = lad.position.clone().add(V(0, 2.42, -0.2));
 const naMao = (t) => P0.clone().lerp(P1, seg(t, 0, T_SOLTA));
 const tr = trajeto([[T_SOLTA, P1.toArray()], [0.45, [0.1, P1.y + 0.75, 0.6]], [0.7, [0.05, 4.4, -3.5]], [1.017, [0, 6.0, -11]]]);
-const LADO = 0.15; /* meia largura entre as luvas (corpo do pombo ~0,12 de raio + luva) */
+const LADO = 0.21; /* meia largura entre as luvas (corpo do pombo ~0,12 de raio + luva) */
 
 function atuar(t) {
   ladraoEmPe(u, t, { inclina: -0.05 * seg(t, 0, 0.3) });
@@ -40,7 +40,7 @@ function atuar(t) {
 }
 
 const malhasPombo = malhasDe(pb);
-window.contatos = (t) => { window.frame(t, true); lad.updateMatrixWorld(true); const [lg, H] = u.luvas;
+window.contatos = (t) => { window.frame(t, true); scene.updateMatrixWorld(true); lad.updateMatrixWorld(true); const [lg, H] = u.luvas;
   return t < T_SOLTA ? { luvaH_pombo: folga(malhasPombo, H.getWorldPosition(V()), 0.07), luvaLg_pombo: folga(malhasPombo, lg.getWorldPosition(V()), 0.07) } : { pombo_y: +pb.position.y.toFixed(3) }; };
 
 window.frame = (t, semDesenho) => {

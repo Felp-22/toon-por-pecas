@@ -49,7 +49,7 @@ let tr = null;
 function montarVoo() { atuar(T_POUSO); const p = pousoNaMao();
   tr = trajeto([[0.6, [2.2, 3.9, -0.8]], [0.75, [0.4, 3.5, 0.0]], [0.9, [-1.6, 3.0, 0.9]], [1.0, [-2.3, 2.5, 1.8]], [1.12, [-1.5, 2.15, 2.1]], [T_POUSO, [p.x, p.y, p.z]]]); }
 
-window.contatos = (t) => { window.frame(t, true); const m = maosNoMundo(lad);
+window.contatos = (t) => { window.frame(t, true); scene.updateMatrixWorld(true); const m = maosNoMundo(lad);
   return { pes_pombo_luva: t >= T_POUSO ? folga(malhasH, pb.position.clone().add(V(0, 0.002, 0))) : null, cartao_luva: +(cartao.position.distanceTo(m.D) - 0.225).toFixed(4) }; };
 
 window.frame = (t, semDesenho) => {

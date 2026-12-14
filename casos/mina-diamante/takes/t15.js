@@ -81,7 +81,10 @@ function atuar(t) {
     gd.updateMatrixWorld(true); const baixoE = DIA0.clone().addScaledVector(ESQ, 0.045); /* a mão sai de onde fechou no diamante */
     const alvo = baixoE.lerp(gd.userData.root.localToWorld(V(...alto)), ergue);
     const mE = palmaNoPonto(gd, 'E', alvo, V(0, 1, 0).lerp(ESQ, 1 - ergue).normalize(), CFG, 0.0);
-    ug.arms(mE.pulso, L3([-0.3, 1.15, 0.3], [-0.35, 0.95, 0.08], ergue), mE.palma, undefined);
+    /* a direita fica no lado do diamante até a esquerda fechar, depois solta e vai para o lado do corpo */
+    const larga = seg(t, 0.86, 1.05); const restD = gd.userData.root.localToWorld(V(-0.36, 0.95 + 0.4 * (1 - ergue), 0.12));
+    const mD = palmaNoPonto(gd, 'D', DIA0.clone().addScaledVector(ESQ, -0.045).lerp(restD, larga), ESQ.clone().negate(), CFG, 0.0);
+    ug.arms(mE.pulso, mD.pulso, mE.palma, mD.palma);
     ug.mao('E', 0.55); ug.mao('D', 0.2);
   }
   /* cabeça: olha o diamante; depois olha para ele erguido, sorrindo */

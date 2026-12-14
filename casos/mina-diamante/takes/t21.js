@@ -5,8 +5,7 @@
    Ações com objeto real [I-12]: a roda que cai é a própria roda do caminhão (soltarRoda), e o caminhão fica sem ela;
    a mão H (+x do ladrão, à direita do quadro quando ele está de frente) encosta na cúpula do capacete, num ponto lido
    da cabeça a cada quadro.
-   Posição do ladrão: a marca do ambiente cai dentro da roda que tomba; a página põe o ladrão à direita (+x) da caixa
-   da roda (no eixo e deitada) com 0,35 m de folga, na mesma profundidade da marca. */
+   Posição do ladrão: a marca do ambiente (à direita da roda); window.contatos confere que ele não encosta na roda. */
 import { THREE, lerp } from '../../../nucleo/core.js';
 import { abrirTake, V, seg, lin, giro, ladraoEmPe, pulsoMao, localParaRaiz, maosNoMundo, malhasDe, folga, sobreposicao } from './t21_t36_atuacao.js';
 
@@ -16,11 +15,8 @@ const { S, P, scene, camera, CAM, quadro, legenda } = K;
 const amb = S.ambientePatioCaminhao(scene); const pc = amb.pecas, mk = amb.marcas;
 const cam = pc.caminhao, roda = cam.userData.roda;
 
-/* lugar do ladrão: à direita da roda, no eixo e deitada */
-const caixaRoda = new THREE.Box3(); for (const u of [0, 1]) { cam.userData.soltarRoda(u); cam.updateMatrixWorld(true); caixaRoda.union(new THREE.Box3().setFromObject(roda)); }
-cam.userData.soltarRoda(0);
 const lad = P.ladraoFigurino(); const u = lad.userData; scene.add(lad);
-lad.position.set(Math.max(mk.ladrao.pos.x, caixaRoda.max.x + 0.35 + 0.3), 0, mk.ladrao.pos.z);
+lad.position.copy(mk.ladrao.pos);
 const TH0 = Math.atan2(-0.85, -0.5); /* de três quartos de costas, olhando o caminhão */
 const cab = u.head;
 /* ponto da coçada: cúpula do capacete do lado +x (cúpula: centro (0; 0,065; -0,01), raio 0,235 no espaço da cabeça) */
@@ -51,7 +47,7 @@ function atuar(t) {
 
 /* contatos para o relatório (sem desenhar) */
 const corpoCab = []; cab.traverse(o => { if (o.isMesh && o.name !== 'outline' && o.parent === cab) corpoCab.push(o); });
-window.contatos = (t) => { window.frame(t, true); const m = maosNoMundo(lad);
+window.contatos = (t) => { window.frame(t, true); scene.updateMatrixWorld(true); const m = maosNoMundo(lad);
   return { mao_capacete: t > 0.9 ? folga(corpoCab, m.E, 0.075 * u.escala) : null, ladrao_x_roda: sobreposicao(lad, roda), roda_y_min: +new THREE.Box3().setFromObject(roda).min.y.toFixed(4) }; };
 
 window.frame = (t, semDesenho) => {

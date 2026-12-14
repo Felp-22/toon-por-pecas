@@ -68,8 +68,8 @@ const PW = 400, PH = 400, AW = 396, AH = 704, LH = 46, COLS_P = 3, COLS_A = 3;
        quedaT14 + 2,4 m na direção do arremesso (do ladrão para o pouso) */
     ['t15 faixa de manhã (0,2 s)', 't15_ambiente', (sc) => N.ambienteCercas(sc, { manha: true }), 'camT15', (sc, m) => { 
       const Q = m.quedaT14.pos, Lp = m.ladraoAtira.pos, dir = V(Q.x - Lp.x, 0, Q.z - Lp.z).normalize(); const d = A.diamond(0.06); d.position.set(Q.x, 0, Q.z).addScaledVector(dir, 2.4); d.quaternion.setFromUnitVectors(V(0, 1, 0), dir); d.position.y = 0.012 + 0.06; /* deitado: o raio maior (1,0 × tamanho) encosta na faixa */ sc.add(d);
-      /* guarda andando para -x pela faixa rumo ao diamante (mesma linha do take 15 da Atuação), ~1 m antes da parada */
-      pessoa(sc, 'guarda', d.position.clone().setY(0).add(V(1.5, 0, -0.1)), -Math.PI / 2); }],
+      /* guarda andando para -x pela faixa rumo ao diamante (mesma linha do take 15 da Atuação), ainda longe (0,2 s) */
+      pessoa(sc, 'guarda', d.position.clone().setY(0).add(V(3.5, 0, -0.1)), -Math.PI / 2); }],
     ['t16 pátio do caminhão (0 s)', 't16_ambiente', (sc) => N.ambientePatioCaminhao(sc), 'camT16', (sc, m) => { pessoa(sc, 'ladrao', m.ladraoSentado.pos.clone().add(V(0.7, 0, 0.3)), 0); }],
     ['t17 frente do caminhão (grade aberta)', 't17_ambiente', (sc) => { const a = N.ambientePatioCaminhao(sc); a.pecas.caminhao.userData.grade(1); return a; }, 'camT17', (sc, m) => { pessoa(sc, 'ladrao', m.ladraoNoCaixote.pos, Math.PI); }],
     ['t18 tchau ao caminhão (1,2 s)', 't18_ambiente', (sc) => { const a = N.ambientePatioCaminhao(sc, { caixote: false }); const f = N.fumacaEscape({ tempo: 0.9 }); f.position.copy(a.marcas.escapamento.pos); sc.add(f); return a; }, 'camT18', (sc, m, amb) => { pessoa(sc, 'ladrao', m.ladraoT18.pos, Math.PI); amb.pecas.tambor.position.copy(m.tamborT18.pos); }],

@@ -24,6 +24,10 @@ const scene = new THREE.Scene();
 
 export const FILA = { v: 0.875, x0: 1.175, intervalo: 0.8, passo: 0.74 };
 const pessoaX = (i, t) => FILA.x0 - FILA.v * (t - FILA.intervalo * i);
+/* posição de desenho: a grade da peça só existe de -1 a 2 larguras e tem período de 1/12 da largura. Quando a vista
+   que acompanha o esqueleto 2 passaria da borda da grade, o desenho dele é deslocado 2 larguras (múltiplo do
+   período: a grade fica idêntica) num instante em que nenhuma das três linhas claras está à vista (antes e depois). */
+const desenhoX = (i, t) => { const x = pessoaX(i, t); return i === 1 && x < -0.45 ? x + 2 : x; };
 /* aproximação a partir da câmera do papel Câmera */
 const TAN = (f) => Math.tan(f * Math.PI / 360);
 function vista(t) { CAM(camera, t); const d = Math.max(1e-3, camera.position.z); const s = 1 / (2 * d * TAN(camera.fov)); const fc = 0.5 - camera.position.y; return { s, fc }; }
@@ -32,9 +36,9 @@ const T_DET = 2.3, LIGA = [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15], DESL = [0.
 function alarme(t) { if (t < T_DET + 0.05) return 0; let a = T_DET + 0.05; for (let i = 0; a < 9; i++) { const l = LIGA[i % 7], d = DESL[i % 7]; if (t < a + l) return 1; a += l; if (t < a + d) return 0; a += d; } return 0; }
 
 function estado(t) {
-  const pessoas = [0, 1].map(i => ({ x: pessoaX(i, t), fase: FILA.v * (t - FILA.intervalo * i) / FILA.passo, capacete: true, diamante: i === 1 }))
-    .filter(p => p.x > -0.3 && p.x < 1.3);
-  const { s, fc } = vista(t); const p2 = pessoaX(1, t);
+  const pessoas = [0, 1].map(i => ({ x: desenhoX(i, t), fase: FILA.v * (t - FILA.intervalo * i) / FILA.passo, capacete: true, diamante: i === 1 }))
+    .filter((p, i) => i === 1 || (p.x > -0.3 && p.x < 1.3)); /* o esqueleto 2 é acompanhado pela aproximação */
+  const { s, fc } = vista(t); const p2 = desenhoX(1, t);
   /* ponto fixo vertical: centro da vista da câmera (fc) cai no meio do quadro */
   const cy = s - 1 > 1e-5 ? (0.5 - s * fc) / (1 - s) : 0.5;
   /* ponto fixo horizontal: o esqueleto 2 vai para o centro (alvo) sem salto */

@@ -20,7 +20,8 @@ const { A, S, scene, camera, CAM, quadro, legenda } = K;
 const amb = S.ambienteSalaMaquina(scene); const pc = amb.pecas;
 const BOCA = amb.marcas.linhaDeQueda.pos;
 const T_DIA = 0.1 - (BOCA.y - 0.15 - 1.55) / VEL_QUEDA;
-const Q = quedaDePedras(A, scene, { boca: BOCA, tDiamante: T_DIA });
+const cac = pc.cacamba; const monte = (x, z) => cac.position.y + cac.userData.monte(x - cac.position.x, z - cac.position.z);
+const Q = quedaDePedras(A, scene, { boca: BOCA, tDiamante: T_DIA, superficie: monte });
 const dia = A.diamond(0.06); scene.add(dia);
 const brilho = A.sparkle2(0.32); scene.add(brilho);
 const ci = pc.calhaInclinada, caixa = pc.caixa;
@@ -39,7 +40,7 @@ function posDiamante(t) {
   if (t < T_PONTA) return C0.clone().lerp(C1, Math.min(1, escorregar(V0, t - T_CALHA) / LC));
   const k = lin(t, T_PONTA, T_DENTRO); const p = C1.clone().lerp(FENDA, k); p.y -= 0.06 * k; return p;
 }
-window.contatos = (t) => { window.frame(t, true); return { t_ponta: +T_PONTA.toFixed(3), diamante: dia.visible ? dia.position.toArray().map(v => +v.toFixed(3)) : 'na caixa' }; };
+window.contatos = (t) => { window.frame(t, true); scene.updateMatrixWorld(true); return { t_ponta: +T_PONTA.toFixed(3), diamante: dia.visible ? dia.position.toArray().map(v => +v.toFixed(3)) : 'na caixa' }; };
 window.frame = (t, semDesenho) => {
   CAM(camera, t);
   Q.atualizar(t);

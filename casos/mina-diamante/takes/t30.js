@@ -63,7 +63,7 @@ function atuar(t) {
 /* acerta SOBE_PE: a sola mais baixa da bota agachada no chão */
 for (let i = 0; i < 3; i++) { atuar(0.5); const m = Math.min(menorY(u.botas[0]), menorY(u.botas[1])); SOBE_PE -= m - 0.003; }
 
-window.contatos = (t) => { window.frame(t, true); const m = maosNoMundo(lad);
+window.contatos = (t) => { window.frame(t, true); scene.updateMatrixWorld(true); const m = maosNoMundo(lad);
   return { sola_min: +Math.min(menorY(u.botas[0]), menorY(u.botas[1])).toFixed(4), luvaH_tambor: t < 1.4 ? folga(malhasTambor, m.E, 0.07) : null, luvaLg_tambor: t < 1.4 ? folga(malhasTambor, m.D, 0.07) : null,
     joelho_tambor: (() => { const k = malhasDe(lad).filter(o => u.pernas.includes(o)); let f = Infinity; for (const pe of u.pernas) { const b = new THREE.Box3().setFromObject(pe); const c = b.getCenter(V()); f = Math.min(f, c.distanceTo(tamborAzul.position.clone().setY(c.y)) - 0.31); } return +f.toFixed(3); })() }; };
 

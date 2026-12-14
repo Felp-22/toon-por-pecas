@@ -5,9 +5,8 @@
    toca nada). Depois fica parado, assustado: boca em "o", recua um pouco o tronco no tranco e respira rápido.
    Andar: passada() com a fase tirada da distância andada (pé de apoio sem escorregar); ele chega em 0,3 s com a fase
    em 1,0 (os dois pés no chão) e de 0,3 a 0,5 s fecha os pés.
-   Parada: 0,42 m antes do plano das portas (corpo e bico da bota sem encostar no vidro). Desvio da marca ladraoT09
-   (z = 7,6): ali ele ficaria 2,8 m atrás das portas, e a ficha e a revisão da fase A (correção 11) pedem o ladrão
-   logo atrás do vidro. Ele parte de 0,18 m antes da parada (andar normal, 1,2 m/s, freando).
+   Parada: 0,5 m antes do plano das portas (bico da bota da frente sem passar do vidro, medido). A marca ladraoT09
+   (z = 5,2) fica 8 cm à frente da parada; x vem da marca. Ele parte de 0,18 m antes da parada (andar normal, 1,2 m/s, freando).
    Sistema "alarme" [I-12]: o quadro inteiro fica vermelho a cada 0,1 s (vermelho em 0,1; 0,3; 0,5; 0,7 s), com a luz
    do topo do pórtico no mesmo ritmo. Câmera: t09_camera.js (papel Câmera). */
 import { THREE, V, iniciarTake, seg, clamp, sm, respira } from './t06_t13_atuacao.js';
@@ -21,7 +20,7 @@ const M = N.ambienteSaidaPosto(scene, { portas: 0 }); const mk = M.marcas, pc = 
 pc.portas.visible = true;
 const lad = P.ladraoFigurino(); scene.add(lad); const u = lad.userData; lad.rotation.y = Math.PI;
 const ESC = u.escala, PASSO = 0.8 * ESC; /* m andados por ciclo de passada */
-const Z_PARA = pc.portas.position.z + 0.42, F0 = 0.73, D = (1 - F0) * PASSO, T_PARA = 0.3;
+const Z_PARA = pc.portas.position.z + 0.5, F0 = 0.73, D = (1 - F0) * PASSO, T_PARA = 0.3;
 const MAO_BAIXO = [0, 0, Math.PI];
 /* distância andada até t (freando até parar em T_PARA) */
 const andado = (t) => { const k = clamp(t / T_PARA); return D * (1 - (1 - k) * (1 - k)); };

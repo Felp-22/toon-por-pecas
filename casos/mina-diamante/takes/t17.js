@@ -57,10 +57,14 @@ function abaixa(t) { /* abaixa e recua quando a grade passa pela altura da cabe�
 }
 function pose(t) {
   const ab = abaixa(t), entra = seg(t, 0.35, 1.2) * (1 - seg(t, 2.15, 2.6));
-  u.root.position.y = -0.3 * ab; /* joelhos dobram */
-  u.calcado('bota'); u.legs([PEG.e[0], PEG.e[1] + 0.3 * ab / ESC, PEG.e[2]], [PEG.d[0], PEG.d[1] + 0.3 * ab / ESC, PEG.d[2]]);
+  /* ponta dos pés enquanto o braço está dentro do motor: o calcanhar sobe PONTA e a bota gira 0,35 rad para a frente,
+     o bico continua no caixote (0,155 de bico x sen 0,35 x escala ~ PONTA) */
+  const tip = seg(t, 0.5, 1.0) * (1 - seg(t, 2.15, 2.5)), PONTA = 0.052;
+  u.root.position.y = -0.3 * ab + PONTA * tip; /* joelhos dobram no abaixar; corpo sobe na ponta dos pés */
+  const ya = 0.3 * ab / ESC; /* tornozelo parado no mundo quando o corpo desce (abaixar) */
+  u.calcado('bota'); u.legs([PEG.e[0], PEG.e[1] + ya, PEG.e[2]], [PEG.d[0], PEG.d[1] + ya, PEG.d[2]], [0.35 * tip, 0, 0], [0.35 * tip, 0, 0]);
   /* tronco: recua no abaixar; inclina para dentro do motor e gira para o lado do braço +x */
-  u.tronco(-0.32 * ab + 0.32 * entra + 0.005 * Math.sin(t * 5), -0.18 * entra, 0.16 * entra); /* rola para subir o ombro +x acima da borda da abertura */
+  u.tronco(-0.32 * ab + 0.28 * entra + 0.005 * Math.sin(t * 5), -0.18 * entra, 0.24 * entra); /* rola para subir o ombro +x acima da borda da abertura */
   u.cabeca(0.1 * entra - 0.15 * ab, 0.12 * entra, 0); u.olhar(0.2 * entra, -0.3 * entra); u.boca(0, 0.2 * seg(t, 2.1, 2.3), 1);
   lad.updateMatrixWorld(true);
   /* mão -x: por baixo da borda de baixo da grade; levanta e acompanha a grade até T_LARGA (onde ainda
@@ -73,7 +77,7 @@ function pose(t) {
   const tL = V(...u.paraTronco(u.root.worldToLocal(mL.clone()).toArray()));
   /* mão +x: diamante no peito, depois dentro do motor, depois volta vazia */
   const peito = u.root.localToWorld(V(0.18, 1.62, 0.32));
-  const sobre = PONTO.clone().add(V(0, 0.12, 0.05)), encosta = PONTO.clone().add(V(0, 0.025, 0));
+  const sobre = PONTO.clone().add(V(0, 0.2, 0.05)), encosta = PONTO.clone().add(V(0, 0.025, 0));
   let mH = peito.clone().lerp(sobre, seg(t, 0.35, 1.5)); mH.lerp(encosta, seg(t, 1.55, 1.8));
   if (t > 2.1) mH = encosta.clone().lerp(sobre, seg(t, 2.1, 2.25)).lerp(peito.clone().add(V(0, -0.35, 0)), seg(t, 2.2, 2.6));
   const rotH = [-0.4 * entra, 0.2, 0.1];
@@ -104,6 +108,7 @@ R.medir('capacete × grade (m, folga mínima no arco)', (t) => { const a = 1.48 
 R.medir('diamante: base − saliência (m, depois de 1,8 s)', (t) => t >= 1.8 ? baseDe(dia) - 2.34 : null);
 R.medir('luva +x × diamante solto (m, 1,9 a 2,1 s)', (t) => t >= 1.9 && t <= 2.1 ? WP(u.H).distanceTo(dia.getWorldPosition(V())) : null);
 R.medir('braço +x: folga sobre a borda de baixo da abertura (m, frente e fundo da borda)', (t) => { if (t < 0.5 || t > 2.4) return null; lad.updateMatrixWorld(true); const ui = u.upper.children[0]; const sh = ui.localToWorld(V(0.28, 1.46, 0)), w = WP(u.H); let mn = null; for (const z of [ZF, ZF - 0.2]) { if ((sh.z - z) * (w.z - z) > 0) continue; const k = (sh.z - z) / (sh.z - w.z); const v = lerp(sh.y, w.y, k) - 0.02 - (GY - GH / 2) - 0.078 * ESC; mn = mn == null ? v : Math.min(mn, v); } return mn; });
+R.medir('bota +x: bico − tampo do caixote (m, na ponta dos pés)', (t) => { lad.updateMatrixWorld(true); const b = u.botas[1]; const bb = new THREE.Box3().setFromObject(b, true); return bb.min.y - pc.caixote.userData.topo; });
 R.medir('ombro +x: altura (m)', () => { lad.updateMatrixWorld(true); return u.upper.children[0].localToWorld(V(0.28, 1.46, 0)).y; });
 R.medir('luva -x × lateral do capô (m, na batida)', (t) => Math.abs(t - T_BATE) < 0.03 ? WP(LUVA_L).distanceTo(V(LADO_ABERTURA + 0.05, 2.35, ZF + 0.22)) : null);
 R.medir('tronco: frente do peito × frente do capô (m)', () => { lad.updateMatrixWorld(true); const ui = u.upper.children[0]; const peito = ui.localToWorld(V(0, 1.35, 0.27)); return peito.z - (ZF + 0.0); });
