@@ -8,7 +8,7 @@
    1,267 s) e cai em linha reta a 2,2 m/s; some onde a linha dela encontra o ladrão (capacete, ombros, joelhos) ou o chão do degrau,
    calculado uma vez contra a malha dele: nenhuma gota atravessa nada. */
 import { THREE, clamp, easeOut, setSeed, rnd } from '../../../nucleo/core.js';
-import { pagina, V, poseSentadoChao, respira, seg } from './t37_t52_atuacao.js';
+import { pagina, V, closeEm, poseSentadoChao, respira } from './t37_t52_atuacao.js';
 
 const DUR = 1.267, RY = -Math.PI / 2, VG = 2.2, NG = 60, ESC_NUVEM = 0.27, ACIMA = 0.6, GOTA = 0.045;
 let lad, nuvem, gotas = [], piso, cab0;

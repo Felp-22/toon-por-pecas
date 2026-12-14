@@ -47,7 +47,7 @@ function atuarLadrao(t) {
      e a concha fica para cima e para a frente, com o diamante à vista. Ponto mais baixo (punho) 0,115 abaixo do centro. */
   const giro = 0.22 * Math.sin(t * 3.2);
   const rot = [1.0, giro, 0.1];
-  const alvoH = u.paraTronco([TOPO_JOELHO[0], TOPO_JOELHO[1] + 0.142, TOPO_JOELHO[2] - 0.04]);
+  const alvoH = u.paraTronco([TOPO_JOELHO[0], TOPO_JOELHO[1] + 0.128, TOPO_JOELHO[2] - 0.04]);
   /* luva -x deitada na coxa do outro lado (eixo longo para a frente, face achatada para baixo: 0,055 de meia altura) */
   const alvoL = u.paraTronco([COXA_D[0], COXA_D[1] + 0.056, COXA_D[2]]);
   u.arms(pulsoW2(alvoH, 1), pulsoW2(alvoL, -1), rot, [Math.PI / 2, 0, 0.15]);

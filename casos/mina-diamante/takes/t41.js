@@ -6,7 +6,7 @@
    - 0 a 0,3 s: dá os últimos passos no chão do degrau, se afastando da câmera (para -z, 0,6 m), freando até parar
      (passada com o pé de apoio parado no chão), a 0,47 m da quina do degrau.
    - 0,3 a 0,5 s: gira no lugar até ficar de frente para +z (para a câmera), com dois passinhos, e ergue a cabeça.
-   - 0,5 a 1,317 s: a lâmpada de ideia (pecas_t21_t36) acende 0,75 m acima do capacete e cresce, sempre de frente
+   - 0,5 a 1,317 s: a lâmpada de ideia (pecas_t21_t36) acende 0,95 m acima do centro da cabeça (uns 20 cm acima do topo do capacete) e cresce, sempre de frente
      para a câmera.
    - 0,55 a 1,317 s: ergue a mão +x (luva com o indicador em pé, userData.indicador) até a altura do ombro e sorri. */
 import { lerp } from '../../../nucleo/core.js';
@@ -45,6 +45,6 @@ await pagina({ take: 41, duracao: DUR,
   contatos: () => ({ chao: y1, solas: solas(lad) }),
   quadro(t) {
     pose(t); lad.updateMatrixWorld(true);
-    const h = lad.userData.head.getWorldPosition(V()); lamp.position.copy(h).add(V(0, 0.75, 0)); lamp.userData.acender(seg(t, 0.5, 1.15));
+    const h = lad.userData.head.getWorldPosition(V()); lamp.position.copy(h).add(V(0, 0.95, 0)); lamp.userData.acender(seg(t, 0.5, 1.15));
   },
 });

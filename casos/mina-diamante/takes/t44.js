@@ -29,7 +29,7 @@ function pose(t) {
     /* mãos juntas no peito, esfregando (H sobe enquanto a luva desce, 5 vezes por segundo) */
     lad.updateMatrixWorld(true); const R = (v) => v.clone().applyAxisAngle(V(0, 1, 0), lad.rotation.y).add(lad.position);
     const esf = 0.022 * Math.sin((t - 0.85) * 2 * Math.PI * 5) * seg(t, 0.82, 0.9);
-    const cH = R(V(0.062, 1.3 + esf, 0.28)), cL = R(V(-0.062, 1.3 - esf, 0.28));
+    const cH = R(V(0.072, 1.3 + esf, 0.28)), cL = R(V(-0.072, 1.3 - esf, 0.28));
     const dx = V(1, 0, 0).applyAxisAngle(V(0, 1, 0), lad.rotation.y), up = V(0, 1, 0.35).applyAxisAngle(V(0, 1, 0), lad.rotation.y);
     const qH = qBase(up, dx.clone().negate()), qL = qBase(up, dx);
     if (junta >= 1) maosLadrao(lad, { c: cH, q: qH }, { c: cL, q: qL });
