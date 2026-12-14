@@ -49,7 +49,7 @@ export const t37_PALETA = {
   /* mapa (takes 37 e 51) */
   areia: '#f1bd72', areiaGrama: '#dcc777', grama: '#b4cd7a', asfalto: '#55575e', asfaltoBorda: '#2e3036', tracejado: '#f2f2ee',
   rota: '#f7c51e', rotaTraco: '#c9940c', rastro: '#22c8f5', rastroTraco: '#9beeff', rastroBorda: '#1b6f9a',
-  mapaCavaPiso: '#fdac66', mapaCavaParede: '#d27a40', mapaCavaFundo: '#c46b37', mapaMorro: '#a8b86a', guarda: '#8c929c',
+  mapaCavaPiso: '#fdac66', mapaCavaParede: '#e58a4e', mapaCavaFundo: '#c46b37', mapaMorro: '#a8b86a', guarda: '#8c929c',
   predioMina: '#efe9dc', predioMina2: '#ddd5c6', predioMinaLaje: '#cfc8bb', arbustoDeserto: '#7f8b34', arbustoCidade: '#3f9a45',
   cidade: ['#eff3db', '#e3dcee', '#f2d5d8', '#d9dbe0', '#f6ead6'], cidadeJanela: '#c9d6ea', sede: '#1f3a63', sedeJanela: '#9fcefd', sedeLaje: '#16294a',
   placaVermelha: '#e13b3d', placaVermelhaBorda: '#a1282b', placaPreta: '#2a2d35', placaPretaBorda: '#8d939c',
@@ -57,7 +57,7 @@ export const t37_PALETA = {
   marcador: '#1bcfff', marcadorBrilho: '#c9f4ff', etiqueta: '#0a2340', conferido: '#2baa61',
   /* cava por dentro (takes 38 a 41 e 52) e céu laranja (takes 38 a 41) */
   ceuLaranja: '#f38f57', luzCeuLaranja: '#ffd2b0', solLaranja: '#ffe0c4', morroLaranja: '#b9683f', morroLaranja2: '#a35a35', morroOliva: '#b59a52', morroAzul: '#d79a62',
-  cavaPiso: '#f9a960', cavaParede: '#b4602f', cavaFundo: '#c4602f', cavaPedra: '#8a4423',
+  cavaPiso: '#f8a25c', cavaParede: '#94492a', cavaFundo: '#c4602f', cavaPedra: '#8a4423',
   maquinaEscura: '#26272d', vidroMaquina: '#2f3d4d', torreVigia: '#3a3f4a', tremonha: '#c48a3c', tremonhaEscura: '#7a5630', picapeVermelha: '#d8352c',
   nuvemChuva: '#857476', nuvemVinco: '#4d4044', gota: '#80b2e9', bandeiraPau: '#6b4423', bandeiraPano: '#f6f5f0',
   /* sala de compra, corredor e scanner (takes 42 a 50) */

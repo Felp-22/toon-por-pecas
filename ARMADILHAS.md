@@ -25,3 +25,5 @@ Problemas que já custaram tempo, com a correção. Número entre colchetes = in
 - [I-12] Objeto escolhido para a pega: o item real mais perto da mão no instante da pega (`maisPerto` em `nucleo/sistemas.js`); marcar o item para sair do sistema a partir dali.
 - [Fase A, rodada 3] Tubo com poucos lados (8) mostra a quina como ponta em V quando visto de cima numa abertura justa. Usar mais lados (20) na peça que aparece numa boca, e vedar o vão da abertura com um anel escuro rente à peça.
 - [Fase A, rodada 3] Prova de que um take aprovado não mudou é a comparação pixel a pixel, não "renderiza sem erro".
+- [Vídeo completo, Elementos] Calçado de cano alto com a canela inclinada mais que uns 25° e o calcanhar no chão faz o cano entrar no chão. Em agachamentos e poses de joelho dobrado, apoiar na ponta do pé ou baixar o cano.
+- [Vídeo completo, PC] A ponte com o PC recusa arquivos acima de cerca de 25 MB; os recortes da referência são a maior parte do pacote. Levar só os recortes do papel (prefixo).

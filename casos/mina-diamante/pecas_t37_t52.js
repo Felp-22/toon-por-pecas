@@ -21,6 +21,8 @@ function barra(a, b, r, cor, o = {}) {
   m.position.copy(pa).lerp(pb, 0.5); m.quaternion.setFromUnitVectors(V(0, 1, 0), pb.clone().sub(pa).normalize());
   if (o.parent) o.parent.add(m); return m;
 }
+/* placa de texto do núcleo sem receber sombra na face (a moldura logo atrás fazia pintas de sombra) */
+const placa = (...a) => { const p = sign(...a); p.face.receiveShadow = false; return p; };
 const rr = (x, X, Y, W, H, R) => { x.beginPath(); x.moveTo(X + R, Y); x.arcTo(X + W, Y, X + W, Y + H, R); x.arcTo(X + W, Y + H, X, Y + H, R); x.arcTo(X, Y + H, X, Y, R); x.arcTo(X, Y, X + W, Y, R); x.closePath(); };
 
 /* Textos de cena em português [decisão do caso]. Os rótulos de tela usam desenharRotulo de pecas_cenarios.js. */
@@ -93,7 +95,7 @@ export function chaoMapa(o = {}) {
 
 /* Cava em degraus parametrizada (anéis concêntricos; mesma estrutura de pit2, com cores e escala por parâmetro).
    o: R (raio da borda), degraus, dh (altura de cada parede), plano (fração do degrau que é piso), piso, parede, fundo,
-   pedras (n), guardaCorpo (true = postes e corrimão na borda), borda (true = linha escura nas quinas).
+   pedras (n), rachaduras (false = parede lisa, como no mapa), guardaCorpo (true = postes e corrimão na borda), borda (true = linha escura nas quinas).
    Anel interno de cada degrau = r - largura × plano; a parede liga esse anel ao raio do degrau seguinte [I-05].
    userData: R, raioFundo, yFundo, degrau(i) -> { r (meio do piso), y } para pôr gente e máquinas nos degraus. */
 export function cava(o = {}) {
@@ -102,8 +104,9 @@ export function cava(o = {}) {
   for (let i = 0; i < n; i++) {
     const r = R - i * fw, ri = r - fw * fl, y = -i * dh;
     const f = new THREE.Mesh(new THREE.RingGeometry(ri, r, 160), T(Array.isArray(piso) ? piso[i % piso.length] : piso, { side: THREE.DoubleSide })); f.rotation.x = -Math.PI / 2; f.position.y = y; f.receiveShadow = true; g.add(f);
-    const tx = A.cracksTex2(Array.isArray(parede) ? parede[i % parede.length] : parede).clone(); tx.needsUpdate = true; tx.repeat.set(Math.max(3, Math.round(2 * Math.PI * ri / (dh * 8))), 1);
-    const w = new THREE.Mesh(new THREE.CylinderGeometry(ri, r - fw, dh, 160, 1, true), T('#ffffff', { map: tx, side: THREE.BackSide, noCache: true })); w.position.y = y - dh / 2; w.receiveShadow = true; g.add(w);
+    const pc = Array.isArray(parede) ? parede[i % parede.length] : parede; let wm;
+    if (o.rachaduras === false) wm = T(pc, { side: THREE.BackSide }); else { const tx = A.cracksTex2(pc).clone(); tx.needsUpdate = true; tx.repeat.set(Math.max(3, Math.round(2 * Math.PI * ri / (dh * 8))), 1); wm = T('#ffffff', { map: tx, side: THREE.BackSide, noCache: true }); }
+    const w = new THREE.Mesh(new THREE.CylinderGeometry(ri, r - fw, dh, 160, 1, true), wm); w.position.y = y - dh / 2; w.receiveShadow = true; g.add(w);
     if (lip) for (const [q, yy] of [[ri, y], [r - fw, y - dh]]) { const l = new THREE.Mesh(new THREE.TorusGeometry(q, lip, 4, 200), B(C0.black)); l.rotation.x = Math.PI / 2; l.position.y = yy + 0.01; g.add(l); }
   }
   const rb = R - n * fw, yb = -n * dh; const bot = new THREE.Mesh(new THREE.CircleGeometry(rb + 0.02, 120), T(o.fundo ?? C.cavaFundo)); bot.rotation.x = -Math.PI / 2; bot.position.y = yb; bot.receiveShadow = true; g.add(bot);
@@ -144,14 +147,14 @@ export function predioCidade(w = 6, h = 12, d = 6, cor = C.cidade[0], o = {}) {
 /* Sede (HEAD OFFICE): torre azul-marinho com fileiras de janelas azul-claro e placa vermelha com letras brancas no
    topo, em dois postes, um pouco inclinada para trás. userData.placa = grupo da placa. */
 export function torreSede(o = {}) {
-  const w = o.w ?? 8, h = o.h ?? 30, d = o.d ?? 8, g = new THREE.Group();
-  const t = texJanelas(C.sede, C.sedeJanela, { fileiras: 14, x0: 0.45, x1: 0.9, cheio: 0.42 });
+  const w = o.w ?? 11, h = o.h ?? 26, d = o.d ?? 11, g = new THREE.Group();
+  const t = texJanelas(C.sede, C.sedeJanela, { fileiras: 11, x0: 0.42, x1: 0.88, cheio: 0.4 });
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), [T('#ffffff', { map: t, noCache: true }), T('#ffffff', { map: t, noCache: true }), T(C.sede), T(C.sede), T('#ffffff', { map: t, noCache: true }), T('#ffffff', { map: t, noCache: true })]);
   m.position.y = h / 2; m.castShadow = m.receiveShadow = true; addOutline(m); g.add(m);
   box(w * 1.02, 0.4, d * 1.02, C.sedeLaje, { parent: g, pos: [0, h + 0.2, 0], r: 0.05 });
   const pl = grp(g, [0, h + 0.4, d * 0.1], [-0.2, 0, 0]);
-  sign(o.texto ?? TEXTOS.sede, w * 0.9, w * 0.28, { parent: pl, pos: [0, 1.6, 0], bg: C.placaVermelha, fg: '#ffffff', border: '#ffffff', borderW: 18, frame: C.placaVermelhaBorda, fs: 0.62 });
-  for (const s of [-1, 1]) cyl(0.12, 0.12, 1.6, C.guarda, { parent: pl, pos: [s * w * 0.3, 0.6, -0.08] });
+  placa(o.texto ?? TEXTOS.sede, w * 1.0, w * 0.3, { parent: pl, pos: [0, 2.0, 0], bg: C.placaVermelha, fg: '#ffffff', border: '#ffffff', borderW: 18, frame: C.placaVermelhaBorda, fs: 0.62 });
+  for (const s of [-1, 1]) cyl(0.12, 0.12, 1.6, C.guarda, { parent: pl, pos: [s * w * 0.3, 0.3, -0.08] });
   g.userData.placa = pl; return g;
 }
 /* Prédio do lapidador (CUTTER): caixa creme, telhado marrom com beiral e placa preta no telhado. */
@@ -160,7 +163,7 @@ export function predioLapidacao(o = {}) {
   box(w, h, d, C.lapidacaoParede, { parent: g, pos: [0, h / 2, 0], r: 0.05 });
   box(w + 0.8, 0.45, d + 0.8, C.lapidacaoTelhado, { parent: g, pos: [0, h + 0.22, 0], r: 0.06 });
   const pl = grp(g, [0, h + 0.45, 0], [-0.25, 0, 0]);
-  sign(o.texto ?? TEXTOS.lapidacao, w * 0.72, w * 0.16, { parent: pl, pos: [0, 0.95, 0], bg: C.placaPreta, fg: '#ffffff', border: C.placaPretaBorda, borderW: 14, frame: C.placaPretaBorda, fs: 0.62 });
+  placa(o.texto ?? TEXTOS.lapidacao, w * 0.82, w * 0.18, { parent: pl, pos: [0, 0.95, 0], bg: C.placaPreta, fg: '#ffffff', border: C.placaPretaBorda, borderW: 14, frame: C.placaPretaBorda, fs: 0.62 });
   for (const s of [-1, 1]) cyl(0.08, 0.08, 0.9, C.placaPreta, { parent: pl, pos: [s * w * 0.25, 0.3, -0.06] });
   g.userData.placa = pl; return g;
 }
@@ -169,13 +172,13 @@ export function predioLapidacao(o = {}) {
 export function lojaJoalheria(o = {}) {
   const w = o.w ?? 7, h = o.h ?? 3.4, d = o.d ?? 6, g = new THREE.Group(); const M = C.joalheria;
   box(w, h, d, C.joalheriaParede, { parent: g, pos: [0, h / 2, 0], r: 0.05 });
-  box(w + 0.3, 1.1, d + 0.3, M, { parent: g, pos: [0, h + 0.55, 0], r: 0.05 });
-  for (const yy of [h + 0.35, h + 0.75]) box(w + 0.34, 0.12, d + 0.34, '#ffffff', { parent: g, pos: [0, yy, 0], r: 0, out: false });
-  const toldo = grp(g, [0, h * 0.72, d / 2 + 0.55], [0.45, 0, 0]); box(w * 0.92, 0.12, 1.3, M, { parent: toldo, r: 0.03 }); for (let i = 0; i < 4; i++) box(w * 0.92 + 0.02, 0.13, 0.14, '#ffffff', { parent: toldo, pos: [0, 0, -0.45 + i * 0.3], r: 0, out: false });
+  box(w + 0.5, 0.6, d + 0.5, M, { parent: g, pos: [0, h + 0.3, 0], r: 0.05 });
+  box(w + 0.54, 0.12, d + 0.54, '#ffffff', { parent: g, pos: [0, h + 0.12, 0], r: 0, out: false });
+  const toldo = grp(g, [0, h * 0.82, d / 2 + 0.45], [0.5, 0, 0]); box(w * 0.95, 0.12, 0.95, M, { parent: toldo, r: 0.03 }); for (let i = 0; i < 2; i++) box(w * 0.95 + 0.02, 0.13, 0.14, '#ffffff', { parent: toldo, pos: [0, 0, -0.15 + i * 0.3], r: 0, out: false });
   box(w * 0.45, h * 0.4, 0.06, C.vitrine, { parent: g, pos: [-w * 0.18, h * 0.38, d / 2 + 0.02], r: 0.02 });
   box(0.9, h * 0.6, 0.06, C.joalheriaPorta, { parent: g, pos: [w * 0.27, h * 0.3, d / 2 + 0.02], r: 0.02 }); torus(0.11, 0.03, C.dourado, { parent: g, pos: [w * 0.27, h * 0.33, d / 2 + 0.08] });
-  const pl = grp(g, [0, h + 1.1, 0], [-0.3, 0, 0]);
-  sign(o.texto ?? TEXTOS.joalheria, w * 0.8, w * 0.17, { parent: pl, pos: [0, 0.9, 0], bg: M, fg: '#ffffff', border: '#ffffff', borderW: 14, frame: '#ffffff', fs: 0.62 });
+  const pl = grp(g, [0, h + 0.6, 0], [-0.3, 0, 0]);
+  placa(o.texto ?? TEXTOS.joalheria, w * 0.8, w * 0.17, { parent: pl, pos: [0, 0.9, 0], bg: M, fg: '#ffffff', border: '#ffffff', borderW: 14, frame: '#ffffff', fs: 0.62 });
   for (const s of [-1, 1]) cyl(0.08, 0.08, 0.9, M, { parent: pl, pos: [s * w * 0.3, 0.3, -0.06] });
   g.userData.placa = pl; return g;
 }
@@ -185,7 +188,7 @@ export function marcadorDiamante(o = {}) {
   const g = new THREE.Group(), r = o.r ?? 0.9;
   const b = sph(r, B(C.marcador), { parent: g, pos: [0, r, 0], seg: 28 }); b.castShadow = false;
   sph(r * 0.45, B(C.marcadorBrilho), { parent: g, pos: [-r * 0.35, r * 1.4, r * 0.55], seg: 16, out: false });
-  const anel = new THREE.Mesh(new THREE.TorusGeometry(r * 1.75, r * 0.16, 10, 48), B(C.marcador)); anel.rotation.x = Math.PI / 2; anel.position.y = r * 0.45; addOutline(anel, true); g.add(anel);
+  const anel = new THREE.Mesh(new THREE.TorusGeometry(r * 1.5, r * 0.12, 10, 48), B(C.marcador)); anel.rotation.x = Math.PI / 2; anel.position.y = r * 0.45; addOutline(anel, true); g.add(anel);
   const tex = ctex(512, 128, (x, w, h) => { rr(x, 6, 6, w - 12, h - 12, 10); x.fillStyle = C.etiqueta; x.fill(); x.lineWidth = 8; x.strokeStyle = C.marcador; x.stroke(); x.fillStyle = C.marcador; x.textAlign = 'center'; x.textBaseline = 'middle'; const fs = fitText(x, o.texto ?? TEXTOS.id, w * 0.84, h * 0.62); x.font = `800 ${fs}px ${FONT}`; x.fillText(o.texto ?? TEXTOS.id, w / 2, h / 2 + fs * 0.06); });
   const et = new THREE.Mesh(new THREE.PlaneGeometry(r * 4.2, r * 1.05), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthTest: false })); et.renderOrder = 40; et.position.y = r * 4.2; et.userData.billboard = true; g.add(et);
   g.userData = { etiqueta: et, anel, raio: r, pulso: (u) => { const s = 1 + 0.18 * Math.sin(u * Math.PI * 2); anel.scale.set(s, s, 1); } };
@@ -200,7 +203,9 @@ export function sinalConferido(r = 1.3) {
 
 /* Mapa dos takes 37 e 51: cava (vista de cima) com guarda-corpo, prédios baixos da mina, estrada em zigue-zague com
    bifurcações, chão de areia que vira grama, arbustos, cidade com a sede, lapidação e joalheria.
-   o.carroForte = construtor do carro-forte (papel Elementos t21 a t36); sem ele, nenhum carro entra.
+   o.carroForte = construtor do carro-forte (papel Elementos t21 a t36); sem ele, nenhum carro entra. O mapa é uma
+   maquete: o carro entra com escala o.escalaCarro (0,75), medida contra a largura da estrada na referência.
+   o.lojas = false tira lapidação e joalheria (a referência só mostra os dois no take 51).
    Caminhos (pts [[x, z]]): rotaCarro (da beira da cava até entre os prédios da cidade, take 37) e rotaMarcador
    (mesmo começo, depois lapidação e joalheria, take 51). Os sistemas pintam rota e rastro com ate(s). */
 export function ambienteMapa(scene, o = {}) {
@@ -208,7 +213,7 @@ export function ambienteMapa(scene, o = {}) {
   if (o.luzes !== false) { scene.add(new THREE.HemisphereLight('#ffffff', '#c9a27e', 1.5)); const sun = new THREE.DirectionalLight('#fff4e2', 2.1); sun.position.set(40, 80, 30); sun.target.position.set(30, 0, -40); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -110, right: 110, top: 110, bottom: -110, near: 1, far: 260 }); sun.shadow.bias = -0.0008; scene.add(sun, sun.target); }
   const p = {}; const RC = 16;
   p.chao = chaoMapa({ buraco: { x: 0, z: 0, r: RC } }); scene.add(p.chao);
-  p.cava = cava({ R: RC, degraus: 7, dh: 1.1, plano: 0.62, piso: C.mapaCavaPiso, parede: C.mapaCavaParede, fundo: C.mapaCavaFundo, pedras: 0, guardaCorpo: true, folgaGuarda: 1.0, alturaGuarda: 1.0, vaoGuarda: [5.35, 5.55] }); scene.add(p.cava);
+  p.cava = cava({ R: RC, degraus: 7, dh: 1.1, plano: 0.62, piso: C.mapaCavaPiso, parede: C.mapaCavaParede, fundo: C.mapaCavaFundo, pedras: 0, rachaduras: false, guardaCorpo: true, folgaGuarda: 1.0, alturaGuarda: 1.0, vaoGuarda: [5.35, 5.55] }); scene.add(p.cava);
   const ROTA0 = [[11.5, -12.6], [26, -12.6], [19, -30], [38, -46]];
   const rotaCarro = [...ROTA0, [52, -64], [60, -76]];
   const rotaMarcador = [...ROTA0, [48, -58], [58, -60], [86, -60], [92, -66]];
@@ -225,19 +230,18 @@ export function ambienteMapa(scene, o = {}) {
   const bl = [[56, -82, 6, 10], [64, -84, 5, 14], [70, -78, 6, 8], [62, -92, 7, 18], [72, -94, 5, 12], [54, -94, 6, 9], [78, -86, 5, 7], [48, -86, 4, 6], [68, -102, 7, 16], [58, -104, 5, 11], [80, -98, 6, 10], [50, -78, 4, 5]];
   bl.forEach(([x, z, w, h], i) => p.cidade.push(at(scene, predioCidade(w, h, w * (0.8 + rnd() * 0.4), C.cidade[i % C.cidade.length], { janelas: i % 3 === 1 }), x, 0, z, (rnd() - 0.5) * 0.2)));
   p.sede = at(scene, torreSede(), 76, 0, -74, -0.15);
-  p.lapidacao = at(scene, predioLapidacao(), 44, 0, -56.5, 0.85);
-  p.joalheria = at(scene, lojaJoalheria(), 92, 0, -71.5, -0.25);
+  if (o.lojas !== false) { p.lapidacao = at(scene, predioLapidacao(), 44, 0, -56.5, 0.85); p.joalheria = at(scene, lojaJoalheria(), 92, 0, -71.5, -0.25); }
   p.morros = [at(scene, A.hill2(140, 10, C.mapaMorro), -60, 0, -190), at(scene, A.hill2(120, 8, C.mapaMorro), 120, 0, -200)];
-  if (o.carroForte) { try { p.carroForte = o.carroForte(); const q = p.rotaAmarela.userData.ponto(0); at(scene, p.carroForte, q.pos.x, 0, q.pos.z, q.ang); } catch (e) { console.error('carro-forte indisponível', e.message); } }
+  if (o.carroForte) { try { p.carroForte = o.carroForte(); const q = p.rotaAmarela.userData.ponto(0); at(scene, p.carroForte, q.pos.x, 0, q.pos.z, q.ang, o.escalaCarro ?? 0.75); } catch (e) { console.error('carro-forte indisponível', e.message); } }
   p.marcador = marcadorDiamante(); const q0 = p.rastro.userData.ponto(0); at(scene, p.marcador, q0.pos.x, 0.05, q0.pos.z);
   p.sinais = { saida: at(scene, sinalConferido(), q0.pos.x - 3.5, 4.2, q0.pos.z - 0.5), lapidacao: at(scene, sinalConferido(1.6), 44, 7.6, -56.5), joalheria: at(scene, sinalConferido(1.6), 92, 8.4, -71.5) };
   const c37 = p.rotaAmarela.userData.ponto(0).pos;
   return { pecas: p, caminhos: { rotaCarro, rotaMarcador }, marcas: {
     carroInicio: { pos: c37, nota: 'traseira do carro-forte em s = 0 da rota amarela; pinta ate(s - comprimento do carro)' },
     cidade: { pos: V(62, 0, -76), nota: 'fim da rota do carro, entre os prédios' },
-    camT37: { pos: V(-6, 34, 20), alvo: V(22, 0, -26), fov: 40, nota: 'aprox. o quadro de 0 s do take 37' },
-    camT37fim: { pos: V(34, 14, -42), alvo: V(70, 6, -84), fov: 40, nota: 'aprox. o quadro de 1,5 s do take 37' },
-    camT51: { pos: V(2, 22, 12), alvo: V(13, 0, -16), fov: 40, nota: 'aprox. o quadro de 0 s do take 51 (presa ao marcador)' },
+    camT37: { pos: V(-14, 48, 40), alvo: V(12, 0, -14), fov: 40, nota: 'aprox. o quadro de 0 s do take 37' },
+    camT37fim: { pos: V(40, 16, -48), alvo: V(66, 8, -82), fov: 40, nota: 'aprox. o quadro de 1,5 s do take 37' },
+    camT51: { pos: V(-12, 44, 36), alvo: V(12, 0, -13), fov: 40, nota: 'aprox. o quadro de 0 s do take 51 (presa ao marcador)' },
     camT51fim: { pos: V(80, 16, -40), alvo: V(90, 0, -66), fov: 40, nota: 'aprox. o quadro de 4,5 s do take 51 (marcador na porta da joalheria)' },
   } };
 }
@@ -260,17 +264,18 @@ export function escavadeira(o = {}) {
   const pose = (p = {}) => { corpo.rotation.y = p.giro ?? 0; lanca.rotation.x = -0.45 + (p.lanca ?? 0); braco.rotation.x = 1.25 + (p.braco ?? 0); cac.rotation.x = 0.4 + (p.cacamba ?? 0); };
   pose(); g.userData = { pose, corpo, lanca, braco, cacamba: cac }; return g;
 }
-/* Torre de vigia: quatro pernas escuras afunilando, travessas, plataforma com guarda e cabine com telhado. */
+/* Torre de vigia: quatro pernas escuras quase retas, travessas, plataforma com meia parede, telhado e escada. */
 export function torreVigia(h = 6.5) {
-  const g = new THREE.Group(), c = C.torreVigia, b = 1.2, t = 0.75;
+  const g = new THREE.Group(), c = C.torreVigia, b = 0.95, t = 0.85;
   const pt = (sx, sz, y) => { const k = y / h; return [sx * (b + (t - b) * k), y, sz * (b + (t - b) * k)]; };
   const cs = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
-  for (const [sx, sz] of cs) barra(pt(sx, sz, 0), pt(sx, sz, h), 0.07, c, { parent: g });
-  for (const y of [h * 0.33, h * 0.66]) for (let i = 0; i < 4; i++) { const a = cs[i], q = cs[(i + 1) % 4]; barra(pt(a[0], a[1], y), pt(q[0], q[1], y), 0.04, c, { parent: g }); barra(pt(a[0], a[1], y - h * 0.33), pt(q[0], q[1], y), 0.03, c, { parent: g }); }
+  for (const [sx, sz] of cs) barra(pt(sx, sz, 0), pt(sx, sz, h + 1.4), 0.08, c, { parent: g });
+  for (const y of [h * 0.5, h]) for (let i = 0; i < 4; i++) { const a = cs[i], q = cs[(i + 1) % 4]; barra(pt(a[0], a[1], y), pt(q[0], q[1], y), 0.05, c, { parent: g }); }
   box(2.0, 0.12, 2.0, c, { parent: g, pos: [0, h, 0], r: 0.02 });
-  for (const [sx, sz] of cs) box(0.08, 1.3, 0.08, c, { parent: g, pos: [sx * 0.9, h + 0.65, sz * 0.9], r: 0.01 });
-  for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2; const s = grp(g, [Math.sin(a) * 0.9, h + 0.45, Math.cos(a) * 0.9], [0, a, 0]); box(1.8, 0.55, 0.05, c, { parent: s, r: 0.01 }); }
-  box(2.2, 0.12, 2.2, c, { parent: g, pos: [0, h + 1.35, 0], r: 0.02 }); return g;
+  for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2; const s = grp(g, [Math.sin(a) * 0.86, h + 0.38, Math.cos(a) * 0.86], [0, a, 0]); box(1.75, 0.65, 0.05, c, { parent: s, r: 0.01 }); }
+  box(2.3, 0.14, 2.3, c, { parent: g, pos: [0, h + 1.45, 0], r: 0.02 });
+  for (let i = 0; i < 7; i++) box(0.5, 0.04, 0.04, c, { parent: g, pos: [0, 0.6 + i * 0.8, 0.95], r: 0, out: false });
+  return g;
 }
 /* Tremonha (funil da esteira): caixa no alto de quatro pernas com funil quadrado de boca para baixo, cor de terra. */
 export function tremonha(o = {}) {
@@ -289,12 +294,12 @@ export function nuvemChuva() {
   g.userData = { baseY: -0.45, largura: 2.0 }; return g;
 }
 /* Gota de chuva: bastão fino azul-claro com contorno (vertical, base em y = 0). */
-export function gotaChuva(len = 0.14) { const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.CapsuleGeometry(len * 0.13, len, 4, 8), T(C.gota)); m.position.y = len / 2; addOutline(m, true); g.add(m); return g; }
+export function gotaChuva(len = 0.2) { const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.CapsuleGeometry(len * 0.13, len, 4, 8), T(C.gota)); m.position.y = len / 2; addOutline(m, true); g.add(m); return g; }
 /* Bandeira branca (take 52): pau marrom fino e pano branco retangular preso perto do topo.
    Base do pau em y = 0, pau ao longo de +y. userData.pega = [y da mão de baixo, y da mão de cima] no pau;
    userData.pano = grupo do pano (gira em y para balançar). */
 export function bandeiraBranca(o = {}) {
-  const g = new THREE.Group(), L = o.comprimento ?? 1.75, w = o.largura ?? 0.42, h = o.altura ?? 0.62;
+  const g = new THREE.Group(), L = o.comprimento ?? 1.75, w = o.largura ?? 0.3, h = o.altura ?? 0.7;
   cyl(0.016, 0.018, L, C.bandeiraPau, { parent: g, pos: [0, L / 2, 0], seg: 10 });
   const pano = grp(g, [0, L - h / 2 - 0.04, 0]); box(w, h, 0.008, C.bandeiraPano, { parent: pano, pos: [w / 2 + 0.016, 0, 0], r: 0 });
   g.userData = { pega: [L * 0.32, L * 0.48], pano, comprimento: L }; return g;
@@ -320,21 +325,21 @@ export function ambienteCava(scene, o = {}) {
   p.escritorio = at(scene, A.office2(10, 2.6, 3, 6), -20, 0, zb - 4);
   p.torresLuz = [at(scene, A.lightTower2(7), -30, 0, zb + 1), at(scene, A.lightTower2(7), 18, 0, zb + 1)];
   p.cercaFundo = [-24, -16, -8, 0, 8, 16, 24].map(x => at(scene, A.meshFence2(8, 2.6), x, 0, zb - 12));
-  /* lado +x (fundo do take 40): cerca, torre de vigia, picape vermelha, poste de luz */
-  const xb = R + 8;
-  p.cercaLado = [-20, -12, -4, 4, 12].map(z => at(scene, A.meshFence2(8, 2.6), xb, 0, z, Math.PI / 2));
-  p.torreVigia = at(scene, torreVigia(), xb + 3, 0, -6);
-  p.picape = at(scene, A.pickup2(), xb + 6, 0, 4, Math.PI / 2); p.picape.traverse(m => { if (m.isMesh && m.material?.color?.getHexString?.() === 'f4f4f2') m.material = T(C.picapeVermelha); });
-  p.poste = at(scene, A.lightTower2(8), xb + 2, 0, 12);
+  /* lado -x (fundo do take 40): cerca, torre de vigia, picape vermelha, poste de luz */
+  const xb = -R - 8;
+  p.cercaLado = [-4, 4, 12, 20, 28, 36].map(z => at(scene, A.meshFence2(8, 2.6), xb, 0, z, Math.PI / 2));
+  p.torreVigia = at(scene, torreVigia(), xb - 3, 0, 22);
+  p.picape = at(scene, A.pickup2(), xb - 6, 0, 12, Math.PI / 2); p.picape.traverse(m => { if (m.isMesh && m.material?.color?.getHexString?.() === 'f4f4f2') m.material = T(C.picapeVermelha); });
+  p.poste = at(scene, A.lightTower2(8), xb - 2, 0, 30);
   p.caminhaoBorda = at(scene, A.dumpTruck2(true), 18, 0, zb + 3, Math.PI / 2, 1.25);
   p.morros = [at(scene, A.hill2(120, 14, laranja ? C.morroLaranja : C.morroAzul), -40, 0, -140), at(scene, A.hill2(110, 11, laranja ? C.morroLaranja2 : C.morroAzul), 60, 0, -150), at(scene, A.hill2(130, 9, laranja ? C.morroOliva : C.morroAzul), 150, 0, 0, Math.PI / 2)];
   p.nuvens = [];
-  const d2 = u.degrau(2), d4 = u.degrau(4);
+  const d1 = u.degrau(1), d4 = u.degrau(4);
   return { pecas: p, marcas: {
-    ladraoSentado38: { pos: V(0, d4.y, d4.r - 1), olha: '-z (de costas para a câmera, olhando o fundo da cava)', nota: 'sentado na beira do degrau 4' },
-    ladraoDegrau40: { pos: V(d2.r, d2.y, -2), olha: '+z depois -x/+x pela rampa', nota: 'degrau 2, lado +x (cerca e torre de vigia ao fundo)' },
-    camT38: { pos: V(0, d4.y + 7, d4.r + 6), alvo: V(0, d4.y - 2, -R * 0.6), fov: 42, nota: 'aprox. o quadro de 0 s do take 38' },
-    camT40: { pos: V(d2.r - 1.5, d2.y + 1.5, 3.5), alvo: V(d2.r + 6, d2.y + 1.5, -8), fov: 46, nota: 'aprox. o quadro de 0,3 s do take 40 (cerca e torre de vigia ao fundo)' },
+    ladraoSentado38: { pos: V(0, d4.y, d4.r), olha: '-z (de costas para a câmera, olhando o fundo da cava)', nota: 'sentado na beira do degrau 4' },
+    ladraoDegrau40: { pos: V(-1.5, d1.y, d1.r), olha: '-x, ao longo da rampa (curva para a direita, cava à direita)', nota: 'degrau 1, lado +z; cerca e torre de vigia ao fundo, no lado -x' },
+    camT38: { pos: V(0, d4.y + 6, d4.r + 4), alvo: V(0, d4.y - 1, -R * 0.5), fov: 42, nota: 'aprox. o quadro de 0 s do take 38' },
+    camT40: { pos: V(2.5, d1.y + 1.5, d1.r + 0.6), alvo: V(-14, d1.y + 0.6, d1.r - 3.5), fov: 46, nota: 'aprox. o quadro de 0,3 s do take 40 (cerca e torre de vigia ao fundo)' },
     camT52fim: { pos: V(0, 120, 12), alvo: V(0, 0, 0), fov: 42, nota: 'cava inteira vista de cima, fim do take 52' },
   } };
 }
@@ -433,7 +438,7 @@ export function diamanteGravado(tamanho = 0.05) { const d = diamanteOito(tamanho
 export function laserVerde(espessura = 0.006) { const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.CylinderGeometry(espessura, espessura, 1, 10), new THREE.MeshBasicMaterial({ color: C.laser, transparent: true, opacity: 0.72, depthWrite: false })); m.position.y = 0.5; m.renderOrder = 30; g.add(m); return g; }
 
 /* Scanner de diamante (takes 47 a 49): base branca larga em degrau, aro cinza, pedestal redondo cinza-azulado, cúpula
-   de vidro transparente e emissor do feixe vermelho. Centro do pedestal em x = z = 0.
+   de vidro transparente e feixe vermelho (o emissor fica fora do quadro na referência). Centro do pedestal em x = z = 0.
    userData: topoPedestal (y onde o diamante assenta pela ponta + ~0,8 × tamanho), feixe (grupo), varrer(altura, giro):
    põe o feixe vermelho atravessando a cúpula na altura dada (0 = pedestal, 1 = topo da cúpula) e girado em y. */
 export function scannerDiamante(o = {}) {
@@ -441,11 +446,10 @@ export function scannerDiamante(o = {}) {
   box(Rd * 3.4, 0.07, Rd * 2.9, C.scannerBase, { parent: g, pos: [0, 0.035, 0], r: 0.03 });
   box(Rd * 2.6, 0.05, Rd * 2.3, C.scannerBase, { parent: g, pos: [0, 0.095, 0], r: 0.02 });
   torus(Rd * 1.02, Rd * 0.07, C.scannerAro, { parent: g, pos: [0, 0.13, 0], rot: [Math.PI / 2, 0, 0], seg: 56 });
-  const y0 = 0.12; cyl(Rd * 0.42, Rd * 0.44, Rd * 0.3, C.pedestal, { parent: g, pos: [0, y0 + Rd * 0.15, 0], seg: 10 });
+  const y0 = 0.12; cyl(Rd * 0.6, Rd * 0.62, Rd * 0.3, C.pedestal, { parent: g, pos: [0, y0 + Rd * 0.15, 0], seg: 12 });
   const dome = new THREE.Mesh(new THREE.LatheGeometry([[Rd, 0], [Rd, Rd * 0.7], [Rd * 0.92, Rd * 1.05], [Rd * 0.7, Rd * 1.32], [Rd * 0.38, Rd * 1.5], [0, Rd * 1.56]].map(p => new THREE.Vector2(...p)), 48), new THREE.MeshToonMaterial({ color: C.cupula, transparent: true, opacity: 0.32, depthWrite: false, gradientMap: RAMP }));
   dome.position.y = y0; dome.renderOrder = 20; g.add(dome);
   const hor = new THREE.Mesh(new THREE.TorusGeometry(Rd, 0.004, 4, 64), B(C.cupulaAresta)); hor.rotation.x = Math.PI / 2; hor.position.y = y0 + Rd * 0.7; g.add(hor);
-  const em = grp(g, [Rd * 1.15, y0, -Rd * 0.2]); box(0.06, Rd * 1.3, 0.06, C.scannerAro, { parent: em, pos: [0, Rd * 0.65, 0], r: 0.01 }); box(0.09, 0.07, 0.09, C0.black, { parent: em, pos: [0, Rd * 1.3, 0], r: 0.01 });
   const feixe = grp(g, [0, 0, 0]); const fx = new THREE.Mesh(new THREE.CylinderGeometry(0.0028, 0.0028, Rd * 3.2, 6), B(C.feixeVermelho)); fx.rotation.z = Math.PI / 2; feixe.add(fx);
   const topo = y0 + Rd * 0.3;
   g.userData = { topoPedestal: topo, raioCupula: Rd, cupula: dome, feixe, varrer: (alt = 0.5, giro = 0.3, incl = 0.12) => { feixe.position.y = topo + alt * Rd * 1.2; feixe.rotation.set(0, giro, incl); } };
@@ -465,7 +469,7 @@ function arameDiamante(x, cx, cy, R, giro, cor, lw) {
    'reprovado' (vinho: arame vermelho-rosado, SÉRIE, SEM SÉRIE e X vermelho). progresso 0..1; giro em rad. */
 export function monitorScanner(o = {}) {
   const g = new THREE.Group(), w = o.largura ?? 1.2, h = w * 0.58, alt = o.altura ?? 1.0;
-  box(0.08, alt - h / 2, 0.08, C.monitorMoldura, { parent: g, pos: [0, (alt - h / 2) / 2, -0.06], r: 0.01 }); box(0.4, 0.03, 0.25, C.monitorMoldura, { parent: g, pos: [0, 0.015, -0.06], r: 0.01 });
+  box(0.05, alt - h / 2, 0.05, C.monitorMoldura, { parent: g, pos: [0, (alt - h / 2) / 2, -0.06], r: 0.01 }); box(0.4, 0.03, 0.25, C.monitorMoldura, { parent: g, pos: [0, 0.015, -0.06], r: 0.01 });
   box(w + 0.06, h + 0.06, 0.05, C.monitorMoldura, { parent: g, pos: [0, alt, -0.03], r: 0.012 });
   const cv = document.createElement('canvas'); cv.width = 1024; cv.height = Math.round(1024 * h / w); const x = cv.getContext('2d');
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
@@ -475,7 +479,7 @@ export function monitorScanner(o = {}) {
     x.fillStyle = verm ? C.telaVinho : C.telaAzul; x.fillRect(0, 0, W, H); x.fillStyle = verm ? C.telaVinhoListra : C.telaAzulListra; for (let i = 0; i < W; i += 14) x.fillRect(i, 0, 3, H);
     arameDiamante(x, W * 0.3, H * 0.46, H * 0.3, giro, verm ? C.arameVermelho : C.arameCiano, H * 0.012);
     x.textAlign = 'left'; x.textBaseline = 'middle'; const X0 = W * 0.58;
-    if (modo === 'scan') { x.fillStyle = '#ffffff'; x.font = `800 ${H * 0.085}px ${FONT}`; x.fillText(TEXTOS.scan, X0, H * 0.28); x.fillStyle = C.barraFundo; x.fillRect(X0, H * 0.38, W * 0.34, H * 0.07); x.fillStyle = C.arameCiano; x.fillRect(X0, H * 0.38, W * 0.34 * Math.max(0, Math.min(1, progresso)), H * 0.07); x.fillStyle = '#ffffff'; x.font = `800 ${H * 0.075}px ${FONT}`; x.fillText(`${Math.round(progresso * 100)}%`, X0, H * 0.54); }
+    if (modo === 'scan') { x.fillStyle = '#ffffff'; x.font = `800 ${H * 0.1}px ${FONT}`; x.fillText(TEXTOS.scan, X0, H * 0.27); x.fillStyle = C.barraFundo; x.fillRect(X0, H * 0.38, W * 0.34, H * 0.07); x.fillStyle = C.arameCiano; x.fillRect(X0, H * 0.38, W * 0.34 * Math.max(0, Math.min(1, progresso)), H * 0.07); x.fillStyle = '#ffffff'; x.font = `800 ${H * 0.09}px ${FONT}`; x.fillText(`${Math.round(progresso * 100)}%`, X0, H * 0.54); }
     else if (modo === 'confere') { x.fillStyle = '#ffffff'; x.font = `800 ${H * 0.07}px ${FONT}`; x.fillText(TEXTOS.telaSerie, X0, H * 0.3); x.fillStyle = C.telaVerde; x.font = `800 ${H * 0.11}px ${FONT}`; x.fillText(TEXTOS.numero, X0, H * 0.45); x.font = `800 ${H * 0.08}px ${FONT}`; x.fillText(TEXTOS.telaConfere, X0, H * 0.59); }
     else { x.fillStyle = '#ffffff'; x.font = `800 ${H * 0.07}px ${FONT}`; x.fillText(TEXTOS.telaSerie, X0, H * 0.25); x.fillStyle = C.telaVermelho; x.font = `800 ${H * 0.11}px ${FONT}`; TEXTOS.telaSemSerie.forEach((l, i) => x.fillText(l, X0, H * (0.42 + i * 0.13))); x.strokeStyle = C.telaVermelho; x.lineWidth = H * 0.02; x.lineCap = 'round'; const cx = W * 0.86, cy = H * 0.8, s = H * 0.08; x.beginPath(); x.moveTo(cx - s * 0.7, cy - s); x.lineTo(cx + s * 0.7, cy + s); x.moveTo(cx + s * 0.7, cy - s); x.lineTo(cx - s * 0.7, cy + s); x.stroke(); }
     tex.needsUpdate = true;
@@ -534,8 +538,8 @@ export function ambienteSalaCompra(scene, o = {}) {
     guardaEmPe: { pos: V(cl.x - 0.75, 0, cl.z - 0.45), olha: '+z, virado para o ladrão' },
     compradorIdoso: { pos: cc, olha: '-z (de costas para a câmera do take 42)' },
     compradorChapeu: { pos: lado(0.85, 1, -0.55), olha: '+z' },
-    camT42: { pos: V(cc.x - 0.3, 1.25, cc.z + 0.9), alvo: V(cc.x + 0.6, 0.75, M.noTampo(0, 1).z - 0.6), fov: 40, nota: 'aprox. o quadro de 0 s do take 42' },
-    camT45: { pos: V(cl.x - 0.15, 1.05, M.noTampo(0, 0).z + 0.7), alvo: V(cl.x - 0.15, 1.0, cl.z), fov: 40, nota: 'aprox. o quadro de 0 s do take 45' },
+    camT42: { pos: V(cc.x + 0.35, 1.45, cc.z + 0.05), alvo: V(cc.x + 1.1, 0.8, M.noTampo(0, 1).z - 0.7), fov: 40, nota: 'aprox. o quadro de 0 s do take 42' },
+    camT45: { pos: V(cl.x - 0.15, 1.15, M.noTampo(0, 0).z + 2.2), alvo: V(cl.x - 0.15, 1.05, cl.z), fov: 40, nota: 'aprox. o quadro de 0 s do take 45' },
   } };
 }
 /* Corredor de entrada (take 44): parede com lambri e porta de madeira aberta no fundo, piso de tábuas,
@@ -574,8 +578,8 @@ export function ambienteScanner(scene, o = {}) {
   return { pecas: p, marcas: {
     diamante: { pos: dp.clone(), nota: 'ponta do diamante no pedestal' },
     compradorIdoso: { pos: V(-0.9, 0, tz.z - 0.9), olha: '+z, olhando o scanner' },
-    camT47: { pos: V(dp.x + 0.05, dp.y + 0.12, dp.z + 0.42), alvo: V(dp.x, dp.y - 0.02, dp.z), fov: 40, nota: 'aprox. o quadro de 0 s do take 47 (close da cúpula)' },
-    camT47fim: { pos: V(0, ty + 1.15, tz.z + 1.9), alvo: V(0, ty + 0.8, tz.z - 0.5), fov: 40, nota: 'aprox. o quadro de 3,7 s do take 47 e de 0 s do take 49' },
+    camT47: { pos: V(dp.x + 0.02, dp.y + 0.16, dp.z + 0.62), alvo: V(dp.x, dp.y - 0.02, dp.z), fov: 40, nota: 'aprox. o quadro de 0 s do take 47 (close da cúpula)' },
+    camT47fim: { pos: V(0, ty + 1.3, tz.z + 2.7), alvo: V(0, ty + 0.8, tz.z - 0.5), fov: 40, nota: 'aprox. o quadro de 3,7 s do take 47 e de 0 s do take 49' },
   } };
 }
 
