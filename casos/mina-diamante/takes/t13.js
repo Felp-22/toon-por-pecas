@@ -48,7 +48,7 @@ const faixa = N.faixaRastelada(RAS.largura, null); scene.add(faixa);
 const c35 = eixosCamera(K.camEm(3.5)); const SX = c35.fh.x >= 0 ? 1 : -1;
 /* o veículo entra pela borda de baixo do quadro em 3,0 s e vai na frente da câmera, que o acompanha: em 3,0 s ele
    está no chão onde o raio da parte de baixo do quadro (y = -0,85) toca a faixa; a velocidade é a da câmera em x de
-   3,1 a 4,8 s. Antes disso ele vem mais rápido (10 m/s até 2,9 s, freando até essa velocidade em 3,2 s): passa por
+   3,1 a 4,8 s. Antes disso ele vem mais rápido (14 m/s até 2,95 s, freando até essa velocidade em 3,2 s): passa por
    baixo da câmera, fora do quadro, e entra pela borda de baixo em 3,0 s. */
 const c30 = K.camEm(3.0); const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(0, -0.85), c30);
 const P3 = V(mk.rasteloT13.de.x, 0, VAO / 2); if (ray.ray.direction.y < -1e-3) { const k = -ray.ray.origin.y / ray.ray.direction.y; P3.x = ray.ray.origin.x + ray.ray.direction.x * k; }
@@ -57,8 +57,8 @@ const TH0 = SX > 0 ? Math.PI / 2 : -Math.PI / 2; /* frente do veículo (+z local
 /* posição e rumo no tempo t (rumo = rotation.y; virar à direita = rumo diminui) */
 const omega = (t) => OMEGA * clamp((t - T_VIRA) / 0.15);
 function rumo(t) { if (t <= T_VIRA) return TH0; let a = 0; for (let s = T_VIRA; s < t; s += DT) a += omega(Math.min(t, s + DT / 2)) * Math.min(DT, t - s); return TH0 - a; }
-/* velocidade: VA até 2,9 s (vem de baixo da câmera, mais rápido que ela), cai em linha até VEL em 3,2 s */
-const VA = 10.0; const vel = (t) => VEL + (VA - VEL) * clamp((3.2 - t) / 0.3);
+/* velocidade: VA até 2,95 s (vem de baixo da câmera, mais rápido que ela), cai em linha até VEL em 3,2 s */
+const VA = 14.0; const vel = (t) => VEL + (VA - VEL) * clamp((3.2 - t) / 0.25);
 const andou = (t) => { let d = 0; const a = Math.min(t, 3.0), b = Math.max(t, 3.0), sg = t < 3.0 ? -1 : 1; for (let s = a; s < b; s += DT) { const h = Math.min(DT, b - s); d += vel(s + h / 2) * h; } return sg * d; };
 function posVeiculo(t) {
   if (t <= T_VIRA) return P3.clone().add(V(SX * andou(t), 0, 0));

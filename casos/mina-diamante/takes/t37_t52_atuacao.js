@@ -5,7 +5,8 @@
    importa tNN_camera.js (papel Câmera) e, enquanto ele não existe, usa as teclas provisórias da própria página (só
    para os quadros de teste da Atuação; avisa no console). Desenha a legenda com narracao/tNN_palavras.txt, vira os
    planos marcados userData.billboard para a câmera a cada quadro [I-06] e expõe window.frame(t) e window.READY.
-   ?vista=px,py,pz,ax,ay,az,fov troca a câmera por uma câmera fixa de conferência (close de contato). */
+   ?vista=px,py,pz,ax,ay,az,fov troca a câmera por uma câmera fixa de conferência; #close:nome usa o close de contato
+   definido pela página (o.closes), que segue o ponto de contato. */
 import { THREE, lerp, clamp, aplicarEstilo } from '../../../nucleo/core.js';
 import { criarPalco } from '../../../nucleo/palco.js';
 import { caminhoDeCamera } from '../../../nucleo/camera.js';
@@ -64,7 +65,7 @@ export async function pagina(o) {
   window.DURACAO = DUR; window.CAMERA_PROVISORIA = CAMD.provisoria;
   /* ?close=nome: câmera de conferência de contato definida pela página (o.closes[nome](t) -> { pos, alvo, fov }),
      posta DEPOIS da atuação (segue o ponto de contato); sem legenda. window.CONTATOS(t) mede os contatos do take. */
-  const nomeClose = new URLSearchParams(location.search).get('close'); const close = nomeClose && o.closes && o.closes[nomeClose];
+  const nomeClose = new URLSearchParams(location.search).get('close') || (location.hash.match(/close:([a-z_]+)/) || [])[1]; /* #close:nome serve com nucleo/quadro.mjs, que corta o '=' do argumento */ const close = nomeClose && o.closes && o.closes[nomeClose];
   if (o.contatos) window.CONTATOS = (t) => { o.quadro(t, camera); scene.updateMatrixWorld(true); return o.contatos(t); };
   window.frame = (t) => {
     CAM(camera, t); o.quadro(t, camera);
@@ -113,8 +114,8 @@ export function joelhosParaCima(ch, abre = 0.06) { const M = ch.userData.medidas
 /* Sentado no chão, joelhos para cima, antebraços apoiados nos joelhos (takes 38 a 40): aplica a pose no ladrão.
    o: caido (0..1, ombros caídos e cabeça baixa), t (respiração). O quadril fica no chão (sentar com assento 0) e os
    pés no chão à frente; devolve os joelhos (root) para conferir. */
-/* pé do sentado apoiado na ponta (bota de cano alto com a canela muito inclinada: o calcanhar entrava no chão [ARMADILHAS]) */
-export const PE_SENTADO = [0.3, 0, 0];
+/* pé do sentado girado para a sola ficar rente ao chão (sem giro, a ponta da bota afundava 1 cm; medido com CONTATOS) */
+export const PE_SENTADO = [-0.05, 0, 0];
 export function poseSentadoChao(ch, t, o = {}) {
   const u = ch.userData, M = u.medidas, J = joelhosParaCima(ch, 0.07); u.root.position.y = J.rootY; u.calcado('bota'); u.legs(J.pe, J.pd, PE_SENTADO, PE_SENTADO);
   const k = o.caido ?? 1; u.tronco(0.28 * k + 0.1 + respira(t), 0, 0.01 * Math.sin(t * 1.7));

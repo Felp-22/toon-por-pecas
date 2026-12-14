@@ -26,7 +26,7 @@ function pose(t) {
     const ry = lerp(J.rootY, 0, k); u.root.position.y = ry; const d = J.pe[2] * esc * k; /* avanço do quadril */
     lad.position.copy(base).addScaledVector(fr, d); lad.rotation.y = RY0;
     const zl = J.pe[2] - d / esc, yl = 0.121 - ry / esc; const pe = [lerp(J.pe[0], 0.17, k), yl, zl], pd = [lerp(J.pd[0], -0.17, k), yl, zl]; /* pés parados no chão: y do tornozelo acompanha a subida do corpo */
-    u.legs(pe, pd, [0.3 * (1 - k), 0, 0], [0.3 * (1 - k), 0, 0]);
+    u.legs(pe, pd, [-0.05 * (1 - k), 0, 0], [-0.05 * (1 - k), 0, 0]);
     u.tronco(lerp(0.17, 0, k) + 0.45 * Math.sin(Math.PI * k), 0, 0);
     u.arms(mix3(u.paraTronco(sent.joelhos[0]).map((v, i) => v + [0, 0.12, 0.15][i]), [0.4, 0.95, 0.35], k), mix3(u.paraTronco(sent.joelhos[1]).map((v, i) => v + [0, 0.12, 0.15][i]), [-0.4, 0.95, 0.35], k), [0.6, 0, Math.PI], [0.6, 0, Math.PI]);
     u.cabeca(lerp(0.2, 0.15, k), 0, 0); u.olhar(0, -0.5); u.boca(0, -0.7, 0); return;

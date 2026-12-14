@@ -21,6 +21,7 @@ const M = N.ambienteSaidaPosto(scene, { arranjo: 't10' }); /* balcão do guarda 
 const LP = mk.ladraoSentadoT10.pos;
 const banco = S.banco(1.5); banco.position.set(LP.x, 0, LP.z + 0.12); scene.add(banco);
 const lad = P.ladraoFigurino({ diamond: true }); lad.position.copy(LP); lad.rotation.y = Math.PI; scene.add(lad); const u = lad.userData;
+u.dia.scale.setScalar(0.6); /* diamante pequeno neste take (ficha e CASO.md: tamanho da referência de cada take) */
 const sentado = P.sentar(lad, 0.467, { frente: 0.5 }); /* sentar(0,48) deixava a coxa 2,1 cm acima do tampo (medido); 0,467 encosta */
 const gd = P.guarda(); gd.position.copy(mk.guarda.pos); scene.add(gd); const ug = gd.userData;
 const br = P.trabalhadorBranco(); br.rotation.y = Math.PI; scene.add(br); const ub = br.userData;
