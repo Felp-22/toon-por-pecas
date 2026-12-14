@@ -96,4 +96,4 @@ Assista o que a IA entregar e diga o que está errado nas suas palavras. A IA re
 
 | Caso | Situação |
 |---|---|
-| [mina-diamante](casos/mina-diamante/CASO.md) | takes 1 a 5 aprovados (piloto de 12,3 s); próximo: vídeo completo (52 takes) |
+| [mina-diamante](casos/mina-diamante/CASO.md) | vídeo completo (52 takes, 109 s) entregue; takes 1 a 5 aprovados; aguardando o feedback do vídeo completo |
