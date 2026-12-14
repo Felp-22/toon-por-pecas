@@ -63,5 +63,18 @@
     "piso de ladrilho grande cinza-azulado (novo; ver take 29)"
   ],
   "fala_referencia": "the sorting machine and opens the (os primeiros 0,3 s ainda mostram \"a job fixing\" do take 31; \"the sorting machine\" de 0,4 a 1,2 s; \"and opens the\" de 1,3 s até o fim e continua nos primeiros 0,3 s do take 33)",
+  "texto": "da máquina",
+  "palavras": [
+    {
+      "w": "da",
+      "a": 0.03,
+      "b": 0.18
+    },
+    {
+      "w": "máquina",
+      "a": 0.26,
+      "b": 0.76
+    }
+  ],
   "grade_referencia": "referencia/grades/t32.jpg"
 }

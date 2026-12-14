@@ -76,5 +76,23 @@
     "céu laranja-salmão"
   ],
   "fala_referencia": "he tries one last thing (\"he tries one\" até 0,6 s; \"last thing\" de 0,7 s até o fim e invade 0,2 s do take 42)",
+  "texto": "tenta mais uma.",
+  "palavras": [
+    {
+      "w": "tenta",
+      "a": 0.03,
+      "b": 0.23
+    },
+    {
+      "w": "mais",
+      "a": 0.31,
+      "b": 0.47
+    },
+    {
+      "w": "uma.",
+      "a": 0.55,
+      "b": 0.82
+    }
+  ],
   "grade_referencia": "referencia/grades/t41.jpg"
 }

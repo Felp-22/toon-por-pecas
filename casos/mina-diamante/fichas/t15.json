@@ -60,5 +60,28 @@
     "céu (de manhã, laranja; variação nova da paleta)"
   ],
   "fala_referencia": "patrol finds it (os primeiros 0,25 s ainda mostram \"where the morning\" do take 14)",
+  "texto": "e o guarda pega.",
+  "palavras": [
+    {
+      "w": "e",
+      "a": 0.03,
+      "b": 0.06
+    },
+    {
+      "w": "o",
+      "a": 0.1,
+      "b": 0.14
+    },
+    {
+      "w": "guarda",
+      "a": 0.26,
+      "b": 0.46
+    },
+    {
+      "w": "pega.",
+      "a": 0.54,
+      "b": 0.86
+    }
+  ],
   "grade_referencia": "referencia/grades/t15.jpg"
 }

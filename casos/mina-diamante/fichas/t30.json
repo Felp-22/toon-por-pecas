@@ -64,5 +64,28 @@
     "groundTile (terra laranja)"
   ],
   "fala_referencia": "now you think no diamond can ever leave (os primeiros 0,2 s ainda mostram \"locked box\" do take 29; \"now you think\" de 0,3 a 0,9 s; \"no diamond can\" de 1,0 a 1,7 s; \"ever leave\" de 1,8 s até o fim e continua nos primeiros 0,1 s do take 31)",
+  "texto": "Agora nada sai, né?",
+  "palavras": [
+    {
+      "w": "Agora",
+      "a": 0.18,
+      "b": 0.49
+    },
+    {
+      "w": "nada",
+      "a": 0.57,
+      "b": 0.81
+    },
+    {
+      "w": "sai,",
+      "a": 0.89,
+      "b": 1.17
+    },
+    {
+      "w": "né?",
+      "a": 1.21,
+      "b": 1.37
+    }
+  ],
   "grade_referencia": "referencia/grades/t30.jpg"
 }

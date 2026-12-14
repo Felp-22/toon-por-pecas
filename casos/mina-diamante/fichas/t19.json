@@ -73,5 +73,33 @@
     "morro"
   ],
   "fala_referencia": "to prevent this, every truck that enters the mine (os primeiros 0,15 s ainda mostram \"for repairs\" do take 18; a frase continua no take 20)",
+  "texto": "Por isso, caminhão que entra",
+  "palavras": [
+    {
+      "w": "Por",
+      "a": 0.5,
+      "b": 0.63
+    },
+    {
+      "w": "isso,",
+      "a": 0.75,
+      "b": 1.07
+    },
+    {
+      "w": "caminhão",
+      "a": 1.19,
+      "b": 1.51
+    },
+    {
+      "w": "que",
+      "a": 1.59,
+      "b": 1.75
+    },
+    {
+      "w": "entra",
+      "a": 1.87,
+      "b": 2.24
+    }
+  ],
   "grade_referencia": "referencia/grades/t19.jpg"
 }

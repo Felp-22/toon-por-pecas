@@ -65,5 +65,28 @@
     "sala de compra (ver take 42)"
   ],
   "fala_referencia": "a buyer / while looking at the egg-sized diamond he swaps it (\"a buyer\" até 0,1 s; \"while looking at\" de 0,2 a 0,6 s; \"the egg-sized\" de 0,7 a 1,3 s; \"diamond\" de 1,4 a 1,9 s; \"he swaps it\" de 2,0 s até o fim)",
+  "texto": "Enquanto olha a pedra,",
+  "palavras": [
+    {
+      "w": "Enquanto",
+      "a": 0.5,
+      "b": 0.89
+    },
+    {
+      "w": "olha",
+      "a": 0.97,
+      "b": 1.13
+    },
+    {
+      "w": "a",
+      "a": 1.18,
+      "b": 1.24
+    },
+    {
+      "w": "pedra,",
+      "a": 1.29,
+      "b": 1.68
+    }
+  ],
   "grade_referencia": "referencia/grades/t45.jpg"
 }

@@ -26,6 +26,9 @@
 - [ ] Legenda em blocos de até 16 caracteres ou 3 palavras, sem terminar bloco em artigo ou preposição.
 
 ## Erros conhecidos
+- **[Vídeo completo] Gravações em dobro.** A ferramenta de voz gera 2 variações por padrão; uma gravação de 1.000 créditos custou 2.000. Pedir 1 variação.
+- **[Vídeo completo] Tempos de palavra do Whisper erram até 0,7 s nesta voz.** Usar a transcrição do próprio serviço de voz e conferir contra a energia do áudio.
+- **[Vídeo completo] Fala emendada no ponto de corte.** Cortar no ponto de menor energia com rampa curta; se partir palavra, regravar só a frase com as vizinhas.
 - **[I-10] Tradução literal maior que o take.** Um texto traduzido costuma ficar mais longo que o original. Exemplo [caso: mina-diamante]: a frase original cabia em 2,57 s e a tradução literal deu 3,44 s. O texto se adapta ao tempo, não o contrário.
 - **[I-10] Download da voz.** O container não acessa o servidor de arquivos da ElevenLabs. Baixar no PC (Invoke-WebRequest) e trazer pela ponte.
 - **[Geral] Vídeo sem som é falha.** Toda entrega leva a narração.

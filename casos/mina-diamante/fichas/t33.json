@@ -74,5 +74,28 @@
     "piso de ladrilho grande cinza-azulado (novo; ver take 29)"
   ],
   "fala_referencia": "box during a repair (os primeiros 0,3 s ainda mostram \"and opens the\" do take 32; \"box during a\" de 0,4 a 0,9 s; \"repair\" de 1,0 s até o fim e continua nos primeiros 0,1 s do take 34)",
+  "texto": "e abre a caixa.",
+  "palavras": [
+    {
+      "w": "e",
+      "a": 0.03,
+      "b": 0.14
+    },
+    {
+      "w": "abre",
+      "a": 0.22,
+      "b": 0.38
+    },
+    {
+      "w": "a",
+      "a": 0.41,
+      "b": 0.43
+    },
+    {
+      "w": "caixa.",
+      "a": 0.46,
+      "b": 0.9
+    }
+  ],
   "grade_referencia": "referencia/grades/t33.jpg"
 }

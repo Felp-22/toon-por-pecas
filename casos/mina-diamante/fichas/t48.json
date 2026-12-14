@@ -48,5 +48,33 @@
     "monitor do scanner (ver take 47), no topo no começo"
   ],
   "fala_referencia": "and a tiny serial number is lasered inside it (\"and a tiny\" até 0,4 s; \"serial number is\" de 0,5 a 1,2 s; \"lasered inside it\" de 1,3 s até o fim e invade 0,1 s do take 49)",
+  "texto": "e ganha número a laser.",
+  "palavras": [
+    {
+      "w": "e",
+      "a": 0.03,
+      "b": 0.12
+    },
+    {
+      "w": "ganha",
+      "a": 0.2,
+      "b": 0.44
+    },
+    {
+      "w": "número",
+      "a": 0.52,
+      "b": 0.76
+    },
+    {
+      "w": "a",
+      "a": 0.8,
+      "b": 0.84
+    },
+    {
+      "w": "laser.",
+      "a": 0.92,
+      "b": 1.34
+    }
+  ],
   "grade_referencia": "referencia/grades/t48.jpg"
 }

@@ -66,5 +66,18 @@
     "skyTile"
   ],
   "fala_referencia": "and lets it fly home (\"and lets it\" até 0,3 s; \"fly home\" de 0,4 s até o fim e continua nos primeiros 0,2 s do take 26)",
+  "texto": "e solta.",
+  "palavras": [
+    {
+      "w": "e",
+      "a": 0.03,
+      "b": 0.07
+    },
+    {
+      "w": "solta.",
+      "a": 0.23,
+      "b": 0.64
+    }
+  ],
   "grade_referencia": "referencia/grades/t25.jpg"
 }

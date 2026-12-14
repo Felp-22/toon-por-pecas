@@ -53,5 +53,23 @@
     "céu laranja-salmão (novo para este trecho: takes 38 a 41 têm céu laranja, os outros azul)"
   ],
   "fala_referencia": "in another city / after all of this / the worker starts (\"in another city\" até 0,1 s; \"after all of this\" de 0,2 a 1,1 s; \"the worker starts\" de 1,2 s até o fim)",
+  "texto": "Depois de tudo,",
+  "palavras": [
+    {
+      "w": "Depois",
+      "a": 0.5,
+      "b": 0.73
+    },
+    {
+      "w": "de",
+      "a": 0.81,
+      "b": 0.89
+    },
+    {
+      "w": "tudo,",
+      "a": 0.97,
+      "b": 1.36
+    }
+  ],
   "grade_referencia": "referencia/grades/t38.jpg"
 }

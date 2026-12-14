@@ -51,5 +51,18 @@
     "placa 'MINE' (novo): placa pequena retangular marrom-avermelhada com borda clara e letras brancas, presa acima da porta escura"
   ],
   "fala_referencia": "the guard (os primeiros 0,4 s ainda mostram \"and smiles at\" do take 5)",
+  "texto": "E sorri.",
+  "palavras": [
+    {
+      "w": "E",
+      "a": 0.18,
+      "b": 0.2
+    },
+    {
+      "w": "sorri.",
+      "a": 0.28,
+      "b": 0.77
+    }
+  ],
   "grade_referencia": "referencia/grades/t06.jpg"
 }

@@ -75,5 +75,18 @@
     "rótulo 'TRUCKS STAY' (novo texto)"
   ],
   "fala_referencia": "stays there forever, even when it (\"even when it\" começa em 1,2 s e continua no take 21)",
+  "texto": "nunca sai,",
+  "palavras": [
+    {
+      "w": "nunca",
+      "a": 0.03,
+      "b": 0.43
+    },
+    {
+      "w": "sai,",
+      "a": 0.59,
+      "b": 0.86
+    }
+  ],
   "grade_referencia": "referencia/grades/t20.jpg"
 }

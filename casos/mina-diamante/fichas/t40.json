@@ -62,5 +62,23 @@
     "céu laranja-salmão"
   ],
   "fala_referencia": "but before giving up (\"feeling hopeless\" até 0,1 s; \"but before giving\" de 0,2 a 0,9 s; \"up\" de 1,0 a 1,2 s; \"he tries one\" começa em 1,3 s)",
+  "texto": "Antes de desistir,",
+  "palavras": [
+    {
+      "w": "Antes",
+      "a": 0.23,
+      "b": 0.49
+    },
+    {
+      "w": "de",
+      "a": 0.57,
+      "b": 0.65
+    },
+    {
+      "w": "desistir,",
+      "a": 0.73,
+      "b": 1.32
+    }
+  ],
   "grade_referencia": "referencia/grades/t40.jpg"
 }

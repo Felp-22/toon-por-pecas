@@ -68,5 +68,33 @@
     "comprador de chapéu-coco (novo): chapéu-coco preto, óculos redondos pretos, bigode, terno cinza, gravata vermelha"
   ],
   "fala_referencia": "last thing / every big diamond gets sold to buyers who inspect (\"last thing\" até 0,2 s; \"every big diamond\" de 0,3 a 1,0 s; \"gets sold to\" de 1,1 a 1,7 s; \"buyers who inspect\" de 1,8 s até o fim)",
+  "texto": "Pedra grande vai pra comprador",
+  "palavras": [
+    {
+      "w": "Pedra",
+      "a": 0.5,
+      "b": 0.69
+    },
+    {
+      "w": "grande",
+      "a": 0.85,
+      "b": 1.17
+    },
+    {
+      "w": "vai",
+      "a": 1.25,
+      "b": 1.33
+    },
+    {
+      "w": "pra",
+      "a": 1.41,
+      "b": 1.49
+    },
+    {
+      "w": "comprador",
+      "a": 1.57,
+      "b": 2.03
+    }
+  ],
   "grade_referencia": "referencia/grades/t42.jpg"
 }

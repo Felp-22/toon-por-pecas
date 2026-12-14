@@ -56,5 +56,18 @@
     "céu laranja-salmão"
   ],
   "fala_referencia": "the worker starts feeling hopeless (\"the worker starts\" até 0,3 s; \"feeling hopeless\" de 0,4 s até o fim e invade 0,1 s do take 40)",
+  "texto": "fica triste.",
+  "palavras": [
+    {
+      "w": "fica",
+      "a": 0.03,
+      "b": 0.18
+    },
+    {
+      "w": "triste.",
+      "a": 0.26,
+      "b": 0.78
+    }
+  ],
   "grade_referencia": "referencia/grades/t39.jpg"
 }

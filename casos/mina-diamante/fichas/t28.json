@@ -74,5 +74,23 @@
     "rótulo 'X-RAY SORTING' (desenharRotulo)"
   ],
   "fala_referencia": "diamonds glow under x-rays and a puff (os primeiros 0,1 s ainda mostram \"building\" do take 27; \"diamonds glow under\" de 0,2 a 1,2 s; \"x-rays\" de 1,3 a 1,7 s; \"and a puff\" de 1,8 s até o fim e continua nos primeiros 0,1 s do take 29)",
+  "texto": "O diamante brilha,",
+  "palavras": [
+    {
+      "w": "O",
+      "a": 0.5,
+      "b": 0.51
+    },
+    {
+      "w": "diamante",
+      "a": 0.59,
+      "b": 0.99
+    },
+    {
+      "w": "brilha,",
+      "a": 1.07,
+      "b": 1.52
+    }
+  ],
   "grade_referencia": "referencia/grades/t28.jpg"
 }

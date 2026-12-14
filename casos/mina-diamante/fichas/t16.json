@@ -47,5 +47,28 @@
     "morro"
   ],
   "fala_referencia": "but the worker is really patient (os primeiros 0,15 s ainda mostram \"patrol finds it\" do take 15)",
+  "texto": "Mas ele é paciente.",
+  "palavras": [
+    {
+      "w": "Mas",
+      "a": 0.18,
+      "b": 0.33
+    },
+    {
+      "w": "ele",
+      "a": 0.37,
+      "b": 0.41
+    },
+    {
+      "w": "é",
+      "a": 0.49,
+      "b": 0.53
+    },
+    {
+      "w": "paciente.",
+      "a": 0.57,
+      "b": 1.24
+    }
+  ],
   "grade_referencia": "referencia/grades/t16.jpg"
 }

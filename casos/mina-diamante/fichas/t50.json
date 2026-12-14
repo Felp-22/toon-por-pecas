@@ -71,5 +71,33 @@
     "sala de compra (ver take 42)"
   ],
   "fala_referencia": "so the guard behind him just says nice try (\"so the guard\" até 0,4 s; \"behind him just\" de 0,5 a 1,1 s; \"says\" de 1,2 a 1,6 s; \"nice try\" de 1,7 s até o fim e invade 0,1 s do take 51)",
+  "texto": "E o guarda diz: quase.",
+  "palavras": [
+    {
+      "w": "E",
+      "a": 0.18,
+      "b": 0.21
+    },
+    {
+      "w": "o",
+      "a": 0.25,
+      "b": 0.29
+    },
+    {
+      "w": "guarda",
+      "a": 0.41,
+      "b": 0.61
+    },
+    {
+      "w": "diz:",
+      "a": 0.69,
+      "b": 1.29
+    },
+    {
+      "w": "quase.",
+      "a": 1.49,
+      "b": 2.04
+    }
+  ],
   "grade_referencia": "referencia/grades/t50.jpg"
 }

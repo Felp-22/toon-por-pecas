@@ -82,5 +82,38 @@
     "cadeira vermelha (ver take 42), ao fundo"
   ],
   "fala_referencia": "copy / however every big diamond now gets scanned in 3D and a tiny (\"copy\" até 0,2 s; \"however\" de 0,3 a 0,8 s; \"every big diamond\" de 0,9 a 1,7 s; \"now gets scanned\" de 1,8 a 2,4 s; \"in 3d\" de 2,5 a 3,4 s; \"and a tiny\" de 3,5 s até o fim)",
+  "texto": "Mas agora toda pedra é escaneada",
+  "palavras": [
+    {
+      "w": "Mas",
+      "a": 0.5,
+      "b": 0.59
+    },
+    {
+      "w": "agora",
+      "a": 0.67,
+      "b": 0.91
+    },
+    {
+      "w": "toda",
+      "a": 1.15,
+      "b": 1.39
+    },
+    {
+      "w": "pedra",
+      "a": 1.55,
+      "b": 1.79
+    },
+    {
+      "w": "é",
+      "a": 1.85,
+      "b": 1.91
+    },
+    {
+      "w": "escaneada",
+      "a": 1.97,
+      "b": 2.58
+    }
+  ],
   "grade_referencia": "referencia/grades/t47.jpg"
 }

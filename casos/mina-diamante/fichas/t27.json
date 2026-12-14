@@ -71,5 +71,23 @@
     "skyTile"
   ],
   "fala_referencia": "machines sort them in a sealed building (os primeiros 0,1 s ainda mostram \"anymore\" do take 26; \"machines sort them\" de 0,2 a 1,1 s; \"in a sealed\" de 1,2 a 1,6 s; \"building\" de 1,7 s até o fim e continua nos primeiros 0,1 s do take 28)",
+  "texto": "Máquinas separam tudo.",
+  "palavras": [
+    {
+      "w": "Máquinas",
+      "a": 0.18,
+      "b": 0.68
+    },
+    {
+      "w": "separam",
+      "a": 0.76,
+      "b": 1.16
+    },
+    {
+      "w": "tudo.",
+      "a": 1.24,
+      "b": 1.57
+    }
+  ],
   "grade_referencia": "referencia/grades/t27.jpg"
 }

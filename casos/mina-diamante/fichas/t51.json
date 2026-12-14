@@ -86,5 +86,53 @@
     "loja 'JEWELLER' (novo): loja rosa-magenta com faixas brancas, toldo e placa 'JEWELLER' (texto de cena; em português pelas decisões do caso)"
   ],
   "fala_referencia": "from then on every diamond is tracked on a map from the mine all the way to the shop (\"nice try\" até 0,1 s; \"from then on\" de 0,2 a 0,9 s; \"every diamond is\" de 1,0 a 1,7 s; \"tracked on a\" de 1,8 a 2,2 s; \"map\" de 2,3 a 2,6 s; \"from the mine\" de 2,7 a 3,4 s; \"all the way\" de 3,5 a 3,9 s; \"to the shop\" de 4,0 s até o fim e invade 0,1 s do take 52)",
+  "texto": "Hoje cada pedra é rastreada da mina à loja.",
+  "palavras": [
+    {
+      "w": "Hoje",
+      "a": 0.6,
+      "b": 0.99
+    },
+    {
+      "w": "cada",
+      "a": 1.07,
+      "b": 1.39
+    },
+    {
+      "w": "pedra",
+      "a": 1.55,
+      "b": 1.79
+    },
+    {
+      "w": "é",
+      "a": 1.83,
+      "b": 1.87
+    },
+    {
+      "w": "rastreada",
+      "a": 1.95,
+      "b": 2.51
+    },
+    {
+      "w": "da",
+      "a": 2.59,
+      "b": 2.67
+    },
+    {
+      "w": "mina",
+      "a": 2.75,
+      "b": 3.07
+    },
+    {
+      "w": "à",
+      "a": 3.23,
+      "b": 3.31
+    },
+    {
+      "w": "loja.",
+      "a": 3.43,
+      "b": 3.79
+    }
+  ],
   "grade_referencia": "referencia/grades/t51.jpg"
 }

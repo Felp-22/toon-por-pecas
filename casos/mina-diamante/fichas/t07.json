@@ -81,5 +81,38 @@
     "poeira (novo): nuvenzinhas bege arredondadas no chão na queda do pórtico"
   ],
   "fala_referencia": "to stop this, you put an x-ray scanner at the gate that (os primeiros 0,15 s ainda mostram \"the guard\" do take 6)",
+  "texto": "Então você põe raio-X no portão,",
+  "palavras": [
+    {
+      "w": "Então",
+      "a": 0.5,
+      "b": 0.75
+    },
+    {
+      "w": "você",
+      "a": 0.79,
+      "b": 0.99
+    },
+    {
+      "w": "põe",
+      "a": 1.07,
+      "b": 1.23
+    },
+    {
+      "w": "raio-X",
+      "a": 1.31,
+      "b": 1.79
+    },
+    {
+      "w": "no",
+      "a": 1.87,
+      "b": 1.95
+    },
+    {
+      "w": "portão,",
+      "a": 2.11,
+      "b": 2.51
+    }
+  ],
   "grade_referencia": "referencia/grades/t07.jpg"
 }

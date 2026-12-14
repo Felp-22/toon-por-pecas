@@ -48,5 +48,28 @@
     "banco de madeira (ver take 5)"
   ],
   "fala_referencia": "diamonds out himself (os primeiros 0,7 s ainda mostram \"he stops carrying\" do take 10)",
+  "texto": "de levar a pedra.",
+  "palavras": [
+    {
+      "w": "de",
+      "a": 0.03,
+      "b": 0.16
+    },
+    {
+      "w": "levar",
+      "a": 0.2,
+      "b": 0.44
+    },
+    {
+      "w": "a",
+      "a": 0.49,
+      "b": 0.55
+    },
+    {
+      "w": "pedra.",
+      "a": 0.6,
+      "b": 0.94
+    }
+  ],
   "grade_referencia": "referencia/grades/t11.jpg"
 }

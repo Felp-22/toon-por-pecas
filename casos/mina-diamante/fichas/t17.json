@@ -94,5 +94,43 @@
     "chão"
   ],
   "fala_referencia": "he hides a diamond inside a dump truck's engine and waits for (os primeiros 0,15 s ainda mostram \"is really patient\" do take 16; \"and waits for\" continua no take 18)",
+  "texto": "Põe a pedra no motor do caminhão",
+  "palavras": [
+    {
+      "w": "Põe",
+      "a": 0.5,
+      "b": 0.63
+    },
+    {
+      "w": "a",
+      "a": 0.65,
+      "b": 0.68
+    },
+    {
+      "w": "pedra",
+      "a": 0.76,
+      "b": 1.0
+    },
+    {
+      "w": "no",
+      "a": 1.04,
+      "b": 1.08
+    },
+    {
+      "w": "motor",
+      "a": 1.16,
+      "b": 1.48
+    },
+    {
+      "w": "do",
+      "a": 1.52,
+      "b": 1.56
+    },
+    {
+      "w": "caminhão",
+      "a": 1.64,
+      "b": 2.07
+    }
+  ],
   "grade_referencia": "referencia/grades/t17.jpg"
 }

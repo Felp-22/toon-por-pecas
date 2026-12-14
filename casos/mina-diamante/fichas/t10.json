@@ -66,5 +66,18 @@
     "assento do ladrão (novo; incerto): superfície marrom-clara (banco ou caixote) embaixo do ladrão, vista só na borda direita"
   ],
   "fala_referencia": "because of the scanner, he stops carrying (os primeiros 0,15 s ainda mostram \"the gate locks\" do take 9)",
+  "texto": "Ele desiste",
+  "palavras": [
+    {
+      "w": "Ele",
+      "a": 0.5,
+      "b": 0.65
+    },
+    {
+      "w": "desiste",
+      "a": 0.73,
+      "b": 1.12
+    }
+  ],
   "grade_referencia": "referencia/grades/t10.jpg"
 }

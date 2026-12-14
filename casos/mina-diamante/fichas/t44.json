@@ -54,5 +54,18 @@
     "canto de parede azul-marinho (ver take 42)"
   ],
   "fala_referencia": "so he becomes a buyer (\"so he becomes\" até 0,6 s; \"a buyer\" de 0,7 s até o fim e invade 0,1 s do take 45)",
+  "texto": "Vira comprador.",
+  "palavras": [
+    {
+      "w": "Vira",
+      "a": 0.16,
+      "b": 0.43
+    },
+    {
+      "w": "comprador.",
+      "a": 0.51,
+      "b": 1.01
+    }
+  ],
   "grade_referencia": "referencia/grades/t44.jpg"
 }

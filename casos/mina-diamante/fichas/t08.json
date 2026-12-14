@@ -70,5 +70,48 @@
     "marcação 'DIAMOND DETECTED' (novo): texto vermelho em duas linhas e quadrado vermelho de traço fino em volta do diamante"
   ],
   "fala_referencia": "sees right through everyone. the moment a diamond shows up inside someone, the gate locks (\"the gate locks\" começa em 3,9 s e continua no take 9)",
+  "texto": "que vê por dentro de todos. Achou diamante,",
+  "palavras": [
+    {
+      "w": "que",
+      "a": 0.03,
+      "b": 0.11
+    },
+    {
+      "w": "vê",
+      "a": 0.19,
+      "b": 0.27
+    },
+    {
+      "w": "por",
+      "a": 0.35,
+      "b": 0.43
+    },
+    {
+      "w": "dentro",
+      "a": 0.55,
+      "b": 0.75
+    },
+    {
+      "w": "de",
+      "a": 0.83,
+      "b": 0.99
+    },
+    {
+      "w": "todos.",
+      "a": 1.23,
+      "b": 1.55
+    },
+    {
+      "w": "Achou",
+      "a": 1.95,
+      "b": 2.19
+    },
+    {
+      "w": "diamante,",
+      "a": 2.23,
+      "b": 2.81
+    }
+  ],
   "grade_referencia": "referencia/grades/t08.jpg"
 }

@@ -96,5 +96,33 @@
     "poeira (ver take 7)"
   ],
   "fala_referencia": "now anything thrown lands in the sand where the morning (os primeiros 0,25 s ainda mostram \"in between\" do take 13; \"where the morning\" continua no take 15)",
+  "texto": "Agora tudo cai na areia,",
+  "palavras": [
+    {
+      "w": "Agora",
+      "a": 0.5,
+      "b": 0.88
+    },
+    {
+      "w": "tudo",
+      "a": 0.96,
+      "b": 1.2
+    },
+    {
+      "w": "cai",
+      "a": 1.28,
+      "b": 1.44
+    },
+    {
+      "w": "na",
+      "a": 1.48,
+      "b": 1.52
+    },
+    {
+      "w": "areia,",
+      "a": 1.64,
+      "b": 1.99
+    }
+  ],
   "grade_referencia": "referencia/grades/t14.jpg"
 }

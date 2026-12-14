@@ -102,5 +102,58 @@
     "faixa de areia rastelada (novo): faixa creme-clara com sulcos finos paralelos, entre as duas cercas, borda cinza"
   ],
   "fala_referencia": "so you build a second fence far beyond the first, with a wide strip of sand in between (os primeiros 0,25 s ainda mostram \"waiting outside\" do take 12; \"in between\" continua no take 14)",
+  "texto": "Você ergue outra cerca mais longe, com areia no meio.",
+  "palavras": [
+    {
+      "w": "Você",
+      "a": 0.18,
+      "b": 0.45
+    },
+    {
+      "w": "ergue",
+      "a": 0.57,
+      "b": 0.85
+    },
+    {
+      "w": "outra",
+      "a": 0.97,
+      "b": 1.25
+    },
+    {
+      "w": "cerca",
+      "a": 1.33,
+      "b": 1.57
+    },
+    {
+      "w": "mais",
+      "a": 1.73,
+      "b": 1.97
+    },
+    {
+      "w": "longe,",
+      "a": 2.05,
+      "b": 2.45
+    },
+    {
+      "w": "com",
+      "a": 2.53,
+      "b": 2.61
+    },
+    {
+      "w": "areia",
+      "a": 2.73,
+      "b": 2.93
+    },
+    {
+      "w": "no",
+      "a": 2.97,
+      "b": 3.01
+    },
+    {
+      "w": "meio.",
+      "a": 3.09,
+      "b": 3.41
+    }
+  ],
   "grade_referencia": "referencia/grades/t13.jpg"
 }

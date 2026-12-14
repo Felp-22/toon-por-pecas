@@ -65,5 +65,23 @@
     "groundTile (terra laranja)"
   ],
   "fala_referencia": "ties the diamond to its leg and lets it (\"ties the diamond\" até 0,7 s; \"to its leg\" de 0,8 a 1,4 s; \"and lets it\" de 1,5 s até o fim e continua nos primeiros 0,3 s do take 25)",
+  "texto": "amarra a pedra",
+  "palavras": [
+    {
+      "w": "amarra",
+      "a": 0.03,
+      "b": 0.41
+    },
+    {
+      "w": "a",
+      "a": 0.45,
+      "b": 0.49
+    },
+    {
+      "w": "pedra",
+      "a": 0.57,
+      "b": 1.01
+    }
+  ],
   "grade_referencia": "referencia/grades/t24.jpg"
 }

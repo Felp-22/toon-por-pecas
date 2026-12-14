@@ -74,5 +74,13 @@
     "mesa de aço"
   ],
   "fala_referencia": "the gate locks",
+  "texto": "tranca.",
+  "palavras": [
+    {
+      "w": "tranca.",
+      "a": 0.03,
+      "b": 0.42
+    }
+  ],
   "grade_referencia": "referencia/grades/t09.jpg"
 }

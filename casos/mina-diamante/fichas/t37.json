@@ -65,5 +65,23 @@
     "rótulo de tela (ver take 3, 'BODY SEARCH'): 'HEAD OFFICE' em caixa vermelha com borda branca"
   ],
   "fala_referencia": "head office in another city (\"head office\" até aprox. 0,6 s; \"in another city\" de 0,7 s até o fim e invade 0,1 s do take 38)",
+  "texto": "em outra cidade.",
+  "palavras": [
+    {
+      "w": "em",
+      "a": 0.03,
+      "b": 0.14
+    },
+    {
+      "w": "outra",
+      "a": 0.22,
+      "b": 0.38
+    },
+    {
+      "w": "cidade.",
+      "a": 0.46,
+      "b": 0.98
+    }
+  ],
   "grade_referencia": "referencia/grades/t37.jpg"
 }

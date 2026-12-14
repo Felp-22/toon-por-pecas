@@ -57,5 +57,13 @@
     "rótulo 'WELDED STEEL CAN' (desenharRotulo; até 0,7 s)"
   ],
   "fala_referencia": "welded shut",
+  "texto": "soldada.",
+  "palavras": [
+    {
+      "w": "soldada.",
+      "a": 0.03,
+      "b": 0.67
+    }
+  ],
   "grade_referencia": "referencia/grades/t35.jpg"
 }

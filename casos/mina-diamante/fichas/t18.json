@@ -62,5 +62,28 @@
     "chão"
   ],
   "fala_referencia": "and waits for it to leave for repairs (\"for repairs\" continua no take 19)",
+  "texto": "que vai pro conserto.",
+  "palavras": [
+    {
+      "w": "que",
+      "a": 0.03,
+      "b": 0.04
+    },
+    {
+      "w": "vai",
+      "a": 0.1,
+      "b": 0.2
+    },
+    {
+      "w": "pro",
+      "a": 0.24,
+      "b": 0.28
+    },
+    {
+      "w": "conserto.",
+      "a": 0.36,
+      "b": 0.93
+    }
+  ],
   "grade_referencia": "referencia/grades/t18.jpg"
 }

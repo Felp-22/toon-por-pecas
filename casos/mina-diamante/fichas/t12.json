@@ -114,5 +114,48 @@
     "luva de beisebol (novo): luva marrom arredondada, na mão direita do amigo"
   ],
   "fala_referencia": "instead, he shoots them over the fence with a slingshot to a friend waiting outside (os primeiros 0,15 s ainda mostram \"himself\" do take 11; \"waiting outside\" continua no take 13)",
+  "texto": "Aí atira por cima da cerca, pro amigo.",
+  "palavras": [
+    {
+      "w": "Aí",
+      "a": 0.8,
+      "b": 0.94
+    },
+    {
+      "w": "atira",
+      "a": 1.02,
+      "b": 1.26
+    },
+    {
+      "w": "por",
+      "a": 1.34,
+      "b": 1.42
+    },
+    {
+      "w": "cima",
+      "a": 1.5,
+      "b": 1.66
+    },
+    {
+      "w": "da",
+      "a": 1.74,
+      "b": 1.82
+    },
+    {
+      "w": "cerca,",
+      "a": 1.9,
+      "b": 2.38
+    },
+    {
+      "w": "pro",
+      "a": 2.42,
+      "b": 2.46
+    },
+    {
+      "w": "amigo.",
+      "a": 2.54,
+      "b": 2.93
+    }
+  ],
   "grade_referencia": "referencia/grades/t12.jpg"
 }

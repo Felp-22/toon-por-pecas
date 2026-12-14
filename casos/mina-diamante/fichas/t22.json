@@ -81,5 +81,23 @@
     "skyTile"
   ],
   "fala_referencia": "then the worker gets creative (os primeiros 0,2 s ainda mostram \"breaks down\" do take 21; \"then the worker\" de 0,3 a 0,8 s; \"gets creative\" de 0,9 s até o fim e continua nos primeiros 0,1 s do take 23)",
+  "texto": "Ele se inspira.",
+  "palavras": [
+    {
+      "w": "Ele",
+      "a": 0.18,
+      "b": 0.36
+    },
+    {
+      "w": "se",
+      "a": 0.4,
+      "b": 0.44
+    },
+    {
+      "w": "inspira.",
+      "a": 0.52,
+      "b": 1.07
+    }
+  ],
   "grade_referencia": "referencia/grades/t22.jpg"
 }

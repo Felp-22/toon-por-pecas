@@ -74,5 +74,38 @@
     "céu (azul de novo)"
   ],
   "fala_referencia": "and with this you now have a diamond mine nobody can steal from (\"to the shop\" até 0,1 s; \"and with this\" de 0,2 a 0,9 s; \"you now have\" de 1,0 a 1,4 s; \"a diamond mine\" de 1,5 a 2,2 s; \"nobody can steal\" de 2,3 a 3,1 s; \"from\" de 3,2 s até o fim; o vídeo acaba aqui)",
+  "texto": "E agora ninguém rouba sua mina.",
+  "palavras": [
+    {
+      "w": "E",
+      "a": 0.18,
+      "b": 0.22
+    },
+    {
+      "w": "agora",
+      "a": 0.3,
+      "b": 0.7
+    },
+    {
+      "w": "ninguém",
+      "a": 0.94,
+      "b": 1.42
+    },
+    {
+      "w": "rouba",
+      "a": 1.5,
+      "b": 1.74
+    },
+    {
+      "w": "sua",
+      "a": 1.82,
+      "b": 1.98
+    },
+    {
+      "w": "mina.",
+      "a": 2.14,
+      "b": 2.33
+    }
+  ],
   "grade_referencia": "referencia/grades/t52.jpg"
 }

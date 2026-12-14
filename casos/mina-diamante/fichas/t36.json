@@ -55,5 +55,23 @@
     "skyTile"
   ],
   "fala_referencia": "it only gets opened at the head office (os primeiros 0,1 s ainda mostram \"welded shut\" do take 35; \"it only gets\" de 0,2 a 0,8 s; \"opened at the\" de 0,9 a 1,2 s; \"head office\" a partir de 1,3 s, continuando no take 37)",
+  "texto": "E só abre,",
+  "palavras": [
+    {
+      "w": "E",
+      "a": 0.5,
+      "b": 0.6
+    },
+    {
+      "w": "só",
+      "a": 0.64,
+      "b": 0.76
+    },
+    {
+      "w": "abre,",
+      "a": 0.84,
+      "b": 1.21
+    }
+  ],
   "grade_referencia": "referencia/grades/t36.jpg"
 }

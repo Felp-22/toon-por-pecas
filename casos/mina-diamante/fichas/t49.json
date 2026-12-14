@@ -42,5 +42,28 @@
     "mesa de compra (tampo verde; ver take 42), nas bordas de baixo"
   ],
   "fala_referencia": "the copy has no number (\"lasered inside it\" até 0,1 s; \"the copy has\" de 0,2 a 0,8 s; \"no number\" de 0,9 s até o fim)",
+  "texto": "A cópia não tem.",
+  "palavras": [
+    {
+      "w": "A",
+      "a": 0.18,
+      "b": 0.22
+    },
+    {
+      "w": "cópia",
+      "a": 0.38,
+      "b": 0.78
+    },
+    {
+      "w": "não",
+      "a": 0.82,
+      "b": 0.94
+    },
+    {
+      "w": "tem.",
+      "a": 1.02,
+      "b": 1.29
+    }
+  ],
   "grade_referencia": "referencia/grades/t49.jpg"
 }

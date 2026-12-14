@@ -39,5 +39,18 @@
     "cadeira vermelha (ver take 42), atrás"
   ],
   "fala_referencia": "buyers who inspect it first (\"buyers who inspect\" até 0,4 s; \"it first\" de 0,5 s até o fim)",
+  "texto": "que confere.",
+  "palavras": [
+    {
+      "w": "que",
+      "a": 0.03,
+      "b": 0.11
+    },
+    {
+      "w": "confere.",
+      "a": 0.27,
+      "b": 0.68
+    }
+  ],
   "grade_referencia": "referencia/grades/t43.jpg"
 }
