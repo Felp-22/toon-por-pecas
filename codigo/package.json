@@ -1,0 +1,10 @@
+{
+  "name": "tecnica-elementos-invariantes",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource/poppins": "5.3.1",
+    "puppeteer-core": "26.1.0",
+    "three": "0.170.0"
+  }
+}
