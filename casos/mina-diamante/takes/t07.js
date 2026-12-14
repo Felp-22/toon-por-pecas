@@ -8,7 +8,7 @@
    a mesma regra da fila do take 8 (fila.js não existe: a regra está em FILA, abaixo, igual à do t08.js).
    Trabalhador de capacete branco: entra pela borda direita do quadro em ~2,9 s, de três-quartos de costas, andando
    ao longo do balcão para a esquerda do quadro. Ele parte da parede do fundo, à direita (W0, fora do quadro até
-   andar), e chega em 3,0 s a um ponto calculado da câmera do papel Câmera (0,65 m à frente, 0,33 m à direita). Desvio da ficha ("rumo ao pórtico"): com a câmera atravessando o pórtico, o pórtico fica atrás dela no
+   andar), e chega em 3,0 s a um ponto calculado da câmera do papel Câmera (0,65 m à frente, 0,2 m à direita). Desvio da ficha ("rumo ao pórtico"): com a câmera atravessando o pórtico, o pórtico fica atrás dela no
    fim do take; andar para ele seria andar de frente para a câmera, e a ficha pede três-quartos de costas.
    Contato [I-07]: a palma do guarda encosta no tampo da coluna (palmaNoPonto, normal +y).
    Desvio da marca: balcao.userData.pontoMao fica no tampo baixo (y = 1,0), fora do alcance do guarda em pé na marca
@@ -34,11 +34,11 @@ const TOPO_COLUNA = bal.localToWorld(V(0.56, 1.345, -0.22)); /* tampo da coluna 
 const coluna = malhasDe(bal);
 /* trabalhador de capacete branco: entra pela borda direita em 2,9 s */
 const br = P.trabalhadorBranco(); scene.add(br); const ub = br.userData;
-/* ponto de chegada em 3,0 s: 0,65 m à frente da câmera do papel Câmera e 0,33 m à direita (o corpo cobre o quarto
-   direito do quadro); ponto de partida W0, perto da parede do fundo à direita, fora do quadro em todo o take até ele
+/* ponto de chegada em 3,0 s: 0,65 m à frente da câmera do papel Câmera e 0,2 m à direita (o corpo cobre o quarto
+   direito do quadro; conferido por projeção); ponto de partida W0, perto da parede do fundo à direita, fora do quadro em todo o take até ele
    andar (conferido nos quadros de teste); anda em linha reta, 1,4 m/s, e chega em 3,0 s. */
-const c3 = eixosCamera(K.camEm(3.0)); const ENTRA = c3.pos.clone().addScaledVector(c3.fh, 0.65).addScaledVector(c3.d, 0.33).setY(0);
-const W0 = V(0.8, 0, 2.4); const DIR_BR = ENTRA.clone().sub(W0).normalize(); const DIST_BR = ENTRA.distanceTo(W0);
+const c3 = eixosCamera(K.camEm(3.0)); const ENTRA = c3.pos.clone().addScaledVector(c3.fh, 0.65).addScaledVector(c3.d, 0.2).setY(0);
+const W0 = V(1.4, 0, 2.3); const DIR_BR = ENTRA.clone().sub(W0).normalize(); const DIST_BR = ENTRA.distanceTo(W0);
 const VEL_BR = 1.4, T_ANDA = 3.0 - DIST_BR / VEL_BR, CAD_BR = VEL_BR / (0.8 * (ub.escala || 0.845));
 /* monitor: fila do raio-X (mesma regra do take 8: x = 1,175 - 0,875 (t - t0), passo 0,74 da largura por ciclo) */
 const FILA = { v: 0.875, x0: 1.175, passo: 0.74 };

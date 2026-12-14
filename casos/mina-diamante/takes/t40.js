@@ -4,16 +4,18 @@
    - 0 a 0,3 s: levanta do chão do degrau. Começa sentado (mesma pose do take 39, virado para -x, de costas para a câmera); os pés
      ficam parados no chão enquanto o corpo sobe e passa por cima deles (o quadril avança 0,5 m e sobe até ficar de pé),
      tronco inclinado para a frente no meio do movimento, braços à frente para equilibrar.
-   - 0,25 a 0,45 s: gira no lugar para o sentido da rampa (tangente do anel do degrau), com dois passinhos curtos.
-   - 0,45 a 1,383 s: anda devagar pela rampa do degrau, cabeça baixa e braços soltos: segue o anel do degrau
-     (raio constante), acelerando até 0,9 m/s; as pernas usam a passada com o pé de apoio parado no chão (passo
+   - 0,25 a 0,45 s: gira no lugar 0,75 rad para a direita dele (de costas para a câmera e depois para a direita do
+     quadro), com dois passinhos curtos.
+   - 0,45 a 1,383 s: anda devagar pela rampa do degrau, cabeça baixa e braços soltos, em linha reta nesse rumo (para -x
+     e -z, aparecendo de perfil e indo para a direita do quadro, como na ficha), acelerando até 0,9 m/s: anda 0,75 m e
+     para a 1 m da quina do degrau; as pernas usam a passada com o pé de apoio parado no chão (passo
      ligado à distância andada, sem escorregar). */
 import { THREE, lerp } from '../../../nucleo/core.js';
-import { pagina, V, poseSentadoChao, joelhosParaCima, respira, seg, curvaMonotona, mix3 } from './t37_t52_atuacao.js';
+import { pagina, V, closeEm, menorYde, solas, poseSentadoChao, joelhosParaCima, respira, seg, curvaMonotona, mix3 } from './t37_t52_atuacao.js';
 
-const DUR = 1.383, RY0 = -Math.PI / 2, A_PASSO = 0.16, VEL = 0.9;
+const DUR = 1.383, RY0 = -Math.PI / 2, RY_ANDA = -Math.PI / 2 - 0.75, A_PASSO = 0.16, VEL = 0.9;
 const S_ANDA = curvaMonotona([[0.45, 0], [0.7, 0.13], [DUR, 0.13 + (DUR - 0.7) * VEL]]);
-let lad, P, base, fr, Rw, a0, ryAnda, esc, J;
+let lad, P, base, fr, esc, J;
 const MAO = [0, 0, Math.PI];
 
 function pose(t) {
@@ -23,21 +25,21 @@ function pose(t) {
     const k = seg(t, 0, 0.3); const sent = poseSentadoChao(lad, t, { caido: 0.25 * (1 - k) });
     const ry = lerp(J.rootY, 0, k); u.root.position.y = ry; const d = J.pe[2] * esc * k; /* avanço do quadril */
     lad.position.copy(base).addScaledVector(fr, d); lad.rotation.y = RY0;
-    const zl = J.pe[2] - d / esc, yl = 0.121 - ry / esc; const pe = mix3([J.pe[0], yl, zl], [0.17, 0.121, zl], k), pd = mix3([J.pd[0], yl, zl], [-0.17, 0.121, zl], k);
-    u.legs(pe, pd);
+    const zl = J.pe[2] - d / esc, yl = 0.121 - ry / esc; const pe = [lerp(J.pe[0], 0.17, k), yl, zl], pd = [lerp(J.pd[0], -0.17, k), yl, zl]; /* pés parados no chão: y do tornozelo acompanha a subida do corpo */
+    u.legs(pe, pd, [0.3 * (1 - k), 0, 0], [0.3 * (1 - k), 0, 0]);
     u.tronco(lerp(0.17, 0, k) + 0.45 * Math.sin(Math.PI * k), 0, 0);
     u.arms(mix3(u.paraTronco(sent.joelhos[0]).map((v, i) => v + [0, 0.12, 0.15][i]), [0.4, 0.95, 0.35], k), mix3(u.paraTronco(sent.joelhos[1]).map((v, i) => v + [0, 0.12, 0.15][i]), [-0.4, 0.95, 0.35], k), [0.6, 0, Math.PI], [0.6, 0, Math.PI]);
     u.cabeca(lerp(0.2, 0.15, k), 0, 0); u.olhar(0, -0.5); u.boca(0, -0.7, 0); return;
   }
   const pe0 = base.clone().addScaledVector(fr, J.pe[2] * esc); /* onde ficou de pé */
   if (t < 0.45) {
-    const k = seg(t, 0.25, 0.45); lad.position.copy(pe0); lad.rotation.y = lerp(RY0, ryAnda, k); u.root.position.y = 0;
+    const k = seg(t, 0.25, 0.45); lad.position.copy(pe0); lad.rotation.y = lerp(RY0, RY_ANDA, k); u.root.position.y = 0;
     const ps = P.passada(2 * seg(t, 0.3, 0.45), { passo: 0.04, sobe: 0.05, quadrilX: 0.17, tornozelo: 0.121 });
     u.legs(t < 0.3 ? [0.17, 0.121, 0] : ps.pe, t < 0.3 ? [-0.17, 0.121, 0] : ps.pd);
     u.tronco(0.08 + respira(t), 0, 0); u.arms([0.38, 0.86, 0.12], [-0.38, 0.86, 0.12], MAO, MAO);
   } else {
-    /* andar no anel do degrau: posição pelo ângulo, rumo = tangente */
-    const s = S_ANDA(t), a = a0 + s / Rw; lad.position.set(Math.cos(a) * Rw, pe0.y, Math.sin(a) * Rw); lad.rotation.y = -a; u.root.position.y = 0;
+    /* andar em linha reta no rumo da rampa (RY_ANDA), sobre o chão do degrau */
+    const s = S_ANDA(t); lad.position.copy(pe0).add(V(Math.sin(RY_ANDA), 0, Math.cos(RY_ANDA)).multiplyScalar(s)); lad.rotation.y = RY_ANDA; u.root.position.y = 0;
     const ps = P.passada(s / esc / (4 * A_PASSO), { passo: A_PASSO, sobe: 0.07, quadrilX: 0.15, tornozelo: 0.121, balanco: 0.7 });
     const kb = seg(t, 0.45, 0.6); /* emenda com os pés do fim do giro */
     u.root.position.y = ps.dy * esc * kb; u.legs(mix3([0.17, 0.121, 0.04], ps.pe, kb), mix3([-0.17, 0.121, -0.04], ps.pd, kb)); u.tronco(0.1 + respira(t, 0.5), 0.04 * Math.sin(s * 3), 0);
@@ -53,7 +55,8 @@ await pagina({ take: 40, duracao: DUR,
     const amb = E.ambienteCava(scene); const m = amb.marcas.ladraoDegrau40;
     lad = P.ladraoFigurino(); scene.add(lad); esc = lad.userData.escala; J = joelhosParaCima(lad, 0.07);
     base = m.pos.clone(); fr = V(Math.sin(RY0), 0, Math.cos(RY0));
-    const pe0 = base.clone().addScaledVector(fr, J.pe[2] * esc); Rw = Math.hypot(pe0.x, pe0.z); a0 = Math.atan2(pe0.z, pe0.x); ryAnda = -a0;
   },
+  closes: { pes: () => closeEm(lad.position.clone().add(V(0, 0.35, 0)), V(0.4, 0.35, 1), 2.0, 32) },
+  contatos: () => ({ chao: lad.position.y, menorY: +menorYde(lad).toFixed(4), solas: solas(lad) }),
   quadro(t) { pose(t); },
 });

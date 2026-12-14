@@ -12,7 +12,7 @@
    - Sistema "caminhões da cava" (t37_t52_cava.js): todo caminhão anda no próprio degrau a 6 m/s, o take inteiro.
    - 2,0 a 3,6 s: a escavadeira cava no fundo, num ciclo de 1,6 s (desce a lança, fecha a caçamba, gira e sobe). */
 import { THREE } from '../../../nucleo/core.js';
-import { pagina, V, respira, seg, maoParaObjeto, pulsoDoCentro, uiDe, paraUi } from './t37_t52_atuacao.js';
+import { pagina, V, closeEm, menorYde, respira, seg, maoParaObjeto, pulsoDoCentro, uiDe, paraUi } from './t37_t52_atuacao.js';
 import { caminhoesNaCava } from './t37_t52_cava.js';
 
 const DUR = 3.6, QUADRIL = 0.35, BASE_PAU = 0.02, FUNDO_SOLA = 0.45, INCL = 0.08;
@@ -31,7 +31,7 @@ function pose(t) {
   const ry = -(M.QY - M.PR) * esc + 0.014; u.root.position.y = ry;
   /* solas na parede: tornozelo 0,1 para fora da parede e 0,08 acima da sola, na profundidade FUNDO_SOLA */
   const zParede = quina - inclinacaoParede * FUNDO_SOLA;
-  const pe = paraRootLocal(V(0.16, y1 - FUNDO_SOLA + 0.08, zParede - 0.1)), pd = paraRootLocal(V(-0.16, y1 - FUNDO_SOLA + 0.08, zParede - 0.1));
+  const pe = paraRootLocal(V(0.16, y1 - FUNDO_SOLA + 0.08, zParede - 0.125)), pd = paraRootLocal(V(-0.16, y1 - FUNDO_SOLA + 0.08, zParede - 0.125));
   pe.x = 0.16; pd.x = -0.16; u.legs(pe.toArray(), pd.toArray(), [0.55, 0, 0], [0.55, 0, 0]);
   u.tronco(0.12 + respira(t), 0, 0.02 * Math.sin(t * 1.4));
   /* bandeira: o pau (filho da mão +x) tem a pose do mundo; a mão +x vai onde o pau manda */
@@ -46,6 +46,9 @@ function pose(t) {
   band.userData.pano.rotation.y = -1.2 * balanco(t - 0.08) + 0.15 * Math.sin(t * 6);
   u.cabeca(0.1 + respira(t, 0.4), 0.05 * Math.sin(t * 1.1), 0); u.olhar(0, -0.2); u.boca(0, -0.4, 0);
 }
+/* folga das botas contra a parede inclinada do degrau (m): menor (zParede(prof) - z) dos vértices abaixo do piso; < 0 = dentro */
+function folgaParede(b) { b.updateMatrixWorld(true); let m = Infinity; const v = V(); b.traverseVisible(o => { if (!o.isMesh || o.name === 'outline') return; const p = o.geometry.attributes.position;
+  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); const d = y1 - v.y; if (d <= 0) continue; m = Math.min(m, quina - inclinacaoParede * d - v.z); } }); return +m.toFixed(4); }
 const semEscala = (Mp) => { const p = V(), q = new THREE.Quaternion(), s = V(); Mp.decompose(p, q, s); return new THREE.Matrix4().compose(p, q, V(1, 1, 1)); };
 const paraRootLocal = (p) => { lad.updateMatrixWorld(true); return lad.userData.root.worldToLocal(p.clone()); };
 
@@ -60,6 +63,8 @@ await pagina({ take: 52, duracao: DUR,
     lad.userData.H.add(band); band.position.set(0, -PEGA_H / esc, 0.02); band.rotation.set(0, Math.PI, 0); /* pano para o lado +x do mundo (esquerda do quadro de trás) */
     cav = caminhoesNaCava(amb); esc0 = amb.pecas.escavadeira;
   },
+  closes: { pau: () => closeEm(V(0, y1 + 0.1, quina - BASE_PAU), V(1, 0.45, 0.4), 0.9, 30), pes: () => closeEm(V(0, y1 - FUNDO_SOLA, quina - inclinacaoParede * FUNDO_SOLA), V(1, 0.1, -0.2), 1.3, 34) },
+  contatos: () => ({ peDoPauAcimaDoChao: +(band.localToWorld(V(0, 0, 0)).y - y1).toFixed(4), botasNaParede: lad.userData.botas.map(b => folgaParede(b)), quadril: +(lad.userData.root.localToWorld(V(0.12, lad.userData.medidas.QY, 0)).y - lad.userData.medidas.PR * esc - y1).toFixed(4) }),
   quadro(t) {
     pose(t); cav.forEach(c => c.no(t));
     const k = Math.max(0, t - 2.0) / 1.6 * Math.PI * 2, w = seg(t, 2.0, 2.3);

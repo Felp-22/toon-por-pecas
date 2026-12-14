@@ -58,8 +58,8 @@ function abaixa(t) { /* abaixa e recua quando a grade passa pela altura da cabe�
 function pose(t) {
   const ab = abaixa(t), entra = seg(t, 0.35, 1.2) * (1 - seg(t, 2.15, 2.6));
   /* ponta dos pés enquanto o braço está dentro do motor: o calcanhar sobe PONTA e a bota gira 0,35 rad para a frente,
-     o bico continua no caixote (0,155 de bico x sen 0,35 x escala ~ PONTA) */
-  const tip = seg(t, 0.5, 1.0) * (1 - seg(t, 2.15, 2.5)), PONTA = 0.052;
+     o bico continua no caixote (medido: bico encosta no tampo com PONTA = 0,097) */
+  const tip = seg(t, 0.5, 1.0) * (1 - seg(t, 2.15, 2.5)), PONTA = 0.097;
   u.root.position.y = -0.3 * ab + PONTA * tip; /* joelhos dobram no abaixar; corpo sobe na ponta dos pés */
   const ya = 0.3 * ab / ESC; /* tornozelo parado no mundo quando o corpo desce (abaixar) */
   u.calcado('bota'); u.legs([PEG.e[0], PEG.e[1] + ya, PEG.e[2]], [PEG.d[0], PEG.d[1] + ya, PEG.d[2]], [0.35 * tip, 0, 0], [0.35 * tip, 0, 0]);

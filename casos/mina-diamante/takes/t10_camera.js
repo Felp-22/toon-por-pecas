@@ -1,12 +1,13 @@
 /* Teclas de câmera do take 10 do caso mina-diamante (papel Câmera). [tempo, posição, alvo]; FOV [inicial, final].
-   Saída do posto: ladrão sentado na marca ladraoSentadoT10 (-2,2; 0; 9,4), de costas, olhando o pórtico (0,5; 0; 4,2).
-   Ficha: atrás e à esquerda do ladrão (lado -x, por cima do ombro esquerdo dele), olhando o pórtico; empurrão lento na direção da cabeça; capacete cresce à direita até quase a borda.
-   Desvio conhecido: o guarda (balcão em x = -4,6) fica do lado oposto ao da referência e não entra no quadro. */
+   Saída do posto com o arranjo do take 10 (ambienteSaidaPosto({ arranjo: 't10' })): ladrão sentado na marca
+   ladraoSentadoT10 (0,8; 0; 9,8), de costas, olhando o pórtico (0,5; 0; 4,2); balcão e guarda à direita do pórtico.
+   Ficha: atrás e à esquerda do ladrão (lado -x, por cima do ombro esquerdo dele), olhando o pórtico; empurrão lento
+   na direção da cabeça; o capacete cresce à direita até quase a borda. Linha piso-parede a ~49% (ficha 45 a 47%). */
 export const DURACAO = 1.466;
-export const FOV = [50, 50];
+export const FOV = [54, 54];
 export const TECLAS = [
-  [0.0, [-3.41, 1.87, 10.77], [-0.03, 0.96, 5.89]],
-  [0.5, [-3.25, 1.83, 10.55], [-0.05, 0.98, 5.8]],
-  [1.0, [-3.08, 1.79, 10.33], [-0.08, 1.0, 5.7]],
-  [1.466, [-2.93, 1.76, 10.14], [-0.1, 1.02, 5.6]],
+  [0.0, [0.45, 1.9, 11.52], [0.88, 0.87, 5.63]],
+  [0.5, [0.5, 1.85, 11.3], [0.9, 0.9, 5.55]],
+  [1.0, [0.55, 1.79, 11.08], [0.93, 0.93, 5.45]],
+  [1.466, [0.59, 1.75, 10.9], [0.95, 0.96, 5.4]],
 ];

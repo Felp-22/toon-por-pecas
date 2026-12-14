@@ -47,7 +47,7 @@ function atuar(t) {
   /* lg: cadeado (0 a 0,2) -> borda da tampa (0,2 a 0,4) -> borda da parede +x (0,4 ao fim) */
   const cadW = cad.getWorldPosition(V()).add(V(0.08, -0.06, 0));
   const parede = (z) => caixa.localToWorld(V(w / 2 - 0.015, h + 0.07, z));
-  const tampaD = bordaTampa(w * 0.18, ua).add(V(0, 0.02, 0.06)), tampaE = bordaTampa(w * 0.38, ua).add(V(0, 0.02, 0.06));
+  const tampaD = bordaTampa(w * 0.18, ua).add(V(0, 0.02, 0.075)), tampaE = bordaTampa(w * 0.38, ua).add(V(0, 0.02, 0.075));
   const solta = seg(t, 0.36, 0.48);
   let pD = cadW.clone().lerp(tampaD, seg(t, 0.18, 0.26)).lerp(parede(-0.12), solta);
   let pE = bordaTampa(w * 0.38, 0).add(V(0, 0.02, 0.06)).lerp(tampaE, seg(t, 0.0, 0.12)).lerp(parede(0.16), solta);

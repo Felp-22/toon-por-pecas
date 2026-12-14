@@ -6,14 +6,14 @@
    de cada vez, em intervalo regular, do mais longe para o mais perto da câmera do papel Câmera em 0,6 s; o primeiro
    pousa em 0,4 s e o último em 1,5 s. Cada poste cai 12 m em 0,25 s, acelerando (y = 12 (1 - u²)), e fica parado.
    Tela e fios de um vão aparecem quando os dois postes do vão já pousaram. Antes da queda o poste ainda não existe.
-   Sistema "faixa de areia rastelada": o veículo de rastelar anda em velocidade constante pela faixa entre as cercas
+   Sistema "faixa de areia rastelada": o veículo de rastelar anda pela faixa entre as cercas
    (z = -vão/2), no sentido para onde a câmera olha em 3,5 s; entra pela borda de baixo do quadro em 3,0 s (ver
    montagem abaixo); vira para a direita a partir de
    4,4 s (0,8 rad/s, entrando aos poucos). A faixa clara (faixaRastelada) é o rastro do centro do rastelo desde 2,2 s,
    na largura do rastelo (userData.rastelo.largura), e cresce na mesma velocidade do veículo. As rodas giram com a
    distância andada (raio 0,42).
-   Rótulos (mesma caixa do REVISTA): "SEGUNDA CERCA" preso ao mundo entre as cercas, no ponto da segunda cerca mais
-   perto da câmera em 0,6 s, a 3 m de altura (0,9 a 3,05 s); "FAIXA DE AREIA" em cima do veículo (de 3,85 s).
+   Rótulos (mesma caixa do REVISTA): "SEGUNDA CERCA" preso ao mundo entre as cercas, 14 m à frente da câmera de
+   2,6 s, a 3 m de altura (0,9 a 3,05 s; só aparece quando o ponto está no quadro); "FAIXA DE AREIA" em cima do veículo (de 3,85 s).
    Câmera: t13_camera.js (papel Câmera). */
 import { THREE, V, iniciarTake, seg, clamp, olharPara, respira, eixosCamera, naTela, entrada } from './t06_t13_atuacao.js';
 const PROVISORIA = { DURACAO: 4.8, FOV: [45, 50], TECLAS: [
@@ -48,7 +48,8 @@ const faixa = N.faixaRastelada(RAS.largura, null); scene.add(faixa);
 const c35 = eixosCamera(K.camEm(3.5)); const SX = c35.fh.x >= 0 ? 1 : -1;
 /* o veículo entra pela borda de baixo do quadro em 3,0 s e vai na frente da câmera, que o acompanha: em 3,0 s ele
    está no chão onde o raio da parte de baixo do quadro (y = -0,85) toca a faixa; a velocidade é a da câmera em x de
-   3,1 a 4,8 s (se a câmera mudar, o veículo continua entrando por baixo e sendo acompanhado). */
+   3,1 a 4,8 s. Antes disso ele vem mais rápido (10 m/s até 2,9 s, freando até essa velocidade em 3,2 s): passa por
+   baixo da câmera, fora do quadro, e entra pela borda de baixo em 3,0 s. */
 const c30 = K.camEm(3.0); const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(0, -0.85), c30);
 const P3 = V(mk.rasteloT13.de.x, 0, VAO / 2); if (ray.ray.direction.y < -1e-3) { const k = -ray.ray.origin.y / ray.ray.direction.y; P3.x = ray.ray.origin.x + ray.ray.direction.x * k; }
 const VEL = Math.max(1.5, Math.abs(K.camEm(4.8).position.x - K.camEm(3.1).position.x) / 1.7), T_VIRA = 4.4, OMEGA = 0.8, T_FAIXA = 2.2, DT = 1 / 120;
@@ -56,13 +57,16 @@ const TH0 = SX > 0 ? Math.PI / 2 : -Math.PI / 2; /* frente do veículo (+z local
 /* posição e rumo no tempo t (rumo = rotation.y; virar à direita = rumo diminui) */
 const omega = (t) => OMEGA * clamp((t - T_VIRA) / 0.15);
 function rumo(t) { if (t <= T_VIRA) return TH0; let a = 0; for (let s = T_VIRA; s < t; s += DT) a += omega(Math.min(t, s + DT / 2)) * Math.min(DT, t - s); return TH0 - a; }
+/* velocidade: VA até 2,9 s (vem de baixo da câmera, mais rápido que ela), cai em linha até VEL em 3,2 s */
+const VA = 10.0; const vel = (t) => VEL + (VA - VEL) * clamp((3.2 - t) / 0.3);
+const andou = (t) => { let d = 0; const a = Math.min(t, 3.0), b = Math.max(t, 3.0), sg = t < 3.0 ? -1 : 1; for (let s = a; s < b; s += DT) { const h = Math.min(DT, b - s); d += vel(s + h / 2) * h; } return sg * d; };
 function posVeiculo(t) {
-  if (t <= T_VIRA) return P3.clone().add(V(SX * VEL * (t - 3.0), 0, 0));
-  const p = posVeiculo(T_VIRA); for (let s = T_VIRA; s < t; s += DT) { const h = Math.min(DT, t - s), r = rumo(s + h / 2); p.x += Math.sin(r) * VEL * h; p.z += Math.cos(r) * VEL * h; } return p;
+  if (t <= T_VIRA) return P3.clone().add(V(SX * andou(t), 0, 0));
+  const p = posVeiculo(T_VIRA); for (let s = T_VIRA; s < t; s += DT) { const h = Math.min(DT, t - s), r = rumo(s + h / 2); p.x += Math.sin(r) * vel(s) * h; p.z += Math.cos(r) * vel(s) * h; } return p;
 }
 const rastelo = (t) => { const p = posVeiculo(t), r = rumo(t); return [p.x + Math.sin(r) * RAS.centro.z, p.z + Math.cos(r) * RAS.centro.z]; };
 function atuarVeiculo(t) {
-  const p = posVeiculo(t); vei.position.copy(p); vei.rotation.y = rumo(t); vei.userData.rodar(VEL * (t - 3.0) / 0.42);
+  const p = posVeiculo(t); vei.position.copy(p); vei.rotation.y = rumo(t); vei.userData.rodar(andou(t) / 0.42);
   if (t <= T_FAIXA) { faixa.userData.caminho(null); return; }
   const pts = []; for (let s = T_FAIXA; s < t; s += 0.05) pts.push(rastelo(s)); pts.push(rastelo(t)); faixa.userData.caminho(pts);
 }
@@ -74,7 +78,7 @@ function atuarAmigo(t) {
   const ol = olharPara(am, PERTO.clone().setY(2.0), 1, [0.9, 0.4]); ua.cabeca(ol[0] * olha, ol[1] * olha, 0); ua.boca(0, 0.3, 0);
 }
 const R1 = N.ROTULOS_T06_T20.t13_cerca, R2 = N.ROTULOS_T06_T20.t13_faixa;
-const PONTO_R1 = V(PERTO.x, 3.0, VAO / 2);
+const c26 = eixosCamera(K.camEm(2.6)); const PONTO_R1 = V(c26.pos.x + c26.fh.x * 14, 3.0, VAO / 2); /* entre as cercas, à frente da câmera de 2,6 s */
 window.frame = (t) => {
   CAM(camera, t); montarCerca(t); atuarVeiculo(t); atuarAmigo(t);
   return quadro(scene, (c) => {

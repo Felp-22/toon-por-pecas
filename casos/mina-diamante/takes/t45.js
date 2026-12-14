@@ -2,19 +2,19 @@
    Sala de compra (montarSalaLadrao): o ladrão disfarçado sentado do lado de lá, lupa de joalheiro no olho +x; o guarda
    de pé atrás dele, olhando para ele (pose marcada, respirando); suporte vazio no tampo à frente do ladrão.
    Ações com objeto real [I-12]:
-   - 0 a 1,7 s: examina o diamante verdadeiro (diamanteOito de 0,07 m de raio, o tamanho que quase cobre o tampo do
-     suporte) preso na luva -x (mão direita dele, lado esquerdo do quadro), na altura do peito, girando-o devagar
+   - 0 a 1,7 s: examina o diamante verdadeiro (diamanteOito de 0,05 m de raio, o tamanho que quase cobre o tampo do
+     suporte e cabe na luva fechada no take 46) preso na luva -x (mão direita dele, lado esquerdo do quadro), na altura do peito, girando-o devagar
      (a luva gira em volta do próprio eixo); a cabeça e os olhos seguem o diamante; a mão H fica aberta no peito.
    - 1,7 a 2,15 s: baixa o diamante para perto do colo, acima da coxa e atrás da borda do tampo (preparando a troca).
    Contatos: ponta do diamante apoiada na ponta da luva (filho da luva [I-07]); mão H encostada no paletó; coxas no
    assento e pés no chão (sentar). */
 import { lerp } from '../../../nucleo/core.js';
-import { pagina, V, seg, mix3 } from './t37_t52_atuacao.js';
+import { pagina, V, seg, mix3, closeEm } from './t37_t52_atuacao.js';
 import { montarSalaLadrao, guardaOlhando, ladraoSentado, maosLadrao, qBase, olharPara } from './t37_t52_sala.js';
 
-const DUR = 2.15, TAM = 0.07;
+const DUR = 2.15, TAM = 0.05;
 let S, dia;
-const NA_LUVA = [0, 0.16, 0.02]; /* centro do diamante no espaço da luva -x (ponta apoiada na ponta da luva) */
+const NA_LUVA = [0, 0.135, 0.02]; /* centro do diamante no espaço da luva -x (ponta apoiada na ponta da luva) */
 const PEITO = [-0.04, 1.12, 0.36], COLO = [-0.06, 0.82, 0.3]; /* centro da luva, espaço do ladrão sentado */
 
 function pose(t) {
@@ -37,5 +37,7 @@ await pagina({ take: 45, duracao: DUR,
     S = await montarSalaLadrao(scene);
     dia = S.E.diamanteOito(TAM / S.lad.userData.escala, 'verdadeiro'); S.lad.userData.luvas[0].add(dia); dia.position.set(...NA_LUVA);
   },
+  closes: { diamante: () => closeEm(dia.getWorldPosition(V()), V(0.2, 0.25, 1), 0.6, 30) },
+  contatos: () => { const esticado = window.ESTICADO; window.ESTICADO = 0; return { bracoMaisEsticado: esticado }; },
   quadro(t) { pose(t); },
 });

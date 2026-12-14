@@ -10,7 +10,7 @@
      para a câmera.
    - 0,55 a 1,317 s: ergue a mão +x (luva com o indicador em pé, userData.indicador) até a altura do ombro e sorri. */
 import { lerp } from '../../../nucleo/core.js';
-import { pagina, V, respira, seg, curvaMonotona, mix3 } from './t37_t52_atuacao.js';
+import { pagina, V, closeEm, solas, respira, seg, curvaMonotona, mix3 } from './t37_t52_atuacao.js';
 
 const DUR = 1.317, A_PASSO = 0.14;
 const Z0 = 32.3, Z1 = 31.7, S_ANDA = curvaMonotona([[0, 0], [0.3, Z0 - Z1], [DUR, Z0 - Z1]]); /* metros andados (freando) */
@@ -41,6 +41,8 @@ await pagina({ take: 41, duracao: DUR,
     lad = P.ladraoFigurino(); scene.add(lad); esc = lad.userData.escala;
     lamp = C21.lampadaIdeia(); lamp.userData.billboard = true; scene.add(lamp);
   },
+  closes: { mao: () => closeEm(lad.userData.head.getWorldPosition(V()).add(V(0, 0.1, 0)), V(0.3, 0.1, 1), 1.6, 34) },
+  contatos: () => ({ chao: y1, solas: solas(lad) }),
   quadro(t) {
     pose(t); lad.updateMatrixWorld(true);
     const h = lad.userData.head.getWorldPosition(V()); lamp.position.copy(h).add(V(0, 0.75, 0)); lamp.userData.acender(seg(t, 0.5, 1.15));

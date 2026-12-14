@@ -6,7 +6,7 @@
    mesa); o número aparece de 0,6 s (apagado) a 0,8 s (nítido) e fica; em 2,0 s o feixe desliga.
    Rótulo de tela SÉRIE A LASER de 0,5 a 1,8 s (ROTULOS.t48). O feixe vermelho do scanner fica desligado. */
 import { THREE } from '../../../nucleo/core.js';
-import { pagina, V, entraSai, seg } from './t37_t52_atuacao.js';
+import { pagina, V, entraSai, seg, closeEm } from './t37_t52_atuacao.js';
 import { montarScanner, idosoOlhando } from './t37_t52_scanner.js';
 
 const DUR = 2.317, COMP = 1.6, DIR = new THREE.Vector3(0.55, 1, 0.3).normalize();
@@ -19,6 +19,8 @@ await pagina({ take: 48, duracao: DUR,
     const d = S.diamante; mesa = d.position.clone().add(V(0, d.userData.mesaY * d.scale.y + 0.0005, 0)); rMesa = d.userData.raioMesa;
     laser = M.E.laserVerde(0.006); scene.add(laser);
   },
+  closes: { laser: () => closeEm(mesa, V(0.35, 1, 1), 0.22, 30) },
+  contatos: () => ({ pontaDoLaserAcimaDaMesa: laser.visible ? +(laser.position.y - mesa.y).toFixed(5) : null, nitidez: S.diamante.userData.gravacao.material.opacity }),
   quadro(t) {
     S.monitor.userData.tela({ modo: 'confere', giro: t * 1.8 });
     S.diamante.userData.gravar(seg(t, 0.6, 0.8));

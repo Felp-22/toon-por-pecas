@@ -7,8 +7,7 @@
    Posição do carro na rota (s = metros da traseira desde o começo da rota): 0 (0 s), 14,5 (1ª esquina, 0,3 s),
    33,3 (2ª esquina, 0,7 s), 95 (1,25 s, no último trecho da rotaCarro, que atravessa a frente da cidade),
    108 (1,533 s, freando, perto do fim da rota, 110,5 m). Rótulo de tela SEDE de 0,1 a 1,45 s. */
-import { THREE } from '../../../nucleo/core.js';
-import { pagina, curvaMonotona, rumo, entraSai } from './t37_t52_atuacao.js';
+import { pagina, curvaMonotona, rumo, entraSai, V } from './t37_t52_atuacao.js';
 
 const DUR = 1.533;
 const S_CARRO = curvaMonotona([[0, 0], [0.3, 14.5], [0.7, 33.3], [1.25, 95], [DUR, 108]]);
@@ -23,6 +22,7 @@ await pagina({ take: 37, duracao: DUR,
     const p = amb.pecas; carro = p.carroForte; rota = p.rotaAmarela;
     p.rastro.userData.ate(0); p.marcador.visible = false; Object.values(p.sinais).forEach(s => s.visible = false); /* do take 51 */
   },
+  closes: { carro: () => ({ pos: carro.position.clone().add(V(0, 22, 0.01)), alvo: carro.position.clone(), fov: 30 }) },
   quadro(t) {
     const s = S_CARRO(t);
     rota.userData.ate(s); /* sistema: pinta da traseira para trás */

@@ -4,7 +4,8 @@
    o estilingue (filho de H) esticada para a frente; a luva -x pega o diamante na altura do peito e o leva até a
    bolsa do estilingue (0 a 0,4 s), o diamante passa para a bolsa (filho dela), a luva puxa a bolsa até a bochecha
    (0,4 a 0,95 s; a tira se refaz pela bolsa), solta (0,95 s): a bolsa volta para a frente e o diamante sai em 1,0 s.
-   A linha bochecha -> forquilha é a direção do lançamento: ele mira para onde o diamante vai.
+   Ele mira no rumo do amigo, 15° acima da horizontal (linha bochecha -> forquilha). O voo sai mais inclinado (32°,
+   ditado pela gravidade e pelo tempo de voo da ficha); a diferença fica no tranco da bolsa, em 0,05 s.
    Sistema "voo do diamante" [I-12]: de 1,0 a 3,2 s o diamante só obedece à gravidade (9,8 m/s², para baixo), num
    arco único, girando; a velocidade de saída é a que leva da bolsa (em 1,0 s) até o bolso da luva do amigo (em
    3,2 s). Nada de animação própria: p(t) = p0 + v0 (t - 1) + g (t - 1)² / 2. window.voo devolve p0, v0 e T para o
@@ -12,7 +13,7 @@
    Amigo: espera com a luva de beisebol (filha da mão direita, 'D') na altura do quadril, acompanhando o diamante
    com a cabeça; de 2,7 a 3,2 s ergue a luva até o peito com o bolso para a frente; em 3,2 s o diamante entra no
    bolso (filho da luva) com um tranco de 3 cm e poeira pequena; some dentro da luva em 3,25 s. De 3,4 s ao fim
-   comemora: fecha o punho esquerdo perto da luva e o sacode duas vezes, sorrindo.
+   comemora: fecha o punho esquerdo, ao lado da luva na altura do ombro, e o sacode duas vezes, sorrindo.
    Câmera: t12_camera.js (papel Câmera). */
 import { THREE, V, iniciarTake, seg, clamp, lerp, sm, olharPara, respira, pulsoW2, eulerDeBase, giroNoTronco, paraTroncoMundo, troncoParaMundo } from './t06_t13_atuacao.js';
 const PROVISORIA = { DURACAO: 4.333, FOV: [40, 44], TECLAS: [
@@ -40,7 +41,11 @@ const OFF_PINCA = 0.1, OFF_DIA = 0.135; /* da luva -x: pinça (ponta dos dedos) 
 
 /* ---------- ladrão ---------- */
 let AIM = V(0, 0.5, 1).normalize(); /* direção do lançamento (mundo); acertada em montar() */
-const baseAim = () => { const Z = AIM.clone(); const Y = UP.clone().addScaledVector(Z, -UP.dot(Z)).normalize(); const X = V().crossVectors(Y, Z); return { X, Y, Z, q: new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z)) }; };
+/* mira do corpo: o rumo horizontal do lançamento, 15° acima da horizontal (a referência mira quase na altura do rosto;
+   com a forquilha a 32°, a saída real do voo, a mão do estilingue passaria acima do capacete) */
+const ELEV_POSE = 15 * Math.PI / 180;
+const mira = () => { const h = V(AIM.x, 0, AIM.z).normalize(); return h.multiplyScalar(Math.cos(ELEV_POSE)).add(V(0, Math.sin(ELEV_POSE), 0)).normalize(); };
+const baseAim = () => { const Z = mira(); const Y = UP.clone().addScaledVector(Z, -UP.dot(Z)).normalize(); const X = V().crossVectors(Y, Z); return { X, Y, Z, q: new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z)) }; };
 function bochecha() { lad.updateMatrixWorld(true); return u.head.localToWorld(V(-0.15, -0.05, 0.16)); }
 /* pose do corpo e da mão do estilingue; devolve pontos do mundo para a outra mão */
 function poseLadrao(t) {
@@ -48,28 +53,28 @@ function poseLadrao(t) {
   u.calcado('bota'); u.legs([0.2, 0.121, 0.14], [-0.2, 0.121, -0.12]);
   u.tronco(-0.04 * puxa + r.x, -0.22 - 0.06 * puxa + r.y, r.z);
   /* cabeça: mira pela forquilha até soltar; depois segue o diamante */
-  const b = baseAim(); lad.updateMatrixWorld(true);
-  const mira = u.head.getWorldPosition(V()).addScaledVector(AIM, 5);
-  const alvo = t < T_SAI || !VOO ? mira : mira.clone().lerp(vooEm(Math.min(t, T_LUVA)), seg(t, T_SAI, 1.25));
+  const b = baseAim(); const M = b.Z; lad.updateMatrixWorld(true);
+  const olhaMira = u.head.getWorldPosition(V()).addScaledVector(M, 5);
+  const alvo = t < T_SAI || !VOO ? olhaMira : olhaMira.clone().lerp(vooEm(Math.min(t, T_LUVA)), seg(t, T_SAI, 1.25));
   const ol = olharPara(lad, alvo, 1, [0.9, 0.6]); u.cabeca(ol[0], ol[1], 0.08 * puxa); u.olhar(0, 0.2);
   u.boca(0, t < T_SAI ? 0.2 : 0.6 * seg(t, 1.05, 1.3), 0);
   /* mão do estilingue: punho no prolongamento bochecha -> direção do lançamento, a um braço de distância */
   const C = bochecha();
-  const grip = C.clone().addScaledVector(AIM, 0.6 * ESC).addScaledVector(b.Y, -0.19 * ESC);
+  const grip = C.clone().addScaledVector(M, 0.6 * ESC).addScaledVector(b.Y, -0.19 * ESC);
   const centroH = grip.clone().addScaledVector(b.Y, -0.02 * ESC);
   const hT = paraTroncoMundo(lad, centroH).toArray(); const hrot = giroNoTronco(lad, b.q);
   return { C, b, hT, hrot };
 }
 /* ponto da bolsa (mundo) no tempo t */
 function bolsaMundo(t, C, b) {
-  lad.updateMatrixWorld(true); const rest = est.localToWorld(est.userData.repouso.clone());
+  const AIM = b.Z; lad.updateMatrixWorld(true); const rest = est.localToWorld(est.userData.repouso.clone());
   if (t < T_PEGA) return rest;
   if (t < T_SOLTA) return rest.lerp(C.clone().addScaledVector(AIM, 0.02 * ESC), sm((t - T_PEGA) / (T_SOLTA - T_PEGA)));
   if (t < T_SAI) { const k = (t - T_SOLTA) / (T_SAI - T_SOLTA); return C.clone().addScaledVector(AIM, 0.02 * ESC).lerp(rest, k * k); }
   const dt = t - T_SAI; return rest.addScaledVector(AIM, 0.05 * ESC * Math.sin(dt * 40) * Math.exp(-dt * 8));
 }
 function atuarLadrao(t) {
-  const { C, b, hT, hrot } = poseLadrao(t);
+  const { C, b, hT, hrot } = poseLadrao(t); const AIM = b.Z;
   const wH = pulsoW2(hT, 1);
   /* luva -x: dedos ao longo da mira, face achatada para cima e para baixo (pinça) */
   const qL = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V().crossVectors(AIM, b.Y), AIM, b.Y));
@@ -100,7 +105,7 @@ function poseAmigo(t) {
   const palmaD = [0.1 * (1 - ergue), 0.35 * ergue, 1];
   /* mão esquerda: solta ao lado; na festa, punho fechado perto da luva, sacudindo duas vezes */
   const sac = festa * Math.max(0, Math.sin((t - 3.45) * Math.PI * 2 / 0.42)) * (t < 4.3 ? 1 : 0);
-  const solta = [0.34, 0.9 + 0.005 * Math.sin(t * 3), 0.07], punho = [0.12, 1.22 + 0.07 * sac, 0.36];
+  const solta = [0.34, 0.9 + 0.005 * Math.sin(t * 3), 0.07], punho = [0.3, 1.32 + 0.08 * sac, 0.3];
   const wE = solta.map((v, i) => v + (punho[i] - v) * festa);
   ua.arms(wE, wD, festa > 0.5 ? [-1, 0, 0.2] : null, palmaD); ua.mao('E', 0.15 + 0.85 * festa);
   am.updateMatrixWorld(true);

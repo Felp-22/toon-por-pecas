@@ -8,7 +8,7 @@
    contra a câmera do take (o ponto do anel que, em 1,4 s, fica logo fora da borda esquerda, do lado de lá).
    A escavadeira fica parada no fundo (ficha: movimento incerto). */
 import { THREE } from '../../../nucleo/core.js';
-import { pagina, poseSentadoChao, respira } from './t37_t52_atuacao.js';
+import { pagina, poseSentadoChao, respira, V, closeEm, menorYde, solas } from './t37_t52_atuacao.js';
 import { caminhoesNaCava, entraPelaBorda } from './t37_t52_cava.js';
 
 const DUR = 1.717;
@@ -24,6 +24,8 @@ await pagina({ take: 38, duracao: DUR,
     /* caminhão do degrau 3 (o do meio): entra pela esquerda em 1,4 s, andando para a direita */
     const k = cav.find(c => c.degrau === 3); k.sentido = 1; k.a0 = entraPelaBorda(k, camNo(1.4), 1.4, -1);
   },
+  closes: { sentado: () => closeEm(lad.position.clone().add(V(0, 0.45, 0)), V(1, 0.35, 0.2), 2.2, 30) },
+  contatos: () => ({ chao: lad.position.y, menorY: +menorYde(lad).toFixed(4), solas: solas(lad) }),
   quadro(t) {
     const u = lad.userData; poseSentadoChao(lad, t, { caido: 1 });
     u.cabeca(0.42 + respira(t, 0.6), 0.04 * Math.sin(t * 1.3), 0); u.olhar(0, -0.7); u.boca(0, -0.6, 0);

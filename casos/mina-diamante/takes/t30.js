@@ -1,7 +1,7 @@
 /* Take 30 do caso mina-diamante: "Agora nada sai, né?" (2,467 s). Papel Atuação. Câmera: t30_camera.js.
    Lateral do galpão lacrado (ambienteGalpao: porta fechada, persianas fechadas). O ladrão:
    - 0 a 1,4 s: agachado atrás do tambor azul, espiando a placa PRECISA-SE; as luvas seguram a borda de cima do tambor
-     (contato real: centro da luva 7 cm acima do tampo, na borda de trás); cabeça virada para a placa;
+     (contato real: centro da luva 8,5 cm acima do tampo, na borda de trás); cabeça virada para a placa;
    - 1,4 a 2,0 s: se levanta e dá um passo para o lado da placa, até o vão entre o tambor azul e o vermelho (pé +x
      primeiro, depois o -x; cada pé sai de onde estava no chão e pousa no lugar novo);
    - 2,0 s ao fim: pose marcada em pé ao lado da placa, braços ao lado do corpo, olhando para a câmera.
@@ -55,7 +55,7 @@ function atuar(t) {
   lad.updateMatrixWorld(true);
   /* luvas na borda de trás do tampo do tambor azul; ao subir vão para o lado do corpo */
   const tp = tamborAzul.position, topo = 0.9;
-  const bE = paraRaiz(lad, V(tp.x + 0.14, topo + 0.07, tp.z - 0.24)).toArray(), bD = paraRaiz(lad, V(tp.x - 0.14, topo + 0.07, tp.z - 0.24)).toArray();
+  const bE = paraRaiz(lad, V(tp.x + 0.14, topo + 0.085, tp.z - 0.24)).toArray(), bD = paraRaiz(lad, V(tp.x - 0.14, topo + 0.085, tp.z - 0.24)).toArray();
   const solta = seg(t, 1.4, 1.65);
   const eE = L3(bE, [0.38, 0.84, 0.06], solta), eD = L3(bD, [-0.38, 0.84, 0.06], solta);
   u.arms(pulsoMao(u, 'E', eE), pulsoMao(u, 'D', eD), L3([0.3, 0, 0], MAO_BAIXO, solta), L3([0.3, 0, 0], MAO_BAIXO, solta));

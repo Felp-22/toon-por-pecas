@@ -46,7 +46,7 @@ export function moverSuporte(amb) { const M = amb.pecas.mesa.userData; const p =
 
 /* menor y (mundo) das malhas de um grupo, sem os contornos */
 const _v = V();
-export function menorY(obj) { obj.updateMatrixWorld(true); let m = Infinity; obj.traverse(o => { if (!o.isMesh || o.name === 'outline' || !o.visible) return; const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i++) { _v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); if (_v.y < m) m = _v.y; } }); return m; }
+export function menorY(obj) { obj.updateMatrixWorld(true); let m = Infinity; obj.traverseVisible(o => { if (!o.isMesh || o.name === 'outline') return; const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i++) { _v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); if (_v.y < m) m = _v.y; } }); return m; }
 /* quaternion de mundo de uma mão do worker2 pela base: eixo y (dedos) e eixo z dados no mundo */
 export function qBase(y, z) { const Y = y.clone().normalize(), Zt = z.clone().sub(Y.clone().multiplyScalar(z.dot(Y))).normalize(), X = V().crossVectors(Y, Zt); return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Zt)); }
 

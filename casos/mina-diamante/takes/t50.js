@@ -9,7 +9,8 @@
      cadeira (pede a pedra de volta), sem tocar nele; a mão fica estendida até o fim.
    - 1,6 a 2,3 s: o guarda fala: balão "Boa tentativa." (desenharBalao) entra em 1,7 s e encolhe a partir de 2,2 s. */
 import { pagina, V, seg, mix3, respira } from './t37_t52_atuacao.js';
-import { montarSalaLadrao, ladraoSentado, maosLadrao, qBase, olharPara } from './t37_t52_sala.js';
+import { closeEm } from './t37_t52_atuacao.js';
+import { montarSalaLadrao, ladraoSentado, maosLadrao, qBase, olharPara, menorY } from './t37_t52_sala.js';
 import { paraTronco, direcaoParaTronco } from './t02_t03_atuacao.js';
 
 const DUR = 2.3;
@@ -18,12 +19,12 @@ let S, tampoY, E;
 function pose(t) {
   const { lad, guarda, assento, R, M } = S, u = lad.userData, ry = lad.rotation.y;
   const susto = seg(t, 0.1, 0.35);
-  ladraoSentado(lad, assento, t * (1 + 2 * susto), 0.16 - 0.06 * susto);
+  ladraoSentado(lad, assento, t * (1 + 2 * susto), 0.5 - 0.08 * susto); /* debruçado na mesa, recua um pouco no susto */
   /* mãos no tampo, na borda de lá, palmas para baixo, dedos para a frente */
   const fr = V(Math.sin(ry), 0, Math.cos(ry)), dx = V(Math.cos(ry), 0, -Math.sin(ry));
   const borda = M.noTampo(Math.atan2(lad.position.x, lad.position.z + M.raio) / 0.4, 1.0);
-  const naBorda = (lat) => V(borda.x, 0, borda.z).addScaledVector(dx, lat).setY(tampoY + 0.06);
-  maosLadrao(lad, { c: naBorda(0.2), q: qBase(fr, V(0, 1, 0)) }, { c: naBorda(-0.2), q: qBase(fr, V(0, -1, 0)) }, { H: tampoY + 0.002, L: tampoY + 0.002 });
+  const naBorda = (lat) => V(borda.x, 0, borda.z).addScaledVector(fr, -0.07).addScaledVector(dx, lat).setY(tampoY + 0.06); /* 3 cm dentro da borda de lá */
+  maosLadrao(lad, { c: naBorda(0.17), q: qBase(fr, V(0, 1, 0)) }, { c: naBorda(-0.17), q: qBase(fr, V(0, -1, 0)) }, { H: tampoY + 0.002, L: tampoY + 0.002 });
   u.gota(t >= 0.15); u.cabeca(-0.08 * susto + 0.005 * Math.sin(t * 9), 0, 0); u.olhar(0, 0.2 * susto);
   if (susto > 0.3) u.boca(0.85 * susto, 0, 0); else u.boca(0, 0.9 * (1 - susto / 0.3), 1);
   /* guarda: mão +x estendida, palma para cima, ao lado do ombro do ladrão, por fora do encosto */
@@ -41,6 +42,10 @@ function pose(t) {
 await pagina({ take: 50, duracao: DUR,
   provisoria: { FOV: [40, 40], TECLAS: [[0, [-0.2, 1.15, 1.2], [-0.25, 1.1, -1.3]], [0.9, [-0.2, 1.15, 0.6], [-0.25, 1.12, -1.3]], [DUR, [-0.2, 1.16, 0.05], [-0.25, 1.15, -1.3]]] },
   async montar(scene) { S = await montarSalaLadrao(scene); E = S.E; tampoY = S.M.alturaTampo; },
+  closes: { maos: () => { const [lg, H] = S.lad.userData.luvas; return closeEm(lg.getWorldPosition(V()).lerp(H.getWorldPosition(V()), 0.5), V(0.4, 0.35, 1), 0.9, 34); },
+    guarda: () => closeEm(S.guarda.userData.maos[1].g.getWorldPosition(V()), V(0.3, 0.3, 1), 0.9, 32) },
+  contatos: () => { const [lg, H] = S.lad.userData.luvas; const esticado = window.ESTICADO; window.ESTICADO = 0;
+    return { maoHAcimaDoTampo: +(menorY(H) - tampoY).toFixed(4), luvaAcimaDoTampo: +(menorY(lg) - tampoY).toFixed(4), bracoLadrao: esticado, bracoGuarda: +(window.GUARDA_BRACO || 0).toFixed(3) }; },
   quadro(t) { pose(t); },
   depois(ctx, W, H, t) { const u = t < 1.7 ? 0 : t < 2.2 ? Math.min(1, (t - 1.7) / 0.2) : Math.max(0, 1 - (t - 2.2) / 0.1); if (u > 0) E.desenharBalao(ctx, W, H, E.TEXTOS.balao, u); },
 });

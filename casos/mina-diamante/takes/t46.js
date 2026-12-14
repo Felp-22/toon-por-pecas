@@ -1,6 +1,6 @@
 /* Take 46 do caso mina-diamante: "troca por vidro." (1,417 s). Papel Atuação. Câmera: t46_camera.js (alta, de cima).
    Sala de compra (montarSalaLadrao), o tampo na frente do ladrão disfarçado, com o suporte (ver t37_t52_sala.js).
-   Diamante verdadeiro (branco) e cópia de vidro (azul-clara, sem brilho): diamanteOito do MESMO tamanho, 0,07 m.
+   Diamante verdadeiro (branco) e cópia de vidro (azul-clara, sem brilho): diamanteOito do MESMO tamanho, 0,05 m (cabe na luva fechada).
    Ações com objeto real [I-12]:
    - 0 a 0,25 s: a luva -x (mão direita dele, lado esquerdo do quadro) traz o diamante verdadeiro do colo até em cima
      do suporte e o esconde: o diamante entra na luva fechada e só a ponta fica de fora em 0,25 s (filho da luva).
@@ -12,29 +12,29 @@
    - 1,0 a 1,417 s: tira as mãos para os lados (a luva, com o verdadeiro escondido, sai pela borda esquerda do quadro;
      a H volta para o colo) e se recosta na cadeira. A cópia fica sozinha no suporte; o verdadeiro foi com ele. */
 import { THREE, lerp } from '../../../nucleo/core.js';
-import { pagina, V, seg, mix3, maoParaObjeto, pulsoDoCentro, paraUi, giroNoTronco } from './t37_t52_atuacao.js';
+import { pagina, V, seg, mix3, closeEm, maoParaObjeto, pulsoDoCentro, paraUi, giroNoTronco } from './t37_t52_atuacao.js';
 import { montarSalaLadrao, guardaOlhando, ladraoSentado, maosLadrao, qBase, olharPara, alcance } from './t37_t52_sala.js';
 
-const DUR = 1.417, TAM = 0.07, T_SOLTA = 0.82;
-const NA_LUVA = [0, 0.16, 0.02], ESCONDIDO = [0, 0.07, 0.03]; /* centro do verdadeiro no espaço da luva: na ponta / dentro (ponta de fora) */
+const DUR = 1.417, TAM = 0.05, T_SOLTA = 0.82;
+const NA_LUVA = [0, 0.135, 0.02], ESCONDIDO = [0, 0.03, 0.05]; /* centro do verdadeiro no espaço da luva: na ponta / dentro (ponta de fora) */
 const DIA_P = [0, 0.075, 0.005]; /* onde a pegada H segura (pecas.js, worker2) */
 let S, real, copia, sup, topoSup, esc;
 
 /* caminho do centro da cópia (mundo) e da luva (espaço do ladrão sentado, depois R) */
 function pose(t) {
   const { lad, guarda, assento, R } = S, u = lad.userData; const ry = lad.rotation.y;
-  const incl = lerp(0.1, 0.42, seg(t, 0.0, 0.25)) * (1 - seg(t, 1.0, 1.35)) - 0.1 * seg(t, 1.05, 1.4);
+  const incl = lerp(0.1, 0.62, seg(t, 0.0, 0.25)) * (1 - seg(t, 1.0, 1.35)) - 0.1 * seg(t, 1.05, 1.4);
   ladraoSentado(lad, assento, t, incl);
   const acima = (dy, dx = 0, dz = 0) => sup.clone().add(V(dx, dy, dz).applyAxisAngle(V(0, 1, 0), ry));
   /* luva -x: colo -> em cima do suporte (lado -x dele) -> ao lado do suporte, cobrindo -> borda esquerda */
-  const colo = R(V(-0.06, 0.82, 0.3)), sobre = acima(0.16, -0.03, -0.02), lado = acima(0.075, -0.11, 0.0), fora = R(V(-0.55, 0.95, 0.35));
+  const colo = R(V(-0.06, 0.82, 0.3)), sobre = acima(0.12, -0.03, -0.02), lado = acima(0.075, -0.11, 0.0), fora = R(V(-0.55, 0.95, 0.35));
   let cL = t < 0.25 ? colo.clone().lerp(sobre, seg(t, 0, 0.25)) : t < 0.6 ? sobre.clone().lerp(lado, seg(t, 0.3, 0.6)) : t < 1.0 ? lado.clone() : lado.clone().lerp(fora, seg(t, 1.0, 1.32));
   const fr = V(Math.sin(ry), 0, Math.cos(ry)), dxW = V(Math.cos(ry), 0, -Math.sin(ry)); /* +x do ladrão no mundo */
   const qL = qBase(V(0, 1, 0).addScaledVector(fr, 0.6), dxW.clone()); /* dedos para a frente e para cima, palma para o meio */
   /* verdadeiro: da ponta da luva para dentro dela (0,1 a 0,25 s) */
   real.position.set(...mix3(NA_LUVA, ESCONDIDO, seg(t, 0.1, 0.25)));
   /* H com a cópia: abaixo da borda (colo) -> por cima do suporte -> assentada; depois da solta, cobre e sai */
-  const colo2 = R(V(0.12, 0.8, 0.28)), mostra = acima(0.24, 0.02, 0.03), assent = acima(topoSup + 0.8 * TAM, 0, 0), cobre = acima(topoSup + 0.8 * TAM + 0.005, 0, 0);
+  const colo2 = R(V(0.12, 0.8, 0.28)), mostra = acima(0.17, 0.02, 0.03), assent = acima(topoSup + 0.8 * TAM, 0, 0), cobre = acima(topoSup + 0.8 * TAM + 0.005, 0, 0);
   const qCopia = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry + Math.PI / 8, 0));
   if (t < T_SOLTA) {
     if (copia.parent !== u.H) { u.H.add(copia); copia.position.set(...DIA_P); copia.rotation.set(0, Math.PI / 8, 0); copia.scale.setScalar(1); }
@@ -66,5 +66,9 @@ await pagina({ take: 46, duracao: DUR,
     copia = S.E.diamanteOito(TAM / esc, 'copia');
     fantasma = new THREE.Group(); u.H.add(fantasma); fantasma.position.set(...DIA_P); fantasma.rotation.set(0, Math.PI / 8, 0);
   },
+  closes: { troca: () => closeEm(sup.clone().add(V(0, 0.08, 0)), V(0.15, 0.75, 1), 0.75, 30), lado: () => closeEm(sup.clone().add(V(0, 0.06, 0)), V(1, 0.2, 0.15), 0.5, 30) },
+  contatos: (t) => { const esticado = window.ESTICADO; window.ESTICADO = 0; const pc = copia.getWorldPosition(V());
+    return { bracoMaisEsticado: esticado, pontaCopiaAcimaDoFundoDaTaca: +(pc.y - 0.8 * TAM - (sup.y + topoSup)).toFixed(4), copiaNaMao: copia.parent === S.lad.userData.H,
+      verdadeiroDoCentroDaLuva: +real.getWorldPosition(V()).distanceTo(S.lad.userData.luvas[0].getWorldPosition(V())).toFixed(4) }; },
   quadro(t) { pose(t); },
 });

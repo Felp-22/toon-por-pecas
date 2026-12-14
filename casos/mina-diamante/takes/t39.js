@@ -38,6 +38,7 @@ await pagina({ take: 39, duracao: DUR,
       gotas.push({ g, off, tb, base, para });
     }
   },
+  closes: { gotas: () => closeEm(cab0.clone().add(V(0, 0.25, 0)), V(-1, 0.15, 0.8), 1.4, 30) },
   quadro(t) {
     pose(t);
     const c = centroNuvem(t); nuvem.position.copy(c);

@@ -21,7 +21,7 @@ const M = N.ambienteSaidaPosto(scene, { arranjo: 't10' }); /* balcão do guarda 
 const LP = mk.ladraoSentadoT10.pos;
 const banco = S.banco(1.5); banco.position.set(LP.x, 0, LP.z + 0.12); scene.add(banco);
 const lad = P.ladraoFigurino({ diamond: true }); lad.position.copy(LP); lad.rotation.y = Math.PI; scene.add(lad); const u = lad.userData;
-const sentado = P.sentar(lad, 0.48 - 0.021, { frente: 0.5 }); /* sentar() deixava a coxa 2,1 cm acima do tampo (medido): assento pedido 2,1 cm abaixo */
+const sentado = P.sentar(lad, 0.467, { frente: 0.5 }); /* sentar(0,48) deixava a coxa 2,1 cm acima do tampo (medido); 0,467 encosta */
 const gd = P.guarda(); gd.position.copy(mk.guarda.pos); scene.add(gd); const ug = gd.userData;
 const br = P.trabalhadorBranco(); br.rotation.y = Math.PI; scene.add(br); const ub = br.userData;
 const VEL = 1.07, CAD = VEL / (0.8 * (ub.escala || 0.845));
@@ -46,7 +46,7 @@ function atuarLadrao(t) {
      e a concha fica para cima e para a frente, com o diamante à vista. Ponto mais baixo (punho) 0,115 abaixo do centro. */
   const giro = 0.22 * Math.sin(t * 3.2);
   const rot = [1.0, giro, 0.1];
-  const alvoH = u.paraTronco([TOPO_JOELHO[0], TOPO_JOELHO[1] + 0.145, TOPO_JOELHO[2] - 0.04]);
+  const alvoH = u.paraTronco([TOPO_JOELHO[0], TOPO_JOELHO[1] + 0.142, TOPO_JOELHO[2] - 0.04]);
   /* luva -x deitada na coxa do outro lado (eixo longo para a frente, face achatada para baixo: 0,055 de meia altura) */
   const alvoL = u.paraTronco([COXA_D[0], COXA_D[1] + 0.056, COXA_D[2]]);
   u.arms(pulsoW2(alvoH, 1), pulsoW2(alvoL, -1), rot, [Math.PI / 2, 0, 0.15]);

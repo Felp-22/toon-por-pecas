@@ -62,11 +62,16 @@ export async function pagina(o) {
   const blb = []; scene.traverse(x => { if (x.userData.billboard) blb.push(x); });
   const CHUNKS = blocosDeLegenda(await (await fetch(new URL(`../narracao/t${nn}_palavras.txt`, import.meta.url))).text(), DUR, LEGENDA);
   window.DURACAO = DUR; window.CAMERA_PROVISORIA = CAMD.provisoria;
+  /* ?close=nome: câmera de conferência de contato definida pela página (o.closes[nome](t) -> { pos, alvo, fov }),
+     posta DEPOIS da atuação (segue o ponto de contato); sem legenda. window.CONTATOS(t) mede os contatos do take. */
+  const nomeClose = new URLSearchParams(location.search).get('close'); const close = nomeClose && o.closes && o.closes[nomeClose];
+  if (o.contatos) window.CONTATOS = (t) => { o.quadro(t, camera); scene.updateMatrixWorld(true); return o.contatos(t); };
   window.frame = (t) => {
     CAM(camera, t); o.quadro(t, camera);
+    if (close) { scene.updateMatrixWorld(true); const c = close(t); camera.position.copy(c.pos); camera.lookAt(c.alvo); camera.fov = c.fov || 25; camera.updateProjectionMatrix(); }
     scene.updateMatrixWorld(true);
     for (const b of blb) { const qp = b.parent ? b.parent.getWorldQuaternion(new THREE.Quaternion()).invert() : new THREE.Quaternion(); b.quaternion.copy(qp.multiply(camera.quaternion)); }
-    return quadro(scene, (cx) => { if (o.depois) o.depois(cx, W, H, t); desenharLegenda(cx, W, H, CHUNKS, t, LEGENDA); });
+    return quadro(scene, (cx) => { if (close) return; if (o.depois) o.depois(cx, W, H, t); desenharLegenda(cx, W, H, CHUNKS, t, LEGENDA); });
   };
   window.READY = true;
   return { scene, camera, W, H, DUR };
@@ -108,8 +113,10 @@ export function joelhosParaCima(ch, abre = 0.06) { const M = ch.userData.medidas
 /* Sentado no chão, joelhos para cima, antebraços apoiados nos joelhos (takes 38 a 40): aplica a pose no ladrão.
    o: caido (0..1, ombros caídos e cabeça baixa), t (respiração). O quadril fica no chão (sentar com assento 0) e os
    pés no chão à frente; devolve os joelhos (root) para conferir. */
+/* pé do sentado apoiado na ponta (bota de cano alto com a canela muito inclinada: o calcanhar entrava no chão [ARMADILHAS]) */
+export const PE_SENTADO = [0.3, 0, 0];
 export function poseSentadoChao(ch, t, o = {}) {
-  const u = ch.userData, M = u.medidas, J = joelhosParaCima(ch, 0.07); u.root.position.y = J.rootY; u.calcado('bota'); u.legs(J.pe, J.pd);
+  const u = ch.userData, M = u.medidas, J = joelhosParaCima(ch, 0.07); u.root.position.y = J.rootY; u.calcado('bota'); u.legs(J.pe, J.pd, PE_SENTADO, PE_SENTADO);
   const k = o.caido ?? 1; u.tronco(0.28 * k + 0.1 + respira(t), 0, 0.01 * Math.sin(t * 1.7));
   const joelho = (a, s) => joelhoIK([s * 0.12, M.QY, 0], a, M.L1, M.L2, [0, 0, 1]);
   const kE = joelho(J.pe, 1), kD = joelho(J.pd, -1);
@@ -118,3 +125,11 @@ export function poseSentadoChao(ch, t, o = {}) {
   u.arms(wE, wD, [1.2, 0, Math.PI - 0.3], [1.2, 0, Math.PI + 0.3]);
   return { joelhos: [kE, kD], J };
 }
+
+/* menor y (mundo) das malhas de um grupo, sem contornos; e distância entre dois grupos pelo menor y/maior y */
+const _w = new THREE.Vector3();
+export function menorYde(obj) { obj.updateMatrixWorld(true); let m = Infinity; obj.traverseVisible(o => { if (!o.isMesh || o.name === 'outline') return; const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i++) { _w.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); if (_w.y < m) m = _w.y; } }); return m; }
+/* sola das botas/sapatos do ladrão (worker2): menor y das duas botas, em metros */
+export function solas(ch) { return ch.userData.botas.map(b => +menorYde(b).toFixed(4)); }
+/* câmera de close: olhando o ponto p a d metros, vindo da direção dir (mundo) */
+export const closeEm = (p, dir, d = 0.6, fov = 28) => ({ pos: p.clone().add(dir.clone().normalize().multiplyScalar(d)), alvo: p.clone(), fov });

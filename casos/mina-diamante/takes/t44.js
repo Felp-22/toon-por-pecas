@@ -8,7 +8,7 @@
    - 0,7 a 1,167 s: para, junta as mãos na frente do peito (a mão H e a luva se encostam) e esfrega uma na outra,
      sorrindo de canto. */
 import { lerp } from '../../../nucleo/core.js';
-import { pagina, V, respira, seg, curvaMonotona, mix3, pulsoDoCentro, paraUi, giroNoTronco } from './t37_t52_atuacao.js';
+import { pagina, V, closeEm, solas, respira, seg, curvaMonotona, mix3, pulsoDoCentro, paraUi, giroNoTronco } from './t37_t52_atuacao.js';
 import { maosLadrao, qBase } from './t37_t52_sala.js';
 
 const DUR = 1.167, A_PASSO = 0.34;
@@ -49,5 +49,7 @@ await pagina({ take: 44, duracao: DUR,
     ini = amb.marcas.ladraoNaPorta.pos.clone(); fim = amb.marcas.ladraoParado.pos.clone(); D = ini.distanceTo(fim); rumo0 = Math.atan2(fim.x - ini.x, fim.z - ini.z);
     lad = P.ladraoFigurino({ figurino: 'terno' }); scene.add(lad); esc = lad.userData.escala;
   },
+  closes: { maos: () => { const [lg, H] = lad.userData.luvas; const c = lg.getWorldPosition(V()).lerp(H.getWorldPosition(V()), 0.5); return closeEm(c, V(0.3, 0.2, 1), 0.8, 30); } },
+  contatos: () => { const [lg, H] = lad.userData.luvas; return { entreMaos: +lg.getWorldPosition(V()).distanceTo(H.getWorldPosition(V())).toFixed(4), solas: solas(lad) }; },
   quadro(t) { pose(t); },
 });

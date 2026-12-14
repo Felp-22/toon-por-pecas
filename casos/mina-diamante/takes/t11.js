@@ -18,7 +18,7 @@ const scene = new THREE.Scene();
 const M = S.ambienteVestiario(scene); const pc = M.pecas;
 const bancoP = pc.bancoDir.position;
 const lad = P.ladraoFigurino(); lad.position.set(bancoP.x, 0, 1.18); lad.rotation.y = Math.PI; scene.add(lad); const u = lad.userData;
-const sentado = P.sentar(lad, 0.48 - 0.042, { frente: 0.38 }); /* sentar() deixava a coxa 4,2 cm acima do tampo (medido): assento pedido 4,2 cm abaixo */
+const sentado = P.sentar(lad, 0.454, { frente: 0.38 }); /* sentar(0,48) deixava a coxa 4,2 cm acima do tampo (medido); 0,454 encosta */
 const Md = u.medidas;
 const coxa = (s, k) => { const j = joelhoIK([s * 0.12, Md.QY, 0], s > 0 ? sentado.pe : sentado.pd, Md.L1, Md.L2, [0, 0, 1]); return [s * 0.12 + (j[0] - s * 0.12) * k, Md.QY + (j[1] - Md.QY) * k + Md.PR, j[2] * k]; };
 const COXA_E = coxa(1, 0.72), COXA_D = coxa(-1, 0.72);
