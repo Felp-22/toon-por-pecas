@@ -1,0 +1,81 @@
+{
+  "take": 21,
+  "referencia": {
+    "inicio": 47.917,
+    "fim": 49.1
+  },
+  "duracao": 1.183,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Pátio a céu aberto, de dia. Câmera na altura do peito do ladrão (aprox. 1,2 m), a uns 3 m à frente e um pouco à direita dele, olhando reto, levemente para a esquerda. Horizonte (chão de terra encontrando a faixa laranja de terra do fundo) a aprox. 50% do topo. Quadro: frente do caminhão basculante amarelo enorme ocupando a metade de cima e a esquerda (caçamba saindo pelo topo, grade do radiador e escada à direita do centro); roda dianteira preta de cubo amarelo à esquerda, de 30% a 65%; o ladrão de pé, de três quartos de costas, à direita do centro, do capacete (aprox. 44%) às botas (aprox. 74%). Ao fundo à direita, outros caminhões marrons e um arbusto verde."
+    },
+    {
+      "t": 0.4,
+      "descricao": "Câmera praticamente parada, com aproximação muito leve. Horizonte a aprox. 50%. A roda tomba para a frente e fica deitada no chão, na frente do caminhão (de 52% a 65%); a fumaça preta sobe pelo alto do capô e sai pela direita."
+    },
+    {
+      "t": 0.7,
+      "descricao": "Mesma posição, aproximação leve contínua. Horizonte a aprox. 50%. Roda deitada no chão à esquerda, embaixo do para-choque; o ladrão agora de frente para a câmera, no centro-direita; a fumaça (agora cinza-azulada, mais rala) sobe e sai pelo topo."
+    },
+    {
+      "t": 1.1,
+      "descricao": "Fim do take: mesma posição, o caminhão um pouco maior (caçamba encostada no topo). Horizonte a aprox. 50%. Ladrão de frente, capacete a aprox. 41%. A fumaça já saiu do quadro; nada entra."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 0.5,
+      "quem": "ladrao (ladrão)",
+      "verbo": "pose marcada: fica de pé na frente do caminhão, de três quartos de costas para a câmera",
+      "objeto": "nenhum (pose)",
+      "muda_no_mundo": "nada"
+    },
+    {
+      "de": 0.2,
+      "ate": 0.5,
+      "quem": "caminhão basculante (quebra)",
+      "verbo": "a roda dianteira se solta e tomba deitada no chão",
+      "objeto": "roda dianteira do caminhão do lado da câmera e o chão de terra",
+      "muda_no_mundo": "o caminhão fica sem a roda da frente; a roda fica deitada no chão, de cubo para cima"
+    },
+    {
+      "de": 0.3,
+      "ate": 0.9,
+      "quem": "caminhão basculante (quebra)",
+      "verbo": "solta fumaça do motor",
+      "objeto": "capô/motor do caminhão: bolas de fumaça preta saem do alto do capô, crescem, clareiam para cinza-azulado e sobem",
+      "muda_no_mundo": "a fumaça sobe e sai pelo topo do quadro"
+    },
+    {
+      "de": 0.5,
+      "ate": 0.7,
+      "quem": "ladrao (ladrão)",
+      "verbo": "vira de frente para a câmera",
+      "objeto": "o próprio corpo (gira sobre os pés)",
+      "muda_no_mundo": "fica de frente para a câmera"
+    },
+    {
+      "de": 0.8,
+      "ate": 1.183,
+      "quem": "ladrao (ladrão)",
+      "verbo": "coça a cabeça",
+      "objeto": "uma das mãos (a do lado direito do quadro) encosta na lateral do capacete",
+      "muda_no_mundo": "nada (reação ao caminhão quebrado)"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "ladrao (máscara preta, camisa listrada preto e branco, colete laranja, capacete amarelo, botas marrons)",
+    "dumpTruck2 (caminhão basculante amarelo, visto de muito perto: roda preta com cubo amarelo de furos quadrados)",
+    "roda solta do caminhão (novo): a mesma roda do dumpTruck2 separada do eixo, deitada no chão",
+    "fumaça do motor (novo): bolas de fumaça que nascem pretas e clareiam para cinza-azulado translúcido enquanto sobem",
+    "outros caminhões basculantes ao fundo (novo como cor: caçamba marrom; ver take 20)",
+    "arbusto verde baixo (novo)",
+    "groundTile (chão de terra clara)",
+    "skyTile"
+  ],
+  "fala_referencia": "even when it breaks down (\"even when it\" até 0,4 s; \"breaks down\" de 0,5 s até o fim e continua nos primeiros 0,2 s do take 22)",
+  "grade_referencia": "referencia/grades/t21.jpg"
+}

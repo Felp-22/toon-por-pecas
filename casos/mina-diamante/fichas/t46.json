@@ -1,0 +1,76 @@
+{
+  "take": 46,
+  "referencia": {
+    "inicio": 89.45,
+    "fim": 90.867
+  },
+  "duracao": 1.417,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Câmera alta do outro lado da mesa, olhando para baixo (aprox. 45 graus) para o tampo verde na frente do ladrão disfarçado. Sem horizonte: borda de trás da mesa a aprox. 42% do topo; tronco do ladrão (queixo cortado no topo, camisa branca, gravata vermelha) acima dela; suporte branco no centro a aprox. 55%; metade de baixo é só tampo verde."
+    },
+    {
+      "t": 0.4,
+      "descricao": "Câmera parada. Borda de trás da mesa a aprox. 43%. As duas mãos sobre o suporte, no centro."
+    },
+    {
+      "t": 0.8,
+      "descricao": "Câmera parada. Borda de trás da mesa a aprox. 44%. Mãos cobrindo o suporte."
+    },
+    {
+      "t": 1.1,
+      "descricao": "Câmera parada. Borda de trás da mesa a aprox. 46%. As mãos saem para as bordas (a esquerda sai pela borda esquerda); o tronco recua um pouco para cima no quadro; a cópia fica sozinha no suporte, no centro."
+    },
+    {
+      "t": 1.4,
+      "descricao": "Fim, mesmo enquadramento: cópia no suporte no centro, tronco do ladrão recostado no topo, nada entra nem sai."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 0.25,
+      "quem": "worker2 (ladrão) disfarçado de comprador",
+      "verbo": "leva o diamante verdadeiro até o suporte e o esconde na mão",
+      "objeto": "diamante verdadeiro (branco) na mão direita dele (lado esquerdo do quadro)",
+      "muda_no_mundo": "o diamante verdadeiro some dentro da mão (aparece só uma ponta em 0,25 s)"
+    },
+    {
+      "de": 0.25,
+      "ate": 0.6,
+      "quem": "worker2 (ladrão) disfarçado de comprador",
+      "verbo": "mostra a cópia de vidro na outra mão, por cima do suporte",
+      "objeto": "cópia de vidro (azulada) na mão esquerda dele (lado direito do quadro)",
+      "muda_no_mundo": "a cópia aparece no lugar do verdadeiro"
+    },
+    {
+      "de": 0.6,
+      "ate": 1.0,
+      "quem": "worker2 (ladrão) disfarçado de comprador",
+      "verbo": "põe a cópia no suporte e cobre com as mãos",
+      "objeto": "cópia de vidro e o suporte branco",
+      "muda_no_mundo": "a cópia fica assentada no suporte"
+    },
+    {
+      "de": 1.0,
+      "ate": 1.417,
+      "quem": "worker2 (ladrão) disfarçado de comprador",
+      "verbo": "tira as mãos e se recosta",
+      "objeto": "as mãos saem para os lados (a que tem o verdadeiro escondido vai para a borda esquerda)",
+      "muda_no_mundo": "a cópia fica sozinha no suporte; o verdadeiro sumiu com ele"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "worker2 (ladrão) disfarçado de comprador (ver take 44), só o tronco e as mãos",
+    "diamante (verdadeiro, branco com fundo azulado)",
+    "cópia de vidro (novo): mesmo formato do diamante, mesmo tamanho, cor azul-clara mais fria e sem brilho",
+    "suporte de diamante (ver take 42)",
+    "mesa de compra (ver take 42)",
+    "cadeira vermelha (ver take 42), atrás",
+    "piso de tábuas (ver take 42), atrás"
+  ],
+  "fala_referencia": "he swaps it for a glass copy (\"he swaps it\" até 0,4 s; \"for a glass\" de 0,5 a 1,0 s; \"copy\" de 1,1 s até o fim e invade 0,2 s do take 47)",
+  "grade_referencia": "referencia/grades/t46.jpg"
+}

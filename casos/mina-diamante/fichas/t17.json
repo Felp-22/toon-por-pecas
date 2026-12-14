@@ -1,0 +1,98 @@
+{
+  "take": 17,
+  "referencia": {
+    "inicio": 39.5,
+    "fim": 42.417
+  },
+  "duracao": 2.917,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Frente do caminhão gigante. Câmera na altura da grade do radiador (aprox. 2 m), à frente e à esquerda, olhando para o ladrão de pé num caixote, de costas para a câmera, diante da grade. Horizonte a aprox. 52% do topo (à direita, atrás da roda). Grade ocupa o centro; roda dianteira à direita, cabine no topo."
+    },
+    {
+      "t": 0.6,
+      "descricao": "Câmera avança devagar (empurrão contínuo). A grade já abriu e mostra o motor (ventilador cinza de 6 pás). Horizonte encoberto pelo caminhão."
+    },
+    {
+      "t": 1.0,
+      "descricao": "Câmera mais perto, na altura do motor, olhando por cima do ombro esquerdo do ladrão. O motor ocupa o centro; caixote ainda embaixo."
+    },
+    {
+      "t": 1.8,
+      "descricao": "Close do motor: ventilador grande no alto, mangueira preta em arco no centro, braço listrado do ladrão entrando pela direita com o diamante. O caixote saiu por baixo."
+    },
+    {
+      "t": 2.3,
+      "descricao": "Câmera começa a recuar e a descer, deixando o motor menor; o ladrão volta a aparecer de costas à direita."
+    },
+    {
+      "t": 2.9,
+      "descricao": "Câmera afastada, quase como no início: ladrão de costas no caixote, grade fechada na frente dele. Horizonte encoberto; chão cinza embaixo."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 0.2,
+      "quem": "ladrão",
+      "verbo": "pose marcada: de pé no caixote, diante da grade",
+      "objeto": "caixote de madeira (embaixo das botas)",
+      "muda_no_mundo": "nada"
+    },
+    {
+      "de": 0.2,
+      "ate": 0.3,
+      "quem": "ladrão",
+      "verbo": "abre a grade do radiador, que gira para cima",
+      "objeto": "grade do radiador (painel inteiro gira pela borda de cima, com borrão; a mão dele está na grade em 0,0 s, mas se ele puxa ou ela abre sozinha é incerto)",
+      "muda_no_mundo": "o motor fica à vista"
+    },
+    {
+      "de": 0.3,
+      "ate": 1.8,
+      "quem": "ladrão",
+      "verbo": "estica o braço para dentro do motor com o diamante na mão",
+      "objeto": "diamante pinçado na mão de luva",
+      "muda_no_mundo": "o diamante chega embaixo do ventilador, junto da mangueira"
+    },
+    {
+      "de": 1.8,
+      "ate": 2.1,
+      "quem": "ladrão",
+      "verbo": "deixa o diamante dentro do motor",
+      "objeto": "diamante posto numa saliência do bloco do motor, embaixo do arco da mangueira",
+      "muda_no_mundo": "o diamante fica dentro do motor"
+    },
+    {
+      "de": 2.1,
+      "ate": 2.6,
+      "quem": "ladrão",
+      "verbo": "tira o braço do motor",
+      "objeto": "braço vazio",
+      "muda_no_mundo": "a mão sai vazia"
+    },
+    {
+      "de": 2.7,
+      "ate": 2.9,
+      "quem": "ladrão",
+      "verbo": "fecha a grade do radiador, que gira para baixo",
+      "objeto": "grade do radiador (com borrão; incerto se ele empurra, a mão não aparece na grade)",
+      "muda_no_mundo": "o motor fica escondido de novo com o diamante dentro"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "ladrão",
+    "diamante",
+    "caixote (sem texto)",
+    "caminhão basculante (gigante; ver take 16)",
+    "grade do radiador articulada (novo, parte do caminhão): painel amarelo com frisos horizontais pretos que gira para cima pela borda de cima",
+    "motor do caminhão (novo): fundo cinza-escuro, ventilador cinza-claro de 6 pás com centro preto, mangueira preta grossa em arco, faixa vermelha horizontal, cilindros cinza-azulados",
+    "faróis (novo): dois blocos brancos/creme na frente, acima da grade",
+    "céu",
+    "chão"
+  ],
+  "fala_referencia": "he hides a diamond inside a dump truck's engine and waits for (os primeiros 0,15 s ainda mostram \"is really patient\" do take 16; \"and waits for\" continua no take 18)",
+  "grade_referencia": "referencia/grades/t17.jpg"
+}

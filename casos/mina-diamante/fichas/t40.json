@@ -1,0 +1,66 @@
+{
+  "take": 40,
+  "referencia": {
+    "inicio": 80.0,
+    "fim": 81.383
+  },
+  "duracao": 1.383,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Câmera na altura do peito, num degrau da cava, ao lado e atrás do ladrão, olhando ao longo do degrau em curva. Horizonte (cerca da mina) a aprox. 34% do topo. Ladrão sentado no canto inferior esquerdo, cortado; parede da cava (vermelho-tijolo) à esquerda, rampa do degrau curvando para a direita; nuvem branca cortada no topo."
+    },
+    {
+      "t": 0.3,
+      "descricao": "Câmera quase parada. Horizonte a aprox. 34%. O ladrão, já de pé, ocupa o centro, de costas para a câmera, do capacete às botas; cerca com torre de vigia e picape vermelha ao fundo."
+    },
+    {
+      "t": 0.7,
+      "descricao": "A câmera passa a acompanhar o ladrão, deslizando para a direita e avançando junto com ele. Horizonte a aprox. 33%. Ladrão de perfil, virado para a direita, andando, à esquerda do centro."
+    },
+    {
+      "t": 1.3,
+      "descricao": "Fim: câmera mais perto, ainda acompanhando. Horizonte a aprox. 30%. Ladrão grande, de perfil, ocupando a metade esquerda e o centro, cabeça baixa; o pé da frente sai pela borda de baixo; a parede da cava quase saiu pela esquerda."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 0.3,
+      "quem": "worker2 (ladrão)",
+      "verbo": "levanta do chão",
+      "objeto": "chão do degrau (apoia o peso nas pernas e se ergue)",
+      "muda_no_mundo": "ele passa de sentado para de pé"
+    },
+    {
+      "de": 0.25,
+      "ate": 0.45,
+      "quem": "worker2 (ladrão)",
+      "verbo": "vira de costas e depois para a direita",
+      "objeto": "o chão do degrau (gira no lugar)",
+      "muda_no_mundo": "fica virado no sentido da rampa"
+    },
+    {
+      "de": 0.45,
+      "ate": 1.383,
+      "quem": "worker2 (ladrão)",
+      "verbo": "anda devagar pela rampa do degrau, cabeça baixa e braços soltos",
+      "objeto": "chão da rampa do degrau",
+      "muda_no_mundo": "ele se afasta do lugar onde estava sentado, subindo a rampa"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "worker2 (ladrão), de pé e andando de cabeça baixa",
+    "cava em degraus (vista de dentro de um degrau: parede vermelho-tijolo com rachaduras à esquerda, rampa laranja-clara em curva)",
+    "cerca de tela (ao fundo, na borda da mina)",
+    "torre de vigia (novo): torre alta de postes com cabine no topo, atrás da cerca",
+    "picape (vermelha, atrás da cerca)",
+    "poste de luz fino atrás da cerca",
+    "morro (faixa oliva baixa atrás da cerca)",
+    "nuvem branca (cortada no topo)",
+    "céu laranja-salmão"
+  ],
+  "fala_referencia": "but before giving up (\"feeling hopeless\" até 0,1 s; \"but before giving\" de 0,2 a 0,9 s; \"up\" de 1,0 a 1,2 s; \"he tries one\" começa em 1,3 s)",
+  "grade_referencia": "referencia/grades/t40.jpg"
+}

@@ -1,0 +1,85 @@
+{
+  "take": 22,
+  "referencia": {
+    "inicio": 49.1,
+    "fim": 50.817
+  },
+  "duracao": 1.717,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Close do ladrão de frente: câmera na altura do queixo dele, a aprox. 1,2 m, olhando reto e levemente para cima. Quadro do peito (borda de baixo) ao capacete (topo do capacete a aprox. 49%). Sem horizonte nítido: topo do morro verde-oliva a aprox. 40%, base do morro / terra laranja a aprox. 57%. Ao fundo: cerca de tela com trilho superior cinza a aprox. 25-30% e poste cinza atrás da cabeça; fios elétricos cruzando o céu de 5% a 20%; monte de terra laranja à esquerda."
+    },
+    {
+      "t": 0.4,
+      "descricao": "Câmera quase parada, aproximação muito lenta. Topo do morro a aprox. 40%. O pombo entra voando pelo canto superior esquerdo (0,1 s) e desce batendo as asas até em cima do capacete."
+    },
+    {
+      "t": 0.8,
+      "descricao": "Mesma câmera. Topo do morro a aprox. 40%. Pombo pousado em cima do capacete, asas fechadas, ocupando de 35% a 52%; o ladrão olha para cima."
+    },
+    {
+      "t": 1.1,
+      "descricao": "Mesma câmera, um pouco mais perto (capacete a aprox. 53%). A lâmpada de ideia aparece acima do pombo, no topo do quadro (de 0% a 28%), com raios em volta."
+    },
+    {
+      "t": 1.7,
+      "descricao": "Fim: câmera parada, rosto um pouco maior (capacete a aprox. 56%). Topo do morro a aprox. 41%. Lâmpada no topo, pombo no capacete; nada entra nem sai."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 0.8,
+      "quem": "ladrao (ladrão)",
+      "verbo": "pose marcada: olha para a câmera de boca aberta (espanto)",
+      "objeto": "nenhum (pose)",
+      "muda_no_mundo": "nada"
+    },
+    {
+      "de": 0.1,
+      "ate": 0.8,
+      "quem": "pombo",
+      "verbo": "voa e pousa em cima do capacete do ladrão",
+      "objeto": "capacete do ladrão (os pés do pombo encostam no topo do capacete)",
+      "muda_no_mundo": "o pombo fica parado em cima da cabeça do ladrão, asas fechadas"
+    },
+    {
+      "de": 0.8,
+      "ate": 1.0,
+      "quem": "ladrao (ladrão)",
+      "verbo": "revira os olhos para cima, olhando o pombo",
+      "objeto": "pombo em cima do capacete",
+      "muda_no_mundo": "nada (percebe o pombo)"
+    },
+    {
+      "de": 1.0,
+      "ate": 1.1,
+      "quem": "ladrao (ladrão)",
+      "verbo": "tem a ideia: sorri de canto e a lâmpada acende sobre a cabeça",
+      "objeto": "lâmpada de ideia acima do pombo",
+      "muda_no_mundo": "a lâmpada aparece crescendo e fica acesa até o fim"
+    },
+    {
+      "de": 1.1,
+      "ate": 1.717,
+      "quem": "ladrao (ladrão)",
+      "verbo": "pose marcada: sorriso malandro, olhando para a frente",
+      "objeto": "nenhum (pose); pombo continua no capacete",
+      "muda_no_mundo": "nada"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "ladrao",
+    "pombo (novo): pombo cinza-azulado, peito lilás, faixa verde-água no pescoço, olhos laranja com pupila preta, bico curto cinza-claro, pés rosados; do tamanho da cabeça do ladrão",
+    "lâmpada de ideia (novo): bulbo amarelo-claro com base cinza e oito raios amarelos curtos em volta, chapada, com contorno",
+    "meshFence2 (cerca de tela com trilho superior e postes cinza)",
+    "fios elétricos (novo): três ou quatro cabos pretos finos atravessando o céu na diagonal",
+    "hill2 (morro verde-oliva)",
+    "pile2 (monte de terra laranja à esquerda)",
+    "skyTile"
+  ],
+  "fala_referencia": "then the worker gets creative (os primeiros 0,2 s ainda mostram \"breaks down\" do take 21; \"then the worker\" de 0,3 a 0,8 s; \"gets creative\" de 0,9 s até o fim e continua nos primeiros 0,1 s do take 23)",
+  "grade_referencia": "referencia/grades/t22.jpg"
+}

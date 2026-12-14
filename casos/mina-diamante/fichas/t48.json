@@ -1,0 +1,52 @@
+{
+  "take": 48,
+  "referencia": {
+    "inicio": 94.583,
+    "fim": 96.9
+  },
+  "duracao": 2.317,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Close do diamante no pedestal dentro da cúpula, câmera um pouco acima, olhando de leve para baixo. Sem horizonte: diamante no centro (aprox. 50% do topo), pequeno; parede da cúpula e comprador idoso cortado à esquerda ao fundo; monitor azul-escuro no topo."
+    },
+    {
+      "t": 0.5,
+      "descricao": "Empurrão rápido em direção ao topo do diamante, descendo. Diamante maior no centro-baixo (mesa a aprox. 40%); feixe verde desce do canto superior direito até a mesa do diamante; rótulo vermelho 'LASER SERIAL' surge no topo, centrado (aprox. 12%)."
+    },
+    {
+      "t": 1.0,
+      "descricao": "Continua o empurrão, agora girando no próprio eixo (rolagem) no sentido horário. A mesa do diamante ocupa a metade de cima; o número 'No. 2194731' aparece gravado nela; feixe verde no centro-alto."
+    },
+    {
+      "t": 1.5,
+      "descricao": "Câmera muito perto da mesa do diamante, olhando quase de cima, girada aprox. 20 graus. O número ocupa o terço de cima; rótulo 'LASER SERIAL' ainda no topo (some em 1,8 s)."
+    },
+    {
+      "t": 2.3,
+      "descricao": "Fim: close extremo da mesa do diamante; 'No. 2194731' grande em diagonal no centro-alto (aprox. 25 a 30 graus); facetas cinza embaixo. Nada entra; o feixe já saiu (desliga em 2,0 s)."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.2,
+      "ate": 2.0,
+      "quem": "gravador a laser",
+      "verbo": "grava o número de série na mesa (face de cima) do diamante",
+      "objeto": "diamante no pedestal; feixe verde que vem do canto superior direito",
+      "muda_no_mundo": "o número 'No. 2194731' aparece escrito no diamante (começa apagado em 0,6 s e fica nítido a partir de 0,8 s)"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "diamante (ver take 47), visto em close extremo; facetas grandes e chapadas",
+    "número de série gravado (novo): 'No. 2194731' em letras azul-acinzentadas escuras, fonte arredondada grossa, na mesa do diamante",
+    "feixe de laser verde (novo): faixa verde-menta translúcida e larga",
+    "rótulo de tela 'LASER SERIAL' (ver take 3): caixa vermelha com borda branca (texto de cena; em português pelas decisões do caso)",
+    "scanner de diamante (ver take 47): pedestal e cúpula",
+    "comprador idoso (ver take 42), cortado ao fundo no começo",
+    "monitor do scanner (ver take 47), no topo no começo"
+  ],
+  "fala_referencia": "and a tiny serial number is lasered inside it (\"and a tiny\" até 0,4 s; \"serial number is\" de 0,5 a 1,2 s; \"lasered inside it\" de 1,3 s até o fim e invade 0,1 s do take 49)",
+  "grade_referencia": "referencia/grades/t48.jpg"
+}

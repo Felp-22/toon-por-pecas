@@ -1,0 +1,78 @@
+{
+  "take": 9,
+  "referencia": {
+    "inicio": 20.317,
+    "fim": 21.117
+  },
+  "duracao": 0.8,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Interior do posto de segurança, na saída do pórtico. Câmera na altura do peito do ladrão (aprox. 1,2 m), à frente e um pouco à direita, olhando reto para ele, que vem andando para a câmera saindo do pórtico; corpo inteiro do capacete às botas. Sem horizonte (interior): linha piso-parede a aprox. 67% do topo à esquerda. Topo: placa 'CHECKPOINT' azul-marinho cortada à esquerda e a faixa listrada preta e amarela do pórtico. Fundo: placa 'SMILE! YOU'RE ON CAMERA' e armários azuis à direita; mesa de aço à esquerda; coluna cinza do pórtico na borda direita."
+    },
+    {
+      "t": 0.1,
+      "descricao": "Duas portas de vidro fosco com borda de cima vermelha entram pelas laterais e se fecham no meio do quadro, entre a câmera e o ladrão (0,03 a 0,12 s), na altura do quadril dele (borda vermelha a aprox. 47% do topo). O quadro inteiro fica vermelho no pisca do alarme. Câmera parada."
+    },
+    {
+      "t": 0.4,
+      "descricao": "Câmera avança muito pouco (empurrão leve). Borda vermelha das portas a aprox. 48%. Ladrão parado atrás do vidro, visto do quadril para baixo através dele (pálido)."
+    },
+    {
+      "t": 0.75,
+      "descricao": "Fim: mesmo enquadramento, ladrão um pouco maior, capacete a aprox. 23% do topo. Borda das portas a aprox. 49%. Quadro vermelho (pisca). Nada entra nem sai."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 0.3,
+      "quem": "ladrão",
+      "verbo": "anda para a frente e para",
+      "objeto": "o chão (passos); as portas de vidro param o caminho dele",
+      "muda_no_mundo": "ele fica preso atrás das portas"
+    },
+    {
+      "de": 0.03,
+      "ate": 0.12,
+      "quem": "portas de vidro (sem personagem)",
+      "verbo": "fecham deslizando das laterais até o meio",
+      "objeto": "duas folhas de vidro fosco com borda vermelha em cima",
+      "muda_no_mundo": "a saída fica trancada"
+    },
+    {
+      "de": 0.3,
+      "ate": 0.8,
+      "quem": "ladrão",
+      "verbo": "pose marcada: parado, boca aberta em 'o' de susto, braços ao lado do corpo",
+      "objeto": "nenhum (pose)",
+      "muda_no_mundo": "nada"
+    },
+    {
+      "de": 0.0,
+      "ate": 0.8,
+      "quem": "alarme (efeito)",
+      "verbo": "pisca a tela de vermelho",
+      "objeto": "o quadro inteiro",
+      "muda_no_mundo": "alarme ligado"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "alarme",
+      "regra": "o quadro inteiro alterna entre a cor normal e um tom vermelho a cada aprox. 0,1 s (vermelho em 0,1; 0,3; 0,5; 0,7 s)"
+    }
+  ],
+  "elementos": [
+    "ladrão",
+    "pórtico de raio-X (ver take 7; aqui por dentro, faixa listrada no alto e coluna cinza na borda direita)",
+    "portas de vidro da saída (novo): duas folhas de vidro fosco translúcido na altura do quadril, borda de cima vermelha, que deslizam das laterais e se encontram no meio",
+    "interior do posto de segurança",
+    "placa de parede 'CHECKPOINT' (ver take 3; cortada)",
+    "placa 'SMILE! YOU'RE ON CAMERA' (ver take 5)",
+    "fileira de armários (ver take 5; ao fundo à direita)",
+    "mesa de aço"
+  ],
+  "fala_referencia": "the gate locks",
+  "grade_referencia": "referencia/grades/t09.jpg"
+}

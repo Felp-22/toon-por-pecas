@@ -1,0 +1,67 @@
+{
+  "take": 32,
+  "referencia": {
+    "inicio": 67.5,
+    "fim": 69.017
+  },
+  "duracao": 1.517,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Câmera bem baixa, rente ao piso (aprox. 0,3 m), ao lado das pernas do ladrão, olhando reto para a base da máquina. Sem horizonte: linha entre a base da máquina e o piso a aprox. 49%. Quadro: metade de cima ocupada pelo corpo roxo da máquina de triagem, com quatro luzes indicadoras (verde, amarela, verde, vermelha) a aprox. 20-25% e pilares amarelos saindo pelo topo; o ladrão deitado de costas no piso, de 40% a 70%, cabeça à direita (embaixo da máquina), botas à esquerda, um joelho dobrado para cima; piso de ladrilho grande com sombras de grade na metade de baixo."
+    },
+    {
+      "t": 0.4,
+      "descricao": "Câmera desliza devagar para a esquerda (o ladrão anda para a direita no quadro). Linha máquina-piso a aprox. 49%. Pontas da caixa de ferramentas vermelha na borda esquerda (aprox. 60-80%)."
+    },
+    {
+      "t": 0.7,
+      "descricao": "Mesmo deslize lento. Linha máquina-piso a aprox. 49%. Faíscas/parafusos amarelos saltam das mãos dele, embaixo da máquina."
+    },
+    {
+      "t": 1.1,
+      "descricao": "Mesmo deslize lento. Linha máquina-piso a aprox. 48%. Uma peça cinza (tampa) cai pela borda direita (aprox. 28-45%)."
+    },
+    {
+      "t": 1.5,
+      "descricao": "Fim: mesmo enquadramento, o ladrão mais à direita (botas no centro-esquerda). Linha máquina-piso a aprox. 48%; caixa de ferramentas já fora do quadro."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 1.0,
+      "quem": "ladrao (ladrão, de macacão azul)",
+      "verbo": "mexe embaixo da máquina, deitado de costas, desparafusando",
+      "objeto": "base da máquina de triagem (as mãos ficam embaixo da borda roxa); parafusos e faíscas amarelos saltam das mãos (0,3 a 0,9 s)",
+      "muda_no_mundo": "os parafusos saem; a tampa de baixo da máquina fica solta"
+    },
+    {
+      "de": 1.0,
+      "ate": 1.2,
+      "quem": "tampa da máquina",
+      "verbo": "cai depois de solta",
+      "objeto": "peça cinza (tampa/painel) caindo pela direita",
+      "muda_no_mundo": "a máquina fica aberta por baixo"
+    },
+    {
+      "de": 1.2,
+      "ate": 1.517,
+      "quem": "ladrao (ladrão, de macacão azul)",
+      "verbo": "pose marcada: deitado embaixo da máquina, joelho dobrado",
+      "objeto": "nenhum (pose)",
+      "muda_no_mundo": "nada"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "ladrao (variação de macacão azul e capacete branco; ver take 31)",
+    "máquina de triagem (novo): corpo roxo grande com fileira de luzes indicadoras retangulares (verde, amarela, verde, vermelha), pilares amarelos em cima",
+    "parafusos/faíscas (novo): traços curtos amarelos e brancos que saltam e caem",
+    "tampa da máquina (novo): painel cinza que cai",
+    "caixa de ferramentas vermelha (novo; ver take 31)",
+    "piso de ladrilho grande cinza-azulado (novo; ver take 29)"
+  ],
+  "fala_referencia": "the sorting machine and opens the (os primeiros 0,3 s ainda mostram \"a job fixing\" do take 31; \"the sorting machine\" de 0,4 a 1,2 s; \"and opens the\" de 1,3 s até o fim e continua nos primeiros 0,3 s do take 33)",
+  "grade_referencia": "referencia/grades/t32.jpg"
+}

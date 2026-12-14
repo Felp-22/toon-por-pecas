@@ -1,0 +1,69 @@
+{
+  "take": 31,
+  "referencia": {
+    "inicio": 65.733,
+    "fim": 67.5
+  },
+  "duracao": 1.767,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Interior do galpão (sala da máquina). Câmera na altura do peito, a aprox. 2,5 m, de lado, olhando para a parede do fundo. Sem horizonte: faixa listrada da parede a aprox. 41-45%; linha parede-piso a aprox. 60%. Quadro: o guarda em primeiro plano na borda esquerda, cortado (de costas/perfil); o ladrão de macacão azul à direita, de pé, de perfil para a direita, do capacete branco (aprox. 31%) às botas (aprox. 88%), com a caixa de ferramentas vermelha; parede escura com quina à direita."
+    },
+    {
+      "t": 0.3,
+      "descricao": "A câmera começa a andar para a direita (travelling lateral), acompanhando os dois. Faixa listrada a aprox. 43%. O guarda, grande, atravessa o primeiro plano da esquerda para a direita, na frente do ladrão."
+    },
+    {
+      "t": 0.6,
+      "descricao": "Travelling para a direita. Faixa listrada a aprox. 41%. O guarda tapa a metade direita e sai pela direita (0,8 s); entra pelo topo à esquerda a placa vermelha 'AUTHORISED ONLY', cortada."
+    },
+    {
+      "t": 1.0,
+      "descricao": "Travelling para a direita na velocidade do ladrão: ele fica no centro, de perfil, andando. Faixa listrada a aprox. 42%; linha parede-piso a aprox. 57%. Placa 'AUTHORISED ONLY' no alto à esquerda (aprox. 10-15%)."
+    },
+    {
+      "t": 1.75,
+      "descricao": "Fim: travelling continua; ladrão no centro, do capacete (aprox. 28%) às botas (aprox. 95%). Placa 'AUTHORISED ONLY' inteira no topo (7-16%). Entra pela esquerda a caixa azul trancada (aprox. 60-80%)."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 0.2,
+      "quem": "ladrao (ladrão, de macacão azul)",
+      "verbo": "pose marcada: de pé, segurando a caixa de ferramentas",
+      "objeto": "caixa de ferramentas vermelha na mão do lado de longe da câmera",
+      "muda_no_mundo": "nada"
+    },
+    {
+      "de": 0.0,
+      "ate": 0.8,
+      "quem": "guarda",
+      "verbo": "passa andando na frente da câmera, da esquerda para a direita",
+      "objeto": "chão da sala",
+      "muda_no_mundo": "sai do quadro pela direita, deixando o ladrão entrar"
+    },
+    {
+      "de": 0.2,
+      "ate": 1.767,
+      "quem": "ladrao (ladrão, de macacão azul)",
+      "verbo": "anda para a direita carregando a caixa de ferramentas",
+      "objeto": "caixa de ferramentas vermelha pela alça, balançando ao lado da perna",
+      "muda_no_mundo": "entra na sala da máquina, passa pela placa 'AUTHORISED ONLY' e chega perto da caixa azul"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "ladrao (variação nova: macacão azul-royal inteiriço no lugar da camisa listrada e do colete, capacete branco no lugar do amarelo, mesma máscara preta, luvas pretas, botas marrons)",
+    "guarda",
+    "caixa de ferramentas vermelha (novo): caixa retangular vermelha com alça preta em cima, aprox. do tamanho do antebraço",
+    "placa 'AUTHORISED ONLY' (novo): placa vermelha com borda branca e letras brancas, presa alta na parede",
+    "faixa listrada amarela e preta (novo; ver take 28)",
+    "parede interna cinza-escura (novo; ver take 28)",
+    "piso de ladrilho grande cinza-azulado (novo; ver take 29)",
+    "caixa azul trancada (novo; ver take 29)"
+  ],
+  "fala_referencia": "however the worker gets a job fixing (os primeiros 0,1 s ainda mostram \"ever leave\" do take 30; \"however\" de 0,2 a 0,6 s; \"the worker gets\" de 0,7 a 1,2 s; \"a job fixing\" de 1,3 s até o fim e continua nos primeiros 0,3 s do take 32)",
+  "grade_referencia": "referencia/grades/t31.jpg"
+}

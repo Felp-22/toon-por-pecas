@@ -1,0 +1,78 @@
+{
+  "take": 52,
+  "referencia": {
+    "inicio": 105.417,
+    "fim": 109.017
+  },
+  "duracao": 3.6,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Câmera perto do ladrão, atrás e à direita dele, na altura da cabeça, num degrau alto da cava. Horizonte (borda da mina com morro oliva) a aprox. 36% do topo; céu azul em cima. Ladrão sentado de costas/três-quartos, no canto inferior esquerdo, segurando a bandeira branca, que vai até aprox. 25% do topo."
+    },
+    {
+      "t": 0.6,
+      "descricao": "A câmera recua e sobe depressa, inclinando para baixo. Horizonte a aprox. 30%. Ladrão menor no centro-baixo, sentado na beira do degrau, pernas para baixo."
+    },
+    {
+      "t": 1.2,
+      "descricao": "Câmera bem mais alta, olhando quase para baixo e girando. Sem horizonte (o céu sai em 0,9 s). Ladrão pequeno no centro-direita (aprox. 37% do topo) sentado no degrau; paredes de degraus em faixas diagonais."
+    },
+    {
+      "t": 1.8,
+      "descricao": "Continua subindo e girando. Só degraus em faixas curvas; o ladrão saiu pelo topo à direita em 1,4 s."
+    },
+    {
+      "t": 2.4,
+      "descricao": "Câmera alta olhando para o fundo da cava. Escavadeira amarela e caminhão basculante no fundo, à esquerda e à direita, embaixo; degraus em arcos em cima."
+    },
+    {
+      "t": 3.0,
+      "descricao": "Vista quase de cima: anéis concêntricos da cava, centro a aprox. 62% do topo; escavadeira no fundo; caminhões basculantes nos degraus à direita."
+    },
+    {
+      "t": 3.55,
+      "descricao": "Fim: cava inteira vista de cima, centro a aprox. 52% do topo; na borda de baixo entram as instalações da mina (esteira, caixa-d'água, prédios, cerca); nada mais entra."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 0.9,
+      "quem": "worker2 (ladrão)",
+      "verbo": "balança a bandeira branca de um lado para o outro (se rende)",
+      "objeto": "bandeira branca num pau fino, segura pelas mãos na frente do peito",
+      "muda_no_mundo": "a bandeira tomba para a esquerda e volta (dois balanços em 0,9 s)"
+    },
+    {
+      "de": 0.9,
+      "ate": 1.4,
+      "quem": "worker2 (ladrão)",
+      "verbo": "pose marcada: sentado na beira do degrau com a bandeira em pé",
+      "objeto": "bandeira branca",
+      "muda_no_mundo": "nada"
+    },
+    {
+      "de": 2.0,
+      "ate": 3.6,
+      "quem": "escavadeira e caminhões basculantes",
+      "verbo": "trabalham no fundo e nos degraus da cava",
+      "objeto": "fundo da cava e estradas dos degraus",
+      "muda_no_mundo": "incerto: pequenos demais para ver se andam ou cavam"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "worker2 (ladrão), sentado, com bandeira branca",
+    "bandeira branca (novo): pano branco retangular num pau marrom fino, mais alto que o ladrão sentado",
+    "cava em degraus (vista de dentro e depois de cima, anéis concêntricos marrom e laranja-claro)",
+    "escavadeira (ver take 38)",
+    "caminhão basculante",
+    "pedra low-poly (no fundo da cava)",
+    "instalações da mina na borda (esteira, caixa-d'água, prédios, cerca)",
+    "morro (faixa oliva no horizonte)",
+    "céu (azul de novo)"
+  ],
+  "fala_referencia": "and with this you now have a diamond mine nobody can steal from (\"to the shop\" até 0,1 s; \"and with this\" de 0,2 a 0,9 s; \"you now have\" de 1,0 a 1,4 s; \"a diamond mine\" de 1,5 a 2,2 s; \"nobody can steal\" de 2,3 a 3,1 s; \"from\" de 3,2 s até o fim; o vídeo acaba aqui)",
+  "grade_referencia": "referencia/grades/t52.jpg"
+}

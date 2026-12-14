@@ -1,0 +1,86 @@
+{
+  "take": 47,
+  "referencia": {
+    "inicio": 90.867,
+    "fim": 94.583
+  },
+  "duracao": 3.717,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Close do scanner na sala de compra: câmera um pouco acima do tampo, perto da cúpula de vidro, olhando de leve para baixo. Sem horizonte: diamante no pedestal cinza no centro (aprox. 54% do topo); cúpula transparente com topo a aprox. 28%; feixe vermelho atravessando a cúpula na diagonal a aprox. 35% a 40%; comprador idoso cortado à esquerda, atrás; monitores azul-escuros no fundo à direita; base branca do scanner embaixo."
+    },
+    {
+      "t": 1.0,
+      "descricao": "Câmera quase parada, com leve giro para a direita em volta da cúpula. Diamante a aprox. 50%. O comprador idoso escorrega para a esquerda; monitor com desenho azul-ciano entra pelo canto superior direito."
+    },
+    {
+      "t": 2.0,
+      "descricao": "O comprador idoso saiu pela esquerda. Diamante a aprox. 50%. Começa o movimento de subir e recuar: a câmera se ergue e inclina para cima, mostrando o monitor atrás da cúpula no topo."
+    },
+    {
+      "t": 2.4,
+      "descricao": "Câmera subindo e recuando. Diamante a aprox. 60%; topo da cúpula a aprox. 40%. Monitor ocupa o terço de cima com o diamante em arame azul-ciano; rótulo vermelho '3D SCAN' entra (surge pequeno em 2,2 s e cresce até 2,3 s)."
+    },
+    {
+      "t": 2.8,
+      "descricao": "Câmera mais alta e mais longe, de frente para o monitor. Diamante a aprox. 72%. Monitor ocupa de 5% a 60%: arame do diamante à esquerda, '3D SCAN', barra de progresso azul e porcentagem (79% em 2,6 s, 85% em 2,8 s, 99% em 3,2 s) à direita."
+    },
+    {
+      "t": 3.3,
+      "descricao": "Recuo quase no fim. Parede verde-escura e quadro marrom no topo (até aprox. 30%); monitor de 30% a 70% mostrando 'SERIAL 2194731' em verde e 'MATCH ✓'; cúpula pequena embaixo (diamante a aprox. 80%). Rótulo '3D SCAN' some até 3,5 s."
+    },
+    {
+      "t": 3.7,
+      "descricao": "Fim, câmera quase parada no mesmo enquadramento: parede e quadro no topo, monitor no meio, cúpula e diamante embaixo no centro."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 2.6,
+      "quem": "scanner",
+      "verbo": "varre o diamante com o feixe vermelho, que sobe e desce atravessando a cúpula",
+      "objeto": "diamante no pedestal dentro da cúpula",
+      "muda_no_mundo": "o monitor começa a desenhar o diamante em arame"
+    },
+    {
+      "de": 2.2,
+      "ate": 3.3,
+      "quem": "monitor do scanner",
+      "verbo": "enche a barra de progresso (79% a 99%)",
+      "objeto": "tela do monitor",
+      "muda_no_mundo": "a leitura termina"
+    },
+    {
+      "de": 3.3,
+      "ate": 3.717,
+      "quem": "monitor do scanner",
+      "verbo": "mostra o resultado 'SERIAL 2194731' e 'MATCH ✓' em verde",
+      "objeto": "tela do monitor",
+      "muda_no_mundo": "o diamante fica aprovado (o número confere)"
+    },
+    {
+      "de": 0.0,
+      "ate": 2.0,
+      "quem": "comprador idoso",
+      "verbo": "pose marcada: de pé/sentado atrás da cúpula, olhando o scanner",
+      "objeto": "nenhum (pose)",
+      "muda_no_mundo": "nada"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "scanner de diamante (novo): base branca larga em degrau, pedestal redondo cinza-azulado, cúpula de vidro transparente com aro (não é a redoma de painéis do take 26), emissor de feixe vermelho",
+    "feixe vermelho do scanner (novo): linha vermelha fina e reta que varre a cúpula",
+    "diamante (no pedestal; incerto se é o verdadeiro de outro comprador ou só uma demonstração; a narração fala de 'todo diamante grande')",
+    "monitor do scanner (novo): tela azul-escura com listras verticais finas, diamante em arame azul-ciano girando, barra de progresso azul-ciano, textos '3D SCAN', porcentagem, 'SERIAL', '2194731' e 'MATCH ✓' em verde (textos de cena; em português pelas decisões do caso)",
+    "rótulo de tela '3D SCAN' (ver take 3): caixa vermelha com borda branca",
+    "comprador idoso (ver take 42)",
+    "mesa de compra (tampo verde; ver take 42)",
+    "parede verde-escura (ver take 44) e quadro marrom pendurado (novo: retângulo marrom liso)",
+    "cadeira vermelha (ver take 42), ao fundo"
+  ],
+  "fala_referencia": "copy / however every big diamond now gets scanned in 3D and a tiny (\"copy\" até 0,2 s; \"however\" de 0,3 a 0,8 s; \"every big diamond\" de 0,9 a 1,7 s; \"now gets scanned\" de 1,8 a 2,4 s; \"in 3d\" de 2,5 a 3,4 s; \"and a tiny\" de 3,5 s até o fim)",
+  "grade_referencia": "referencia/grades/t47.jpg"
+}

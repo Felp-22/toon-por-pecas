@@ -1,0 +1,72 @@
+{
+  "take": 42,
+  "referencia": {
+    "inicio": 82.7,
+    "fim": 84.933
+  },
+  "duracao": 2.233,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Interior da sala de compra. Câmera na altura da cabeça de quem está sentado, do lado de cá da mesa verde, olhando por cima dela para o outro lado. Sem horizonte (interior): parede/teto azul-marinho escuro ocupa até aprox. 38% do topo; piso de tábuas e cadeiras vermelhas do outro lado entre 38% e 54%; borda de trás da mesa a aprox. 54%. Luminária verde no centro-esquerda, diamante no suporte branco à esquerda dela, papéis brancos; comprador de chapéu-coco à direita, cortado; só o braço de manga branca do comprador idoso aparece no canto inferior esquerdo."
+    },
+    {
+      "t": 0.5,
+      "descricao": "A câmera desliza devagar para a esquerda, paralela à mesa (tudo escorrega para a direita; o que está perto escorrega mais rápido). Borda de trás da mesa a aprox. 54%. Brilho em estrela no diamante. Bandeja com três diamantes sai pela direita."
+    },
+    {
+      "t": 1.0,
+      "descricao": "Continua deslizando para a esquerda. Borda de trás da mesa a aprox. 53%. A cabeça branca do comprador idoso entra pela esquerda, de costas, em primeiro plano; o comprador de chapéu-coco, que está longe, escorrega pouco e fica cortado na borda direita."
+    },
+    {
+      "t": 1.5,
+      "descricao": "Continua. Borda de trás da mesa a aprox. 56%. Comprador idoso de costas no centro, na cadeira vermelha, ocupando o terço de baixo; luminária à direita dele."
+    },
+    {
+      "t": 2.2,
+      "descricao": "Fim: comprador idoso saindo pela borda direita. Borda de trás da mesa a aprox. 53%. Do outro lado da mesa: cadeiras vermelhas, suporte do diamante e papéis no centro-esquerda; o comprador de chapéu-coco continua cortado no canto superior direito."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 2.233,
+      "quem": "comprador idoso",
+      "verbo": "pose marcada: sentado de costas, com a mão apoiada na borda da mesa",
+      "objeto": "borda da mesa (mão de manga branca)",
+      "muda_no_mundo": "nada"
+    },
+    {
+      "de": 0.0,
+      "ate": 2.233,
+      "quem": "comprador de chapéu-coco",
+      "verbo": "pose marcada: sentado do outro lado com as mãos na mesa",
+      "objeto": "tampo da mesa",
+      "muda_no_mundo": "nada"
+    },
+    {
+      "de": 0.4,
+      "ate": 0.8,
+      "quem": "brilho em estrela",
+      "verbo": "pisca no diamante do suporte",
+      "objeto": "diamante pequeno no suporte branco",
+      "muda_no_mundo": "nada (destaca o diamante)"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "sala de compra (novo): parede/teto azul-marinho escuro, piso de tábuas marrom-alaranjadas",
+    "mesa de compra (novo): mesa grande e curva, tampo verde com borda de madeira marrom em degraus",
+    "cadeira vermelha (novo): cadeira de encosto alto vermelho-escuro, pés pretos",
+    "luminária de banqueiro (novo): cúpula verde, haste fina dourada, base redonda dourada",
+    "suporte de diamante (novo): pedestal branco pequeno em degraus redondos",
+    "diamante (pequeno, no suporte)",
+    "brilho em estrela",
+    "folhas de papel brancas soltas na mesa (novo)",
+    "bandeja branca com três diamantes pequenos (novo)",
+    "comprador idoso (novo): cabelo branco cacheado, camisa branca, calça cinza; aparece de costas",
+    "comprador de chapéu-coco (novo): chapéu-coco preto, óculos redondos pretos, bigode, terno cinza, gravata vermelha"
+  ],
+  "fala_referencia": "last thing / every big diamond gets sold to buyers who inspect (\"last thing\" até 0,2 s; \"every big diamond\" de 0,3 a 1,0 s; \"gets sold to\" de 1,1 a 1,7 s; \"buyers who inspect\" de 1,8 s até o fim)",
+  "grade_referencia": "referencia/grades/t42.jpg"
+}

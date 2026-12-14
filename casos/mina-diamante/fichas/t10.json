@@ -1,0 +1,70 @@
+{
+  "take": 10,
+  "referencia": {
+    "inicio": 21.117,
+    "fim": 22.583
+  },
+  "duracao": 1.466,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Interior do posto de segurança, sala de espera. Câmera atrás e à esquerda do ladrão sentado (por cima do ombro esquerdo dele), na altura da cabeça dele sentado (aprox. 1,1 m), olhando para o pórtico de raio-X no fundo. Sem horizonte (interior): linha piso-parede a aprox. 47% do topo. Primeiro plano: ladrão de costas/três-quartos de costas, cabeça e ombro à direita, braço listrado descendo até a mão no joelho embaixo à esquerda. Fundo: pórtico com placa 'X-RAY' e luz verde no topo, placa verde 'EXIT', guarda à direita atrás do balcão, mesa de aço com bandeja azul, poste de fila com corda vermelha à esquerda. Teto com luminárias."
+    },
+    {
+      "t": 0.5,
+      "descricao": "Câmera avança devagar e um pouco para a direita (empurrão lento contínuo) na direção da cabeça do ladrão. Linha piso-parede a aprox. 47%. O trabalhador de capacete branco entra no pórtico."
+    },
+    {
+      "t": 1.0,
+      "descricao": "Câmera mais perto; a cabeça do ladrão cresce e cobre o centro-direita. Linha piso-parede a aprox. 46%. O trabalhador está dentro do pórtico, de costas."
+    },
+    {
+      "t": 1.4,
+      "descricao": "Fim do empurrão: capacete do ladrão grande à direita, quase até a borda; o pórtico fica centro-esquerda no fundo. Linha piso-parede a aprox. 45%. O trabalhador já passou do pórtico."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 1.466,
+      "quem": "ladrão",
+      "verbo": "pose marcada: sentado, olhando para o pórtico, segurando um diamante na mão esquerda apoiada no joelho (lado esquerdo do quadro; ele está de costas)",
+      "objeto": "diamante pequeno azul-claro na mão de luva, apoiada no joelho (canto inferior esquerdo)",
+      "muda_no_mundo": "nada"
+    },
+    {
+      "de": 0.0,
+      "ate": 1.466,
+      "quem": "trabalhador capacete branco",
+      "verbo": "anda para longe da câmera e atravessa o pórtico",
+      "objeto": "o pórtico de raio-X (passa por dentro)",
+      "muda_no_mundo": "sai do outro lado sem alarme"
+    },
+    {
+      "de": 0.0,
+      "ate": 1.466,
+      "quem": "guarda",
+      "verbo": "pose marcada: de pé atrás do balcão, ao lado do pórtico",
+      "objeto": "nenhum (pose)",
+      "muda_no_mundo": "nada"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "ladrão (sentado)",
+    "diamante",
+    "trabalhador capacete branco",
+    "guarda",
+    "pórtico de raio-X (ver take 7; luz verde redonda no topo)",
+    "placa em dois postes / placa 'EXIT' (verde com letras brancas, na parede à direita do pórtico)",
+    "balcão do guarda (ver take 7)",
+    "mesa de aço",
+    "bandeja azul",
+    "poste de fila com corda vermelha",
+    "interior do posto de segurança (piso de ladrilho, faixas amarelas, parede clara, teto cinza)",
+    "luminária de teto (ver take 7)",
+    "assento do ladrão (novo; incerto): superfície marrom-clara (banco ou caixote) embaixo do ladrão, vista só na borda direita"
+  ],
+  "fala_referencia": "because of the scanner, he stops carrying (os primeiros 0,15 s ainda mostram \"the gate locks\" do take 9)",
+  "grade_referencia": "referencia/grades/t10.jpg"
+}

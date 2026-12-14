@@ -1,0 +1,90 @@
+{
+  "take": 51,
+  "referencia": {
+    "inicio": 100.85,
+    "fim": 105.417
+  },
+  "duracao": 4.567,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Vista aérea alta e oblíqua (aprox. 45 graus para baixo), mesmo mundo do take 37, presa ao marcador do diamante, que fica no centro (aprox. 48% da largura, 57% do topo) durante todo o take. Horizonte inclinado: aprox. 22% do topo à esquerda e 13% à direita. Cava no canto inferior esquerdo; prédios brancos da mina à esquerda; rota amarela em zigue-zague para o canto superior direito."
+    },
+    {
+      "t": 0.8,
+      "descricao": "Câmera avança junto com o marcador pela estrada. Horizonte a aprox. 22% à esquerda e 13% à direita. O sinal verde de conferido fica para trás, à esquerda do marcador; a cava sai pela esquerda/baixo."
+    },
+    {
+      "t": 1.6,
+      "descricao": "Câmera seguindo o marcador na subida de um trecho reto, gira um pouco acompanhando a esquina. Horizonte a aprox. 26% à esquerda e 15% à direita. Rastro azul-ciano desce do marcador até a borda de baixo; estrada cinza (bifurcação) à direita."
+    },
+    {
+      "t": 2.5,
+      "descricao": "Câmera mais perto da cidade. Horizonte a aprox. 25% à esquerda e 15% à direita; prédios da cidade no topo. O prédio 'CUTTER' passa em primeiro plano à esquerda do marcador com o sinal verde em cima (2,4 a 2,6 s) e sai pela esquerda até 2,7 s."
+    },
+    {
+      "t": 3.2,
+      "descricao": "Câmera seguindo o marcador no gramado, com prédios da cidade no canto superior esquerdo. Horizonte quase fora (céu só no canto superior esquerdo, até aprox. 10%). Estrada nova em diagonal para a direita."
+    },
+    {
+      "t": 4.0,
+      "descricao": "A loja 'JEWELLER' entra pela direita (desde 3,4 s) e fica ao lado do marcador. Horizonte a aprox. 15% à esquerda e 3% à direita."
+    },
+    {
+      "t": 4.5,
+      "descricao": "Fim: marcador na porta da loja 'JEWELLER', centro do quadro; sinal verde em cima da placa da loja (surge em 4,2 s). Horizonte a aprox. 15% à esquerda, saindo pelo topo à direita."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 4.567,
+      "quem": "marcador do diamante",
+      "verbo": "anda pela estrada da mina até a loja, virando nas esquinas",
+      "objeto": "rota da estrada (a mesma do carro-forte no take 37 até a cidade; depois o trecho até o lapidador e a loja)",
+      "muda_no_mundo": "o marcador sai da mina, passa pelo lapidador e chega à joalheria"
+    },
+    {
+      "de": 0.0,
+      "ate": 1.0,
+      "quem": "sinal de conferido",
+      "verbo": "aparece em cima do marcador na saída da mina e fica para trás",
+      "objeto": "sinal verde redondo com visto branco",
+      "muda_no_mundo": "a saída da mina fica marcada como conferida"
+    },
+    {
+      "de": 2.4,
+      "ate": 2.7,
+      "quem": "sinal de conferido",
+      "verbo": "aparece em cima do prédio 'CUTTER' quando o marcador passa",
+      "objeto": "sinal verde sobre a placa do prédio",
+      "muda_no_mundo": "o lapidador fica marcado como conferido"
+    },
+    {
+      "de": 4.2,
+      "ate": 4.567,
+      "quem": "sinal de conferido",
+      "verbo": "aparece em cima da loja 'JEWELLER' quando o marcador chega",
+      "objeto": "sinal verde sobre a placa da loja",
+      "muda_no_mundo": "a loja fica marcada como conferida"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "rastro do marcador",
+      "regra": "o trecho de estrada que o marcador já percorreu fica azul-ciano (cobre o amarelo onde havia rota amarela), a partir da traseira do marcador; o anel em volta do marcador pulsa (cresce e encolhe) o tempo todo"
+    }
+  ],
+  "elementos": [
+    "marcador do diamante (novo): esfera/disco azul-ciano brilhante com anel azul-ciano pulsante em volta, etiqueta azul-escura 'ID 2194731' em letras ciano acima",
+    "rastro azul-ciano (novo): faixa azul-ciano que cobre a estrada percorrida",
+    "rota amarela (ver take 37)",
+    "estrada (ver take 37)",
+    "sinal de conferido (novo): círculo verde com visto branco e borda branca",
+    "cava em degraus, prédios baixos da mina, arbustos, chão de areia e de grama, prédios da cidade, céu (ver take 37)",
+    "prédio do lapidador 'CUTTER' (novo): caixa creme com telhado marrom e placa preta 'CUTTER' (texto de cena; em português pelas decisões do caso)",
+    "loja 'JEWELLER' (novo): loja rosa-magenta com faixas brancas, toldo e placa 'JEWELLER' (texto de cena; em português pelas decisões do caso)"
+  ],
+  "fala_referencia": "from then on every diamond is tracked on a map from the mine all the way to the shop (\"nice try\" até 0,1 s; \"from then on\" de 0,2 a 0,9 s; \"every diamond is\" de 1,0 a 1,7 s; \"tracked on a\" de 1,8 a 2,2 s; \"map\" de 2,3 a 2,6 s; \"from the mine\" de 2,7 a 3,4 s; \"all the way\" de 3,5 a 3,9 s; \"to the shop\" de 4,0 s até o fim e invade 0,1 s do take 52)",
+  "grade_referencia": "referencia/grades/t51.jpg"
+}

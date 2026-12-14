@@ -1,0 +1,118 @@
+{
+  "take": 12,
+  "referencia": {
+    "inicio": 24.417,
+    "fim": 28.75
+  },
+  "duracao": 4.333,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Lado de dentro da cerca, no deserto. Câmera na altura do peito do ladrão (aprox. 1,3 m), à frente e à direita dele, olhando para ele de três-quartos; plano americano do capacete aos joelhos. Horizonte a aprox. 47% do topo, morros baixos marrons e verde-oliva. Carrinho de mão azul em primeiro plano no canto inferior esquerdo."
+    },
+    {
+      "t": 0.8,
+      "descricao": "Câmera quase parada, com leve avanço; ladrão mira com o estilingue esticado na altura do rosto. Horizonte a aprox. 52%."
+    },
+    {
+      "t": 1.1,
+      "descricao": "No disparo a câmera gira rápido para a direita e para cima, seguindo o diamante (borrão de movimento de 1,0 a 1,2 s); o ladrão sai pela direita e o carrinho azul passa por baixo."
+    },
+    {
+      "t": 1.6,
+      "descricao": "Câmera segue o diamante no ar (o diamante fica no terço de cima, centro-direita): passa pela guarita alta de madeira e por cima da cerca, que corre na diagonal para o fundo à direita, com uma placa vermelha. Horizonte a aprox. 52%."
+    },
+    {
+      "t": 2.1,
+      "descricao": "Câmera continua acompanhando o diamante, passando rente à cerca (a cerca sai pela esquerda/baixo até 2,4 s). Horizonte a aprox. 38%; o diamante perto da borda direita, no alto."
+    },
+    {
+      "t": 3.0,
+      "descricao": "Câmera, ainda andando com o diamante, revela o amigo em pé no deserto à esquerda (entra pela esquerda em 2,7 s). Horizonte a aprox. 35%; diamante descendo no centro."
+    },
+    {
+      "t": 4.3,
+      "descricao": "Câmera chega perto do amigo e para: plano médio da cabeça às coxas, amigo à esquerda do centro, de três-quartos. Horizonte a aprox. 45%."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 0.4,
+      "quem": "ladrão",
+      "verbo": "encaixa o diamante na tira do estilingue",
+      "objeto": "estilingue de madeira numa mão (lado esquerdo do quadro); diamante na outra mão, levado até a tira (qual mão é qual: incerto, ele está de três-quartos)",
+      "muda_no_mundo": "o diamante fica preso na tira"
+    },
+    {
+      "de": 0.4,
+      "ate": 0.95,
+      "quem": "ladrão",
+      "verbo": "puxa a tira até o rosto e mira",
+      "objeto": "tira vermelha do estilingue, puxada pela mão de trás até a bochecha",
+      "muda_no_mundo": "a tira fica esticada"
+    },
+    {
+      "de": 0.95,
+      "ate": 1.0,
+      "quem": "ladrão",
+      "verbo": "solta a tira",
+      "objeto": "tira do estilingue e diamante",
+      "muda_no_mundo": "o diamante sai voando"
+    },
+    {
+      "de": 1.0,
+      "ate": 3.2,
+      "quem": "diamante (sem personagem)",
+      "verbo": "voa em arco por cima da cerca",
+      "objeto": "o diamante girando no ar",
+      "muda_no_mundo": "o diamante chega ao lado de fora da cerca"
+    },
+    {
+      "de": 2.7,
+      "ate": 3.2,
+      "quem": "amigo",
+      "verbo": "espera e ergue a luva de beisebol",
+      "objeto": "luva de beisebol marrom na mão direita, na altura do peito",
+      "muda_no_mundo": "a luva fica pronta para pegar"
+    },
+    {
+      "de": 3.2,
+      "ate": 3.25,
+      "quem": "amigo",
+      "verbo": "pega o diamante com a luva",
+      "objeto": "luva de beisebol e o diamante (poeira/batida no contato)",
+      "muda_no_mundo": "o diamante some dentro da luva"
+    },
+    {
+      "de": 3.4,
+      "ate": 4.333,
+      "quem": "amigo",
+      "verbo": "comemora: fecha o punho esquerdo perto da luva e sorri",
+      "objeto": "luva com o diamante no peito; punho esquerdo",
+      "muda_no_mundo": "nada (o diamante está com ele)"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "voo do diamante",
+      "regra": "lançado pelo estilingue, sobe e desce num arco único (gravidade), girando; a câmera acompanha o diamante até a luva"
+    }
+  ],
+  "elementos": [
+    "ladrão",
+    "diamante",
+    "céu",
+    "chão (areia laranja com pintas)",
+    "morro",
+    "estilingue (novo): forquilha de madeira marrom em Y com tira vermelha",
+    "carrinho de mão azul (novo): caçamba azul de caixa com roda preta grande, cabos para trás",
+    "guarita alta de madeira (novo): caixa de madeira marrom sobre quatro pernas finas altas, telhado escuro plano",
+    "cerca de tela (com postes e fios por cima; ver take 2) com placa vermelha pequena",
+    "torre de iluminação (poste fino com luminária no alto, perto da guarita)",
+    "amigo (novo): homem de pele morena, boné vermelho reto, óculos escuros, blusa verde de manga comprida, calça jeans azul, tênis brancos; mesma proporção do ladrão",
+    "luva de beisebol (novo): luva marrom arredondada, na mão direita do amigo"
+  ],
+  "fala_referencia": "instead, he shoots them over the fence with a slingshot to a friend waiting outside (os primeiros 0,15 s ainda mostram \"himself\" do take 11; \"waiting outside\" continua no take 13)",
+  "grade_referencia": "referencia/grades/t12.jpg"
+}

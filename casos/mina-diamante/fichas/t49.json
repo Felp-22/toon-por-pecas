@@ -1,0 +1,46 @@
+{
+  "take": 49,
+  "referencia": {
+    "inicio": 96.9,
+    "fim": 98.55
+  },
+  "duracao": 1.65,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Mesmo lugar do fim do take 47: câmera de frente para o monitor, um pouco acima da cúpula. Sem horizonte: parede verde-escura e quadro marrom até aprox. 30% do topo; monitor vermelho-escuro de 31% a 68%; cúpula com a cópia no pedestal embaixo, centrada (cópia a aprox. 85%)."
+    },
+    {
+      "t": 0.5,
+      "descricao": "Empurrão lento em direção à cúpula. Monitor de aprox. 31% a 69%. Nada entra nem sai."
+    },
+    {
+      "t": 0.8,
+      "descricao": "Continua devagar. Monitor de aprox. 30% a 70%; a cópia um pouco maior."
+    },
+    {
+      "t": 1.6,
+      "descricao": "Fim: monitor de aprox. 27% a 73%, maior; cúpula e cópia maiores embaixo (cópia a aprox. 87%); a base do scanner começa a sair por baixo."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 1.65,
+      "quem": "monitor do scanner",
+      "verbo": "mostra o resultado 'SERIAL / NO SERIAL' com um X vermelho, desenho do diamante em arame vermelho",
+      "objeto": "tela do monitor (fica vermelha no lugar de azul) e a cópia no pedestal",
+      "muda_no_mundo": "a cópia fica reprovada: não tem número"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "cópia de vidro (ver take 46), no pedestal",
+    "scanner de diamante (ver take 47)",
+    "monitor do scanner em modo reprovado (novo): fundo vinho-escuro com listras verticais, diamante em arame rosa-avermelhado, 'SERIAL' branco, 'NO SERIAL' vermelho e X vermelho (textos de cena; em português pelas decisões do caso)",
+    "parede verde-escura e quadro marrom (ver take 47)",
+    "mesa de compra (tampo verde; ver take 42), nas bordas de baixo"
+  ],
+  "fala_referencia": "the copy has no number (\"lasered inside it\" até 0,1 s; \"the copy has\" de 0,2 a 0,8 s; \"no number\" de 0,9 s até o fim)",
+  "grade_referencia": "referencia/grades/t49.jpg"
+}

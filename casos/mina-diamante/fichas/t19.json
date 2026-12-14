@@ -1,0 +1,77 @@
+{
+  "take": 19,
+  "referencia": {
+    "inicio": 44.033,
+    "fim": 46.7
+  },
+  "duracao": 2.667,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Saída de veículos da mina. Câmera baixa (aprox. 1,0 m), à frente da cancela, olhando para dentro da mina. Horizonte a aprox. 59% do topo. Placa verde 'VEHICLE EXIT' atravessa o topo do quadro (aprox. 20% a 33%); caminhão basculante gigante de frente à esquerda, atrás de uma cancela listrada vermelha e branca; fumaça preta na borda esquerda; placa pequena 'RETIRED TRUCK' ao fundo à direita; nuvens pequenas brancas. O guarda entra andando pela direita."
+    },
+    {
+      "t": 0.5,
+      "descricao": "Câmera quase parada, com leve avanço. Guarda parado no centro, de frente, corpo inteiro. Horizonte a aprox. 59%."
+    },
+    {
+      "t": 1.1,
+      "descricao": "A placa vermelha e branca 'NO VEHICLE EVER LEAVES' sobe do chão em dois postes, entre a câmera e o caminhão, à esquerda do guarda (1,10 a 1,17 s, com leve repique). Horizonte a aprox. 60%."
+    },
+    {
+      "t": 1.6,
+      "descricao": "Câmera avança devagar e desce um pouco. A placa nova cobre o caminhão; guarda no centro embaixo dela. Horizonte a aprox. 61%."
+    },
+    {
+      "t": 2.6,
+      "descricao": "Fim: placa 'NO VEHICLE EVER LEAVES' grande no terço de cima, centro; 'VEHICLE EXIT' cortada no topo; guarda de corpo inteiro no centro, embaixo; caminhão atrás da placa. Horizonte a aprox. 62%."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 0.5,
+      "quem": "guarda",
+      "verbo": "anda da direita até o centro e para de frente",
+      "objeto": "chão (passos)",
+      "muda_no_mundo": "ele fica entre a câmera e o caminhão"
+    },
+    {
+      "de": 0.7,
+      "ate": 2.667,
+      "quem": "guarda",
+      "verbo": "ergue a mão com o dedo indicador levantado (gesto de 'não'; incerto se balança o dedo)",
+      "objeto": "nenhum objeto (mão esquerda erguida perto do rosto, lado direito do quadro)",
+      "muda_no_mundo": "nada"
+    },
+    {
+      "de": 1.1,
+      "ate": 1.17,
+      "quem": "placa 'NO VEHICLE EVER LEAVES' (sem personagem)",
+      "verbo": "sobe do chão e para de pé",
+      "objeto": "a placa em dois postes",
+      "muda_no_mundo": "a saída fica marcada como proibida"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "fumaça do escapamento",
+      "regra": "como no take 18: bolas de fumaça escura sobem do caminhão, na borda esquerda"
+    }
+  ],
+  "elementos": [
+    "guarda",
+    "caminhão basculante (gigante; ver take 16)",
+    "fumaça do escapamento (ver take 18)",
+    "placa em dois postes / pórtico de placa 'VEHICLE EXIT' (novo texto): placa verde comprida com letras cinza-claras, atravessando o topo do quadro",
+    "placa 'NO VEHICLE EVER LEAVES' (novo): placa branca com borda vermelha grossa e letras vermelhas em duas linhas, em dois postes pretos",
+    "cancela (novo): barra horizontal listrada vermelha e branca, na altura da cintura",
+    "placa 'RETIRED TRUCK' (novo): placa pequena escura em dois postes, ao fundo",
+    "nuvem",
+    "céu",
+    "chão (areia laranja na frente, faixa de asfalto cinza atrás)",
+    "morro"
+  ],
+  "fala_referencia": "to prevent this, every truck that enters the mine (os primeiros 0,15 s ainda mostram \"for repairs\" do take 18; a frase continua no take 20)",
+  "grade_referencia": "referencia/grades/t19.jpg"
+}

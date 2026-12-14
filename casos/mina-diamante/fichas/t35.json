@@ -1,0 +1,61 @@
+{
+  "take": 35,
+  "referencia": {
+    "inicio": 73.317,
+    "fim": 74.117
+  },
+  "duracao": 0.8,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Close da tampa da lata: câmera um pouco alta (aprox. 1,6 m), na frente e à esquerda da lata, a aprox. 1,2 m, olhando para baixo de leve. Sem horizonte: faixa listrada da parede a aprox. 22-30%. Quadro: topo da lata na metade de baixo (tampa de 48% a 65%, corpo até a borda), etiqueta 'SEALED' cortada à esquerda (72-88%); braço robô laranja à direita (base de 55% a 75%, braço subindo até 18%), com a ponta de solda preta encostando na borda da tampa (aprox. 58%). Rótulo 'WELDED STEEL CAN' no topo (aprox. 18%)."
+    },
+    {
+      "t": 0.2,
+      "descricao": "Câmera gira devagar em volta da lata para a direita. Faixa listrada a aprox. 22-28%. O braço se estende para a esquerda; a ponta de solda na frente da tampa (aprox. 62%), soltando faíscas."
+    },
+    {
+      "t": 0.4,
+      "descricao": "Mesmo giro lento. Faixa listrada a aprox. 22-28%. O braço passa por cima, saindo pela esquerda; a costura da tampa brilha clara à esquerda e laranja no resto."
+    },
+    {
+      "t": 0.6,
+      "descricao": "Mesmo giro lento. Faixa listrada a aprox. 20-27%. O braço volta e a ponta de solda fica atrás da tampa (aprox. 40-48%); faíscas no topo; costura laranja em volta toda."
+    },
+    {
+      "t": 0.78,
+      "descricao": "Fim: câmera parada à direita. Faixa listrada a aprox. 20-25%. Ponta de solda atrás da tampa (aprox. 38-52%); faíscas caindo; o rótulo 'WELDED STEEL CAN' já saiu da tela; nada entra."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 0.78,
+      "quem": "braço robô de solda",
+      "verbo": "solda a tampa na lata, passando a ponta em volta da borda",
+      "objeto": "borda entre a tampa e o corpo da lata (a ponta preta encosta na costura)",
+      "muda_no_mundo": "a costura vira uma linha de solda: primeiro branca-amarela (quente), depois laranja, em volta toda; a tampa fica presa"
+    },
+    {
+      "de": 0.0,
+      "ate": 0.8,
+      "quem": "braço robô de solda",
+      "verbo": "solta faíscas",
+      "objeto": "faíscas amarelas e brancas saindo da ponta e caindo",
+      "muda_no_mundo": "nada (efeito)"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "lata de aço (novo; ver take 34)",
+    "braço robô de solda (novo): base cilíndrica laranja, dois segmentos laranja de seção quadrada com juntas redondas, ponta de solda preta retangular",
+    "costura de solda (novo): faixa em volta da tampa que acende branca-amarela e esfria para laranja",
+    "faíscas (novo; ver parafusos/faíscas do take 32)",
+    "faixa listrada amarela e preta (novo; ver take 28)",
+    "parede interna cinza-escura (novo; ver take 28)",
+    "piso de ladrilho grande cinza-azulado (novo; ver take 29)",
+    "rótulo 'WELDED STEEL CAN' (desenharRotulo; até 0,7 s)"
+  ],
+  "fala_referencia": "welded shut",
+  "grade_referencia": "referencia/grades/t35.jpg"
+}

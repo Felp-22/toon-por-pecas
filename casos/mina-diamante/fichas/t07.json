@@ -1,0 +1,85 @@
+{
+  "take": 7,
+  "referencia": {
+    "inicio": 13.317,
+    "fim": 16.317
+  },
+  "duracao": 3.0,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Interior do posto de segurança, saída. Câmera em altura de pessoa (aprox. 1,6 m), à esquerda e um pouco afastada, olhando na diagonal para a mesa do guarda e a parede do fundo. Sem horizonte (interior): linha piso-parede a aprox. 69% do topo à esquerda, descendo para a direita; teto cinza com luminária comprida no topo. Placa azul-marinho 'SECURITY' alta na parede, cortada à direita; placa branca 'DIAMONDS BEYOND THIS POINT' à esquerda; guarda atrás do balcão à esquerda, mesa com monitor no centro-direita. Faixas amarelas no chão em diagonal."
+    },
+    {
+      "t": 1.0,
+      "descricao": "Câmera quase parada, com leve avanço para a direita; mesmo enquadramento. Linha piso-parede a aprox. 72%. A sombra do pórtico que vai cair aparece na parede, à direita do monitor."
+    },
+    {
+      "t": 1.45,
+      "descricao": "O pórtico de raio-X cai do teto e assenta no chão em primeiro plano, à direita do centro, ocupando quase a altura toda do quadro (de 1,2 a 1,45 s, com poeira no chão em 1,45 a 1,6 s). A câmera começa a andar para a direita e para a frente, passando rente ao poste esquerdo do pórtico. Linha piso-parede a aprox. 72%."
+    },
+    {
+      "t": 1.7,
+      "descricao": "Câmera atravessando: o poste do pórtico passa em primeiro plano (faixa branca vertical no centro-direita) e sai pela direita até 2,3 s. Rótulo vermelho 'X-RAY SCANNER' aparece no topo (aprox. 17% do topo). O guarda fica à esquerda, o monitor à direita."
+    },
+    {
+      "t": 2.3,
+      "descricao": "Câmera do outro lado do pórtico, avançando para o monitor na altura dele (aprox. 1,3 m). Faixa azul-petróleo da parede a aprox. 52% a 62% do topo, atrás do balcão; piso só no canto inferior esquerdo. Guarda saindo pela borda esquerda; só a mão dele fica no balcão."
+    },
+    {
+      "t": 2.9,
+      "descricao": "Câmera perto, monitor centrado na metade de cima (tela com esqueleto desde 2,5 s). Rótulo 'X-RAY SCANNER' fixo no topo. O trabalhador de capacete branco entra pela borda direita em primeiro plano, de três-quartos de costas, cobrindo a direita do quadro."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 2.9,
+      "quem": "guarda",
+      "verbo": "pose marcada: atrás do balcão, com a mão esquerda apoiada no tampo",
+      "objeto": "nenhum (pose); mão sem luva no tampo do balcão",
+      "muda_no_mundo": "nada"
+    },
+    {
+      "de": 1.0,
+      "ate": 1.45,
+      "quem": "pórtico de raio-X (sem personagem)",
+      "verbo": "cai do teto e assenta no chão",
+      "objeto": "o pórtico inteiro; a sombra dele cresce na parede a partir de 1,0 s",
+      "muda_no_mundo": "o pórtico fica instalado no caminho de saída; poeira sobe do chão em 1,45 a 1,6 s"
+    },
+    {
+      "de": 2.5,
+      "ate": 3.0,
+      "quem": "monitor (efeito)",
+      "verbo": "acende a imagem de um esqueleto andando",
+      "objeto": "tela do monitor 'X-RAY GATE 2'",
+      "muda_no_mundo": "o monitor passa a mostrar o raio-X de quem passa (prepara o take 8)"
+    },
+    {
+      "de": 2.9,
+      "ate": 3.0,
+      "quem": "trabalhador capacete branco",
+      "verbo": "anda para dentro do quadro, rumo ao pórtico",
+      "objeto": "nenhum (entra andando pela direita)",
+      "muda_no_mundo": "começa a fila de quem passa pelo pórtico"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "guarda",
+    "trabalhador capacete branco",
+    "interior do posto de segurança (piso de ladrilho, faixas amarelas, parede em dois tons, teto cinza)",
+    "teto",
+    "luminária de teto (novo): placa retangular branca comprida no teto",
+    "placa de parede 'SECURITY' (ver take 3; aqui só 'SECURITY' aparece, cortada)",
+    "placa 'DIAMONDS BEYOND THIS POINT' (novo): placa branca retangular com borda vermelha, 'DIAMONDS' em vermelho e 'BEYOND THIS POINT' em preto, presa na parede à esquerda",
+    "balcão do guarda (novo): balcão cinza-chumbo em L, com coluna mais alta à esquerda (tubo vertical vermelho/cinza na frente) e tampo comprido à direita na altura da cintura",
+    "monitor de raio-X (novo): monitor preto em haste, tela azul-escura quadriculada com 'X-RAY GATE 2' no canto e esqueleto branco-azulado",
+    "pórtico de raio-X (novo): pórtico branco alto e grosso, com faixa listrada preta e amarela no alto e placa preta 'X-RAY' inclinada, painel de vidro azulado dentro",
+    "rótulo 'X-RAY SCANNER' (novo texto; mesma caixa vermelha de 'BODY SEARCH' do take 3)",
+    "poeira (novo): nuvenzinhas bege arredondadas no chão na queda do pórtico"
+  ],
+  "fala_referencia": "to stop this, you put an x-ray scanner at the gate that (os primeiros 0,15 s ainda mostram \"the guard\" do take 6)",
+  "grade_referencia": "referencia/grades/t07.jpg"
+}

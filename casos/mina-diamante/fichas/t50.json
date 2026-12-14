@@ -1,0 +1,75 @@
+{
+  "take": 50,
+  "referencia": {
+    "inicio": 98.55,
+    "fim": 100.85
+  },
+  "duracao": 2.3,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Sala de compra, mesmo eixo do take 45: câmera do lado de cá da mesa, um pouco acima do tampo, de frente para o ladrão disfarçado sentado; guarda de pé atrás dele à esquerda. Sem horizonte: parede azul-marinho até aprox. 74% do topo; piso de tábuas atrás; borda de trás da mesa a aprox. 87%; suporte vazio na mesa, no centro-baixo."
+    },
+    {
+      "t": 0.9,
+      "descricao": "Empurrão lento em direção ao ladrão. Borda da mesa a aprox. 92%. Guarda inteiro à esquerda (do quepe à cintura), ladrão no centro-direita."
+    },
+    {
+      "t": 1.4,
+      "descricao": "Continua o empurrão. A mesa está quase fora (só a faixa verde na borda de baixo); o suporte sai por baixo. Ladrão do chapéu à cintura."
+    },
+    {
+      "t": 1.8,
+      "descricao": "Continua. A mesa saiu. Balão de fala branco 'Nice try.' surge acima da cabeça do guarda, no topo à esquerda do centro (aprox. 7% a 14% do topo)."
+    },
+    {
+      "t": 2.25,
+      "descricao": "Fim: ladrão grande no centro-direita, guarda à esquerda; o balão encolhe e vai sumindo no topo."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 0.4,
+      "quem": "worker2 (ladrão) disfarçado de comprador",
+      "verbo": "troca o sorriso por cara de susto (boca em O) e começa a suar",
+      "objeto": "nenhum (expressão); uma gota de suor azul aparece na têmpora",
+      "muda_no_mundo": "ele percebe que foi pego"
+    },
+    {
+      "de": 0.4,
+      "ate": 2.3,
+      "quem": "worker2 (ladrão) disfarçado de comprador",
+      "verbo": "pose marcada: congelado de susto, mãos na mesa, olhos arregalados",
+      "objeto": "mãos de luva apoiadas no tampo",
+      "muda_no_mundo": "nada"
+    },
+    {
+      "de": 0.4,
+      "ate": 0.9,
+      "quem": "guarda",
+      "verbo": "estende a mão aberta, palma para cima, ao lado do ombro do ladrão (pede a pedra de volta)",
+      "objeto": "a própria mão, na altura da cintura dele, por cima do encosto da cadeira; não toca no ladrão",
+      "muda_no_mundo": "fica claro que o guarda pegou a troca"
+    },
+    {
+      "de": 1.6,
+      "ate": 2.3,
+      "quem": "guarda",
+      "verbo": "fala, com a mão ainda estendida",
+      "objeto": "balão de fala 'Nice try.' (texto de cena; em português pelas decisões do caso)",
+      "muda_no_mundo": "o balão aparece (1,7 s) e encolhe no fim (2,2 s)"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "worker2 (ladrão) disfarçado de comprador (ver take 44), expressão de susto (boca em O) com gota de suor (novo: gota azul-clara na têmpora)",
+    "guarda (ver take 3), gesto de mão estendida com palma para cima",
+    "balão de fala (novo): balão branco oval com contorno preto e ponta para baixo, texto preto grosso",
+    "cadeira vermelha (ver take 42)",
+    "mesa de compra e suporte vazio (ver take 42)",
+    "sala de compra (ver take 42)"
+  ],
+  "fala_referencia": "so the guard behind him just says nice try (\"so the guard\" até 0,4 s; \"behind him just\" de 0,5 a 1,1 s; \"says\" de 1,2 a 1,6 s; \"nice try\" de 1,7 s até o fim e invade 0,1 s do take 51)",
+  "grade_referencia": "referencia/grades/t50.jpg"
+}

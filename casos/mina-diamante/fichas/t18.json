@@ -1,0 +1,66 @@
+{
+  "take": 18,
+  "referencia": {
+    "inicio": 42.417,
+    "fim": 44.033
+  },
+  "duracao": 1.616,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Pátio da mina. Câmera baixa (aprox. 1,1 m), atrás do ladrão, olhando na mesma direção que ele; ladrão de costas no centro, tambor verde à direita; roda traseira gigante do caminhão bem perto à esquerda, cortada. Horizonte a aprox. 56% do topo; cerca de três fios e morros ao fundo."
+    },
+    {
+      "t": 0.5,
+      "descricao": "Câmera gira devagar para a esquerda acompanhando o caminhão, que começa a andar; a roda some à esquerda e volta a entrar. Horizonte a aprox. 56%. O ladrão vai para a esquerda do centro."
+    },
+    {
+      "t": 0.9,
+      "descricao": "Câmera continua girando para a esquerda/recuando; o caminhão aparece de lado/trás no fundo-esquerda, com fumaça preta saindo do escapamento no topo. Horizonte a aprox. 57%."
+    },
+    {
+      "t": 1.2,
+      "descricao": "O caminhão se afasta passando atrás do ladrão, da esquerda para a direita do quadro; o ladrão fica à esquerda do centro. Horizonte a aprox. 57%."
+    },
+    {
+      "t": 1.6,
+      "descricao": "Fim: ladrão de costas na borda esquerda, tambor ao lado dele, caminhão atrás dele no centro-direita, de trás, se afastando, fumaça preta subindo e saindo pelo topo."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 1.616,
+      "quem": "ladrão",
+      "verbo": "acena tchau para o caminhão com a mão esquerda erguida (lado esquerdo do quadro; ele está de costas)",
+      "objeto": "nenhum objeto (mão erguida na altura da cabeça, balançando)",
+      "muda_no_mundo": "nada"
+    },
+    {
+      "de": 0.3,
+      "ate": 1.616,
+      "quem": "caminhão basculante (motorista não visível)",
+      "verbo": "dá a partida e anda para longe",
+      "objeto": "rodas no chão; escapamento soltando fumaça preta a partir de 0,9 s",
+      "muda_no_mundo": "o caminhão vai embora levando o diamante escondido no motor"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "fumaça do escapamento",
+      "regra": "bolas de fumaça cinza-escura saem do escapamento em sequência, sobem e crescem até sair pelo topo do quadro"
+    }
+  ],
+  "elementos": [
+    "ladrão",
+    "caminhão basculante (gigante; ver take 16)",
+    "tambor verde (ver take 16)",
+    "fumaça do escapamento (novo): bolas cinza-escuras/azuladas semitransparentes empilhadas subindo",
+    "cerca de três fios (ao fundo)",
+    "morro",
+    "céu",
+    "chão"
+  ],
+  "fala_referencia": "and waits for it to leave for repairs (\"for repairs\" continua no take 19)",
+  "grade_referencia": "referencia/grades/t18.jpg"
+}

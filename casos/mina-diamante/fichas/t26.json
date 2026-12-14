@@ -1,0 +1,90 @@
+{
+  "take": 26,
+  "referencia": {
+    "inicio": 54.767,
+    "fim": 56.917
+  },
+  "duracao": 2.15,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Câmera alta (aprox. 2,5 m), na frente e à esquerda da esteira, olhando para baixo ao longo dela: a esteira atravessa o quadro na diagonal, de baixo à esquerda até o meio à direita, com o corrimão amarelo em primeiro plano. O ladrão atrás da esteira, à esquerda, pequeno, do capacete (aprox. 44%) à cintura. Topo dos morros a aprox. 15-25%; linha do chão do fundo a aprox. 30%. Ao fundo: picape branca à esquerda, caçamba amarela à direita, cerca de tela e fios; postes da caixa-d'água saindo pelo topo."
+    },
+    {
+      "t": 0.5,
+      "descricao": "A câmera começa a avançar em direção ao ladrão e a descer. Linha do chão do fundo a aprox. 32%. A redoma de vidro desce do alto (painéis translúcidos entrando pelo topo)."
+    },
+    {
+      "t": 0.9,
+      "descricao": "Câmera avançando e descendo, ainda um pouco à esquerda. Topo dos morros a aprox. 20-30%. Tudo atrás do vidro fica azulado e desbotado; um montante cinza da redoma passa na frente, no centro (de 15% a 90%); o ladrão no centro-esquerda, do capacete (aprox. 38%) à cintura."
+    },
+    {
+      "t": 1.3,
+      "descricao": "Câmera continua avançando; um montante vertical da redoma passa pela borda esquerda, muito perto da câmera. Topo dos morros a aprox. 25-30%. O ladrão no centro, do capacete (aprox. 38%) à cintura, mãos erguidas."
+    },
+    {
+      "t": 1.7,
+      "descricao": "Câmera já de frente para o ladrão, na altura do peito dele, parando. Topo dos morros a aprox. 30%; base dos morros a aprox. 45%. Perfis cinza da redoma em volta (trave horizontal a aprox. 15%); pedras na esteira em primeiro plano embaixo."
+    },
+    {
+      "t": 2.1,
+      "descricao": "Fim: câmera parada, de frente, um pouco mais perto. Ladrão do capacete (aprox. 32%) à cintura, mãos para cima dos dois lados do rosto; perfis da redoma na esquerda e na direita."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 0.5,
+      "quem": "ladrao (ladrão)",
+      "verbo": "separa pedras na esteira",
+      "objeto": "pedras marrons em cima da esteira (as mãos de luva pegam e empurram as pedras que passam)",
+      "muda_no_mundo": "as pedras seguem na esteira"
+    },
+    {
+      "de": 0.5,
+      "ate": 0.6,
+      "quem": "redoma de vidro (contramedida)",
+      "verbo": "desce do alto e fecha a esteira e o ladrão",
+      "objeto": "estrutura de perfis cinza com painéis de vidro azulado, de cima até o corrimão da esteira",
+      "muda_no_mundo": "a esteira e o ladrão ficam do lado de dentro do vidro; ninguém toca mais nas pedras"
+    },
+    {
+      "de": 0.6,
+      "ate": 0.9,
+      "quem": "ladrao (ladrão)",
+      "verbo": "ergue as duas mãos de susto",
+      "objeto": "as mãos espalmadas sobem até a altura do rosto, na frente do vidro (se encostam no vidro é incerto)",
+      "muda_no_mundo": "as mãos ficam longe das pedras"
+    },
+    {
+      "de": 0.9,
+      "ate": 2.15,
+      "quem": "ladrao (ladrão)",
+      "verbo": "pose marcada: mãos para cima, boca aberta em 'o'",
+      "objeto": "nenhum (pose), atrás do vidro",
+      "muda_no_mundo": "nada"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "esteira",
+      "regra": "todas as pedras em cima da esteira andam juntas na mesma velocidade, do fundo à direita para perto da câmera à esquerda no início do take (da direita para a esquerda do quadro no fim); nenhuma pedra anda sozinha"
+    }
+  ],
+  "elementos": [
+    "ladrao",
+    "conveyor2 (esteira com corrimão amarelo e pés amarelos)",
+    "rock (pedras marrons low-poly na esteira)",
+    "redoma de vidro (novo): caixa de painéis de vidro azul-claro translúcido com perfis cinza (montantes e travessas), cobrindo a esteira e o ladrão; desce do alto",
+    "pickup2 (picape branca ao fundo)",
+    "caçamba amarela (novo como peça avulsa; ao fundo à direita, em 0,0 s; pode ser a caçamba do dumpTruck2)",
+    "waterTank2 (postes e base saindo pelo topo)",
+    "meshFence2",
+    "fios elétricos (novo; ver take 22)",
+    "hill2",
+    "pile2",
+    "skyTile"
+  ],
+  "fala_referencia": "so nobody touches the diamonds anymore (os primeiros 0,2 s ainda mostram \"fly home\" do take 25; \"so nobody touches\" de 0,3 a 1,2 s; \"the diamonds\" de 1,3 a 1,6 s; \"anymore\" de 1,7 s até o fim e continua nos primeiros 0,1 s do take 27)",
+  "grade_referencia": "referencia/grades/t26.jpg"
+}

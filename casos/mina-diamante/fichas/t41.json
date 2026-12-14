@@ -1,0 +1,80 @@
+{
+  "take": 41,
+  "referencia": {
+    "inicio": 81.383,
+    "fim": 82.7
+  },
+  "duracao": 1.317,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Câmera na altura do peito, num degrau da cava, olhando reto para o ladrão de costas, centrado e cortado embaixo nas coxas/joelhos. Borda de cima da cava (base das instalações) a aprox. 48% do topo. Ao fundo: caixa-d'água, funis, caminhão basculante na borda à direita e outro num degrau à esquerda; nuvem branca no canto superior esquerdo; céu laranja-salmão."
+    },
+    {
+      "t": 0.3,
+      "descricao": "Câmera parada. Borda de cima a aprox. 48%. Ladrão parado de costas, começando a girar."
+    },
+    {
+      "t": 0.5,
+      "descricao": "Empurrão muito lento. Borda de cima a aprox. 48%. Ladrão já de frente; a lâmpada aparece acima do capacete, no centro-alto (aprox. 25% do topo)."
+    },
+    {
+      "t": 0.8,
+      "descricao": "Mesma câmera. Borda de cima a aprox. 48%. A mão do ladrão com o dedo em pé entra à direita, na altura do ombro; a lâmpada cresce."
+    },
+    {
+      "t": 1.3,
+      "descricao": "Fim: ladrão um pouco maior, do capacete à cintura. Borda de cima a aprox. 47%. Lâmpada grande com raios no topo (aprox. 12% a 30%); um caminhão basculante pequeno entra pela borda inferior direita."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 0.3,
+      "quem": "worker2 (ladrão)",
+      "verbo": "dá os últimos passos se afastando da câmera e para",
+      "objeto": "chão do degrau",
+      "muda_no_mundo": "ele para de andar"
+    },
+    {
+      "de": 0.3,
+      "ate": 0.5,
+      "quem": "worker2 (ladrão)",
+      "verbo": "vira de frente para a câmera e ergue a cabeça",
+      "objeto": "chão do degrau (gira no lugar)",
+      "muda_no_mundo": "ele fica de frente, olhando para a câmera"
+    },
+    {
+      "de": 0.5,
+      "ate": 1.317,
+      "quem": "lâmpada de ideia",
+      "verbo": "aparece acima do capacete e cresce, com raios em volta",
+      "objeto": "lâmpada amarela",
+      "muda_no_mundo": "fica marcado que ele teve uma ideia"
+    },
+    {
+      "de": 0.55,
+      "ate": 1.317,
+      "quem": "worker2 (ladrão)",
+      "verbo": "ergue a mão esquerda (lado direito do quadro) com o indicador em pé e sorri",
+      "objeto": "a própria mão de luva preta, na altura do ombro",
+      "muda_no_mundo": "expressão muda de triste para sorriso"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "worker2 (ladrão), expressão de sorriso, gesto de indicador em pé",
+    "lâmpada de ideia (novo; ver take 22): bulbo amarelo-claro com base cinza-escura e 8 raios curtos amarelos com contorno",
+    "cava em degraus (degraus ao fundo)",
+    "caminhão basculante (um num degrau à esquerda, um na borda à direita, um entrando embaixo à direita; movimento incerto)",
+    "caixa-d'água",
+    "funis/silos da esteira na borda (novo se não existir: tremonhas cor de terra)",
+    "esteira (ao fundo, na borda)",
+    "torre de iluminação",
+    "morro (silhuetas marrons e oliva)",
+    "nuvem branca",
+    "céu laranja-salmão"
+  ],
+  "fala_referencia": "he tries one last thing (\"he tries one\" até 0,6 s; \"last thing\" de 0,7 s até o fim e invade 0,2 s do take 42)",
+  "grade_referencia": "referencia/grades/t41.jpg"
+}

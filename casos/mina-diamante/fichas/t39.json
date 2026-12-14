@@ -1,0 +1,60 @@
+{
+  "take": 39,
+  "referencia": {
+    "inicio": 78.733,
+    "fim": 80.0
+  },
+  "duracao": 1.267,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Close do ladrão de frente, câmera na altura do rosto, olhando reto; enquadramento do capacete ao peito, rosto no terço de baixo. Linha do topo do morro ao fundo a aprox. 57% do topo; borda do chão a aprox. 63%. Céu laranja-salmão ocupa a metade de cima, vazia."
+    },
+    {
+      "t": 0.1,
+      "descricao": "Mesma câmera. A nuvem cinza entra caindo pelo topo e ocupa a faixa de 5% a 50% do topo; gotas de chuva começam a cair dela."
+    },
+    {
+      "t": 0.6,
+      "descricao": "Empurrão muito lento para a frente, de frente. Morro a aprox. 58%, borda do chão a aprox. 64%. Nuvem fixa no alto, centrada; gotas azuis caindo em volta do capacete."
+    },
+    {
+      "t": 1.2,
+      "descricao": "Fim: rosto um pouco maior e mais baixo no quadro. Morro a aprox. 59%, borda do chão a aprox. 66%. Nada entra nem sai; a nuvem continua no alto e a chuva continua."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 1.267,
+      "quem": "worker2 (ladrão)",
+      "verbo": "pose marcada: cabeça baixa, boca triste, olhos olhando para baixo (os olhos mexem pouco)",
+      "objeto": "nenhum (pose)",
+      "muda_no_mundo": "nada"
+    },
+    {
+      "de": 0.1,
+      "ate": 0.3,
+      "quem": "nuvem de chuva",
+      "verbo": "desce do topo e para em cima da cabeça do ladrão",
+      "objeto": "nuvem cinza",
+      "muda_no_mundo": "começa a chover sobre o ladrão"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "chuva",
+      "regra": "gotas (bastõezinhos azuis verticais) nascem na base da nuvem e caem em linha reta, todas na mesma velocidade, até sair pela borda de baixo; a nuvem fica parada"
+    }
+  ],
+  "elementos": [
+    "worker2 (ladrão), expressão triste (boca curvada para baixo)",
+    "nuvem de chuva (novo): nuvem cinza-arroxeada de três lóbulos com contorno, facetada",
+    "gotas de chuva (novo): bastões finos azul-claro com contorno",
+    "morro (faixa oliva ao fundo)",
+    "chão de areia",
+    "céu laranja-salmão"
+  ],
+  "fala_referencia": "the worker starts feeling hopeless (\"the worker starts\" até 0,3 s; \"feeling hopeless\" de 0,4 s até o fim e invade 0,1 s do take 40)",
+  "grade_referencia": "referencia/grades/t39.jpg"
+}

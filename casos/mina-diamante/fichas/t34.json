@@ -1,0 +1,98 @@
+{
+  "take": 34,
+  "referencia": {
+    "inicio": 70.533,
+    "fim": 73.317
+  },
+  "duracao": 2.783,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Mesmo canto do take 29 (fim): câmera na frente da caixa azul, um pouco alta (aprox. 1,5 m), a aprox. 2 m, olhando para baixo de leve. Sem horizonte: faixa listrada da parede a aprox. 15-19%; linha parede-piso a aprox. 30%. Quadro: calha inclinada descendo da esquerda até a fenda da caixa; caixa azul no centro-direita (45% a 75%); piso de ladrilho grande com sombras de grade."
+    },
+    {
+      "t": 0.6,
+      "descricao": "Câmera avança muito devagar. Faixa listrada a aprox. 14-18%. Um diamante desce escorregando pela calha (0,2 a 0,6 s) e entra na fenda."
+    },
+    {
+      "t": 1.4,
+      "descricao": "Câmera quase parada. Faixa listrada a aprox. 10-14%. A caixa azul afunda no piso (só a tampa aparece rente ao chão, 63% a 80%)."
+    },
+    {
+      "t": 1.5,
+      "descricao": "Câmera quase parada. Faixa listrada a aprox. 10-14%. No lugar da caixa sobe a lata de aço cinza com etiqueta 'SEALED', de 37% a 83%; a calha entra numa fenda no topo dela."
+    },
+    {
+      "t": 2.0,
+      "descricao": "Câmera avança devagar. Faixa listrada a aprox. 9-14%. Lata no centro (37% a 85%); poeira em volta já sumindo. Rótulo 'WELDED STEEL CAN' no topo (aprox. 18%)."
+    },
+    {
+      "t": 2.75,
+      "descricao": "Fim: câmera um pouco mais perto. Faixa listrada a aprox. 11-15%. Lata com a tampa encaixada no topo (35% a 90%); rótulo no topo; nada entra nem sai."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 0.6,
+      "quem": "diamante",
+      "verbo": "escorrega pela calha inclinada e entra na fenda da caixa",
+      "objeto": "calha inclinada e fenda da tampa da caixa azul",
+      "muda_no_mundo": "o diamante entra na caixa"
+    },
+    {
+      "de": 1.3,
+      "ate": 1.45,
+      "quem": "caixa azul (contramedida)",
+      "verbo": "afunda no piso e some",
+      "objeto": "piso embaixo da caixa",
+      "muda_no_mundo": "a caixa azul deixa de existir"
+    },
+    {
+      "de": 1.45,
+      "ate": 1.6,
+      "quem": "lata de aço (contramedida)",
+      "verbo": "sobe do piso no lugar da caixa",
+      "objeto": "piso; a calha passa a entrar por uma fenda no topo da lata",
+      "muda_no_mundo": "a lata de aço fica no lugar da caixa, recebendo os diamantes"
+    },
+    {
+      "de": 1.5,
+      "ate": 1.9,
+      "quem": "lata de aço",
+      "verbo": "levanta poeira ao chegar",
+      "objeto": "poeira bege em bolas em volta da base",
+      "muda_no_mundo": "a poeira some até 1,9 s"
+    },
+    {
+      "de": 2.3,
+      "ate": 2.5,
+      "quem": "lata de aço",
+      "verbo": "a tampa desce e se encaixa no topo",
+      "objeto": "tampa cinza em disco, descendo de cima até o aro da lata",
+      "muda_no_mundo": "a lata fica fechada (para ser soldada no take 35)"
+    },
+    {
+      "de": 2.0,
+      "ate": 2.783,
+      "quem": "rótulo",
+      "verbo": "aparece no topo e fica",
+      "objeto": "rótulo 'WELDED STEEL CAN' (caixa vermelha, letras brancas)",
+      "muda_no_mundo": "nada no mundo (texto de tela)"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "caixa azul trancada (novo; ver take 29)",
+    "calha inclinada (novo; ver take 29)",
+    "diamond",
+    "lata de aço (novo): tambor cilíndrico cinza-lilás claro com dois aros salientes, etiqueta vermelha 'SEALED' (letras brancas, borda branca, um pouco torta) e tampa em disco que encaixa em cima; na altura da caixa e um pouco mais alto",
+    "poeira (novo): bolas bege translúcidas que aparecem em volta da base e somem",
+    "faixa listrada amarela e preta (novo; ver take 28)",
+    "parede interna cinza-escura (novo; ver take 28)",
+    "piso de ladrilho grande cinza-azulado (novo; ver take 29)",
+    "rótulo 'WELDED STEEL CAN' (desenharRotulo)"
+  ],
+  "fala_referencia": "to stop this the box becomes a steel can (os primeiros 0,1 s ainda mostram \"repair\" do take 33; \"to stop this\" de 0,2 a 0,9 s; \"the box becomes\" de 1,0 a 1,7 s; \"a steel can\" de 1,8 s até o fim)",
+  "grade_referencia": "referencia/grades/t34.jpg"
+}

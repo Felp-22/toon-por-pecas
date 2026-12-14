@@ -1,0 +1,51 @@
+{
+  "take": 16,
+  "referencia": {
+    "inicio": 37.45,
+    "fim": 39.5
+  },
+  "duracao": 2.05,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Pátio da mina, de dia. Câmera baixa (aprox. 1,0 m), à frente e à direita de um caminhão basculante gigante visto de três-quartos de frente; o ladrão sentado num tambor verde na frente da roda dianteira, pequeno, no centro. Horizonte a aprox. 50% do topo (areia e morros atrás do caminhão). Caminhão ocupa a largura toda, do topo da caçamba (aprox. 27%) às rodas."
+    },
+    {
+      "t": 0.5,
+      "descricao": "Câmera avança devagar na direção do ladrão (empurrão lento contínuo). Horizonte a aprox. 50%."
+    },
+    {
+      "t": 1.0,
+      "descricao": "Câmera continua avançando e sobe de leve; caminhão cortado nas bordas, ladrão maior. Horizonte a aprox. 52%."
+    },
+    {
+      "t": 1.5,
+      "descricao": "Câmera mais perto; caminhão cortado à esquerda e no topo da caçamba. Ladrão do capacete ao tambor no centro."
+    },
+    {
+      "t": 2.0,
+      "descricao": "Fim: ladrão de corpo inteiro sentado no tambor, no centro-direita, roda gigante atrás dele à esquerda, grade do radiador à direita; topo da caçamba saindo pelo topo do quadro."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 2.05,
+      "quem": "ladrão",
+      "verbo": "pose marcada: sentado no tambor, mãos nos joelhos, esperando",
+      "objeto": "nenhum (pose); tambor verde embaixo dele",
+      "muda_no_mundo": "nada"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "ladrão (sentado)",
+    "caminhão basculante (gigante, de mina: caçamba amarela grande, cabine com janela azul, grade do radiador com frisos horizontais pretos, rodas pretas enormes com aro amarelo e furos, escada preta na frente)",
+    "tambor verde (novo): tambor cilíndrico verde-escuro, altura aprox. a do joelho do ladrão em pé",
+    "chão (cinza-claro de terra batida)",
+    "céu",
+    "morro"
+  ],
+  "fala_referencia": "but the worker is really patient (os primeiros 0,15 s ainda mostram \"patrol finds it\" do take 15)",
+  "grade_referencia": "referencia/grades/t16.jpg"
+}

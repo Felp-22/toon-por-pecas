@@ -1,0 +1,52 @@
+{
+  "take": 11,
+  "referencia": {
+    "inicio": 22.583,
+    "fim": 24.417
+  },
+  "duracao": 1.834,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Vestiário. Close do ladrão sentado, visto por trás e da direita dele (três-quartos de costas), câmera na altura do ombro (aprox. 1,0 m sentado), olhando para baixo de leve. Sem horizonte: fundo de armários azuis com frisos. Cabeça a aprox. 15% a 25% do topo, colete laranja ocupando a metade de baixo; banco marrom no canto inferior esquerdo."
+    },
+    {
+      "t": 0.8,
+      "descricao": "Câmera avança devagar e começa a girar para a frente dele (órbita para a direita do quadro). Cabeça a aprox. 20% a 35% do topo, um pouco maior."
+    },
+    {
+      "t": 1.4,
+      "descricao": "Câmera mais perto e mais de lado; a cabeça vira para a câmera; o capacete encosta no topo. Cabeça a aprox. 10% a 35%."
+    },
+    {
+      "t": 1.8,
+      "descricao": "Fim: close do rosto em três-quartos, capacete cortado no topo, olhos e boca triste no terço de cima à direita; ombros ocupam a largura toda. Nada entra nem sai."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 1.2,
+      "quem": "ladrão",
+      "verbo": "pose marcada: sentado, cabeça baixa, boca triste, olhando para as mãos no colo",
+      "objeto": "nenhum (pose); mãos de luva no colo, embaixo",
+      "muda_no_mundo": "nada"
+    },
+    {
+      "de": 1.2,
+      "ate": 1.834,
+      "quem": "ladrão",
+      "verbo": "vira a cabeça para a câmera e ergue o olhar, triste",
+      "objeto": "nenhum (pose de rosto)",
+      "muda_no_mundo": "nada (o rosto fica de frente para a câmera)"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "ladrão (sentado)",
+    "fileira de armários (ver take 5)",
+    "banco de madeira (ver take 5)"
+  ],
+  "fala_referencia": "diamonds out himself (os primeiros 0,7 s ainda mostram \"he stops carrying\" do take 10)",
+  "grade_referencia": "referencia/grades/t11.jpg"
+}

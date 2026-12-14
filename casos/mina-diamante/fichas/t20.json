@@ -1,0 +1,79 @@
+{
+  "take": 20,
+  "referencia": {
+    "inicio": 46.7,
+    "fim": 47.917
+  },
+  "duracao": 1.217,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Pátio de caminhões no deserto, vazio. Câmera baixa (aprox. 1,0 m), olhando reto para o fundo. Horizonte a aprox. 22% do topo; morro marrom-alaranjado no fundo. Contador amarelo 'YEAR 1' no topo (aprox. 13%) e rótulo vermelho 'TRUCKS STAY' a aprox. 36% (a partir de 0,05 s). Rodas de um caminhão caindo entram pelo topo."
+    },
+    {
+      "t": 0.2,
+      "descricao": "Câmera começa a subir e a inclinar para baixo; um caminhão basculante amarelo acabou de cair perto da câmera (borrão em 0,1 s) e ocupa a metade de baixo à direita. Horizonte a aprox. 20%."
+    },
+    {
+      "t": 0.5,
+      "descricao": "Câmera mais alta, olhando para baixo na diagonal; sem horizonte (só areia). Vários caminhões estacionados em fileiras; outro caindo pelo topo. Poeira em volta dos que caem."
+    },
+    {
+      "t": 0.9,
+      "descricao": "Câmera continua subindo e recuando; muitos caminhões em fileiras ocupam o quadro todo; os de trás estão marrom-ferrugem."
+    },
+    {
+      "t": 1.2,
+      "descricao": "Fim: vista alta em diagonal, pátio cheio de caminhões em fileiras, quase todos ferrugem; contador 'YEAR 30' no topo. Sem horizonte."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 1.217,
+      "quem": "caminhões (sem personagem)",
+      "verbo": "caem do alto um de cada vez e estacionam no pátio",
+      "objeto": "caminhões basculantes; o chão de areia (poeira no pouso)",
+      "muda_no_mundo": "o pátio vai enchendo de caminhões parados em fileiras"
+    },
+    {
+      "de": 0.0,
+      "ate": 1.217,
+      "quem": "contador (efeito)",
+      "verbo": "conta os anos",
+      "objeto": "texto 'YEAR N' no topo: 1, 2, 5, 8, 11, 13, 16, 19, 22, 24, 27, 30 (um número novo a cada 0,1 s; 30 desde 1,1 s até o fim)",
+      "muda_no_mundo": "o tempo passa: 30 anos em 1,1 s"
+    },
+    {
+      "de": 0.3,
+      "ate": 1.217,
+      "quem": "caminhões parados",
+      "verbo": "envelhecem",
+      "objeto": "caçamba e cabine de cada caminhão",
+      "muda_no_mundo": "a cor passa de amarelo para marrom-ferrugem; nasce mato verde embaixo das rodas (a partir de aprox. 0,9 s)"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "pátio de caminhões aposentados",
+      "regra": "os caminhões caem do alto um de cada vez, em intervalo regular (aprox. 0,1 s), e param em fileiras paralelas, todos virados para o mesmo lado; uma vez parados, nunca mais se movem"
+    },
+    {
+      "nome": "envelhecimento",
+      "regra": "a cada ano do contador, todos os caminhões parados escurecem um pouco, de amarelo para marrom-ferrugem; os mais antigos ficam mais escuros; mato verde cresce embaixo das rodas"
+    }
+  ],
+  "elementos": [
+    "caminhão basculante (variação menor, sem detalhe de mina: caçamba amarela com carga de terra marrom em pedaços, cabine em caixa com janela azul, rodas pretas com aro amarelo)",
+    "caminhão basculante enferrujado (novo, variação): mesma peça em marrom-ferrugem e laranja-escuro",
+    "mato (novo): tufos verdes baixos embaixo das rodas",
+    "poeira (ver take 7)",
+    "chão (areia laranja)",
+    "morro",
+    "céu",
+    "contador de anos (novo): texto 'YEAR N' em amarelo com contorno escuro grosso, no topo",
+    "rótulo 'TRUCKS STAY' (novo texto)"
+  ],
+  "fala_referencia": "stays there forever, even when it (\"even when it\" começa em 1,2 s e continua no take 21)",
+  "grade_referencia": "referencia/grades/t20.jpg"
+}

@@ -1,0 +1,106 @@
+{
+  "take": 13,
+  "referencia": {
+    "inicio": 28.75,
+    "fim": 33.55
+  },
+  "duracao": 4.8,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Deserto, plano geral baixo. Câmera perto do chão (aprox. 0,6 m), olhando reto para o fundo. Horizonte a aprox. 52% do topo; morro verde-oliva grande à esquerda; o amigo pequeno em pé no centro-direita e a picape vermelha cortada na borda direita."
+    },
+    {
+      "t": 0.6,
+      "descricao": "Câmera quase parada. Postes de cerca começam a cair do céu e assentar um a um no centro-esquerda, formando uma cerca que vem do fundo para a frente. Horizonte a aprox. 54%."
+    },
+    {
+      "t": 1.0,
+      "descricao": "Rótulo vermelho 'SECOND FENCE' aparece no centro (aprox. 42% do topo). A cerca nova chega perto da câmera; um poste ainda cai do topo. Câmera começa a subir e a girar para a esquerda. Horizonte a aprox. 56%."
+    },
+    {
+      "t": 1.4,
+      "descricao": "Câmera subindo e girando; a cerca nova passa em diagonal perto da câmera, da direita para o fundo à esquerda. Horizonte a aprox. 55%; amigo e picape saindo pela direita."
+    },
+    {
+      "t": 2.0,
+      "descricao": "Câmera alta (aprox. 6 m), olhando para baixo na diagonal; a cerca corre do centro-direita para o canto inferior direito. Céu só numa faixa no topo; horizonte/morro a aprox. 25%."
+    },
+    {
+      "t": 2.6,
+      "descricao": "Câmera alta e olhando para baixo, entre as duas cercas, que formam um V aberto para a câmera (primeira cerca à esquerda, segunda à direita). Base do morro a aprox. 27%; rótulo 'SECOND FENCE' entre as cercas."
+    },
+    {
+      "t": 3.1,
+      "descricao": "Câmera desce um pouco e avança entre as cercas, logo atrás e acima do veículo amarelo que entra pela borda de baixo. Base do morro a aprox. 22%."
+    },
+    {
+      "t": 4.0,
+      "descricao": "Câmera acompanha o veículo por trás e por cima, avançando com ele. Rótulo 'SAND STRIP' em cima do veículo (aprox. 45%). Base do morro a aprox. 18%."
+    },
+    {
+      "t": 4.75,
+      "descricao": "Câmera gira um pouco para a direita acompanhando o veículo, que vira para a direita. Base do morro a aprox. 22%; cerca à direita no fundo."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 0.3,
+      "quem": "amigo",
+      "verbo": "pose marcada: em pé, esperando, ao lado da picape",
+      "objeto": "nenhum (pose)",
+      "muda_no_mundo": "nada"
+    },
+    {
+      "de": 0.3,
+      "ate": 1.5,
+      "quem": "postes da cerca nova (sem personagem)",
+      "verbo": "caem do céu um a um e assentam no chão",
+      "objeto": "postes de metal com fios/tela",
+      "muda_no_mundo": "a segunda cerca fica de pé, do fundo para perto da câmera"
+    },
+    {
+      "de": 3.0,
+      "ate": 4.8,
+      "quem": "veículo amarelo (motorista não visível)",
+      "verbo": "dirige para longe da câmera entre as cercas, alisando a areia",
+      "objeto": "a areia entre as duas cercas (rastelo/borda cinza arrastada rente ao chão)",
+      "muda_no_mundo": "a areia atrás dele vira uma faixa clara rastelada, com sulcos finos, que cresce enquanto ele anda"
+    },
+    {
+      "de": 4.4,
+      "ate": 4.8,
+      "quem": "veículo amarelo",
+      "verbo": "vira para a direita",
+      "objeto": "a areia",
+      "muda_no_mundo": "a faixa rastelada começa a virar junto"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "montagem da segunda cerca",
+      "regra": "os postes caem do alto um de cada vez, em intervalo regular (aprox. 0,1 s; incerto, os postes são finos e rápidos na grade), do fundo para a frente, e ficam parados no chão; fios ligam os postes já assentados"
+    },
+    {
+      "nome": "faixa de areia rastelada",
+      "regra": "a faixa clara aparece sempre atrás do veículo amarelo, na largura dele, e cresce na mesma velocidade em que ele anda; o resto da areia fica laranja"
+    }
+  ],
+  "elementos": [
+    "céu",
+    "chão (areia laranja)",
+    "morro",
+    "amigo (ver take 12)",
+    "picape (vermelha; ver biblioteca; aqui cortada na borda direita)",
+    "cerca de tela (primeira cerca)",
+    "segunda cerca (novo; mesma peça da cerca de tela, postes cinza com fios em cima)",
+    "torre de iluminação (poste fino perto da primeira cerca)",
+    "rótulo 'SECOND FENCE' (novo texto)",
+    "rótulo 'SAND STRIP' (novo texto)",
+    "veículo de rastelar (novo): veículo amarelo pequeno e quadrado, cabine em caixa com janela azul, rodas pretas grandes, com barra cinza arrastada rente ao chão",
+    "faixa de areia rastelada (novo): faixa creme-clara com sulcos finos paralelos, entre as duas cercas, borda cinza"
+  ],
+  "fala_referencia": "so you build a second fence far beyond the first, with a wide strip of sand in between (os primeiros 0,25 s ainda mostram \"waiting outside\" do take 12; \"in between\" continua no take 14)",
+  "grade_referencia": "referencia/grades/t13.jpg"
+}

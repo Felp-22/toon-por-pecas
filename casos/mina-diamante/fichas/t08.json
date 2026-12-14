@@ -1,0 +1,74 @@
+{
+  "take": 8,
+  "referencia": {
+    "inicio": 16.317,
+    "fim": 20.317
+  },
+  "duracao": 4.0,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Tela cheia do monitor de raio-X (gráfico plano, sem cena 3D): fundo azul-marinho quadriculado, cantoneiras brancas nos quatro cantos, 'X-RAY' no alto à esquerda e 'GATE 2' no alto à direita (aprox. 4% do topo). Sem horizonte. Linhas verticais finas azul-claras atravessam o fundo. Um esqueleto entra pela borda direita."
+    },
+    {
+      "t": 1.0,
+      "descricao": "Enquadramento fixo, sem zoom. Dois esqueletos em perfil andando da direita para a esquerda: o primeiro no centro-esquerda, o segundo (com o contorno do capacete) entrando pela direita. Pés na altura de aprox. 80% do topo."
+    },
+    {
+      "t": 1.6,
+      "descricao": "O primeiro esqueleto saiu pela esquerda (em 1,3 s). A imagem começa a aproximar devagar (zoom contínuo) mantendo o segundo esqueleto no centro; ele anda sem sair do centro. Diamante branco pequeno visível na barriga dele a partir de 1,5 s."
+    },
+    {
+      "t": 2.4,
+      "descricao": "Zoom continua; esqueleto maior, cabeça a aprox. 20% do topo. Caixa vermelha 'DIAMOND DETECTED' com quadrado vermelho em volta do diamante. O fundo pisca entre azul-marinho e vinho."
+    },
+    {
+      "t": 3.9,
+      "descricao": "Fim do zoom: esqueleto grande, cabeça a aprox. 12% do topo, pés saindo pela borda de baixo; quadrado e texto 'DIAMOND DETECTED' ainda sobre a barriga. Cantoneiras e 'X-RAY'/'GATE 2' fixos (não acompanham o zoom)."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 1.3,
+      "quem": "esqueleto 1 (outro trabalhador, no raio-X)",
+      "verbo": "atravessa o portão andando, da direita para a esquerda",
+      "objeto": "nenhum objeto; passa pela imagem do raio-X",
+      "muda_no_mundo": "sai pela esquerda sem alarme"
+    },
+    {
+      "de": 0.8,
+      "ate": 4.0,
+      "quem": "esqueleto 2 (ladrão, no raio-X)",
+      "verbo": "atravessa o portão andando, da direita para a esquerda (fica centrado pelo zoom)",
+      "objeto": "diamante dentro da barriga, visível como losango branco a partir de 1,5 s",
+      "muda_no_mundo": "o diamante é detectado: aparece 'DIAMOND DETECTED' em 2,3 a 2,4 s e o fundo passa a piscar vermelho"
+    },
+    {
+      "de": 2.3,
+      "ate": 4.0,
+      "quem": "monitor (efeito)",
+      "verbo": "marca o diamante e pisca o alarme",
+      "objeto": "quadrado vermelho em volta do diamante e texto 'DIAMOND DETECTED'",
+      "muda_no_mundo": "alarme ligado (prepara o take 9: o portão trava)"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "fila de pessoas no raio-X",
+      "regra": "todos andam em perfil da direita para a esquerda, na mesma velocidade, com o mesmo passo, um atrás do outro (aprox. 0,8 s de intervalo); velocidade exata incerta porque a imagem aproxima no meio do take"
+    },
+    {
+      "nome": "alarme",
+      "regra": "depois da detecção, o fundo alterna entre azul-marinho e vinho em ciclos curtos de aprox. 0,1 a 0,3 s (irregular na grade)"
+    }
+  ],
+  "elementos": [
+    "tela do raio-X (novo): fundo azul-marinho com grade fina, cantoneiras brancas, 'X-RAY' e 'GATE 2' em azul-claro no topo, linhas verticais finas",
+    "esqueleto de raio-X (novo): esqueleto de traço grosso azul-claro brilhante, crânio redondo com dois olhos escuros, costelas em traços curtos, silhueta translúcida do corpo em volta, arco do capacete por cima da cabeça",
+    "diamante (no raio-X: losango branco pequeno na barriga)",
+    "marcação 'DIAMOND DETECTED' (novo): texto vermelho em duas linhas e quadrado vermelho de traço fino em volta do diamante"
+  ],
+  "fala_referencia": "sees right through everyone. the moment a diamond shows up inside someone, the gate locks (\"the gate locks\" começa em 3,9 s e continua no take 9)",
+  "grade_referencia": "referencia/grades/t08.jpg"
+}

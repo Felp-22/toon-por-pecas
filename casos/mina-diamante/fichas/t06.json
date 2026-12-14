@@ -1,0 +1,55 @@
+{
+  "take": 6,
+  "referencia": {
+    "inicio": 12.333,
+    "fim": 13.317
+  },
+  "duracao": 0.984,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Interior do posto de segurança, perto da porta da mina. Câmera na altura do rosto do ladrão (aprox. 1,5 m), atrás e à esquerda do guarda, olhando por cima do ombro dele para o ladrão de frente; plano médio do capacete até a cintura, ladrão um pouco à esquerda do centro. Sem horizonte (interior): linha piso-parede a aprox. 69% do topo. Primeiro plano: ombro azul-marinho do guarda no canto inferior esquerdo e a borda do rosto/orelha dele na borda esquerda. Fundo: porta escura com placa marrom 'MINE' acima, centro-esquerda (aprox. 25% do topo); postes de fila com corda vermelha à direita, descendo na diagonal."
+    },
+    {
+      "t": 0.3,
+      "descricao": "Câmera avança devagar e desliza um pouco para a direita (empurrão lento contínuo). Linha piso-parede a aprox. 69%. O rosto do guarda sai pela borda esquerda; o ombro azul continua no canto inferior esquerdo."
+    },
+    {
+      "t": 0.6,
+      "descricao": "Câmera continua o empurrão lento, de frente para o ladrão, na mesma altura. Linha piso-parede a aprox. 70%. Ladrão um pouco maior no quadro; ombro do guarda ainda menor no canto inferior esquerdo; placa 'MINE' a aprox. 23% do topo."
+    },
+    {
+      "t": 0.95,
+      "descricao": "Fim do take: mesmo enquadramento, ladrão do capacete à cintura, colete ocupando a metade de baixo do quadro. Linha piso-parede a aprox. 70%. Placa 'MINE' a aprox. 22% do topo; só uma faixa do ombro do guarda no canto inferior esquerdo. Nada mais entra nem sai."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 0.984,
+      "quem": "ladrão",
+      "verbo": "pose marcada: sorri para o guarda, com a mão esquerda (lado direito do quadro) apoiada na barriga, sobre o colete",
+      "objeto": "nenhum (pose); mão de luva preta encostada na barriga, por cima do colete (incerto se ele esfrega a barriga: a mão quase não muda na grade)",
+      "muda_no_mundo": "nada"
+    },
+    {
+      "de": 0.0,
+      "ate": 0.984,
+      "quem": "guarda",
+      "verbo": "pose marcada: de pé de frente para o ladrão, de costas para a câmera",
+      "objeto": "nenhum (pose); só ombro e borda do rosto aparecem",
+      "muda_no_mundo": "nada"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "ladrão",
+    "guarda (de costas, só ombro e borda do rosto)",
+    "interior do posto de segurança (piso de ladrilho, parede cinza-azulada lisa nesta parede)",
+    "poste de fila com corda vermelha",
+    "porta da mina (novo): vão de porta escuro (quase preto) na parede, retangular, altura aprox. 1,5 vez a do ladrão",
+    "placa 'MINE' (novo): placa pequena retangular marrom-avermelhada com borda clara e letras brancas, presa acima da porta escura"
+  ],
+  "fala_referencia": "the guard (os primeiros 0,4 s ainda mostram \"and smiles at\" do take 5)",
+  "grade_referencia": "referencia/grades/t06.jpg"
+}

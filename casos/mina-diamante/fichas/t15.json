@@ -1,0 +1,64 @@
+{
+  "take": 15,
+  "referencia": {
+    "inicio": 36.217,
+    "fim": 37.45
+  },
+  "duracao": 1.233,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Faixa de areia rastelada, de manhã (céu e luz alaranjados). Câmera baixa (aprox. 0,8 m), na faixa, olhando ao longo da cerca; o guarda vem andando do fundo, na direita, de corpo inteiro e pequeno. Horizonte a aprox. 42% do topo (morros laranja atrás da cerca). Diamante no chão embaixo à esquerda (aprox. 75% do topo)."
+    },
+    {
+      "t": 0.5,
+      "descricao": "Câmera desliza para a esquerda acompanhando o guarda, que chega ao centro, maior. Horizonte a aprox. 43%. Brilho no diamante em 0,4 a 0,5 s."
+    },
+    {
+      "t": 0.9,
+      "descricao": "Câmera parada, guarda no centro se abaixando; plano de corpo inteiro, cabeça a aprox. 30% do topo. Horizonte a aprox. 45%."
+    },
+    {
+      "t": 1.2,
+      "descricao": "Câmera parada, um pouco mais baixa; guarda de pé de novo, braço erguido com o diamante acima da cabeça, que chega a aprox. 15% do topo. Horizonte a aprox. 45%."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 0.6,
+      "quem": "guarda",
+      "verbo": "anda pela faixa em direção ao diamante, olhando para ele",
+      "objeto": "areia rastelada (passos)",
+      "muda_no_mundo": "ele chega ao lado do diamante"
+    },
+    {
+      "de": 0.6,
+      "ate": 0.9,
+      "quem": "guarda",
+      "verbo": "se abaixa e pega o diamante",
+      "objeto": "diamante no chão, pego com as duas mãos juntas; depois fica na mão esquerda (lado direito do quadro)",
+      "muda_no_mundo": "o diamante sai do chão"
+    },
+    {
+      "de": 0.9,
+      "ate": 1.233,
+      "quem": "guarda",
+      "verbo": "levanta e ergue o diamante acima da cabeça, sorrindo",
+      "objeto": "diamante na mão esquerda erguida (lado direito do quadro)",
+      "muda_no_mundo": "o diamante está com o guarda (recuperado)"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "guarda",
+    "diamante",
+    "brilho em estrela (pequeno, em 0,4 a 0,5 s)",
+    "faixa de areia rastelada (ver take 13)",
+    "cerca de tela",
+    "morro",
+    "céu (de manhã, laranja; variação nova da paleta)"
+  ],
+  "fala_referencia": "patrol finds it (os primeiros 0,25 s ainda mostram \"where the morning\" do take 14)",
+  "grade_referencia": "referencia/grades/t15.jpg"
+}

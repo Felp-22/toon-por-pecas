@@ -1,0 +1,69 @@
+{
+  "take": 24,
+  "referencia": {
+    "inicio": 52.133,
+    "fim": 53.75
+  },
+  "duracao": 1.617,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Close lateral: câmera na altura do peito do ladrão, à frente e à direita dele, a menos de 1 m, olhando reto para as mãos. O ladrão ocupa a esquerda e o centro, cortado (rosto saindo pelo topo, só nariz e boca à vista, pernas saindo por baixo). O pombo pousado no antebraço/mão dele no centro, de 28% a 55%. Sem horizonte (chão de terra preenche o fundo): base do escritório branco e da picape branca, atrás da cerca, a aprox. 15%. Cerca de tela em diagonal à direita, de cima a baixo."
+    },
+    {
+      "t": 0.3,
+      "descricao": "Câmera quase parada. Base do escritório a aprox. 15%. A mão de cima do ladrão segura o diamante junto à perna do pombo (aprox. 50%)."
+    },
+    {
+      "t": 0.8,
+      "descricao": "Câmera desce um pouco; o rosto sai pelo topo (só o queixo). Base do escritório a aprox. 13%. O diamante aparece pendurado por um fio curto embaixo do pé do pombo (aprox. 60%)."
+    },
+    {
+      "t": 1.2,
+      "descricao": "Câmera quase parada. Base do escritório a aprox. 13%. Pombo inteiro no centro (25% a 55%), diamante pendurado no pé."
+    },
+    {
+      "t": 1.6,
+      "descricao": "Fim: mesmo enquadramento. Nada entra nem sai; o pombo olha para a direita."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 1.617,
+      "quem": "ladrao (ladrão)",
+      "verbo": "segura o pombo pousado na mão",
+      "objeto": "pombo em pé na palma da luva da mão esquerda do personagem (os pés do pombo encostam na palma), antebraço na horizontal",
+      "muda_no_mundo": "o pombo fica parado na mão"
+    },
+    {
+      "de": 0.0,
+      "ate": 0.8,
+      "quem": "ladrao (ladrão)",
+      "verbo": "amarra o diamante na perna do pombo",
+      "objeto": "diamante pequeno (azul-claro) e um fio curto; a outra mão leva o diamante até a perna do pombo e dá o nó",
+      "muda_no_mundo": "o diamante fica pendurado por um fio embaixo do pé do pombo"
+    },
+    {
+      "de": 0.8,
+      "ate": 1.617,
+      "quem": "ladrao (ladrão)",
+      "verbo": "solta a mão de cima e mantém o pombo na outra mão",
+      "objeto": "a mão de cima volta a encostar embaixo do pombo",
+      "muda_no_mundo": "o diamante balança pendurado; o pombo fica pronto para voar"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "ladrao",
+    "pombo (novo; ver take 22)",
+    "diamond (pequeno, azul-claro, do tamanho do pé do pombo)",
+    "fio curto (novo): fio fino claro ligando o diamante à perna do pombo",
+    "meshFence2 (cerca de tela em diagonal, postes cinza)",
+    "office2 (escritório branco de janelas azuis, ao fundo atrás da cerca)",
+    "pickup2 (picape branca, ao fundo)",
+    "groundTile (terra laranja)"
+  ],
+  "fala_referencia": "ties the diamond to its leg and lets it (\"ties the diamond\" até 0,7 s; \"to its leg\" de 0,8 a 1,4 s; \"and lets it\" de 1,5 s até o fim e continua nos primeiros 0,3 s do take 25)",
+  "grade_referencia": "referencia/grades/t24.jpg"
+}

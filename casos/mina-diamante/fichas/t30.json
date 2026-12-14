@@ -1,0 +1,68 @@
+{
+  "take": 30,
+  "referencia": {
+    "inicio": 63.267,
+    "fim": 65.733
+  },
+  "duracao": 2.467,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Exterior, ao lado do galpão de processamento. Câmera baixa (aprox. 1 m), a uns 8 m, olhando para a parede na diagonal (a parede foge para a direita). Sem horizonte (parede ocupa o fundo): pé da parede a aprox. 77% à esquerda e 72% à direita. Quadro: parede bege de chapa ondulada, porta de enrolar fechada à direita (30% a 72%), persianas cortadas no topo, placa 'HELP WANTED' (55% a 62%), três tambores (azul, verde, vermelho) e o ladrão pequeno, agachado atrás do tambor azul (capacete a aprox. 60%). Chão de terra laranja na metade de baixo."
+    },
+    {
+      "t": 0.8,
+      "descricao": "A câmera avança direto para o ladrão e a placa, num movimento contínuo. Pé da parede a aprox. 72%. Placa de 52% a 62%; o ladrão espiando atrás dos tambores (capacete a aprox. 58%)."
+    },
+    {
+      "t": 1.4,
+      "descricao": "Câmera mais perto, avançando. Placa de 48% a 60%; porta de enrolar de 17% a 75%. O ladrão começa a se levantar atrás do tambor azul (capacete a aprox. 55%). O tambor verde chega à borda esquerda."
+    },
+    {
+      "t": 2.0,
+      "descricao": "Câmera continua avançando e desce um pouco. Placa de 41% a 57%; o ladrão em pé entre o tambor azul e o vermelho, do capacete (aprox. 45%) às botas (aprox. 77%). Tambor verde já saiu pela esquerda."
+    },
+    {
+      "t": 2.43,
+      "descricao": "Fim: câmera bem perto. Placa grande de 35% a 54%; o ladrão atrás do tambor vermelho, do capacete (aprox. 39%) à cintura (o tambor vermelho tapa as pernas, de 62% a 90%). Tambor azul cortado na borda esquerda."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 1.4,
+      "quem": "ladrao (ladrão)",
+      "verbo": "fica agachado atrás dos tambores, espiando a placa",
+      "objeto": "tambor azul na frente dele (ele fica atrás, só cabeça e ombros aparecendo)",
+      "muda_no_mundo": "nada"
+    },
+    {
+      "de": 1.4,
+      "ate": 2.0,
+      "quem": "ladrao (ladrão)",
+      "verbo": "se levanta e dá um passo para o lado da placa",
+      "objeto": "chão atrás dos tambores (sai de trás do tambor azul para o vão entre o azul e o vermelho)",
+      "muda_no_mundo": "fica em pé ao lado da placa 'HELP WANTED'"
+    },
+    {
+      "de": 2.0,
+      "ate": 2.467,
+      "quem": "ladrao (ladrão)",
+      "verbo": "pose marcada: em pé ao lado da placa, braços ao lado do corpo, olhando para a câmera",
+      "objeto": "nenhum (pose)",
+      "muda_no_mundo": "nada"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "ladrao",
+    "galpão de processamento (novo; ver take 27)",
+    "porta de enrolar (novo; ver take 27), fechada",
+    "janela com persiana (novo; ver take 27), só a borda de baixo no topo",
+    "placa 'HELP WANTED / MACHINE REPAIR / ask inside' (novo): placa branca com borda vermelha, 'HELP WANTED' em vermelho, 'MACHINE REPAIR' em preto e 'ask inside' menor, em dois postes de madeira, na altura do peito do ladrão",
+    "tambores (novo): tambores metálicos cilíndricos com dois aros escuros, nas cores azul, verde e vermelho, na altura da cintura",
+    "groundTile (terra laranja)"
+  ],
+  "fala_referencia": "now you think no diamond can ever leave (os primeiros 0,2 s ainda mostram \"locked box\" do take 29; \"now you think\" de 0,3 a 0,9 s; \"no diamond can\" de 1,0 a 1,7 s; \"ever leave\" de 1,8 s até o fim e continua nos primeiros 0,1 s do take 31)",
+  "grade_referencia": "referencia/grades/t30.jpg"
+}

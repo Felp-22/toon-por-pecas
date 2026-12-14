@@ -1,0 +1,79 @@
+{
+  "take": 23,
+  "referencia": {
+    "inicio": 50.817,
+    "fim": 52.133
+  },
+  "duracao": 1.317,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Câmera na altura da cabeça do ladrão, de lado (ele de perfil olhando para a direita), a aprox. 2 m, olhando reto e levemente para baixo. O ladrão à esquerda, cortado pela borda, do capacete (aprox. 35%) até as pernas (saem por baixo). Linha onde o chão encontra os montes de terra do fundo a aprox. 33%; topo dos montes a aprox. 27%. Atrás: cerca de tela alta com postes cinza e trilhos horizontais (de cima até 70%); base da caixa-d'água no topo; balcão de madeira em primeiro plano embaixo à direita (tampo marrom a aprox. 65%)."
+    },
+    {
+      "t": 0.2,
+      "descricao": "Câmera desliza devagar para a esquerda e para perto; o ladrão vai para o centro-esquerda. Linha do chão a aprox. 33%. Ele ergue o cartão 'HOME' na altura do peito."
+    },
+    {
+      "t": 0.7,
+      "descricao": "Mesmo movimento lento. Linha do chão a aprox. 34%. O pombo entra voando pelo topo, cruza o alto do quadro e some pela esquerda (0,9 s)."
+    },
+    {
+      "t": 1.1,
+      "descricao": "Câmera continua deslizando devagar; ladrão do capacete (aprox. 38%) às coxas. Linha do chão a aprox. 35%. O pombo volta pela esquerda, voando na altura do horizonte (aprox. 35%), em direção às mãos do ladrão."
+    },
+    {
+      "t": 1.3,
+      "descricao": "Fim: mesmo enquadramento, ladrão um pouco maior. O pombo chega às mãos dele, na frente do cartão, de 52% a 68%; balcão embaixo à direita."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 0.2,
+      "quem": "ladrao (ladrão)",
+      "verbo": "ergue o cartão do quadril até o peito",
+      "objeto": "cartão branco 'HOME' na mão esquerda do personagem (mão do lado da câmera)",
+      "muda_no_mundo": "o cartão fica à vista, na frente do peito, virado para a cerca"
+    },
+    {
+      "de": 0.0,
+      "ate": 1.3,
+      "quem": "ladrao (ladrão)",
+      "verbo": "aponta para a frente com a outra mão, mostrando o cartão (treina o pombo)",
+      "objeto": "dedo indicador da mão direita apontando para a cerca; cartão na mão esquerda",
+      "muda_no_mundo": "nada (ensina o caminho de casa)"
+    },
+    {
+      "de": 0.6,
+      "ate": 1.0,
+      "quem": "pombo",
+      "verbo": "voa por cima da cerca e dá uma volta, saindo pela esquerda",
+      "objeto": "ar acima da cerca",
+      "muda_no_mundo": "o pombo some do quadro e volta"
+    },
+    {
+      "de": 1.0,
+      "ate": 1.317,
+      "quem": "pombo",
+      "verbo": "volta voando e pousa na mão do ladrão",
+      "objeto": "mão de luva do ladrão, na frente do cartão (pés do pombo encostam na mão)",
+      "muda_no_mundo": "o pombo fica nas mãos do ladrão"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "ladrao",
+    "pombo (novo; ver take 22)",
+    "cartão 'HOME' (novo): cartão retangular branco com contorno preto, desenho de casa em linha preta (telhado triangular e corpo), porta vermelha e a palavra 'HOME' em vermelho embaixo; aprox. do tamanho da cabeça do ladrão",
+    "meshFence2 (cerca de tela alta, postes cinza e trilhos horizontais)",
+    "balcão de madeira (novo): balcão baixo de tampo marrom-escuro e frente bege, na altura da cintura, em primeiro plano à direita",
+    "waterTank2 (só a base no topo do quadro)",
+    "pile2 (montes de terra laranja ao fundo)",
+    "hill2",
+    "fios elétricos (novo; ver take 22)",
+    "skyTile"
+  ],
+  "fala_referencia": "he trains a pigeon (os primeiros 0,1 s ainda mostram \"gets creative\" do take 22; \"he trains a\" de 0,2 a 0,6 s; \"pigeon\" de 0,7 a 1,2 s; \"ties the diamond\" começa em 1,3 s)",
+  "grade_referencia": "referencia/grades/t23.jpg"
+}

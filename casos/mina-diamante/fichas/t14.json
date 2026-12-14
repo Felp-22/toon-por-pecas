@@ -1,0 +1,100 @@
+{
+  "take": 14,
+  "referencia": {
+    "inicio": 33.55,
+    "fim": 36.217
+  },
+  "duracao": 2.667,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Lado de dentro da cerca, de dia. Câmera na altura do peito do ladrão (aprox. 1,3 m), atrás e à esquerda dele, olhando na direção da cerca; ladrão de três-quartos de costas no centro, carrinho de mão azul atrás dele à direita. Horizonte a aprox. 44% do topo. Cerca de tela em diagonal do canto esquerdo ao fundo à direita, com placa vermelha 'NO ENTRY' à esquerda; torre de iluminação alta no centro-direita."
+    },
+    {
+      "t": 0.4,
+      "descricao": "No disparo a câmera gira rápido para a direita e para cima seguindo o diamante (borrão de 0,4 a 0,6 s); o ladrão sai pela direita. Horizonte a aprox. 38%."
+    },
+    {
+      "t": 0.8,
+      "descricao": "Câmera passa por cima da primeira cerca acompanhando o diamante; vê de cima a faixa rastelada creme entre as duas cercas. Horizonte a aprox. 30%; diamante no terço de cima."
+    },
+    {
+      "t": 1.5,
+      "descricao": "Câmera desce olhando para a faixa rastelada; o diamante cai no centro-esquerda. Horizonte a aprox. 29%; segunda cerca no fundo, horizontal."
+    },
+    {
+      "t": 2.0,
+      "descricao": "Câmera quase parada, desliza devagar para a direita seguindo o diamante que rola. Horizonte a aprox. 30%; segunda cerca ocupa a faixa de cima."
+    },
+    {
+      "t": 2.65,
+      "descricao": "Fim: diamante parado na borda direita, na divisa da faixa creme com a areia laranja (aprox. 66% do topo). Horizonte a aprox. 35%."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 0.3,
+      "quem": "ladrão",
+      "verbo": "encaixa o diamante e puxa a tira do estilingue",
+      "objeto": "estilingue numa mão (lado esquerdo do quadro), diamante na tira puxada pela outra",
+      "muda_no_mundo": "a tira fica esticada"
+    },
+    {
+      "de": 0.3,
+      "ate": 0.35,
+      "quem": "ladrão",
+      "verbo": "solta a tira",
+      "objeto": "tira do estilingue e diamante",
+      "muda_no_mundo": "o diamante sai voando"
+    },
+    {
+      "de": 0.35,
+      "ate": 1.6,
+      "quem": "diamante (sem personagem)",
+      "verbo": "voa em arco por cima da primeira cerca",
+      "objeto": "o diamante girando no ar",
+      "muda_no_mundo": "o diamante entra na faixa entre as cercas"
+    },
+    {
+      "de": 1.6,
+      "ate": 1.7,
+      "quem": "diamante",
+      "verbo": "cai na areia rastelada",
+      "objeto": "areia da faixa (sobe poeira em 1,6 a 1,9 s)",
+      "muda_no_mundo": "fica uma marca na areia"
+    },
+    {
+      "de": 1.7,
+      "ate": 2.667,
+      "quem": "diamante",
+      "verbo": "quica e rola até parar perto da borda da faixa",
+      "objeto": "areia rastelada",
+      "muda_no_mundo": "o diamante fica à vista na faixa (prepara o take 15)"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "voo do diamante",
+      "regra": "lançado pelo estilingue, sobe e desce num arco único (gravidade), cai na faixa de areia, quica e rola até parar; a câmera acompanha o diamante"
+    }
+  ],
+  "elementos": [
+    "ladrão",
+    "diamante",
+    "estilingue (ver take 12)",
+    "carrinho de mão azul (ver take 12)",
+    "céu",
+    "chão (areia laranja)",
+    "morro",
+    "cerca de tela (primeira cerca)",
+    "segunda cerca (ver take 13)",
+    "faixa de areia rastelada (ver take 13)",
+    "placa 'NO ENTRY' (novo): placa vermelha retangular pequena com letras brancas, presa na cerca",
+    "torre de iluminação",
+    "guarita alta de madeira (ver take 12; aparece em 0,3 a 0,4 s)",
+    "poeira (ver take 7)"
+  ],
+  "fala_referencia": "now anything thrown lands in the sand where the morning (os primeiros 0,25 s ainda mostram \"in between\" do take 13; \"where the morning\" continua no take 15)",
+  "grade_referencia": "referencia/grades/t14.jpg"
+}

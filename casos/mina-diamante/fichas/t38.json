@@ -1,0 +1,57 @@
+{
+  "take": 38,
+  "referencia": {
+    "inicio": 77.017,
+    "fim": 78.733
+  },
+  "duracao": 1.717,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Câmera alta dentro da cava, atrás do ladrão, olhando por cima dele para a parede de degraus do outro lado. Sem horizonte visível: a borda de cima da cava (com as instalações da mina e os morros atrás) fica a aprox. 14% do topo; céu laranja-salmão só na faixa de cima (até aprox. 5%). Três degraus da cava em faixas horizontais curvas no meio. Ladrão pequeno, sentado de costas, no centro (aprox. 68% do topo)."
+    },
+    {
+      "t": 0.6,
+      "descricao": "Empurrão lento em direção ao ladrão, ainda de costas para a câmera, centrado. Borda de cima da cava a aprox. 15%. O braço amarelo da escavadeira no fundo da cava entra atrás dele, à esquerda e à direita."
+    },
+    {
+      "t": 1.1,
+      "descricao": "Câmera mais perto e um pouco mais baixa. Borda de cima a aprox. 16%. Ladrão maior no centro (aprox. 72% do topo); braço da escavadeira atrás à esquerda; pedras no fundo da cava."
+    },
+    {
+      "t": 1.7,
+      "descricao": "Fim do empurrão: ladrão grande no centro-baixo, de costas, do capacete à cintura. Borda de cima a aprox. 19%. Um caminhão basculante amarelo entra pela borda esquerda num degrau do meio (aprox. 38% do topo), a partir de 1,4 s."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 1.717,
+      "quem": "worker2 (ladrão)",
+      "verbo": "pose marcada: sentado de costas na beira de um degrau, ombros caídos, olhando para o fundo da cava",
+      "objeto": "nenhum (pose); sentado no chão do degrau",
+      "muda_no_mundo": "nada"
+    },
+    {
+      "de": 1.4,
+      "ate": 1.717,
+      "quem": "caminhão basculante",
+      "verbo": "anda pelo degrau do meio, entrando pela esquerda",
+      "objeto": "estrada do degrau da cava",
+      "muda_no_mundo": "o caminhão entra no quadro (sentido de movimento: da esquerda para a direita; incerto, só a frente aparece)"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "worker2 (ladrão), de costas, sentado",
+    "cava em degraus (vista de dentro: paredes marrom-avermelhadas com rachaduras, degraus laranja-claro, fundo marrom-avermelhado com pedras)",
+    "pedra low-poly (no fundo da cava)",
+    "escavadeira (novo): braço amarelo com caçamba, no fundo da cava; parada (movimento incerto)",
+    "caminhão basculante",
+    "instalações da mina na borda (esteira, funis, caixa-d'água, torres de iluminação, escritório) pequenas ao fundo",
+    "morro (silhuetas marrons atrás da borda)",
+    "céu laranja-salmão (novo para este trecho: takes 38 a 41 têm céu laranja, os outros azul)"
+  ],
+  "fala_referencia": "in another city / after all of this / the worker starts (\"in another city\" até 0,1 s; \"after all of this\" de 0,2 a 1,1 s; \"the worker starts\" de 1,2 s até o fim)",
+  "grade_referencia": "referencia/grades/t38.jpg"
+}

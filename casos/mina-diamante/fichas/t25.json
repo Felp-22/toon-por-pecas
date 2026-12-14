@@ -1,0 +1,70 @@
+{
+  "take": 25,
+  "referencia": {
+    "inicio": 53.75,
+    "fim": 54.767
+  },
+  "duracao": 1.017,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Câmera atrás do ladrão, na altura dos ombros, a aprox. 2 m, olhando para a frente e um pouco para cima, para a cerca. O ladrão de costas no centro, do capacete (aprox. 45%) à cintura (sai por baixo). Topo do morro verde-oliva a aprox. 52%; base do morro / terra laranja a aprox. 70%. Cerca de tela com trilho superior a aprox. 30% (inclinado, mais baixo à direita) e poste à esquerda; fios elétricos de 15% a 25%; céu na metade de cima."
+    },
+    {
+      "t": 0.2,
+      "descricao": "Câmera começa a subir e a inclinar para cima. Topo do morro a aprox. 55%; trilho da cerca a aprox. 35%. O ladrão com os dois braços erguidos acima do capacete, soltando o pombo."
+    },
+    {
+      "t": 0.4,
+      "descricao": "Câmera subindo e inclinando para cima, seguindo o pombo. Topo do morro a aprox. 63%; trilho da cerca a aprox. 45%. O ladrão desce para a parte de baixo e para a direita do quadro (capacete a aprox. 60%); o pombo bate as asas logo acima do trilho, no centro."
+    },
+    {
+      "t": 0.7,
+      "descricao": "Câmera continua subindo e inclinando. Topo do morro a aprox. 72%; trilho da cerca a aprox. 52%. O pombo, menor, cruza os fios elétricos (aprox. 42%); do ladrão só o capacete e os braços no canto inferior direito."
+    },
+    {
+      "t": 1.0,
+      "descricao": "Fim: câmera alta, olhando o céu. Topo do morro a aprox. 82%; trilho da cerca a aprox. 58%. O pombo pequeno no centro, a aprox. 40%, voando para longe com o diamante pendurado; o ladrão saindo pela borda inferior direita (braço erguido)."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 0.3,
+      "quem": "ladrao (ladrão)",
+      "verbo": "ergue o pombo com as duas mãos e o joga para o alto",
+      "objeto": "pombo seguro nas duas mãos, da altura do peito até acima do capacete",
+      "muda_no_mundo": "o pombo sai das mãos, por cima do capacete"
+    },
+    {
+      "de": 0.2,
+      "ate": 1.017,
+      "quem": "pombo",
+      "verbo": "voa por cima da cerca e se afasta",
+      "objeto": "o ar acima da cerca e dos fios; diamante pendurado por fio embaixo do pé",
+      "muda_no_mundo": "o pombo e o diamante passam para o outro lado da cerca e ficam cada vez menores"
+    },
+    {
+      "de": 0.3,
+      "ate": 1.017,
+      "quem": "ladrao (ladrão)",
+      "verbo": "fica com os braços erguidos, acenando para o pombo",
+      "objeto": "nenhum (mãos abertas no ar)",
+      "muda_no_mundo": "nada"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "ladrao",
+    "pombo (novo; ver take 22)",
+    "diamond (pendurado no pé do pombo)",
+    "fio curto (novo; ver take 24)",
+    "meshFence2 (cerca de tela com trilho superior e postes cinza)",
+    "fios elétricos (novo; ver take 22)",
+    "hill2 (morro verde-oliva)",
+    "pile2 (monte de terra laranja, à esquerda no fim)",
+    "skyTile"
+  ],
+  "fala_referencia": "and lets it fly home (\"and lets it\" até 0,3 s; \"fly home\" de 0,4 s até o fim e continua nos primeiros 0,2 s do take 26)",
+  "grade_referencia": "referencia/grades/t25.jpg"
+}

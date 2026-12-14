@@ -1,0 +1,69 @@
+{
+  "take": 45,
+  "referencia": {
+    "inicio": 87.3,
+    "fim": 89.45
+  },
+  "duracao": 2.15,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Sala de compra. Câmera do lado de cá da mesa verde, um pouco acima do tampo, na altura do peito de quem está sentado, de frente para o ladrão disfarçado. Sem horizonte: parede azul-marinho até aprox. 66% do topo; piso de tábuas atrás entre 66% e 77%; borda de trás da mesa a aprox. 77%. Ladrão sentado na cadeira vermelha no centro-direita, guarda de pé atrás dele à esquerda (cortado na borda), suporte vazio na mesa à frente do ladrão."
+    },
+    {
+      "t": 0.5,
+      "descricao": "Empurrão lento em direção ao ladrão. Borda de trás da mesa a aprox. 79%. Papel branco no canto inferior esquerdo saindo."
+    },
+    {
+      "t": 1.0,
+      "descricao": "Continua o empurrão. Borda de trás da mesa a aprox. 83%. Ladrão do chapéu à mesa; guarda cortado na borda esquerda, do chapéu à cintura."
+    },
+    {
+      "t": 1.4,
+      "descricao": "Continua. Borda de trás da mesa a aprox. 86%. Ladrão no centro, segurando o diamante na altura do peito."
+    },
+    {
+      "t": 2.1,
+      "descricao": "Fim do empurrão. Borda de trás da mesa a aprox. 92%; o suporte vazio está na borda de baixo. Ladrão grande no centro-direita, guarda cortado na esquerda."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 1.7,
+      "quem": "worker2 (ladrão) disfarçado de comprador",
+      "verbo": "examina o diamante com a lupa no olho, girando-o devagar na mão",
+      "objeto": "diamante grande (do tamanho de um ovo, como no take 1) na mão direita dele (lado esquerdo do quadro), a outra mão aberta no peito; lupa (monóculo) no olho esquerdo",
+      "muda_no_mundo": "nada (preparação da troca)"
+    },
+    {
+      "de": 1.7,
+      "ate": 2.15,
+      "quem": "worker2 (ladrão) disfarçado de comprador",
+      "verbo": "baixa o diamante em direção ao colo",
+      "objeto": "o mesmo diamante na mão direita",
+      "muda_no_mundo": "o diamante desce para perto da mesa, preparando a troca"
+    },
+    {
+      "de": 0.0,
+      "ate": 2.15,
+      "quem": "guarda",
+      "verbo": "pose marcada: de pé atrás do ladrão, braços ao lado do corpo, olhando para ele",
+      "objeto": "nenhum (pose)",
+      "muda_no_mundo": "nada"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "worker2 (ladrão) disfarçado de comprador (ver take 44), com lupa de joalheiro (monóculo) no olho esquerdo (novo)",
+    "diamante (grande, tamanho de ovo)",
+    "guarda (ver take 3), uniforme azul com distintivo dourado",
+    "cadeira vermelha (ver take 42)",
+    "mesa de compra (ver take 42)",
+    "suporte de diamante (vazio; ver take 42)",
+    "folhas de papel brancas (ver take 42)",
+    "sala de compra (ver take 42)"
+  ],
+  "fala_referencia": "a buyer / while looking at the egg-sized diamond he swaps it (\"a buyer\" até 0,1 s; \"while looking at\" de 0,2 a 0,6 s; \"the egg-sized\" de 0,7 a 1,3 s; \"diamond\" de 1,4 a 1,9 s; \"he swaps it\" de 2,0 s até o fim)",
+  "grade_referencia": "referencia/grades/t45.jpg"
+}

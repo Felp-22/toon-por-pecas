@@ -1,0 +1,59 @@
+{
+  "take": 36,
+  "referencia": {
+    "inicio": 74.117,
+    "fim": 75.483
+  },
+  "duracao": 1.367,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Exterior, porta dos fundos do galpão. Câmera baixa (aprox. 1 m), a uns 5 m, olhando reto para a parede, entre a porta do galpão (esquerda) e a traseira do carro-forte (direita). Sem horizonte (parede ao fundo): pé da parede / chão a aprox. 60%. Quadro: parede bege de chapa ondulada com porta de enrolar aberta (vão escuro de 25% a 60%, porta enrolada em cima de 2% a 22%), céu no alto à direita; carro-forte cinza-escuro à direita com as portas traseiras abertas (folha esquerda virada para a câmera, de 28% a 65%); guarda carregando a lata saindo pela porta (lata de 45% a 58%). Chão de terra laranja na metade de baixo."
+    },
+    {
+      "t": 0.4,
+      "descricao": "Câmera quase parada, com aproximação e giro leve para a direita. Chão a aprox. 60%. Um segundo guarda entra pela esquerda, andando para a direita; o guarda com a lata avança para o carro-forte."
+    },
+    {
+      "t": 0.8,
+      "descricao": "Mesma câmera, leve aproximação. A lata passa atrás da porta aberta do carro-forte (aprox. 47-60%); o segundo guarda à esquerda, de corpo inteiro (quepe a aprox. 39%, pés a aprox. 66%)."
+    },
+    {
+      "t": 1.0,
+      "descricao": "Mesma câmera. O guarda com a lata sai de trás da porta, na frente do vão do carro-forte (lata de 47% a 61%); o segundo guarda acompanha ao lado, à esquerda."
+    },
+    {
+      "t": 1.35,
+      "descricao": "Fim: câmera um pouco mais perto (folha da porta do carro-forte maior, de 24% a 70%). Os dois guardas no centro, a lata de 46% a 63%, quase entrando no carro-forte."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 1.367,
+      "quem": "guarda (com a lata)",
+      "verbo": "carrega a lata de aço nos braços, andando da porta do galpão até o carro-forte",
+      "objeto": "lata de aço soldada, abraçada na frente do peito (as mãos por baixo/dos lados da lata; o guarda fica atrás dela)",
+      "muda_no_mundo": "a lata sai do galpão e chega na traseira do carro-forte"
+    },
+    {
+      "de": 0.3,
+      "ate": 1.367,
+      "quem": "guarda (escolta)",
+      "verbo": "entra pela esquerda e anda ao lado do guarda da lata, escoltando",
+      "objeto": "chão de terra",
+      "muda_no_mundo": "acompanha a lata até o carro-forte"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "guarda (dois guardas iguais)",
+    "lata de aço (novo; ver take 34), já soldada (costura laranja)",
+    "carro-forte (novo): furgão cinza-escuro de traseira alta, duas portas traseiras abertas, interior preto, faixa/puxador vermelho na borda da porta, rodas pretas",
+    "galpão de processamento (novo; ver take 27) com porta de enrolar aberta (enrolada em cima)",
+    "groundTile (terra laranja)",
+    "skyTile"
+  ],
+  "fala_referencia": "it only gets opened at the head office (os primeiros 0,1 s ainda mostram \"welded shut\" do take 35; \"it only gets\" de 0,2 a 0,8 s; \"opened at the\" de 0,9 a 1,2 s; \"head office\" a partir de 1,3 s, continuando no take 37)",
+  "grade_referencia": "referencia/grades/t36.jpg"
+}
