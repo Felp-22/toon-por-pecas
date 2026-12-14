@@ -283,48 +283,69 @@ export function peDeMeia(parent, o = {}) {
   const pl = sph(0.072 * k, cor, { parent: g, pos: [0, -alt + 0.042 * k, 0.045 * k] }); pl.scale.set(1.08, 0.64, 1.55);
   return g;
 }
-/* contorno (x, z) do casco convexo de dois círculos: A em (0, 0) raio a, B em (0, d) raio b (sentido anti-horário) */
-function cascoDoisCirculos(a, b, d, n = 72) { const pts = []; for (let i = 0; i < n; i++) { const t = i / n * Math.PI * 2; const ux = Math.sin(t), uz = Math.cos(t);
-  pts.push(a >= d * uz + b ? [a * ux, a * uz] : [b * ux, d + b * uz]); } return pts; }
-/* parede vertical aberta com o contorno dado; escala 'baixo' no pé da parede. Normais para fora (lado = 1) ou para dentro (-1). */
-function paredePerfil(pts, y0, y1, baixo, lado = 1) {
-  const n = pts.length, pos = [], idx = [];
-  for (const [y, s] of [[y0, baixo], [y1, 1]]) for (const [x, z] of pts) pos.push(x * s, y, z * s);
-  for (let i = 0; i < n; i++) { const j = (i + 1) % n; const a0 = i, a1 = j, b0 = i + n, b1 = j + n; if (lado > 0) idx.push(a0, b0, a1, a1, b0, b1); else idx.push(a0, a1, b0, a1, b1, b0); }
+/* ---------- bota de cano alto (takes 2 a 5) ----------
+   Forma medida na referência [I-06] (pe_caixote, bracos_t, diamante_bota): cano só um pouco mais largo que a calça
+   (~1,2 x de frente), mais fundo na frente que atrás (oval), afinando um pouco até o tornozelo, com aro escuro
+   enrolado na boca; pé em L com bico arredondado saindo para a frente; sola fina escura.
+   Unidades do personagem antes da escala (origem no tornozelo, sola em y = -0,121, +z = frente).
+   Capacidade [I-16]: a boca é ELÁSTICA. abrir(k) empurra a frente da boca para a frente (k 0 = fechada, 1 = aberta
+   BOTA.abre); com ela aberta passa um objeto de até 0,22 x 0,14 (o diamante de lado) na frente da canela.
+   Dentro do cano, abaixo da boca (escondido pela parede em qualquer ângulo), a calça do worker2 vai para trás e
+   afina (pernaR, pernaTras), deixando o espaço do objeto na frente. Na boca a calça tem a largura de sempre. */
+export const BOTA = { y0: -0.06, boca: 0.32, XW: 0.14, ZB: 0.135, ZF: 0.18, nF: 3, parede: 0.009, baixo: 0.92, aro: 0.016,
+  abre: 0.16, abreLado: 0.25, abreAltura: 0.24, pernaR: 0.032, pernaTras: -0.076, pernaD0: 0.02, pernaD1: 0.075, N: 64, M: 16 };
+const ss = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
+/* contorno [x, z] do cano na altura y (espaço do cano, sem a escala k), com a boca aberta 'abre' (0..1).
+   meio = recuo para dentro a partir da face de fora (0 = fora, BOTA.parede = face de dentro). */
+export function botaContorno(y, abre = 0, recuo = 0, n = BOTA.N) {
+  const b = BOTA; const s = lerp(b.baixo, 1, Math.min(1, Math.max(0, (y - b.y0) / (b.boca - b.y0))));
+  const fl = abre * b.abre * ss(1 - (b.boca - y) / b.abreAltura); const pts = [];
+  for (let i = 0; i < n; i++) { const t = i / n * Math.PI * 2, sx = Math.sin(t), cz = Math.cos(t), fr = cz >= 0, e = fr ? 2 / b.nF : 1;
+    const x = (b.XW * s - recuo) * Math.sign(sx) * Math.pow(Math.abs(sx), e), z = ((fr ? b.ZF : b.ZB) * s - recuo) * Math.sign(cz) * Math.pow(Math.abs(cz), e);
+    const wf = fr ? Math.pow(cz, 0.4) : 0; /* a frente inteira vai para a frente e abre um pouco para os lados */
+    pts.push([x * (1 + (fl / b.abre) * b.abreLado * wf), z + fl * wf]); }
+  return pts;
+}
+/* parede do cano (M + 1 anéis de y0 até a boca), normais para fora (lado 1) ou para dentro (-1); refeita por abrir() */
+function paredeCano(recuo, lado, abre, geo) {
+  const b = BOTA, n = b.N, pos = [];
+  for (let j = 0; j <= b.M; j++) { const y = b.y0 + (b.boca - b.y0) * j / b.M; for (const [x, z] of botaContorno(y, abre, recuo)) pos.push(x, y, z); }
+  if (geo) { geo.attributes.position.array.set(pos); geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); geo.computeBoundingSphere(); return geo; }
+  const idx = []; for (let j = 0; j < b.M; j++) for (let i = 0; i < n; i++) { const a0 = j * n + i, a1 = j * n + (i + 1) % n, b0 = a0 + n, b1 = a1 + n; if (lado > 0) idx.push(a0, b0, a1, a1, b0, b1); else idx.push(a0, a1, b0, a1, b1, b0); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
 }
-/* bota de cano alto: pé arredondado + cano aberto que acompanha a canela. Origem no tornozelo.
-   Devolve { g, pe, cano, boca, alto }: 'cano' é girado para a canela; 'boca' fica no eixo da canela, na altura da
-   boca do cano. o.largo = cano em forma de gota (casco de dois círculos): estreito atrás, em volta da canela
-   (calça afinada a 0,04 lá dentro), e redondo na frente, com espaço real para um objeto de até 0,22 de largura
-   (o diamante) entrar sem encostar na perna nem na parede [I-16, teste de capacidade]. De frente, a largura do cano
-   (0,27) fica perto da referência (~1,4 x a largura da calça). */
-export const BOTA = { H: 0.27, y0: -0.06, a: 0.078, b: 0.142, d: 0.172, parede: 0.008, baixo: 0.94, pernaDentro: 0.04, zObjeto: 0.172 };
-/* caminho livre do diamante dentro do cano largo, no espaço da boca do cano (y = 0 na boca): k 0 = acima da boca,
-   na frente da canela; k 1 = no fundo. g = altura da cintura do diamante em relação à boca. */
-const CAMINHO = [[0.12, 0.25], [0.08, 0.245], [0.06, 0.228], [0.04, 0.222], [0.02, 0.19], [0.01, 0.172], [0.0, 0.168], [-0.02, 0.165], [-0.085, 0.163]]; /* medido com o mapa de folgas do teste de capacidade */
-export function caminhoNaBota(k) { const g = 0.12 - Math.min(1, Math.max(0, k)) * 0.205; /* fundo: ponta do diamante logo acima do pé da bota */ let z = CAMINHO[CAMINHO.length - 1][1];
-  for (let i = 0; i < CAMINHO.length - 1; i++) { const [g0, z0] = CAMINHO[i], [g1, z1] = CAMINHO[i + 1]; if (g <= g0 && g >= g1) { z = z0 + (z1 - z0) * (g0 - g) / (g0 - g1); break; } }
-  return new THREE.Vector3(0, g - 0.011, z); }
+const aroCurva = (abre) => new THREE.CatmullRomCurve3(botaContorno(BOTA.boca, abre, BOTA.parede / 2).filter((_, i) => i % 2 === 0).map(([x, z]) => V(x, BOTA.boca, z)), true);
+/* Devolve { g, pe, cano, boca, alto, sc, parede, interior, aro, abrir(k), abertura() }. 'cano' é girado para a
+   canela; 'boca' fica no eixo da canela, na altura da boca. o.k = escala; o.cor, o.escuro, o.aroCor.
+   (o.largo, das versões antigas, é ignorado: a bota é uma só.) */
 export function botaAlta(parent, o = {}) {
-  const cor = o.cor || '#4a2c1b', esc = o.escuro || '#24150c', k = o.k ?? 1, largo = !!o.largo;
-  const g = grp(parent); const pe = grp(g); const cano = grp(g);
-  const zp = largo ? 0.075 : 0.055;
-  const p = sph(0.088 * k, cor, { parent: pe, pos: [0, -0.064 * k, zp * k] }); p.scale.set(1.08, 0.64, 1.62);
-  box(0.18 * k, 0.026 * k, 0.29 * k, esc, { parent: pe, pos: [0, -0.108 * k, zp * k], r: 0.011 * k });
-  const H = BOTA.H * k, y0 = BOTA.y0 * k, w = BOTA.parede;
-  const rr = o.raio ?? 0.125; const fora = largo ? cascoDoisCirculos(BOTA.a, BOTA.b, BOTA.d) : cascoDoisCirculos(rr, rr, 0);
-  const dentro = largo ? cascoDoisCirculos(BOTA.a - w, BOTA.b - w, BOTA.d) : cascoDoisCirculos(rr - w, rr - w, 0);
+  const cor = o.cor || '#4a2c1b', esc = o.escuro || '#24150c', aroCor = o.aroCor || '#3a2215', k = o.k ?? 1, b = BOTA;
+  const g = grp(parent); const pe = grp(g); pe.scale.setScalar(k); const cano = grp(g);
+  /* pé em L: corpo arredondado da sola até o tornozelo, bico arredondado à frente; sola fina escura */
+  const corpo = sph(0.1, cor, { parent: pe, pos: [0, -0.058, 0.07], seg: 36, seg2: 22 }); corpo.scale.set(1.3, 0.63, 1.9);
+  const sola = cyl(1, 1, 1, esc, { parent: pe, pos: [0, -0.109, 0.07], seg: 36 }); sola.scale.set(0.128, 0.024, 0.19);
   const sc = grp(cano); sc.scale.setScalar(k);
-  const mo = new THREE.Mesh(paredePerfil(fora, BOTA.y0, BOTA.y0 + BOTA.H, BOTA.baixo, 1), T(cor, { side: THREE.DoubleSide })); mo.castShadow = true; addOutline(mo); sc.add(mo);
-  const mi = new THREE.Mesh(paredePerfil(dentro, BOTA.y0, BOTA.y0 + BOTA.H * 0.995, BOTA.baixo, -1), T(esc, { side: THREE.FrontSide })); sc.add(mi);
-  const aro = new THREE.CatmullRomCurve3(fora.filter((_, i) => i % 2 === 0).map(([x, z]) => V(x, BOTA.y0 + BOTA.H, z)), true);
-  const ar = new THREE.Mesh(new THREE.TubeGeometry(aro, 96, 0.013, 8, true), T(cor)); ar.castShadow = true; addOutline(ar); sc.add(ar);
-  const boca = grp(cano, [0, y0 + H, 0]);
-  return { g, pe, cano, boca, alto: y0 + H, sc, parede: mo, interior: mi, dentro };
+  const mo = new THREE.Mesh(paredeCano(0, 1, 0), T(cor, { side: THREE.DoubleSide })); mo.castShadow = true; addOutline(mo); sc.add(mo);
+  const mi = new THREE.Mesh(paredeCano(b.parede, -1, 0), T(esc, { side: THREE.FrontSide })); sc.add(mi);
+  const ar = new THREE.Mesh(new THREE.TubeGeometry(aroCurva(0), 96, b.aro, 8, true), T(aroCor)); ar.castShadow = true; addOutline(ar); sc.add(ar);
+  const boca = grp(cano, [0, b.boca * k, 0]);
+  let ab = 0;
+  const abrir = (v = 0) => { v = Math.min(1, Math.max(0, v)); if (Math.abs(v - ab) < 1e-4) return; ab = v; paredeCano(0, 1, v, mo.geometry); paredeCano(b.parede, -1, v, mi.geometry);
+    const ng = new THREE.TubeGeometry(aroCurva(v), 96, b.aro, 8, true); ar.geometry.dispose(); ar.geometry = ng; ar.children.forEach(c => { if (c.name === 'outline') c.geometry = ng; }); };
+  return { g, pe, cano, boca, alto: b.boca * k, sc, parede: mo, interior: mi, aro: ar, abrir, abertura: () => ab };
 }
 /* bota solta (para pôr em cima da mesa): a mesma bota alta, de pé, com a sola em y = 0 */
-export function botaSolta(o = {}) { const g = new THREE.Group(); const b = botaAlta(g, o); b.g.position.y = 0.122 * (o.k ?? 1); const k = o.k ?? 1;  return g; }
+export function botaSolta(o = {}) { const g = new THREE.Group(); const b = botaAlta(g, o); b.g.position.y = 0.121 * (o.k ?? 1); g.userData.bota = b; return g; }
+/* caminho do objeto (diamante, de lado: mesa para a frente, ponta para a canela) para dentro do cano, no espaço da
+   boca (y = 0 na boca): k 0 = acima da boca, na frente da canela; k 1 = repouso no fundo (acima do pé).
+   aberturaNaBota(k) = quanto a boca precisa estar aberta em cada ponto. Medido com o teste de capacidade. */
+/* [k, y, z, abertura] medidos com o mapa de folgas do teste de capacidade (?mapa) */
+const CAMINHO = [[0, 0.22, 0.25, 0], [0.1, 0.15, 0.25, 0.7], [0.2, 0.08, 0.24, 1], [0.3, 0.0, 0.225, 1], [0.38, -0.04, 0.194, 1], [0.46, -0.08, 0.14, 1], [0.6, -0.1, 0.125, 0.6],
+  [0.75, -0.125, 0.11, 0.45], [0.88, -0.145, 0.094, 0.2], [1, -0.16, 0.07, 0]];
+const noCaminho = (k, c) => { k = Math.min(1, Math.max(0, k)); let i = 0; while (i < CAMINHO.length - 2 && k > CAMINHO[i + 1][0]) i++; const A0 = CAMINHO[i], A1 = CAMINHO[i + 1]; const t = (k - A0[0]) / (A1[0] - A0[0]); return A0[c] + (A1[c] - A0[c]) * t; };
+export function caminhoNaBota(k) { return new THREE.Vector3(0, noCaminho(k, 1), noCaminho(k, 2)); }
+export const aberturaNaBota = (k) => ss(noCaminho(k, 3));
+export const GIRO_NA_BOTA = new THREE.Euler(Math.PI / 2, 0, 0); /* mesa (+y do diamante) para a frente (+z) */
 /* meia branca de cano alto com faixa vermelha na boca. Origem na boca (ponto de pega), pendurada para -y. */
 export function meia(o = {}) {
   const L = o.comp ?? 0.5, r = o.raio ?? 0.1, g = new THREE.Group();
@@ -371,7 +392,8 @@ export function montarBoca(head, linha, o) {
    - diamante(true|false): mostra/esconde o diamante na mão H.
    - diamanteNaBota(lado, fundo): passa o diamante da mão para o cano (fundo 0 = onde estava na mão; 0,25 = entrada
      acima da boca, na frente da canela; 1 = fundo, some em 0,98), pelo caminho livre caminhoNaBota (teste de
-     capacidade). diamanteNaMao(): devolve para a mão.
+     capacidade). A boca elástica da bota abre e fecha sozinha nesse caminho (aberturaNaBota). diamanteNaMao():
+     devolve para a mão e fecha a boca. botasAltas[i].abrir(k) abre a boca à mão (0..1), se a Atuação precisar.
    Opções: o.botaAlta (bota de cano alto da referência dos takes 2 a 5; padrão false = bota baixa do take 1),
    o.pernaExtra (takes 2 a 5: 0,4 = pernas com ~metade da altura, como na referência; o personagem é reduzido
    por root.scale = userData.escala para manter a altura; as coordenadas da interface são antes dessa escala),
@@ -432,10 +454,11 @@ export function worker2(o = {}) {
   const PANTS = '#25262e';
   const extras = botas.map((bg, i) => { const s = i ? 1 : -1;
     const baixa = bg.children[0];
-    const alta = botaAlta(bg, { largo: true }); alta.g.visible = false;
+    const alta = botaAlta(bg); alta.g.visible = false;
     const nu = pePelado(bg, skin, s); nu.visible = false;
     const mp = peDeMeia(bg); mp.visible = false;
-    const canela = grp(bg); const bainha = sph(0.094, PANTS, { parent: canela, pos: [0, 0.005, 0], out: false }); bainha.scale.set(1, 0.35, 1); bainha.visible = false;
+    const canela = grp(bg); /* bainha grossa e arredondada na ponta da calça (descalço e de meia), como na referência (descalco_pes) */
+    const bainha = sph(0.112 * 1.07, PANTS, { parent: canela, pos: [0, 0.004, 0], seg: 32, seg2: 18 }); bainha.scale.set(1, 0.5, 1); bainha.visible = false;
     bg.userData.boca = alta.boca; return { baixa, alta, nu, mp, bainha, canela }; });
   let tipos = ['bota', 'bota'];
   const calcado = (te = 'bota', td = te) => { tipos = [td, te]; extras.forEach((e, i) => { const t = tipos[i];
@@ -447,17 +470,22 @@ export function worker2(o = {}) {
      do cano (raio 0,04) para sobrar espaço na frente da canela. */
   const L1 = 0.42 + E / 2, L2 = 0.34 + E / 2, QY = 0.86 + E, PR = E ? 0.112 : 0.095; /* calça mais grossa com as pernas longas (referência) */
   const quadris = [-1, 1].map(s => { const h = sph(PR * 0.99, PANTS, { parent: root, pos: [s * 0.12, QY, 0], out: false }); h.visible = false; return h; });
-  const afinar = (m, cano) => { const ge = m.geometry, P = ge.parameters, pos = ge.attributes.position, T1 = P.tubularSegments, R1 = P.radialSegments + 1; const Lc = P.path.getLength(); const c = V();
-    for (let i = 0; i <= T1; i++) { const u = i / T1; P.path.getPointAt(u, c); const sA = (1 - u) * Lc; const lim = BOTA.y0 + BOTA.H + 0.005; const f = sA <= lim ? BOTA.pernaDentro / PR : sA >= lim + 0.06 ? 1 : lerp(BOTA.pernaDentro / PR, 1, (sA - lim) / 0.06);
-      if (f === 1) continue; for (let j = 0; j < R1; j++) { const n = i * R1 + j; pos.setXYZ(n, c.x + (pos.getX(n) - c.x) * f, c.y + (pos.getY(n) - c.y) * f, c.z + (pos.getZ(n) - c.z) * f); } }
-    pos.needsUpdate = true; ge.computeBoundingSphere(); };
+  /* calça dentro da bota alta: abaixo da boca (pernaD0 a pernaD1 de profundidade, sempre escondido pela parede) a calça
+     vai para trás (pernaTras) e afina (pernaR), no referencial do cano; na boca e acima dela fica com a largura PR. */
+  const dentroDaBota = (m, a, Qc) => { const ge = m.geometry, P = ge.parameters, pos = ge.attributes.position, T1 = P.tubularSegments, R1 = P.radialSegments + 1; const c = V(), A0 = V(...a);
+    const eixo = UPV.clone().applyQuaternion(Qc), tras = V(0, 0, 1).applyQuaternion(Qc);
+    for (let i = 0; i <= T1; i++) { P.path.getPointAt(i / T1, c); const d = BOTA.boca - c.clone().sub(A0).dot(eixo); const t = ss((d - BOTA.pernaD0) / (BOTA.pernaD1 - BOTA.pernaD0)); if (t <= 0) continue;
+      const f = lerp(1, BOTA.pernaR / PR, t), dz = BOTA.pernaTras * t;
+      for (let j = 0; j < R1; j++) { const n = i * R1 + j; pos.setXYZ(n, c.x + (pos.getX(n) - c.x) * f + tras.x * dz, c.y + (pos.getY(n) - c.y) * f + tras.y * dz, c.z + (pos.getZ(n) - c.z) * f + tras.z * dz); } }
+    pos.needsUpdate = true; ge.computeVertexNormals(); ge.computeBoundingSphere(); };
   g.userData.legs = (pe, pd, rpe, rpd) => { [pd, pe].forEach((a, i) => { const s = i ? 1 : -1; const q = [s * 0.12, QY, 0]; quadris[i].visible = true;
       const k = joelhoIK(q, a, L1, L2, [0, 0, 1]); const mid = (u, v) => [(u[0] + v[0]) / 2, (u[1] + v[1]) / 2, (u[2] + v[2]) / 2];
-      const lp = (t) => [k[0] + (a[0] - k[0]) * t, k[1] + (a[1] - k[1]) * t, k[2] + (a[2] - k[2]) * t]; refazTubo(pernas[i], [q, mid(q, k), k, lp(0.15), lp(0.55), a], PR, 48); /* canela reta até o tornozelo (eixo do cano) */ if (o.botaAlta && tipos[i] === 'bota') afinar(pernas[i]);
+      const lp = (t) => [k[0] + (a[0] - k[0]) * t, k[1] + (a[1] - k[1]) * t, k[2] + (a[2] - k[2]) * t]; refazTubo(pernas[i], [q, mid(q, k), k, lp(0.15), lp(0.55), a], PR, 96); /* canela reta até o tornozelo (eixo do cano) */
       const bg = botas[i]; bg.position.set(...a); const r = i ? rpe : rpd; bg.rotation.set(...(r || [0, 0, 0])); bg.updateMatrix();
       const dir = V(k[0] - a[0], k[1] - a[1], k[2] - a[2]).normalize(); const qi = bg.quaternion.clone().invert(); dir.applyQuaternion(qi);
       const qc = new THREE.Quaternion().setFromUnitVectors(UPV, dir); const e = extras[i];
-      e.alta.cano.quaternion.copy(qc); e.canela.quaternion.copy(qc); }); };
+      e.alta.cano.quaternion.copy(qc); e.canela.quaternion.copy(qc);
+      if (o.botaAlta && tipos[i] === 'bota') dentroDaBota(pernas[i], a, bg.quaternion.clone().multiply(qc)); }); };
   g.userData.medidas = { L1, L2, QY }; g.userData.pernas = pernas; g.userData.botasAltas = extras.map(e => e.alta); g.userData.luvas = [lg, H];
   if (E) { root.scale.setScalar(2.18 / (2.18 + E)); g.userData.escala = root.scale.x; g.userData.legs([0.155, 0.122, 0], [-0.155, 0.122, 0]); }
   /* tronco a partir do quadril */
@@ -474,17 +502,17 @@ export function worker2(o = {}) {
   g.userData.boca = montarBoca(head, mouth, { ex: 0.21, ey: 0.231, ez: 0.2016, base: BOCA0, cy: -0.112, raio: 0.01 });
   /* diamante: mão ou bota */
   g.userData.diamante = (v) => { if (g.userData.dia) g.userData.dia.visible = v; };
-  g.userData.diamanteNaMao = () => { const d = g.userData.dia; if (!d) return; solto = null; H.add(d); d.position.set(...DIA_P); d.rotation.set(...DIA_R); d.visible = true; };
+  g.userData.diamanteNaMao = () => { const d = g.userData.dia; if (!d) return; solto = null; extras.forEach(e => e.alta.abrir(0)); H.add(d); d.position.set(...DIA_P); d.rotation.set(...DIA_R); d.visible = true; };
   /* diamante na bota: na passagem (fundo 0) o diamante guarda a posição e o giro que tinha na mão (attach); de 0 a
      0,25 vai até a entrada, na frente da canela e acima da boca do cano, endireitando (ponta para baixo); de 0,25 a 1
      desce pelo caminho livre (caminhoNaBota): vem pela frente, passa a boca e desce colado à frente do cano, sem
      encostar na perna nem na parede (provado no teste de capacidade). fundo >= 0,98: some lá dentro. */
-  let solto = null; const QD = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0.3, 0));
-  g.userData.diamanteNaBota = (lado = 1, fundo = 0) => { const d = g.userData.dia; if (!d) return; const bc = botas[lado > 0 ? 1 : 0].userData.boca;
+  let solto = null; const QD = new THREE.Quaternion().setFromEuler(GIRO_NA_BOTA);
+  g.userData.diamanteNaBota = (lado = 1, fundo = 0) => { const d = g.userData.dia; if (!d) return; const e = extras[lado > 0 ? 1 : 0]; const bc = e.alta.boca;
     if (d.parent !== bc) { g.updateMatrixWorld(true); bc.attach(d); solto = { p: d.position.clone(), q: d.quaternion.clone() }; }
     const u = Math.min(1, Math.max(0, fundo));
-    if (u < 0.25) { const k = u / 0.25; d.position.lerpVectors(solto.p, caminhoNaBota(0), k * k * (3 - 2 * k)); d.quaternion.slerpQuaternions(solto.q, QD, k); }
-    else { d.position.copy(caminhoNaBota((u - 0.25) / 0.75)); d.quaternion.copy(QD); }
+    if (u < 0.25) { const k = u / 0.25; d.position.lerpVectors(solto.p, caminhoNaBota(0), k * k * (3 - 2 * k)); d.quaternion.slerpQuaternions(solto.q, QD, k); e.alta.abrir(0); }
+    else { const k = (u - 0.25) / 0.75; d.position.copy(caminhoNaBota(k)); d.quaternion.copy(QD); e.alta.abrir(aberturaNaBota(k)); }
     d.visible = u < 0.98; };
   return g;
 }

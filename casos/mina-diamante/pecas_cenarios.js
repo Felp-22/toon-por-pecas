@@ -121,6 +121,23 @@ export function placaParede(texto = 'POSTO DE SEGURANÇA', w = 5.6, h = 0.62, o 
   return g;
 }
 
+/* Par de botas soltas do ladrão (take 4: em cima da mesa de inspeção, ao fundo). A bota é a MESMA do personagem
+   (A.botaSolta de pecas.js, dona: Elementos/personagens), na mesma escala do ladrão dos takes 2 a 5 (worker2 com
+   botaAlta e pernaExtra 0,4), então qualquer correção da bota vale aqui também. Em pé, bico para +x (como na
+   referência, vista de frente), uma ao lado da outra ao longo de z. Origem no centro do par, sola em y = 0.
+   o = opções da bota (padrão: { largo: true, k: escala do ladrão }). */
+export function parDeBotas(o) {
+  const op = o || { largo: true, k: A.worker2({ botaAlta: true, pernaExtra: 0.4, diamond: false }).userData.escala };
+  const g = new THREE.Group(); g.userData.botas = [];
+  for (const [dz, ry] of [[-0.12, -0.1], [0.12, 0.05]]) { const b = A.botaSolta(op); b.position.set(0, 0, dz); b.rotation.y = Math.PI / 2 + ry; g.add(b); g.userData.botas.push(b); }
+  return g;
+}
+
+/* Meia branca do ladrão (take 4), com as proporções medidas no recorte meia_mao.png: cano alto e fino
+   (comprimento ~3,3 x a largura, ~ o antebraço do guarda), ponta arredondada, faixa vermelha na boca.
+   A estrutura é A.meia de pecas.js (origem na boca = ponto de pega, pendurada para -y); aqui só os parâmetros. */
+export function meiaBranca(o = {}) { return A.meia({ comp: 0.54, raio: 0.082, ...o }); }
+
 /* Mesa de aço de inspeção: tampo fino cinza-claro com aba frontal um pouco mais escura, quatro pernas finas
    quadradas cinza-escuras e travessa baixa. w (x) × d (z), altura h (topo do tampo).
    userData.topo = altura do tampo; userData.pontoBotas = posição local (no tampo) onde o par de botas fica;
@@ -268,34 +285,41 @@ function luzesInterior(scene, alvo = V(0, 0, 2)) {
 }
 
 /* Posto de segurança (takes 3 e 4). Parede do fundo em z = 0 (face para +z), sala de x = -9 a 9 e z = 0 a 12,
-   pé-direito 4,3. A referência usa lente aberta (campo de visão vertical ~58 a 62 graus) nos interiores. Fila parada ao longo de x, de frente para a parede (todos olham para -z), menos o ladrão,
+   pé-direito PD (4,8). A referência usa lente aberta (campo de visão vertical ~58 a 62 graus) nos interiores. Fila parada ao longo de x, de frente para a parede (todos olham para -z), menos o ladrão,
    que fica de frente para a câmera (+z) com o guarda à frente dele. */
 export function ambientePostoSeguranca(scene, o = {}) {
   if (o.luzes !== false) luzesInterior(scene, V(-1, 0, 2));
   scene.background = new THREE.Color(C.paredeClara);
-  const p = {};
+  const p = {}; const PD = o.peDireito ?? 4.8, PY = o.placaY ?? 4.2;
   p.piso = at(scene, pisoLadrilho(18, 12, 0.5), 0, 0, 6);
-  p.parede = at(scene, paredeDoisTons(18, 4.3, 1.15), 0, 0, 0);
-  p.paredeEsq = at(scene, paredeDoisTons(12, 4.3, 1.15), -9, 0, 6, Math.PI / 2);
-  p.paredeDir = at(scene, paredeDoisTons(12, 4.3, 1.15), 9, 0, 6, -Math.PI / 2);
-  p.teto = at(scene, teto(18, 12), 0, 4.3, 6);
-  p.placa = at(scene, placaParede('POSTO DE SEGURANÇA', 5.45, 0.65), -1.97, 3.62, 0);
+  p.parede = at(scene, paredeDoisTons(18, PD, 1.15), 0, 0, 0);
+  p.paredeEsq = at(scene, paredeDoisTons(12, PD, 1.15), -9, 0, 6, Math.PI / 2);
+  p.paredeDir = at(scene, paredeDoisTons(12, PD, 1.15), 9, 0, 6, -Math.PI / 2);
+  p.teto = at(scene, teto(18, 12), 0, PD, 6);
+  /* placa alta (centro em PY; base em PY - 0,325): na referência, no plano aberto do take 4 (1,2 s), com o ladrão
+     do capacete aos pés, só a borda de baixo da placa entra pelo topo; no take 3 (0 s) ela fica no alto, cortada
+     na lateral [CASO.md: placas em português, cortadas onde a referência corta] */
+  p.placa = at(scene, placaParede('POSTO DE SEGURANÇA', 5.45, 0.65), -1.97, PY, 0);
   p.porta = at(scene, portaAzul(1.0, 2.3), 1.5, 0, 0);
   p.banco = at(scene, banco(1.3, { h: 0.5 }), 3.1, 0, 0.3);
   p.faixas = [1.85, 3.2].map(z => at(scene, faixaChao(18, 0.1), 0, 0, z));
-  p.mesaRevista = at(scene, mesaAco(), -1.4, 0, 0.75);   /* fica vazia no take 3; recebe as botas no take 4 */
+  p.mesaRevista = at(scene, mesaAco(), -0.95, 0, 0.75);   /* fica vazia no take 3; recebe as botas no take 4 */
   p.mesaBandeja = at(scene, mesaAco(), 0.2, 0, 1.5);
   p.bandeja = bandejaAzul(); p.bandeja.position.copy(p.mesaBandeja.userData.pontoBandeja).add(p.mesaBandeja.position); p.bandeja.rotation.y = 0.06; scene.add(p.bandeja);
   p.filaFrente = at(scene, filaComCorda([[-0.7, 3.35], [0.5, 3.35], [1.7, 3.35], [2.9, 3.35]], { h: 1.0 }), 0, 0, 0);
   p.filaFundo = at(scene, filaComCorda([[1.05, 1.75], [2.3, 1.75], [3.55, 1.75]], { h: 1.0 }), 0, 0, 0);
   const botas = p.mesaRevista.userData.pontoBotas.clone().add(p.mesaRevista.position);
+  /* o.botas = true: par de botas soltas do ladrão em cima da mesaRevista (estado do mundo no take 4; no take 3 a
+     mesa está vazia). */
+  p.botas = null;
+  if (o.botas) { p.botas = parDeBotas(o.opBota); p.botas.position.copy(botas); scene.add(p.botas); }
   return { pecas: p, marcas: {
-    ladrao: { pos: V(-3.2, 0, 2.45), olha: '+z' }, guarda: { pos: V(-2.45, 0, 2.7), olha: '-x (de perfil, virado para o ladrão)', notaT03: 'no take 3 fica à frente dele, em (-3,15; 0; 3,2), olhando -z' },
+    ladrao: { pos: V(-3.2, 0, 3.7), olha: '+z' }, guarda: { pos: V(-2.5, 0, 4.25), olha: '-x e um pouco -z (de perfil, virado para o ladrão; rotation.y ~ -PI/2 - 0,6)', notaT03: 'no take 3 fica à frente dele, em (-3,15; 0; 4,45), olhando -z' },
     camisaMarrom: { pos: V(0.75, 0, 2.45), olha: '-z (mãos no tampo da mesaBandeja, y = 0,92)' },
     capaceteBranco: { pos: V(-0.3, 0, 2.55), olha: '-z' },
     botasNaMesa: { pos: botas, nota: 'sola das botas em y = 0,92 (tampo da mesaRevista); par lado a lado ao longo de x' },
-    camT03: { pos: V(2.2, 2.0, 5.6), alvo: V(-0.5, 1.0, 0.9), fov: 58, nota: 'aprox. o quadro de 0 s do take 3' },
-    camT04: { pos: V(-2.85, 1.3, 5.7), alvo: V(-2.6, 1.1, 2.4), fov: 58, nota: 'aprox. o quadro de 1,2 s do take 4' },
+    camT03: { pos: V(2.2, 2.1, 5.6), alvo: V(-0.5, 1.5, 0.9), fov: 58, nota: 'aprox. o quadro de 0 s do take 3: placa inteira no alto, cortada só na lateral esquerda' },
+    camT04: { pos: V(-3.4, 1.2, 7.0), alvo: V(-2.85, 1.0, 3.6), fov: 54, nota: 'aprox. o quadro de 1,2 s do take 4: ladrão do capacete aos pés, guarda à direita e mais perto, só a borda de baixo da placa no topo, botas na mesa à direita do guarda' },
   } };
 }
 

@@ -12,9 +12,19 @@ const PW = 400, PH = 400, AW = 396, AH = 704, LH = 46, COLS_P = 2, COLS_A = 2;
   const f = new FontFace(FONTE.nome, `url(${FONTE.url})`, { weight: String(FONTE.peso) }); await f.load(); document.fonts.add(f);
   const S = await import('./pecas_cenarios.js'); /* depois da fonte: as placas desenham texto em canvas */
   const ref = (n) => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = `./referencia/recortes/${n}.png`; });
-  /* personagens só para escala (são do papel Elementos/personagens; se o arquivo não carregar, usa o worker2) */
-  let P = {}; try { P = await import('./pecas_personagens.js'); } catch (e) { console.log('personagens indisponíveis', e.message); }
-  const comPessoa = (scene, pos, ry = 0, tipo) => { let w; try { w = tipo && P[tipo] ? P[tipo]() : A.worker2({ diamond: false }); } catch (e) { w = A.worker2({ diamond: false }); } w.position.copy(pos); w.rotation.y = ry; scene.add(w); return w; };
+  /* personagens só para escala (são do papel Elementos/personagens). O ladrão é o MESMO da folha de personagens
+     (galeria_personagens.js: worker2 com botaAlta e pernaExtra 0,4, pose de descanso, braços baixos) [revisão fase A,
+     correção 6]; se pecas_personagens.js passar a exportar ladrao(), usa o de lá. Sem personagem provisório:
+     se um personagem não carregar, o erro aparece no console em vez de entrar um substituto errado. */
+  let P = {}; try { P = await import('./pecas_personagens.js'); } catch (e) { console.error('personagens indisponíveis', e.message); }
+  const MAO_BAIXO = [0, 0, Math.PI];
+  const ladrao = (descalco = false) => { if (P.ladrao) return P.ladrao({ descalco });
+    const m = A.worker2({ botaAlta: true, pernaExtra: 0.4, diamond: false }); const u = m.userData;
+    if (descalco) { u.calcado('descalco'); u.legs([0.15, 0.122, 0], [-0.15, 0.122, 0]); } else { u.calcado('bota'); u.legs([0.17, 0.121, 0], [-0.17, 0.121, 0]); }
+    u.arms([0.38, 0.84, 0.06], [-0.38, 0.84, 0.06], MAO_BAIXO, [0, 0, Math.PI]); return m; };
+  const GENTE = { ladrao: () => ladrao(false), ladraoDescalco: () => ladrao(true), trabalhadorMarrom: () => P.trabalhadorMarrom(), trabalhadorBranco: () => P.trabalhadorBranco(), guarda: () => P.guarda() };
+  const comPessoa = (scene, pos, ry, tipo) => { let w; try { w = GENTE[tipo](); } catch (e) { console.error(`personagem ${tipo} indisponível`, e.message); return null; } w.position.copy(pos); w.rotation.y = ry; scene.add(w); return w; };
+  const escalaLadrao = ladrao().userData.escala; const opBota = { largo: true, k: escalaLadrao };
 
   /* peças isoladas: [rótulo, recorte, construtor, opções de câmera] */
   const pecas = [
@@ -29,17 +39,18 @@ const PW = 400, PH = 400, AW = 396, AH = 704, LH = 46, COLS_P = 2, COLS_A = 2;
     ['piso, faixa e parede', 't04_piso_parede', () => { const g = new THREE.Group(); const p = S.pisoLadrilho(5, 3, 0.5); p.position.z = 1.5; g.add(p); g.add(S.paredeDoisTons(5, 1.6, 1.15)); const fx = S.faixaChao(5); fx.position.z = 0.9; g.add(fx); return g; }, { bg: '#d3d5cc', dir: V(0.0, 0.32, 1), k: 1.05, alvo: V(0, 0.45, 1.2) }],
     ['rótulo REVISTA (2D, por cima do quadro)', 't03_rotulo', null, { rotulo: true }],
     ['linhas de mau cheiro', 't04_cheiro', () => { const g = new THREE.Group(); const c = S.linhasCheiro({ tempo: 0.9 }); c.position.set(0, 1.5, 0.3); g.add(c); g.userData.cheiro = c; return g; }, { bg: '#d3d5cc', pessoa: 'guarda', pessoaRy: -1.3, dir: V(0, 0.05, 1), k: 2.2, alvo: V(0, 2.05, 0), semChao: false }],
-    ['mesa: lugar das botas', 't04_botas_mesa', () => { const g = new THREE.Group(); const w = S.paredeDoisTons(3, 1.6, 1.15); w.position.z = -0.45; g.add(w); const m = S.mesaAco(); g.add(m); const mk = new THREE.Mesh(new THREE.RingGeometry(0.11, 0.13, 32), new THREE.MeshBasicMaterial({ color: '#e13b3d' })); mk.rotation.x = -Math.PI / 2; mk.position.copy(m.userData.pontoBotas); mk.position.y += 0.003; g.add(mk); return g; }, { bg: '#d3d5cc', dir: V(-0.55, 0.2, 1), k: 1.6 }],
+    ['botas soltas sobre a mesa', 't04_botas_mesa', () => { const g = new THREE.Group(); const w = S.paredeDoisTons(3, 1.6, 1.15); w.position.z = -0.45; g.add(w); const m = S.mesaAco(); g.add(m); const b = S.parDeBotas(opBota); b.position.copy(m.userData.pontoBotas); g.add(b); return g; }, { bg: '#d3d5cc', dir: V(0.3, 0.12, 1), k: 0.62, alvo: V(0.33, 1.08, -0.09) }],
+    ['meia branca (isolada, pendurada pela boca)', 'meia_mao', () => { const g = new THREE.Group(); const mm = S.meiaBranca(); mm.position.y = mm.userData.comp + 0.02; mm.rotation.z = 0.12; g.add(mm); return g; }, { bg: '#d3d5cc', dir: V(0.25, 0.15, 1), k: 2.2 }],
     ['armários do vestiário', 't05_armarios', () => S.fileiraArmarios(4), { bg: '#d3d5cc', dir: V(0.05, 0.0, 1), k: 1.9 }],
-    ['bancos (claro e de madeira)', 't05_bancos', () => { const g = new THREE.Group(); const a = S.banco(1.7, { tampo: A.C.bancoClaro || '#c3c9d3', saia: '#b07d4e' }); a.position.x = -1.0; const b = S.banco(1.7, { tampo: '#b07d4e', faixa: '#e6352e' }); b.position.x = 1.0; g.add(a, b); return g; }, { bg: '#d3d5cc', dir: V(0.1, 0.35, 1), k: 1.25 }],
+    ['bancos (claro e de madeira; ref. 0,03 s e 0,58 s)', 't05_bancos', () => { const g = new THREE.Group(); const a = S.banco(1.7, { tampo: A.C.bancoClaro || '#c3c9d3', saia: '#b07d4e' }); a.position.x = -1.0; const b = S.banco(1.7, { tampo: '#b07d4e', faixa: '#e6352e' }); b.position.x = 1.0; g.add(a, b); return g; }, { bg: '#d3d5cc', dir: V(0.1, 0.35, 1), k: 1.25 }],
     ['placa SORRIA!', 't05_placa', () => S.placaSorria(), { bg: '#d3d5cc', dir: V(0, 0, 1), k: 2.3, semChao: true }],
   ];
   /* ambientes: [rótulo, recorte, montagem, marca da câmera, pessoas] */
   const ambientes = [
-    ['t02 pátio (0 s)', 't02_ambiente', S.ambientePatio, 'camT02', (sc, m) => { comPessoa(sc, m.ladraoInicio.pos, 0); comPessoa(sc, m.segundoTrabalhador.pos, Math.PI * 0.9, 'trabalhadorMarrom'); }],
+    ['t02 pátio (0 s)', 't02_ambiente', S.ambientePatio, 'camT02', (sc, m) => { comPessoa(sc, m.ladraoInicio.pos, 0, 'ladrao'); comPessoa(sc, m.segundoTrabalhador.pos, Math.PI * 0.9, 'trabalhadorMarrom'); }],
     ['t03 posto de segurança (0 s)', 't03_ambiente', S.ambientePostoSeguranca, 'camT03', (sc, m) => { comPessoa(sc, m.camisaMarrom.pos, Math.PI, 'trabalhadorMarrom'); comPessoa(sc, m.capaceteBranco.pos, Math.PI, 'trabalhadorBranco'); }],
-    ['t04 posto, plano aberto (1,2 s)', 't04_ambiente', S.ambientePostoSeguranca, 'camT04', (sc, m, amb) => { comPessoa(sc, m.ladrao.pos, 0); comPessoa(sc, m.guarda.pos, -Math.PI / 2 - 0.25, 'guarda'); const c = S.linhasCheiro({ tempo: 0.9 }); c.position.set(-2.4, 1.6, 2.85); sc.add(c); amb.cheiro = c; }],
-    ['t05 vestiário (0,6 s)', 't05_ambiente', S.ambienteVestiario, 'camT05', (sc, m) => { comPessoa(sc, m.ladrao.pos, 0); }],
+    ['t04 posto, plano aberto (1,2 s)', 't04_ambiente', (sc) => S.ambientePostoSeguranca(sc, { botas: true, opBota }), 'camT04', (sc, m, amb) => { comPessoa(sc, m.ladrao.pos, 0, 'ladraoDescalco'); comPessoa(sc, m.guarda.pos, -Math.PI / 2 - 0.6, 'guarda'); const c = S.linhasCheiro({ tempo: 0.9 }); c.position.copy(m.guarda.pos).add(V(0.05, 1.6, 0.15)); sc.add(c); amb.cheiro = c; }],
+    ['t05 vestiário (0,6 s)', 't05_ambiente', S.ambienteVestiario, 'camT05', (sc, m) => { comPessoa(sc, m.ladrao.pos, 0, 'ladrao'); }],
   ];
 
   /* cenas */

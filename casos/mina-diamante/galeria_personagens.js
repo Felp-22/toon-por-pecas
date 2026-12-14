@@ -12,7 +12,7 @@ const CL = location.search.match(/close([\d.]+)x([\d.]+)/); const ESC = CL ? +CL
 /* Folha de personagem [I-16]: só personagens (frente, três quartos, costas), poses-chave paradas e expressões.
    Nenhuma ação: nada de objeto sendo usado nem contato entre personagens (isso é da Atuação). */
 const MAO_BAIXO = [0, 0, Math.PI];
-const ladrao = (o = {}) => { const m = A.worker2({ botaAlta: true, pernaExtra: 0.4, diamond: false, ...o }); const u = m.userData; u.calcado('bota'); u.legs([0.17, 0.121, 0], [-0.17, 0.121, 0]); u.arms([0.38, 0.84, 0.06], [-0.38, 0.84, 0.06], MAO_BAIXO, [0, 0, Math.PI]); return m; };
+const ladrao = (o = {}) => P.ladrao(o); /* o mesmo ladrão que as outras galerias e os takes usam */
 const corpo = (alvoY = 1.05, d = 4.3, fov = 34) => [[0.0, 1.2, d], [0, alvoY, 0], fov];
 const rosto = (y = 1.9) => [[0.0, y + 0.02, 1.75], [0, y - 0.08, 0], 36];
 const vista = (obj, ry, s) => { obj.rotation.y = ry; s.add(obj); return obj; };
@@ -42,7 +42,7 @@ const items = [
   ['pose: passo (contato)', 'andando_costas', (s) => { const m = vista(ladrao(), Math.PI, s); passo(m); return { cam: [[-1.3, 1.15, 3.5], [0, 0.95, 0], 36] }; }],
   ['pose: pé no caixote', 'pe_caixote', (s) => { const m = ladrao(); s.add(m); peNoCaixote(m, s); return { cam: [[0.75, 0.78, 1.75], [0.12, 1.0, 0.3], 52] }; }],
   ['pose: braços em T', 'bracos_t', (s) => { const m = vista(ladrao(), 0, s); m.userData.arms([0.9, 1.48, 0.03], [-0.9, 1.48, 0.03], [0, 0, -Math.PI / 2], [0, 0, Math.PI / 2]); return { cam: [[0.5, 1.55, 3.6], [0, 1.25, 0], 40] }; }],
-  ['pose: descalço em pé', 'descalco_corpo', (s) => { const m = ladrao(); m.userData.calcado('descalco'); m.userData.legs([0.15, 0.122, 0], [-0.15, 0.122, 0]); s.add(m); return { cam: [[0.3, 1.25, 3.8], [0, 1.0, 0], 36] }; }],
+  ['pose: descalço em pé', 'descalco_corpo', (s) => { const m = ladrao({ descalco: true }); s.add(m); return { cam: [[0.3, 1.25, 3.8], [0, 1.0, 0], 36] }; }],
   ['ladrão: neutro', 'ladrao_neutro', (s) => { const m = vista(ladrao(), 0, s); m.userData.boca(0, -1, 0); return { cam: rosto() }; }],
   ['ladrão: sorriso', 'ladrao_sorriso', (s) => { const m = vista(ladrao(), 0, s); m.userData.boca(0, 1, 0); return { cam: rosto() }; }],
   ['ladrão: sorriso de canto', 'sorriso', (s) => { const m = vista(ladrao(), 0, s); m.userData.boca(0, 1, 1); m.userData.cabeca(0, 0.06, 0.03); return { cam: rosto() }; }],

@@ -15,7 +15,7 @@
    - pose de descanso pronta ao criar; ombros em userData.ombros, quadril em userData.quadrilY.
    Ajudante de andar: passada(fase, o) (no fim do arquivo). */
 import { THREE, T, box, cyl, sph, capsule, lathe, torus, grp, ctex, lerp, OUTLINE } from '../../nucleo/core.js';
-import { C, joelhoIK, refazTubo, botaAlta, montarBoca } from './pecas.js';
+import { C, joelhoIK, refazTubo, botaAlta, montarBoca, worker2 } from './pecas.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 /* tubo de membro reconstruível (geometria refeita por refazTubo; o contorno acompanha) */
 const tubo = (pts, r, cor, parent) => { const m = new THREE.Mesh(new THREE.BufferGeometry(), T(cor)); m.castShadow = true; const o = new THREE.Mesh(m.geometry, OUTLINE); o.name = 'outline'; m.add(o); parent.add(m); refazTubo(m, pts, r, 24); return m; };
@@ -148,10 +148,11 @@ export function trabalhadorBranco(o = {}) {
 }
 /* guarda (takes 3 e 4): uniforme azul-marinho, quepe de topo achatado com botão dourado, cinto preto grosso,
    sapatos pretos arredondados grandes, pele morena-clara, mãos sem luva, bigode; mais alto que o ladrão
-   (cabeça maior, tronco longo cilíndrico, braços e pernas grossos) */
+   (cabeça maior, tronco longo cilíndrico, braços e pernas grossos). O ombro fica abaixo e dentro do arredondado do
+   tronco, para a junta do braço não saltar por cima da linha do ombro (referência: ombro liso, guarda_rosto) */
 export function guarda(o = {}) {
   return boneco({
-    quadril: 1.06, quadrilX: 0.13, tornozelo: 0.1, coxa: 0.5, canela: 0.48, pernaR: 0.125, ombro: 1.64, ombroX: 0.29, bracoR: 0.085, braco1: 0.37, braco2: 0.35,
+    quadril: 1.06, quadrilX: 0.13, tornozelo: 0.1, coxa: 0.5, canela: 0.48, pernaR: 0.125, ombro: 1.55, ombroX: 0.255, bracoR: 0.085, braco1: 0.355, braco2: 0.335, /* ombro dentro da linha do tronco (sem calombo) */
     troncoPerfil: [[0, 0.98], [0.27, 0.98], [0.29, 1.06], [0.3, 1.42], [0.29, 1.6], [0.23, 1.71], [0.11, 1.76], [0, 1.77]], troncoZ: 0.84,
     cinto: '#16161b', cintoY: 1.07, pernaExtra: 0.45, altura: 2.42, peX: 0.15, cintoR: 0.3, cabecaY: 2.03, cabecaR: 0.235, cabecaAlt: 1.04, chapeu: 'quepe', calcado: 'sapato', sapatoCor: '#16161b',
     pele: '#e3a676', barba: '#cf9466', camisa: '#26397a', manga: '#26397a', calca: '#22346e', punho: '#1f2f66', sobrancelha: '#6b3a1e', bigode: '#6b3a1e', maoK: 1.12, olhoR: 0.15, ...o
@@ -170,4 +171,15 @@ export function passada(fase, o = {}) {
   const bal = (z) => { const zz = -z * bk; return [0, oy - Math.sqrt(Math.max(0.01, br * br - zz * zz)), zz]; };
   const pE = bal(zE), pD = bal(zD);
   return { pe: [hx, yE, zE], pd: [-hx, yD, zD], dy, pulsoE: [ox + 0.08, pE[1], pE[2] + 0.03], pulsoD: [-(ox + 0.08), pD[1], pD[2] + 0.03] };
+}
+
+/* ladrão dos takes 2 a 5: o worker2 com a bota alta e as pernas longas da referência (botaAlta, pernaExtra 0,4), sem
+   diamante, na pose de descanso (em pé, braços baixos). É o mesmo da folha de personagens; as galerias e os takes
+   usam este, nunca o worker2 do take 1. o.descalco = sem botas (take 4); as outras opções vão para o worker2.
+   userData.descanso() volta para esta pose. */
+export function ladrao(o = {}) {
+  const { descalco = false, ...op } = o; const m = worker2({ botaAlta: true, pernaExtra: 0.4, diamond: false, ...op }); const u = m.userData; const MAO = [0, 0, Math.PI];
+  const rest = () => { u.calcado(descalco ? 'descalco' : 'bota'); if (descalco) u.legs([0.15, 0.122, 0], [-0.15, 0.122, 0]); else u.legs([0.17, 0.121, 0], [-0.17, 0.121, 0]);
+    u.tronco(0, 0, 0); u.cabeca(0, 0, 0); u.arms([0.38, 0.84, 0.06], [-0.38, 0.84, 0.06], MAO, MAO); };
+  rest(); u.descanso = rest; return m;
 }
