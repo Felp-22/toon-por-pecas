@@ -4,3 +4,5 @@ Este arquivo cresce a cada insight. As regras estão em ordem de chegada; o núm
 
 ## Regras
 
+- [I-01] Fixar o alvo de fidelidade em quatro eixos antes de começar: tempo, câmera, composição e estilo. Neste projeto: tempo e movimento de câmera iguais aos da referência, elementos modelados do zero, qualidade nunca abaixo dela.
+- [I-01] Toda entrega vem com um comparativo lado a lado com a referência, nos mesmos instantes.
