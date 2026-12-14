@@ -21,6 +21,8 @@ Vídeo vertical de 109 s em inglês, narrado, sobre como uma mina de diamante im
 
 - **Tamanho do diamante segue a referência de cada take.** No take 1 ele é grande ("do tamanho de um ovo"); no take 5 é pequeno, pinçado nos dedos, do tamanho da boca. A peça aceita escala; a Atuação usa a escala do take.
 - **Forma do diamante segue a referência de cada trecho.** Takes 1 a 41: `diamond` de 10 lados; takes 42 a 49 (sala de compra, cópia e scanner): `diamanteOito`, de 8 faces, com a cópia azul-clara sem brilho.
+- **Rótulos de tela seguem a referência:** letras brancas com contorno vermelho, sem caixa. Vale para todos os takes, inclusive o REVISTA do take 3 já aprovado, que será renderizado de novo com o rótulo novo. Dono: Elementos (função `desenharRotulo`).
+- **Pele do ladrão:** fica como no take 1 aprovado.
 
 ## Estilo
 
