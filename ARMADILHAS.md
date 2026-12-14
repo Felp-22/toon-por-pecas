@@ -20,3 +20,4 @@ Problemas que já custaram tempo, com a correção. Número entre colchetes = in
 - [I-10] Cortes da referência: `ffmpeg -i ref.mp4 -an -vf "select='gt(scene,0.25)',showinfo" -f null -` e ler `pts_time`.
 - [I-10] ElevenLabs: o container não acessa elevenlabsusercontent.com. Baixar no PC com Invoke-WebRequest e trazer para o container pela ponte (arquivo pequeno passa sem problema).
 - [I-10] Narração mais longa que o take: `atempo=1.04,apad,atrim=0:DUR,afade=t=out` e dividir os tempos das palavras por 1,04 na legenda.
+- [I-11] Mãos dadas em coordenadas locais sofrem a rotação do pai. Inclinar o personagem a partir dos pés leva as mãos para baixo; inclinar pouco (até 0,07 rad) ou compensar a altura das mãos.

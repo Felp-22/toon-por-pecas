@@ -153,3 +153,18 @@ Formato de cada entrada: feedback do Felipe nas palavras dele, o que foi entregu
 **Regra nova:** o tempo de cada take vem da referência medida. O texto é reescrito para caber nesse tempo; aceleração da fala só até 5%.
 
 **Verificação:** `select='gt(scene,0.25)'` para achar os cortes; grade referência × nosso em 8 instantes iguais antes do render.
+
+## I-11 — "olhando pra baixo ao invés de estar trabalhando"
+
+**Feedback do Felipe:** "no começo ele está olhando pra baixo ao invés de estar trabalhando."
+
+**O que foi entregue antes:** o ladrão com a cabeça baixa e o diamante já na mão até a hora de erguer.
+
+**Autoanálise**
+- Erro: animei uma pose (cabeça baixa), não uma ação.
+- Causa raiz: não defini o que ele fazia em cada momento; "procurando" virou só "olhando para baixo".
+- Defeito extra que apareceu ao corrigir: as mãos afundaram dentro da esteira porque o corpo inteiro inclinava para a frente a partir dos pés, levando as mãos (em coordenadas locais) para baixo.
+
+**Regra nova:** cada batida da atuação tem um verbo de ação visível (separar, pegar, erguer). Pose sozinha não conta como ação.
+
+**Verificação:** a decupagem do take lista, para cada intervalo, o verbo e o objeto da ação.
