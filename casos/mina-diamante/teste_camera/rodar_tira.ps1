@@ -1,3 +1,5 @@
+# Tira de teste do papel Câmera (takes 29 a 52): roda no PC (rodar.ps1) os quadros 540x960 das páginas dos takes nos instantes da tira.
+# Uso: rodar_tira.ps1 <takes separados por vírgula ou nenhum> takes [sonda]
 $ErrorActionPreference = "Continue"
 Remove-Item -Recurse -Force casos/mina-diamante/saida/cam -ErrorAction SilentlyContinue; New-Item -ItemType Directory -Force casos/mina-diamante/saida/cam | Out-Null
 $takes = $args[0] -split ","
