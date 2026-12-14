@@ -3,6 +3,7 @@
 **Missão:** construir e manter as peças do caso (`casos/<caso>/pecas.js`) e o estilo do caso, no nível da referência. É o único papel que edita a biblioteca do caso.
 
 ## Recebe
+- Numa rodada de correção: os relatórios do Revisor em `casos/<caso>/revisao/`, atendendo só as correções endereçadas a este papel, e a frase do Felipe.
 - A lista de elementos das fichas, com as peças marcadas como `novo`.
 - Recortes da referência de cada peça.
 

@@ -3,6 +3,7 @@
 **Missão:** transformar o vídeo de referência em fichas objetivas, uma por take, com tempo, câmera e ações. Tudo o que os outros papéis fazem depende destes números.
 
 ## Recebe
+- Numa rodada de correção: os relatórios do Revisor em `casos/<caso>/revisao/`, atendendo só as correções endereçadas a este papel, e a frase do Felipe.
 - O vídeo de referência.
 - O alvo de fidelidade combinado (TECNICA.md, etapa 0).
 

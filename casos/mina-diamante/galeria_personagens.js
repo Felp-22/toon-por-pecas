@@ -12,17 +12,17 @@ const CL = location.search.match(/close([\d.]+)x([\d.]+)/); const ESC = CL ? +CL
 /* Folha de personagem [I-16]: só personagens (frente, três quartos, costas), poses-chave paradas e expressões.
    Nenhuma ação: nada de objeto sendo usado nem contato entre personagens (isso é da Atuação). */
 const MAO_BAIXO = [0, 0, Math.PI];
-const ladrao = (o = {}) => { const m = A.worker2({ botaAlta: true, diamond: false, ...o }); const u = m.userData; u.calcado('bota'); u.legs([0.155, 0.122, 0], [-0.155, 0.122, 0]); u.arms([0.37, 0.96, 0.06], [-0.36, 0.96, 0.06], MAO_BAIXO, [0, 0, Math.PI]); return m; };
+const ladrao = (o = {}) => { const m = A.worker2({ botaAlta: true, pernaExtra: 0.4, diamond: false, ...o }); const u = m.userData; u.calcado('bota'); u.legs([0.17, 0.121, 0], [-0.17, 0.121, 0]); u.arms([0.38, 0.84, 0.06], [-0.38, 0.84, 0.06], MAO_BAIXO, [0, 0, Math.PI]); return m; };
 const corpo = (alvoY = 1.05, d = 4.3, fov = 34) => [[0.0, 1.2, d], [0, alvoY, 0], fov];
-const rosto = (y = 1.8) => [[0.0, y + 0.02, 1.3], [0, y - 0.04, 0], 36];
+const rosto = (y = 1.9) => [[0.0, y + 0.02, 1.75], [0, y - 0.08, 0], 36];
 const vista = (obj, ry, s) => { obj.rotation.y = ry; s.add(obj); return obj; };
 /* pose de contato do passo: pés no máximo da passada, braços opostos (balanço medido na referência) */
-function passo(m) { const u = m.userData; const p = P.passada(0, { passo: 0.27, balanco: 1.25, tornozelo: 0.122, quadrilX: 0.13, ombroX: 0.28, ombro: 1.46, braco: 0.56 });
-  u.legs(p.pe, p.pd, [-0.25, 0, 0], [0.3, 0, 0]); u.root.position.y = -0.03; u.arms(p.pulsoE, p.pulsoD, MAO_BAIXO, [0, 0, Math.PI]); }
-/* pé +x apoiado num caixote de 0,40 (altura do joelho): coxa horizontal, canela vertical, joelho bem à frente do colete; mãos livres */
-function peNoCaixote(m, s) { const u = m.userData; const c = A.crate(0.4); c.position.set(0.14, 0, 0.5); s.add(c);
-  u.legs([0.14, 0.4 + 0.122, 0.41], [-0.14, 0.122, -0.05]); u.tronco(0.1, -0.1, 0.02); u.cabeca(0.2, -0.1, 0);
-  u.arms([0.42, 1.0, 0.18], [-0.4, 0.98, 0.16], [0.3, 0, Math.PI], [0.3, 0, Math.PI]); }
+function passo(m) { const u = m.userData; const p = P.passada(0, { passo: 0.4, balanco: 0.75, tornozelo: 0.121, quadrilX: 0.15, ombroX: 0.28, ombro: 1.46, braco: 0.64 });
+  u.legs(p.pe, p.pd); u.root.position.y = -0.06; u.arms(p.pulsoE, p.pulsoD, MAO_BAIXO, [0, 0, Math.PI]); }
+/* pé +x apoiado num caixote de 0,5: coxa subindo de leve, canela vertical, joelho bem à frente do colete; mãos livres */
+function peNoCaixote(m, s) { const u = m.userData; const c = A.crate(0.5); c.position.set(0.14, 0, 0.5); s.add(c);
+  u.legs([0.14, 0.5 / u.escala + 0.121, 0.5], [-0.14, 0.122, -0.05]); u.tronco(0.14, -0.1, 0.02); u.cabeca(0.2, -0.1, 0);
+  u.arms([0.4, 1.02, 0.22], [-0.36, 0.95, 0.12], [0.3, 0, Math.PI], [0.2, 0, Math.PI]); }
 
 const SEM = ' (ref.: só de costas)';
 const items = [
@@ -39,16 +39,16 @@ const items = [
   ['trab. branco: três quartos', 'branco', (s) => { vista(P.trabalhadorBranco(), Math.PI - 0.6, s); return { cam: corpo() }; }],
   ['trab. branco: costas', 'branco_costas', (s) => { vista(P.trabalhadorBranco(), Math.PI, s); return { cam: corpo() }; }],
   ['pose: em pé', 'ladrao_frente', (s) => { vista(ladrao(), 0, s); return { cam: [[0.4, 0.75, 4.0], [0, 1.05, 0], 34] }; }],
-  ['pose: passo (contato)', 'andando_costas', (s) => { const m = vista(ladrao(), Math.PI, s); passo(m); return { cam: [[0.45, 1.05, 3.6], [0, 1.0, 0], 36] }; }],
-  ['pose: pé no caixote', 'pe_caixote', (s) => { const m = ladrao(); s.add(m); peNoCaixote(m, s); return { cam: [[1.25, 1.3, 2.6], [0.1, 0.9, 0.25], 40] }; }],
+  ['pose: passo (contato)', 'andando_costas', (s) => { const m = vista(ladrao(), Math.PI, s); passo(m); return { cam: [[-1.3, 1.15, 3.5], [0, 0.95, 0], 36] }; }],
+  ['pose: pé no caixote', 'pe_caixote', (s) => { const m = ladrao(); s.add(m); peNoCaixote(m, s); return { cam: [[0.75, 0.78, 1.75], [0.12, 1.0, 0.3], 52] }; }],
   ['pose: braços em T', 'bracos_t', (s) => { const m = vista(ladrao(), 0, s); m.userData.arms([0.9, 1.48, 0.03], [-0.9, 1.48, 0.03], [0, 0, -Math.PI / 2], [0, 0, Math.PI / 2]); return { cam: [[0.5, 1.55, 3.6], [0, 1.25, 0], 40] }; }],
-  ['pose: descalço em pé', 'descalco_corpo', (s) => { const m = ladrao(); m.userData.calcado('descalco'); m.userData.legs([0.13, 0.122, 0], [-0.13, 0.122, 0]); s.add(m); return { cam: [[0.3, 1.25, 3.8], [0, 1.0, 0], 36] }; }],
-  ['ladrão: neutro', 'ladrao_neutro', (s) => { const m = vista(ladrao(), 0, s); m.userData.boca(0, -0.6, 0); return { cam: rosto() }; }],
+  ['pose: descalço em pé', 'descalco_corpo', (s) => { const m = ladrao(); m.userData.calcado('descalco'); m.userData.legs([0.15, 0.122, 0], [-0.15, 0.122, 0]); s.add(m); return { cam: [[0.3, 1.25, 3.8], [0, 1.0, 0], 36] }; }],
+  ['ladrão: neutro', 'ladrao_neutro', (s) => { const m = vista(ladrao(), 0, s); m.userData.boca(0, -1, 0); return { cam: rosto() }; }],
   ['ladrão: sorriso', 'ladrao_sorriso', (s) => { const m = vista(ladrao(), 0, s); m.userData.boca(0, 1, 0); return { cam: rosto() }; }],
   ['ladrão: sorriso de canto', 'sorriso', (s) => { const m = vista(ladrao(), 0, s); m.userData.boca(0, 1, 1); m.userData.cabeca(0, 0.06, 0.03); return { cam: rosto() }; }],
   ['ladrão: boca aberta', 'boca_aberta', (s) => { const m = vista(ladrao(), 0, s); m.userData.boca(0.85, 0, 0); m.userData.olhar(0, 0.2); return { cam: rosto() }; }],
-  ['guarda: neutro', 'guarda_rosto', (s) => { vista(P.guarda(), 0, s); return { cam: rosto(2.0) }; }],
-  ['guarda: olhos fechados', 'guarda_olhos_fechados', (s) => { const g = vista(P.guarda(), -0.9, s); g.userData.olhos(1); g.userData.cabeca(0.12, 0, 0); return { cam: [[0.0, 2.05, 1.5], [0, 1.95, 0], 36] }; }],
+  ['guarda: neutro', 'guarda_rosto', (s) => { vista(P.guarda(), 0, s); return { cam: rosto(2.1) }; }],
+  ['guarda: olhos fechados', 'guarda_olhos_fechados', (s) => { const g = vista(P.guarda(), -0.9, s); g.userData.olhos(1); g.userData.cabeca(0.12, 0, 0); return { cam: [[0.0, 2.15, 1.8], [0, 2.05, 0], 36] }; }],
 ];
 
 /* ---------- render ---------- */

@@ -3,6 +3,7 @@
 **Missão:** fazer cada personagem e cada sistema se mexer como na referência, com ações que tocam objetos reais e mudam o mundo.
 
 ## Recebe
+- Numa rodada de correção: os relatórios do Revisor em `casos/<caso>/revisao/`, atendendo só as correções endereçadas a este papel, e a frase do Felipe.
 - A ficha do take (campos `acoes` e `sistemas`).
 - A biblioteca de peças com as interfaces de animação.
 

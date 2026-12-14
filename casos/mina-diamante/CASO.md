@@ -15,6 +15,10 @@ Vídeo vertical de 109 s em inglês, narrado, sobre como uma mina de diamante im
 | Composição | mesmos elementos, modelados do zero |
 | Estilo | mesmo tipo de visual; qualidade nunca abaixo da referência |
 
+## Decisões do caso
+
+- **Textos de cena em português** (placas, rótulos, caixotes). Precedente: a placa "SAÍDA" do take 1 aprovado. O enquadramento de cada placa segue a referência (cortada onde a referência corta).
+
 ## Estilo
 
 Em `estilo.js`: paleta, tons do toon (`[150, 205, 255]`), contorno (0,0021, `#15151c`), legenda (Poppins 800, 8,2% da largura, a 71,5% da altura, blocos de até 16 caracteres ou 3 palavras) e voz (ElevenLabs, "Felipe Leão - Deep, Energetic, Powerful", eleven_v4).

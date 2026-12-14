@@ -3,6 +3,7 @@
 **Missão:** escrever o texto em português que cabe exatamente no tempo de cada take, gravar a voz e entregar os tempos das palavras para a legenda.
 
 ## Recebe
+- Numa rodada de correção: os relatórios do Revisor em `casos/<caso>/revisao/`, atendendo só as correções endereçadas a este papel, e a frase do Felipe.
 - As fichas com `duracao` (Medidor).
 - O sentido de cada take na referência.
 

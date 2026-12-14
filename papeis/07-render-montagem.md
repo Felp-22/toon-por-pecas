@@ -3,6 +3,7 @@
 **Missão:** renderizar os takes aprovados numa fila única, juntar tudo com som e gerar o comparativo lado a lado.
 
 ## Recebe
+- Numa rodada de correção: os relatórios do Revisor em `casos/<caso>/revisao/`, atendendo só as correções endereçadas a este papel, e a frase do Felipe.
 - Takes com `revisao/tNN.md` aprovado.
 - Narração e tempos das palavras.
 

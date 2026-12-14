@@ -3,6 +3,7 @@
 **Missão:** transformar as descrições de câmera da ficha em teclas de câmera que repetem o movimento da referência no tempo certo.
 
 ## Recebe
+- Numa rodada de correção: os relatórios do Revisor em `casos/<caso>/revisao/`, atendendo só as correções endereçadas a este papel, e a frase do Felipe.
 - A ficha do take (campos `duracao` e `camera`) e a grade da referência.
 - A cena do take com as peças posicionadas.
 
