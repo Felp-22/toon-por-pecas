@@ -213,7 +213,7 @@ export function ambienteMapa(scene, o = {}) {
   if (o.luzes !== false) { scene.add(new THREE.HemisphereLight('#ffffff', '#c9a27e', 1.5)); const sun = new THREE.DirectionalLight('#fff4e2', 2.1); sun.position.set(40, 80, 30); sun.target.position.set(30, 0, -40); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -110, right: 110, top: 110, bottom: -110, near: 1, far: 260 }); sun.shadow.bias = -0.0008; scene.add(sun, sun.target); }
   const p = {}; const RC = 16;
   p.chao = chaoMapa({ buraco: { x: 0, z: 0, r: RC } }); scene.add(p.chao);
-  p.cava = cava({ R: RC, degraus: 7, dh: 1.1, plano: 0.62, piso: C.mapaCavaPiso, parede: C.mapaCavaParede, fundo: C.mapaCavaFundo, pedras: 0, rachaduras: false, guardaCorpo: true, folgaGuarda: 1.0, alturaGuarda: 1.0, vaoGuarda: [5.35, 5.55] }); scene.add(p.cava);
+  p.cava = cava({ R: RC, degraus: 5, dh: 1.3, plano: 0.66, piso: C.mapaCavaPiso, parede: C.mapaCavaParede, fundo: C.mapaCavaFundo, pedras: 0, rachaduras: false, guardaCorpo: true, folgaGuarda: 1.0, alturaGuarda: 1.0, vaoGuarda: [5.35, 5.55] }); scene.add(p.cava);
   const ROTA0 = [[11.5, -12.6], [26, -12.6], [19, -30], [38, -46]];
   const rotaCarro = [...ROTA0, [52, -64], [60, -76]];
   const rotaMarcador = [...ROTA0, [48, -58], [58, -60], [86, -60], [92, -66]];
@@ -239,9 +239,9 @@ export function ambienteMapa(scene, o = {}) {
   return { pecas: p, caminhos: { rotaCarro, rotaMarcador }, marcas: {
     carroInicio: { pos: c37, nota: 'traseira do carro-forte em s = 0 da rota amarela; pinta ate(s - comprimento do carro)' },
     cidade: { pos: V(62, 0, -76), nota: 'fim da rota do carro, entre os prédios' },
-    camT37: { pos: V(-14, 48, 40), alvo: V(12, 0, -14), fov: 40, nota: 'aprox. o quadro de 0 s do take 37' },
+    camT37: { pos: V(-26, 66, 56), alvo: V(12, 0, -16), fov: 40, nota: 'aprox. o quadro de 0 s do take 37' },
     camT37fim: { pos: V(40, 16, -48), alvo: V(66, 8, -82), fov: 40, nota: 'aprox. o quadro de 1,5 s do take 37' },
-    camT51: { pos: V(-12, 44, 36), alvo: V(12, 0, -13), fov: 40, nota: 'aprox. o quadro de 0 s do take 51 (presa ao marcador)' },
+    camT51: { pos: V(-20, 58, 48), alvo: V(12, 0, -14), fov: 40, nota: 'aprox. o quadro de 0 s do take 51 (presa ao marcador)' },
     camT51fim: { pos: V(80, 16, -40), alvo: V(90, 0, -66), fov: 40, nota: 'aprox. o quadro de 4,5 s do take 51 (marcador na porta da joalheria)' },
   } };
 }
@@ -312,10 +312,10 @@ export function ambienteCava(scene, o = {}) {
   const laranja = (o.ceu ?? C.ceuLaranja) === C.ceuLaranja; scene.background = new THREE.Color(o.ceu ?? C.ceuLaranja);
   if (o.luzes !== false) { scene.add(new THREE.HemisphereLight(laranja ? C.luzCeuLaranja : '#ffffff', '#b07a50', 1.5)); const sun = new THREE.DirectionalLight(laranja ? C.solLaranja : '#fff4e2', 2.0); sun.position.set(30, 70, 40); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, near: 1, far: 200 }); sun.shadow.bias = -0.0008; scene.add(sun); }
   const p = {}, R = 40;
-  p.cava = cava({ R, degraus: 6, dh: 3.4, plano: 0.5, pedras: 16 }); scene.add(p.cava);
+  p.cava = cava({ R, degraus: 6, dh: 3.0, plano: 0.6, pedras: 16 }); scene.add(p.cava);
   const gnd = new THREE.Mesh(new THREE.RingGeometry(R, 400, 160), T(C.cavaPiso, { side: THREE.DoubleSide })); gnd.rotation.x = -Math.PI / 2; gnd.receiveShadow = true; scene.add(gnd); p.chao = gnd;
   const u = p.cava.userData;
-  p.escavadeira = at(scene, escavadeira(), -3, u.yFundo, 2, 0.6);
+  p.escavadeira = at(scene, escavadeira(), -5, u.yFundo, -5, 0.9);
   p.caminhoes = [[2, 1.3], [4, -0.9], [3, 2.6]].map(([i, a], k) => { const d = u.degrau(i); return at(scene, A.dumpTruck2(true), Math.cos(a) * d.r, d.y, Math.sin(a) * d.r, -a + (k % 2 ? 0 : Math.PI), 1.25); });
   /* instalações na borda, do lado -z (fundo dos takes 38 e 41) */
   const zb = -R - 6;
@@ -334,11 +334,11 @@ export function ambienteCava(scene, o = {}) {
   p.caminhaoBorda = at(scene, A.dumpTruck2(true), 18, 0, zb + 3, Math.PI / 2, 1.25);
   p.morros = [at(scene, A.hill2(120, 14, laranja ? C.morroLaranja : C.morroAzul), -40, 0, -140), at(scene, A.hill2(110, 11, laranja ? C.morroLaranja2 : C.morroAzul), 60, 0, -150), at(scene, A.hill2(130, 9, laranja ? C.morroOliva : C.morroAzul), 150, 0, 0, Math.PI / 2)];
   p.nuvens = [];
-  const d1 = u.degrau(1), d4 = u.degrau(4);
+  const d1 = u.degrau(1), d3 = u.degrau(3), d5 = u.degrau(5);
   return { pecas: p, marcas: {
-    ladraoSentado38: { pos: V(0, d4.y, d4.r), olha: '-z (de costas para a câmera, olhando o fundo da cava)', nota: 'sentado na beira do degrau 4' },
+    ladraoSentado38: { pos: V(0, d5.y, d5.r), olha: '-z (de costas para a câmera, olhando o fundo da cava)', nota: 'sentado na beira do degrau 5, o mais fundo' },
     ladraoDegrau40: { pos: V(-1.5, d1.y, d1.r), olha: '-x, ao longo da rampa (curva para a direita, cava à direita)', nota: 'degrau 1, lado +z; cerca e torre de vigia ao fundo, no lado -x' },
-    camT38: { pos: V(0, d4.y + 6, d4.r + 4), alvo: V(0, d4.y - 1, -R * 0.5), fov: 42, nota: 'aprox. o quadro de 0 s do take 38' },
+    camT38: { pos: V(0, d3.y + 3, d3.r), alvo: V(0, d5.y - 1, -R * 0.35), fov: 42, nota: 'aprox. o quadro de 0 s do take 38' },
     camT40: { pos: V(2.5, d1.y + 1.5, d1.r + 0.6), alvo: V(-14, d1.y + 0.6, d1.r - 3.5), fov: 46, nota: 'aprox. o quadro de 0,3 s do take 40 (cerca e torre de vigia ao fundo)' },
     camT52fim: { pos: V(0, 120, 12), alvo: V(0, 0, 0), fov: 42, nota: 'cava inteira vista de cima, fim do take 52' },
   } };
@@ -446,7 +446,7 @@ export function scannerDiamante(o = {}) {
   box(Rd * 3.4, 0.07, Rd * 2.9, C.scannerBase, { parent: g, pos: [0, 0.035, 0], r: 0.03 });
   box(Rd * 2.6, 0.05, Rd * 2.3, C.scannerBase, { parent: g, pos: [0, 0.095, 0], r: 0.02 });
   torus(Rd * 1.02, Rd * 0.07, C.scannerAro, { parent: g, pos: [0, 0.13, 0], rot: [Math.PI / 2, 0, 0], seg: 56 });
-  const y0 = 0.12; cyl(Rd * 0.6, Rd * 0.62, Rd * 0.3, C.pedestal, { parent: g, pos: [0, y0 + Rd * 0.15, 0], seg: 12 });
+  const y0 = 0.12; cyl(Rd * 0.5, Rd * 0.52, Rd * 0.3, C.pedestal, { parent: g, pos: [0, y0 + Rd * 0.15, 0], seg: 12 });
   const dome = new THREE.Mesh(new THREE.LatheGeometry([[Rd, 0], [Rd, Rd * 0.7], [Rd * 0.92, Rd * 1.05], [Rd * 0.7, Rd * 1.32], [Rd * 0.38, Rd * 1.5], [0, Rd * 1.56]].map(p => new THREE.Vector2(...p)), 48), new THREE.MeshToonMaterial({ color: C.cupula, transparent: true, opacity: 0.32, depthWrite: false, gradientMap: RAMP }));
   dome.position.y = y0; dome.renderOrder = 20; g.add(dome);
   const hor = new THREE.Mesh(new THREE.TorusGeometry(Rd, 0.004, 4, 64), B(C.cupulaAresta)); hor.rotation.x = Math.PI / 2; hor.position.y = y0 + Rd * 0.7; g.add(hor);
@@ -538,7 +538,7 @@ export function ambienteSalaCompra(scene, o = {}) {
     guardaEmPe: { pos: V(cl.x - 0.75, 0, cl.z - 0.45), olha: '+z, virado para o ladrão' },
     compradorIdoso: { pos: cc, olha: '-z (de costas para a câmera do take 42)' },
     compradorChapeu: { pos: lado(0.85, 1, -0.55), olha: '+z' },
-    camT42: { pos: V(cc.x + 0.35, 1.45, cc.z + 0.05), alvo: V(cc.x + 1.1, 0.8, M.noTampo(0, 1).z - 0.7), fov: 40, nota: 'aprox. o quadro de 0 s do take 42' },
+    camT42: { pos: V(cc.x + 0.3, 1.6, cc.z - 0.1), alvo: V(cc.x + 1.2, 0.95, M.noTampo(0, 1).z - 0.2), fov: 40, nota: 'aprox. o quadro de 0 s do take 42' },
     camT45: { pos: V(cl.x - 0.15, 1.15, M.noTampo(0, 0).z + 2.2), alvo: V(cl.x - 0.15, 1.05, cl.z), fov: 40, nota: 'aprox. o quadro de 0 s do take 45' },
   } };
 }
@@ -573,7 +573,7 @@ export function ambienteScanner(scene, o = {}) {
   const tz = p.mesa.userData.noTampo(0, 0.5), ty = p.mesa.userData.alturaTampo;
   p.scanner = at(scene, scannerDiamante(), 0, ty, tz.z + 0.1);
   p.monitor = at(scene, monitorScanner({ largura: 1.25, altura: 1.05 }), 0, ty, tz.z - 0.55);
-  p.diamante = diamanteGravado(0.05); p.diamante.position.set(0, ty + p.scanner.userData.topoPedestal + 0.8 * 0.05, tz.z + 0.1); scene.add(p.diamante);
+  p.diamante = diamanteGravado(0.07); p.diamante.position.set(0, ty + p.scanner.userData.topoPedestal + 0.8 * 0.07, tz.z + 0.1); scene.add(p.diamante);
   const dp = p.diamante.position;
   return { pecas: p, marcas: {
     diamante: { pos: dp.clone(), nota: 'ponta do diamante no pedestal' },
