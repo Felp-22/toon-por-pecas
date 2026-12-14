@@ -256,8 +256,8 @@ export function sparkle2(size = 0.6) {
    Estrutura reaproveitável por qualquer personagem do caso (pernas por tornozelos, boca, pés, botas, meia).
    A aparência (cores, tamanhos) vem sempre por parâmetro. */
 const UPV = new THREE.Vector3(0, 1, 0);
-/* refaz a geometria de um tubo de membro passando pelos pontos (o contorno acompanha) */
-export function refazTubo(m, pts, r, seg = 24) { const c = new THREE.CatmullRomCurve3(pts.map(p => V(...p))); const geo = new THREE.TubeGeometry(c, seg, r, 8, false); m.geometry.dispose(); m.geometry = geo; m.children.forEach(ch => { if (ch.name === 'outline') ch.geometry = geo; }); }
+/* refaz a geometria de um tubo de membro passando pelos pontos (o contorno acompanha); radial = lados do tubo */
+export function refazTubo(m, pts, r, seg = 24, radial = 8) { const c = new THREE.CatmullRomCurve3(pts.map(p => V(...p))); const geo = new THREE.TubeGeometry(c, seg, r, radial, false); m.geometry.dispose(); m.geometry = geo; m.children.forEach(ch => { if (ch.name === 'outline') ch.geometry = geo; }); }
 /* joelho (ou cotovelo) por cinemática inversa de dois ossos: q = quadril, a = tornozelo, L1/L2 = coxa/canela,
    frente = para onde o joelho dobra (local). Esticado demais: o membro estica sem quebrar. */
 export function joelhoIK(q, a, L1, L2, frente = [0, 0, 1]) {
@@ -284,16 +284,22 @@ export function peDeMeia(parent, o = {}) {
   return g;
 }
 /* ---------- bota de cano alto (takes 2 a 5) ----------
-   Forma medida na referência [I-06] (pe_caixote, bracos_t, diamante_bota): cano só um pouco mais largo que a calça
-   (~1,2 x de frente), mais fundo na frente que atrás (oval), afinando um pouco até o tornozelo, com aro escuro
-   enrolado na boca; pé em L com bico arredondado saindo para a frente; sola fina escura.
+   Forma medida na referência [I-06] (pe_caixote, t04_botas_mesa, diamante_bota): cano só um pouco mais largo que a
+   calça (~1,3 x de frente) e bem mais alto que largo (~1,8 x, da sola ao aro), um pouco mais fundo na frente que
+   atrás, afinando pouco até o tornozelo, com aro escuro fino enrolado na boca; pé em L com bico comprido e
+   arredondado saindo para a frente (~0,7 da largura do cano além da frente do cano); sola fina escura.
    Unidades do personagem antes da escala (origem no tornozelo, sola em y = -0,121, +z = frente).
    Capacidade [I-16]: a boca é ELÁSTICA. abrir(k) empurra a frente da boca para a frente (k 0 = fechada, 1 = aberta
    BOTA.abre); com ela aberta passa um objeto de até 0,22 x 0,14 (o diamante de lado) na frente da canela.
-   Dentro do cano, abaixo da boca (escondido pela parede em qualquer ângulo), a calça do worker2 vai para trás e
-   afina (pernaR, pernaTras), deixando o espaço do objeto na frente. Na boca a calça tem a largura de sempre. */
-export const BOTA = { y0: -0.06, boca: 0.32, XW: 0.14, ZB: 0.135, ZF: 0.18, nF: 3, parede: 0.009, baixo: 0.92, aro: 0.016,
-  abre: 0.16, abreLado: 0.25, abreAltura: 0.24, pernaR: 0.032, pernaTras: -0.076, pernaD0: 0.02, pernaD1: 0.075, N: 64, M: 16 };
+   Dentro do cano, abaixo da boca, a calça do worker2 vai para trás e afina (pernaR, pernaTras), deixando o espaço do
+   objeto na frente. Na boca a calça tem a largura de sempre.
+   Vedação da boca (o.calca = raio da calça na boca): um anel escuro logo abaixo do aro, da calça até a parede de
+   dentro, para que nenhuma câmera de cima veja o vão, a calça afinada ou o pé lá dentro (na referência a boca é só
+   um filete escuro rente à calça). Quando a boca abre, o anel recolhe até a calça (todo, com 2/3 de abertura) e
+   deixa a passagem livre. Sem o.calca (bota solta) não há vedação. */
+export const BOTA = { y0: -0.06, boca: 0.39, XW: 0.135, ZB: 0.133, ZF: 0.155, nF: 3, parede: 0.009, baixo: 0.95, aro: 0.013,
+  abre: 0.18, abreLado: 0.4, abreAltura: 0.24, pernaR: 0.03, pernaTras: -0.08, pernaD0: 0.008, pernaD1: 0.065, N: 64, M: 16,
+  vedaFundo: 0.006, vedaDentro: 0.95 };
 const ss = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
 /* contorno [x, z] do cano na altura y (espaço do cano, sem a escala k), com a boca aberta 'abre' (0..1).
    meio = recuo para dentro a partir da face de fora (0 = fora, BOTA.parede = face de dentro). */
@@ -321,18 +327,31 @@ const aroCurva = (abre) => new THREE.CatmullRomCurve3(botaContorno(BOTA.boca, ab
 export function botaAlta(parent, o = {}) {
   const cor = o.cor || '#4a2c1b', esc = o.escuro || '#24150c', aroCor = o.aroCor || '#3a2215', k = o.k ?? 1, b = BOTA;
   const g = grp(parent); const pe = grp(g); pe.scale.setScalar(k); const cano = grp(g);
-  /* pé em L: corpo arredondado da sola até o tornozelo, bico arredondado à frente; sola fina escura */
-  const corpo = sph(0.1, cor, { parent: pe, pos: [0, -0.058, 0.07], seg: 36, seg2: 22 }); corpo.scale.set(1.3, 0.63, 1.9);
-  const sola = cyl(1, 1, 1, esc, { parent: pe, pos: [0, -0.109, 0.07], seg: 36 }); sola.scale.set(0.128, 0.024, 0.19);
+  /* pé em L: calcanhar arredondado embaixo do cano e bico comprido arredondado à frente; sola fina escura.
+     userData.solido = raio da esfera antes da escala (o teste de capacidade mede a folga até elas) */
+  const corpo = sph(0.1, cor, { parent: pe, pos: [0, -0.058, 0.02], seg: 36, seg2: 22 }); corpo.scale.set(1.36, 0.63, 1.6); corpo.userData.solido = 0.1;
+  const bico = sph(0.1, cor, { parent: pe, pos: [0, -0.064, 0.225], seg: 36, seg2: 22 }); bico.scale.set(1.24, 0.56, 1.25); bico.userData.solido = 0.1;
+  const sola = cyl(1, 1, 1, esc, { parent: pe, pos: [0, -0.109, 0.11], seg: 36 }); sola.scale.set(0.13, 0.024, 0.245);
   const sc = grp(cano); sc.scale.setScalar(k);
   const mo = new THREE.Mesh(paredeCano(0, 1, 0), T(cor, { side: THREE.DoubleSide })); mo.castShadow = true; addOutline(mo); sc.add(mo);
   const mi = new THREE.Mesh(paredeCano(b.parede, -1, 0), T(esc, { side: THREE.FrontSide })); sc.add(mi);
   const ar = new THREE.Mesh(new THREE.TubeGeometry(aroCurva(0), 96, b.aro, 8, true), T(aroCor)); ar.castShadow = true; addOutline(ar); sc.add(ar);
+  /* vedação: anel de N x 2 vértices (dentro = calça, fora = parede de dentro), em y = boca - vedaFundo, virado para cima */
+  let veda = null;
+  const vedaPos = (abre) => { const y = b.boca - b.vedaFundo, r = o.calca * b.vedaDentro, fora = botaContorno(y, abre, b.parede), pos = [];
+    fora.forEach(([x, z], i) => { const t = i / b.N * Math.PI * 2, xi = r * Math.sin(t), zi = r * Math.cos(t);
+      const f = Math.min(1, abre * 1.5); /* o anel recolhe até a calça quando a boca abre (todo recolhido com 2/3 de abertura) */
+      pos.push(xi, y, zi, lerp(x, xi, f), y, lerp(z, zi, f)); });
+    return pos; };
+  if (o.calca) { const n = b.N, idx = []; for (let i = 0; i < n; i++) { const a0 = 2 * i, a1 = 2 * i + 1, b0 = 2 * ((i + 1) % n), b1 = b0 + 1; idx.push(a0, a1, b0, b0, a1, b1); }
+    const vg = new THREE.BufferGeometry(); vg.setAttribute('position', new THREE.Float32BufferAttribute(vedaPos(0), 3)); vg.setIndex(idx); vg.computeVertexNormals();
+    veda = new THREE.Mesh(vg, T(esc, { side: THREE.DoubleSide })); veda.name = 'vedacao'; sc.add(veda); }
   const boca = grp(cano, [0, b.boca * k, 0]);
   let ab = 0;
   const abrir = (v = 0) => { v = Math.min(1, Math.max(0, v)); if (Math.abs(v - ab) < 1e-4) return; ab = v; paredeCano(0, 1, v, mo.geometry); paredeCano(b.parede, -1, v, mi.geometry);
+    if (veda) { veda.geometry.attributes.position.array.set(vedaPos(v)); veda.geometry.attributes.position.needsUpdate = true; veda.geometry.computeVertexNormals(); veda.geometry.computeBoundingSphere(); }
     const ng = new THREE.TubeGeometry(aroCurva(v), 96, b.aro, 8, true); ar.geometry.dispose(); ar.geometry = ng; ar.children.forEach(c => { if (c.name === 'outline') c.geometry = ng; }); };
-  return { g, pe, cano, boca, alto: b.boca * k, sc, parede: mo, interior: mi, aro: ar, abrir, abertura: () => ab };
+  return { g, pe, cano, boca, alto: b.boca * k, sc, parede: mo, interior: mi, aro: ar, vedacao: veda, abrir, abertura: () => ab };
 }
 /* bota solta (para pôr em cima da mesa): a mesma bota alta, de pé, com a sola em y = 0 */
 export function botaSolta(o = {}) { const g = new THREE.Group(); const b = botaAlta(g, o); b.g.position.y = 0.121 * (o.k ?? 1); g.userData.bota = b; return g; }
@@ -340,8 +359,9 @@ export function botaSolta(o = {}) { const g = new THREE.Group(); const b = botaA
    boca (y = 0 na boca): k 0 = acima da boca, na frente da canela; k 1 = repouso no fundo (acima do pé).
    aberturaNaBota(k) = quanto a boca precisa estar aberta em cada ponto. Medido com o teste de capacidade. */
 /* [k, y, z, abertura] medidos com o mapa de folgas do teste de capacidade (?mapa) */
-const CAMINHO = [[0, 0.22, 0.25, 0], [0.1, 0.15, 0.25, 0.7], [0.2, 0.08, 0.24, 1], [0.3, 0.0, 0.225, 1], [0.38, -0.04, 0.194, 1], [0.46, -0.08, 0.14, 1], [0.6, -0.1, 0.125, 0.6],
-  [0.75, -0.125, 0.11, 0.45], [0.88, -0.145, 0.094, 0.2], [1, -0.16, 0.07, 0]];
+const CAMINHO = [[0, 0.22, 0.25, 0], [0.1, 0.15, 0.25, 0.7], [0.2, 0.08, 0.24, 1], [0.28, 0.02, 0.23, 1], [0.34, 0.0, 0.22, 1], [0.4, -0.02, 0.2, 1],
+  [0.43, -0.03, 0.19, 1], [0.46, -0.04, 0.175, 1], [0.52, -0.06, 0.15, 1], [0.58, -0.08, 0.13, 1], [0.66, -0.1, 0.12, 1], [0.74, -0.12, 0.11, 1],
+  [0.82, -0.14, 0.075, 0.7], [0.9, -0.155, 0.065, 0.35], [1, -0.17, 0.06, 0]];
 const noCaminho = (k, c) => { k = Math.min(1, Math.max(0, k)); let i = 0; while (i < CAMINHO.length - 2 && k > CAMINHO[i + 1][0]) i++; const A0 = CAMINHO[i], A1 = CAMINHO[i + 1]; const t = (k - A0[0]) / (A1[0] - A0[0]); return A0[c] + (A1[c] - A0[c]) * t; };
 export function caminhoNaBota(k) { return new THREE.Vector3(0, noCaminho(k, 1), noCaminho(k, 2)); }
 export const aberturaNaBota = (k) => ss(noCaminho(k, 3));
@@ -454,7 +474,7 @@ export function worker2(o = {}) {
   const PANTS = '#25262e';
   const extras = botas.map((bg, i) => { const s = i ? 1 : -1;
     const baixa = bg.children[0];
-    const alta = botaAlta(bg); alta.g.visible = false;
+    const alta = botaAlta(bg, { calca: E ? 0.112 : 0.095 }); alta.g.visible = false; /* calca = PR (abaixo): raio da calça na boca, para a vedação */
     const nu = pePelado(bg, skin, s); nu.visible = false;
     const mp = peDeMeia(bg); mp.visible = false;
     const canela = grp(bg); /* bainha grossa e arredondada na ponta da calça (descalço e de meia), como na referência (descalco_pes) */
@@ -480,7 +500,7 @@ export function worker2(o = {}) {
     pos.needsUpdate = true; ge.computeVertexNormals(); ge.computeBoundingSphere(); };
   g.userData.legs = (pe, pd, rpe, rpd) => { [pd, pe].forEach((a, i) => { const s = i ? 1 : -1; const q = [s * 0.12, QY, 0]; quadris[i].visible = true;
       const k = joelhoIK(q, a, L1, L2, [0, 0, 1]); const mid = (u, v) => [(u[0] + v[0]) / 2, (u[1] + v[1]) / 2, (u[2] + v[2]) / 2];
-      const lp = (t) => [k[0] + (a[0] - k[0]) * t, k[1] + (a[1] - k[1]) * t, k[2] + (a[2] - k[2]) * t]; refazTubo(pernas[i], [q, mid(q, k), k, lp(0.15), lp(0.55), a], PR, 96); /* canela reta até o tornozelo (eixo do cano) */
+      const lp = (t) => [k[0] + (a[0] - k[0]) * t, k[1] + (a[1] - k[1]) * t, k[2] + (a[2] - k[2]) * t]; refazTubo(pernas[i], [q, mid(q, k), k, lp(0.15), lp(0.55), a], PR, 96, 20); /* 20 lados: de cima, na boca da bota, a calça é redonda (com 8 lados a quina aparecia como ponta em V) */ /* canela reta até o tornozelo (eixo do cano) */
       const bg = botas[i]; bg.position.set(...a); const r = i ? rpe : rpd; bg.rotation.set(...(r || [0, 0, 0])); bg.updateMatrix();
       const dir = V(k[0] - a[0], k[1] - a[1], k[2] - a[2]).normalize(); const qi = bg.quaternion.clone().invert(); dir.applyQuaternion(qi);
       const qc = new THREE.Quaternion().setFromUnitVectors(UPV, dir); const e = extras[i];

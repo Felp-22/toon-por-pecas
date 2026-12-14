@@ -23,3 +23,5 @@ Problemas que já custaram tempo, com a correção. Número entre colchetes = in
 - [I-11] Mãos dadas em coordenadas locais sofrem a rotação do pai. Inclinar o personagem a partir dos pés leva as mãos para baixo; inclinar pouco (até 0,07 rad) ou compensar a altura das mãos.
 - [I-12] Servidor local cai quando o shell reinicia a pasta de trabalho: subir com `setsid nohup python3 -m http.server 8766 >/dev/null 2>&1 < /dev/null &`.
 - [I-12] Objeto escolhido para a pega: o item real mais perto da mão no instante da pega (`maisPerto` em `nucleo/sistemas.js`); marcar o item para sair do sistema a partir dali.
+- [Fase A, rodada 3] Tubo com poucos lados (8) mostra a quina como ponta em V quando visto de cima numa abertura justa. Usar mais lados (20) na peça que aparece numa boca, e vedar o vão da abertura com um anel escuro rente à peça.
+- [Fase A, rodada 3] Prova de que um take aprovado não mudou é a comparação pixel a pixel, não "renderiza sem erro".

@@ -40,7 +40,10 @@ const PW = 400, PH = 400, AW = 396, AH = 704, LH = 46, COLS_P = 2, COLS_A = 2;
     ['rótulo REVISTA (2D, por cima do quadro)', 't03_rotulo', null, { rotulo: true }],
     ['linhas de mau cheiro', 't04_cheiro', () => { const g = new THREE.Group(); const c = S.linhasCheiro({ tempo: 0.9 }); c.position.set(0, 1.5, 0.3); g.add(c); g.userData.cheiro = c; return g; }, { bg: '#d3d5cc', pessoa: 'guarda', pessoaRy: -1.3, dir: V(0, 0.05, 1), k: 2.2, alvo: V(0, 2.05, 0), semChao: false }],
     ['botas soltas sobre a mesa', 't04_botas_mesa', () => { const g = new THREE.Group(); const w = S.paredeDoisTons(3, 1.6, 1.15); w.position.z = -0.45; g.add(w); const m = S.mesaAco(); g.add(m); const b = S.parDeBotas(opBota); b.position.copy(m.userData.pontoBotas); g.add(b); return g; }, { bg: '#d3d5cc', dir: V(0.3, 0.12, 1), k: 0.62, alvo: V(0.33, 1.08, -0.09) }],
-    ['meia branca (isolada, pendurada pela boca)', 'meia_mao', () => { const g = new THREE.Group(); const mm = S.meiaBranca(); mm.position.y = mm.userData.comp + 0.02; mm.rotation.z = 0.12; g.add(mm); return g; }, { bg: '#d3d5cc', dir: V(0.25, 0.15, 1), k: 2.2 }],
+    /* a meia nunca está no chão nos takes: na referência ela está erguida pela mão do guarda (meia_mao). Por isso
+       sem chão e sem sombra, para ler como suspensa pela boca, em vez de flutuar 2 cm acima de um chão [revisão
+       fase A r2, correção 4; I-07]. */
+    ['meia branca (isolada, suspensa pela boca)', 'meia_mao', () => { const g = new THREE.Group(); const mm = S.meiaBranca(); mm.position.y = mm.userData.comp + 0.02; mm.rotation.z = 0.12; g.add(mm); return g; }, { bg: '#d3d5cc', dir: V(0.25, 0.15, 1), k: 2.2, semChao: true }],
     ['armários do vestiário', 't05_armarios', () => S.fileiraArmarios(4), { bg: '#d3d5cc', dir: V(0.05, 0.0, 1), k: 1.9 }],
     ['bancos (claro e de madeira; ref. 0,03 s e 0,58 s)', 't05_bancos', () => { const g = new THREE.Group(); const a = S.banco(1.7, { tampo: A.C.bancoClaro || '#c3c9d3', saia: '#b07d4e' }); a.position.x = -1.0; const b = S.banco(1.7, { tampo: '#b07d4e', faixa: '#e6352e' }); b.position.x = 1.0; g.add(a, b); return g; }, { bg: '#d3d5cc', dir: V(0.1, 0.35, 1), k: 1.25 }],
     ['placa SORRIA!', 't05_placa', () => S.placaSorria(), { bg: '#d3d5cc', dir: V(0, 0, 1), k: 2.3, semChao: true }],

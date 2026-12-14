@@ -2,7 +2,8 @@
    pela boca elástica da bota do ladrão e fica dentro do cano, na frente da canela, sem encostar na perna, na parede,
    no aro nem no pé, no caminho inteiro (caminhoNaBota, com a abertura aberturaNaBota em cada ponto); e a pose do pé
    no caixote não tem nada atravessando (luvas × pernas, joelho × tronco, sola × tampo, perna × parede do cano).
-   A última linha mostra a bota FECHADA e opaca, nos ângulos da câmera do take 2: a calça afinada fica escondida.
+   As duas últimas linhas mostram a bota FECHADA e opaca: ângulos gerais e vistas de cima (a do take 2 em 1,6 s, a
+   45 graus e quase vertical). A vedação da boca esconde o vão, a calça afinada e o pé lá dentro.
    Rodar: PORTA=8767 node nucleo/quadro.mjs pagina=casos/mina-diamante/teste_capacidade_bota.html w=1 h=1 t=0 saida=/tmp/cap
    Mapa de folgas (para refazer o caminho): ...teste_capacidade_bota.html?mapa (no console). */
 import { THREE, aplicarEstilo } from '../../nucleo/core.js';
@@ -18,7 +19,7 @@ function montar(k) {
   const s = new THREE.Scene(); s.background = new THREE.Color('#e9eef2'); s.add(new THREE.HemisphereLight('#ffffff', '#b9a48e', 1.5));
   const sun = new THREE.DirectionalLight('#fff4e2', 1.8); sun.position.set(4, 9, 7); s.add(sun);
   const m = A.worker2({ botaAlta: true, pernaExtra: 0.4 }); s.add(m); const u = m.userData;
-  const c = A.crate(0.5); c.position.set(0.14, 0, 0.5); s.add(c);
+  const c = A.crate(0.5); c.position.set(0.14, 0, 0.56); s.add(c); /* bico comprido: o caixote fica um pouco à frente para o pé inteiro caber no tampo */
   u.legs([0.14, 0.5 / u.escala + 0.121, 0.5], [-0.14, 0.122, -0.05]); u.tronco(0.14, -0.1, 0.02); u.cabeca(0.2, -0.1, 0);
   u.arms([0.4, 1.02, 0.22], [-0.36, 0.95, 0.12], [0.3, 0, Math.PI], [0.2, 0, Math.PI]);
   const alta = u.botasAltas[1]; const d = u.dia;
@@ -37,8 +38,8 @@ function amostras(mesh) { const g = mesh.geometry, p = g.attributes.position, id
   for (let t = 0; t < n; t += 3) { const a = get(idx ? idx[t] : t), b = get(idx ? idx[t + 1] : t + 1), c = get(idx ? idx[t + 2] : t + 2);
     out.push(a, b, c, a.clone().add(b).multiplyScalar(0.5), b.clone().add(c).multiplyScalar(0.5), a.clone().add(c).multiplyScalar(0.5), a.clone().add(b).add(c).divideScalar(3)); }
   return out; }
-/* folga até o pé (sólido) da bota: elipsoide do corpo do pé no espaço da malha */
-function folgaPe(pt, alta) { const pe = alta.pe.children[0]; const l = pe.worldToLocal(pt.clone()); const s = pe.getWorldScale(V()); return (l.length() - 0.1) * Math.min(s.x, s.y, s.z); }
+/* folga até o pé (sólido) da bota: elipsoides do calcanhar e do bico (userData.solido = raio), no espaço da malha */
+function folgaPe(pt, alta) { let f = 9; for (const pe of alta.pe.children) { const r = pe.userData.solido; if (!r) continue; const l = pe.worldToLocal(pt.clone()); const s = pe.getWorldScale(V()); f = Math.min(f, (l.length() - r) * Math.min(s.x, s.y, s.z)); } return f; }
 /* perna como sequência de anéis reais: centro e raio medidos nos vértices da malha e a direção do tubo naquele anel
    (tangente do caminho), tudo no mundo */
 function aneis(mesh) { const g = mesh.geometry, P = g.parameters, p = g.attributes.position, R1 = P.radialSegments + 1, out = []; const nm = new THREE.Matrix3().getNormalMatrix(mesh.matrixWorld);
@@ -69,10 +70,15 @@ function folgaParede(pt, alta, dentro = false) { const l = alta.sc.worldToLocal(
   return Math.min(f, fAro) * esc; }
 const dentroDoCano = (obj, alta) => { const l = alta.sc.worldToLocal(obj.getWorldPosition(V())); return l.y < B.boca - 0.02 && distPoligono(l.x, l.z, A.botaContorno(l.y, alta.abertura(), B.parede)) > 0; };
 const centroDentro = (c, alta) => { const l = alta.sc.worldToLocal(c.clone()); return l.y > B.y0 && l.y < B.boca && distPoligono(l.x, l.z, A.botaContorno(l.y, 0, B.parede)) > 0; };
+/* folga até a vedação da boca (anel escuro rente à calça): positiva = fora do anel. Só conta perto do plano do anel. */
+function folgaVedacao(pt, alta) { const v = alta.vedacao; if (!v) return 9; const l = alta.sc.worldToLocal(pt.clone()); const p = v.geometry.attributes.position; const yR = p.getY(0);
+  const dy = Math.abs(l.y - yR); if (dy > 0.004) return 9; const fora = [], n = p.count / 2; let rIn = 0; for (let i = 0; i < n; i++) { fora.push([p.getX(2 * i + 1), p.getZ(2 * i + 1)]); rIn = Math.max(rIn, Math.hypot(p.getX(2 * i), p.getZ(2 * i))); }
+  const dOut = distPoligono(l.x, l.z, fora), dInn = Math.hypot(l.x, l.z) - rIn; const dentroAnel = dOut > 0 && dInn > 0;
+  return (dentroAnel ? -Math.min(dOut, dInn) : Math.max(-dOut, -dInn, 0.0001)) * alta.sc.getWorldScale(V()).x; }
 const cm = (v) => (v * 100).toFixed(1);
 const resultados = []; const cenas = [];
 for (const k of PASSOS) { const M = montar(k); const amD = amostras(M.d); const an = aneis(M.u.pernas[1]);
-  const dd = dentroDoCano(M.d, M.alta); let dp = 9, dw = 9; for (const pt of amD) { dp = Math.min(dp, distPerna(pt, an)); dw = Math.min(dw, folgaParede(pt, M.alta, dd), folgaPe(pt, M.alta)); }
+  const dd = dentroDoCano(M.d, M.alta); let dp = 9, dw = 9; for (const pt of amD) { dp = Math.min(dp, distPerna(pt, an)); dw = Math.min(dw, folgaParede(pt, M.alta, dd), folgaPe(pt, M.alta), folgaVedacao(pt, M.alta)); }
   resultados.push({ k, dp, dw, ab: A.aberturaNaBota(k) }); cenas.push(M); }
 /* mapa: para cada altura do centro do diamante (espaço da boca) e cada abertura, o z de maior folga com o diamante
    DENTRO do cano (centro abaixo da boca) ou acima dela, e as folgas até a perna e até a bota nesse z */
@@ -82,9 +88,9 @@ if (location.search.includes('mapa')) { const M = montar(0); const an = aneis(M.
   console.error('MAPA\n' + linhas.join('\n')); }
 /* varredura do caminho inteiro (da entrada, acima da boca, até o repouso), 61 posições, com a abertura de cada ponto */
 let varP = 9, varW = 9, piorP = 0, piorW = 0; { const M = montar(0); for (let i = 0; i <= 60; i++) { const k = i / 60; M.d.position.copy(A.caminhoNaBota(k)); M.alta.abrir(A.aberturaNaBota(k)); M.s.updateMatrixWorld(true); const an = aneis(M.u.pernas[1]); const dd = dentroDoCano(M.d, M.alta);
-  for (const pt of amostras(M.d)) { const p = distPerna(pt, an); if (p < varP) { varP = p; piorP = k; } const w = Math.min(folgaParede(pt, M.alta, dd), folgaPe(pt, M.alta)); if (w < varW) { varW = w; piorW = k; } } } }
+  for (const pt of amostras(M.d)) { const p = distPerna(pt, an); if (p < varP) { varP = p; piorP = k; } const w = Math.min(folgaParede(pt, M.alta, dd), folgaPe(pt, M.alta), folgaVedacao(pt, M.alta)); if (w < varW) { varW = w; piorW = k; } } } }
 /* a pose em si: luvas × pernas, joelho × tronco, sola × tampo, pernas × parede do cano (boca fechada) */
-const M0 = montar(null); cenas.push(M0); const u0 = M0.u; const anE = aneis(u0.pernas[1]), anD = aneis(u0.pernas[0]);
+const M0 = montar(null); cenas.push(M0, M0); /* duas linhas da bota fechada: ângulos gerais e vistas de cima */ const u0 = M0.u; const anE = aneis(u0.pernas[1]), anD = aneis(u0.pernas[0]);
 let luva = 9; for (const L of u0.luvas) L.traverse(o => { if (o.isMesh && o.name !== 'outline') for (const pt of amostras(o)) luva = Math.min(luva, distPerna(pt, anE), distPerna(pt, anD)); });
 /* joelho × tronco: anéis da perna levantada contra o elipsoide do tronco/colete (raio 0,29 x 0,238, y 0,9 a 1,42) */
 const ui = u0.upper.children[0]; let joelho = 9; for (const a of anE) { const l = ui.worldToLocal(a.c.clone()); if (l.y < 0.9 || l.y > 1.45) continue; const rr = Math.hypot(l.x / 0.29, l.z / 0.238); const sc = u0.escala; joelho = Math.min(joelho, ((rr - 1) * 0.238 - a.r / sc) * sc); }
@@ -93,12 +99,18 @@ let pernaParede = 9; for (const [an, alta] of [[anE, u0.botasAltas[1]], [anD, u0
   const n1 = V(1, 0, 0).sub(ax.clone().multiplyScalar(ax.x)).normalize(), n2 = V().crossVectors(ax, n1); const pt = a.c.clone().addScaledVector(n1, a.r * Math.cos(t)).addScaledVector(n2, a.r * Math.sin(t)); pernaParede = Math.min(pernaParede, folgaParede(pt, alta, true)); }
 /* na boca (fechada), quanto sobra entre a calça e a parede interna: é o vão que a câmera vê olhando para dentro */
 let vaoMax = 0; { const alta = u0.botasAltas[1]; for (const a of anE) { const l = alta.sc.worldToLocal(a.c.clone()); if (Math.abs(l.y - B.boca) > 0.012) continue; const poly = A.botaContorno(B.boca, 0, B.parede); for (const [x, z] of poly) vaoMax = Math.max(vaoMax, Math.hypot(x - l.x, z - l.z) - a.r / alta.sc.getWorldScale(V()).x); } vaoMax *= alta.sc.getWorldScale(V()).x; }
-const txt = [`caminho inteiro (61 posições, da entrada acima da boca ao repouso): diamante × perna ${cm(varP)} cm (pior em k ${piorP.toFixed(2)}), diamante × parede/aro/pé ${cm(varW)} cm (pior em k ${piorW.toFixed(2)})`,
-  ...resultados.map(r => `ponto ${r.k} do caminho (boca aberta ${(r.ab * 100).toFixed(0)}%): diamante × perna ${cm(r.dp)} cm, diamante × parede/aro/pé ${cm(r.dw)} cm`),
-  `luvas × pernas ${cm(luva)} cm · joelho × colete ${cm(joelho)} cm · sola − tampo ${(sola * 100).toFixed(2)} cm · perna × parede do cano ${cm(pernaParede)} cm · maior vão na boca fechada ${cm(vaoMax)} cm`];
-const OK = varP > 0 && varW > 0 && resultados.every(r => r.dp > 0 && r.dw > 0) && luva > 0 && joelho > 0 && pernaParede > 0 && Math.abs(sola) < 0.01;
+/* vedação (boca fechada): a borda de dentro do anel tem que ficar escondida dentro da calça (cobre > 0) em todas as
+   direções, e a borda de fora fica na parede de dentro, sob o aro: o vão que sobra visto de cima é zero */
+let cobre = 9; for (const [an, alta] of [[anE, u0.botasAltas[1]], [anD, u0.botasAltas[0]]]) { const v = alta.vedacao, p = v.geometry.attributes.position, esc = alta.sc.getWorldScale(V()).x; const yR = p.getY(0);
+  let best = null; for (const a of an) { const l = alta.sc.worldToLocal(a.c.clone()); const d = Math.abs(l.y - yR); if (!best || d < best.d) best = { d, l, r: a.r / esc }; }
+  for (let i = 0; i < p.count / 2; i++) { const xi = p.getX(2 * i), zi = p.getZ(2 * i); cobre = Math.min(cobre, (best.r - Math.hypot(xi - best.l.x, zi - best.l.z)) * esc); } }
+const txt = [`caminho inteiro (61 posições, da entrada acima da boca ao repouso): diamante × perna ${cm(varP)} cm (pior em k ${piorP.toFixed(2)}), diamante × parede/aro/vedação/pé ${cm(varW)} cm (pior em k ${piorW.toFixed(2)})`,
+  ...resultados.map(r => `ponto ${r.k} do caminho (boca aberta ${(r.ab * 100).toFixed(0)}%): diamante × perna ${cm(r.dp)} cm, diamante × parede/aro/vedação/pé ${cm(r.dw)} cm`),
+  `luvas × pernas ${cm(luva)} cm · joelho × colete ${cm(joelho)} cm · sola − tampo ${(sola * 100).toFixed(2)} cm · perna × parede do cano ${cm(pernaParede)} cm · calça × parede na boca fechada até ${cm(vaoMax)} cm, coberto pela vedação (borda de dentro ${cm(cobre)} cm por baixo da calça)`];
+const OK = varP > 0 && varW > 0 && resultados.every(r => r.dp > 0 && r.dw > 0) && luva > 0 && joelho > 0 && pernaParede > 0 && cobre > 0 && Math.abs(sola) < 0.01;
 console.error('CAPACIDADE ' + (OK ? 'OK' : 'FALHOU') + ' | ' + txt.join(' | '));
-const ROTULOS = [...PASSOS.map(k => `caminho ${k}`), 'bota fechada, opaca'];
+const ROTULOS = [...PASSOS.map(k => `caminho ${k}`), 'bota fechada, opaca', 'bota fechada, de cima'];
+const VISTAS_CIMA = ['t02 1,6 s', '45 graus', 'quase vertical'];
 
 const W = TW * 3, H = TOPO + cenas.length * (TH + LH);
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.setScissorTest(true);
@@ -110,16 +122,19 @@ const out = document.createElement('canvas'); out.width = W; out.height = H; doc
     cenas.forEach((M, r) => { const bc = M.u.botas[1].userData.boca.getWorldPosition(V()); const ax = V(0, 1, 0).applyQuaternion(M.u.botas[1].userData.boca.getWorldQuaternion(new THREE.Quaternion()));
       const alvo = bc.clone().addScaledVector(ax, -0.08).add(V(0, 0, 0.1));
       VISTAS.forEach((v, c) => { const cam = new THREE.PerspectiveCamera(30, TW / TH, 0.01, 50);
-        const fechada = r === cenas.length - 1; /* ângulos do take 2 (1,6 s: na altura do joelho, olhando um pouco para baixo) */
-        const pos = fechada ? (v === 'frente' ? alvo.clone().add(V(0.15, 0.3, 1.2)) : v === 'lado' ? alvo.clone().add(V(1.1, 0.45, 0.5)) : alvo.clone().add(V(0.1, 0.9, 0.6)))
+        const fechada = r === cenas.length - 2, cima = r === cenas.length - 1; let olha = alvo;
+        let pos = fechada ? (v === 'frente' ? alvo.clone().add(V(0.15, 0.3, 1.2)) : v === 'lado' ? alvo.clone().add(V(1.1, 0.45, 0.5)) : alvo.clone().add(V(0.1, 0.9, 0.6)))
           : v === 'frente' ? alvo.clone().add(V(0, 0.05, 1.3)) : v === 'lado' ? alvo.clone().add(V(1.3, 0.05, 0)) : alvo.clone().add(V(0, 1.2, 0.02));
-        cam.position.copy(pos); if (v === 'cima' && r < cenas.length - 1) cam.up.set(0, 0, -1); cam.lookAt(alvo);
+        if (cima) { /* take 2 em 1,6 s (ficha): bem perto, na altura do joelho, olhando levemente para baixo para a boca; depois mais de cima */
+          olha = bc.clone().addScaledVector(ax, -0.05);
+          pos = c === 0 ? bc.clone().add(V(0.12, 0.17, 0.62)) : c === 1 ? bc.clone().add(V(0.08, 0.5, 0.5)) : bc.clone().add(V(0.05, 0.75, 0.16)); }
+        cam.position.copy(pos); if (v === 'cima' && r < cenas.length - 2) cam.up.set(0, 0, -1); cam.lookAt(olha);
         const x = c * TW, y = TOPO + r * (TH + LH); renderer.setViewport(x, H - y - TH, TW, TH); renderer.setScissor(x, H - y - TH, TW, TH); renderer.render(M.s, cam); }); });
     ctx.drawImage(renderer.domElement, 0, 0);
     ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.font = '800 26px Poppins'; ctx.fillText('Teste de capacidade: diamante (0,22 x 0,14) pela boca elástica até o fundo do cano', 16, 14);
     ctx.font = '800 17px Poppins'; txt.forEach((t, i) => { ctx.fillStyle = '#ffd34d'; ctx.fillText(t, 16, 60 + i * 30); });
     ctx.font = '800 22px Poppins'; ctx.fillStyle = OK ? '#5be37a' : '#ff5a5a'; ctx.fillText(OK ? 'RESULTADO: nada encosta nem atravessa (todas as folgas > 0)' : 'RESULTADO: FALHOU', 16, 60 + txt.length * 30 + 10);
-    cenas.forEach((M, r) => VISTAS.forEach((v, c) => { const x = c * TW, y = TOPO + r * (TH + LH) + TH; ctx.fillStyle = '#16161a'; ctx.fillRect(x, y, TW, LH); ctx.fillStyle = '#fff'; ctx.font = '800 18px Poppins'; ctx.textAlign = 'center'; ctx.fillText(`${ROTULOS[r]} · ${v}`, x + TW / 2, y + 10); ctx.textAlign = 'left'; }));
+    cenas.forEach((M, r) => VISTAS.forEach((v, c) => { const x = c * TW, y = TOPO + r * (TH + LH) + TH; ctx.fillStyle = '#16161a'; ctx.fillRect(x, y, TW, LH); ctx.fillStyle = '#fff'; ctx.font = '800 18px Poppins'; ctx.textAlign = 'center'; ctx.fillText(`${ROTULOS[r]} · ${r === cenas.length - 1 ? VISTAS_CIMA[c] : v}`, x + TW / 2, y + 10); ctx.textAlign = 'left'; }));
     return out.toDataURL('image/jpeg', 0.92);
   };
   window.READY = true;
