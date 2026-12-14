@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from './node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { mergeVertices } from './node_modules/three/examples/jsm/utils/BufferGeometryUtils.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 export { THREE };
 
 /* ---------------- materials ---------------- */
@@ -18,6 +18,13 @@ export function T(color, o = {}) {
   return m;
 }
 export const B = (color, o = {}) => new THREE.MeshBasicMaterial({ color, ...o });
+
+/* estilo: cada caso chama aplicarEstilo() antes de montar a cena.
+   rampa = tons do sombreamento toon (0-255, do escuro ao claro); contorno = largura na tela e cor. */
+export function aplicarEstilo(e = {}) {
+  if (e.rampa) { const n = e.rampa.length; const d = new Uint8Array(n * 4); e.rampa.forEach((v, i) => d.set([v, v, v, 255], i * 4)); RAMP.image = { data: d, width: n, height: 1 }; RAMP.needsUpdate = true; }
+  if (e.contorno) { if (e.contorno.largura != null) OUTW.value = e.contorno.largura; if (e.contorno.cor) OUTLINE.uniforms.uC.value.set(e.contorno.cor); }
+}
 
 /* screen-constant outline (inverted hull in view space) */
 export const OUTW = { value: 0.0021 };

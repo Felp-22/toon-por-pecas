@@ -1,9 +1,10 @@
-import { THREE, T, B, OUTLINE, addOutline, box, cyl, sph, capsule, cone, lathe, torus, grp, plane, ctex, sign, Tube, lerp, rnd, setSeed } from './core.js';
+import { THREE, T, B, OUTLINE, addOutline, box, cyl, sph, capsule, cone, lathe, torus, grp, plane, ctex, sign, Tube, lerp, rnd, setSeed } from '../../nucleo/core.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const tube = (pts, r, color, o = {}) => { const c = new THREE.CatmullRomCurve3(pts.map(p => V(...p))); const m = new THREE.Mesh(new THREE.TubeGeometry(c, o.seg || 24, r, 8, false), T(color)); m.castShadow = true; if (o.out !== false) addOutline(m); if (o.parent) o.parent.add(m); return m; };
 
 /* palette from the reference */
-export const C = { sky: '#8ccbf0', sand: '#f2b778', sandDark: '#e19a5c', hill: '#e9a768', hillDark: '#d98f52', pile: '#c9783f', pit: ['#eda865', '#e0904f', '#d27c43', '#c46b3a', '#b45f33'], yellow: '#f6c21a', black: '#1c1c22', white: '#f4f2ec', blueRoof: '#2f5fa8', window: '#77a9dc', green: '#1f7a3e', steel: '#3a3f4a', rock: '#a46a3f' };
+import { PALETA as C } from './estilo.js';
+export { C };
 
 export function skyTile() { const g = new THREE.Group(); g.userData.bg = C.sky; return g; }
 export function hill(w = 10, h = 4, color = C.hill) { const g = new THREE.Group(); const m = sph(1, color, { parent: g, seg: 40, seg2: 20, theta: Math.PI / 2 }); m.scale.set(w / 2, h, w / 3); return g; }

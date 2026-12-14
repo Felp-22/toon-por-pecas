@@ -1,0 +1,15 @@
+# Termos deste caso. Não podem aparecer no método sem a marca [caso: mina-diamante].
+mina
+diamante
+ladrão
+esteira
+caminhão
+cava
+caçamba
+cascalho
+pedra
+guarita
+picape
+colete
+capacete
+Felipe Leão

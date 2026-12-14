@@ -1,0 +1,51 @@
+# Caso: mina-diamante
+
+Primeiro caso do método. Tudo o que está aqui vale só para este vídeo.
+
+## Referência
+
+Vídeo vertical de 109 s em inglês, narrado, sobre como uma mina de diamante impede roubos, numa escada de tentativa de roubo e contramedida. 3D low-poly com sombreamento em 3 tons e contorno preto. O vídeo de referência não está no repositório: coloque-o em `referencia/` (fora do git).
+
+## Alvo de fidelidade [I-01]
+
+| Eixo | Alvo |
+|---|---|
+| Tempo | igual ao da referência, take a take (texto em português reescrito para caber) |
+| Câmera | mesmo movimento da referência |
+| Composição | mesmos elementos, modelados do zero |
+| Estilo | mesmo tipo de visual; qualidade nunca abaixo da referência |
+
+## Estilo
+
+Em `estilo.js`: paleta, tons do toon (`[150, 205, 255]`), contorno (0,0021, `#15151c`), legenda (Poppins 800, 8,2% da largura, a 71,5% da altura, blocos de até 16 caracteres ou 3 palavras) e voz (ElevenLabs, "Felipe Leão - Deep, Energetic, Powerful", eleven_v4).
+
+## Takes
+
+| Take | Referência | Duração | Texto | Situação |
+|---|---|---|---|---|
+| 1 | 0 a 2,567 s | 2,567 s | Sua mina achou um diamante enorme. | aprovado [I-13] |
+
+Próximos cortes medidos: 5,567 s e 8,433 s.
+
+## Parâmetros aprovados do take 1 [I-13]
+
+- Câmera (tempo, posição, alvo): 0 s (-4,5; 7,5; 18) → (1; -1,2; -8); 0,95 s (-1,4; 4,6; 4) → (0,8; 1; -11); 1,7 s (0,5; 2,7; -4,6) → (0,75; 1,35; -10,2); 2,567 s (0,85; 2,05; -7,35) → (0,75; 1,62; -10,15). Campo de visão de 48 para 36.
+- Esteira: transportador a 1 m/s, comprimento 16, topo em y = 1,08; 70 pedras grandes e 190 de cascalho.
+- Atuação: pegas de pedra em 0,3 s e 0,95 s (para o caixote), pega do diamante em 1,7 s, erguer até o rosto até 2,2 s.
+- Narração: fala de 2,64 s acelerada 4% (`atempo=1.04`).
+
+## Peças (`pecas.js`)
+
+Céu, morro, pilha cônica, chão, cava em degraus, pedra low-poly, caminhão basculante, picape, carrinho-gerador, escritório, guarita, galpão aberto, caixa-d'água, torre de iluminação, placa em dois postes, pórtico, cerca de três fios, cerca de tela, esteira, caixote, diamante, brilho em estrela e o personagem `worker2` (com mão que segura objeto e braços reconstruídos a partir dos pulsos).
+
+Candidatos a promoção para o núcleo [I-15], quando forem testados numa segunda história: os braços a partir dos pulsos e a mão com pegada; o brilho em estrela; a galeria de elementos.
+
+## Rodar
+
+```
+# na raiz do repositório
+python -m http.server 8766
+node nucleo/quadro.mjs pagina=casos/mina-diamante/galeria.html w=1 h=1 t=0 saida=galeria
+node nucleo/quadro.mjs pagina=casos/mina-diamante/takes/t01.html w=540 h=960 t=0,1.2,2.5 saida=teste
+node nucleo/render.mjs pagina=casos/mina-diamante/takes/t01.html duracao=2.5667 saida=casos/mina-diamante/saida/t01.mp4
+```

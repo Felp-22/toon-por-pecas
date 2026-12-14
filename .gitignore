@@ -1,7 +1,7 @@
-node_modules/
+node_modules
 *.mp4
 *.mp3
 *.jpg
-!docs/*.jpg
-referencia/
-saida/
+!casos/*/docs/*.jpg
+casos/*/referencia/
+casos/*/saida/

@@ -1,5 +1,8 @@
-import { THREE } from './core.js';
-import * as A from './assets.js';
+import { THREE } from '../../nucleo/core.js';
+import * as A from './pecas.js';
+import { aplicarEstilo } from '../../nucleo/core.js';
+import { TOON } from './estilo.js';
+aplicarEstilo(TOON);
 const P = new URLSearchParams(location.search);
 const COLS = 4, TW = 420, TH = 420, LH = 50;
 const items = [
@@ -16,7 +19,7 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffe
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.setScissorTest(true);
 const out = document.createElement('canvas'); out.width = W; out.height = H; document.body.appendChild(out); const ctx = out.getContext('2d');
 (async () => {
-  const f = new FontFace('Poppins', 'url(./node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)', { weight: '800' }); await f.load(); document.fonts.add(f);
+  const f = new FontFace('Poppins', 'url(/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)', { weight: '800' }); await f.load(); document.fonts.add(f);
   const tiles = items.map(([name, mk, kind]) => {
     const scene = new THREE.Scene(); const obj = mk(); scene.add(obj);
     scene.background = new THREE.Color(obj.userData.bg || '#e9eef2');
