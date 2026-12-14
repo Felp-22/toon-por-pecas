@@ -19,6 +19,8 @@ Vídeo vertical de 109 s em inglês, narrado, sobre como uma mina de diamante im
 
 - **Textos de cena em português** (placas, rótulos, caixotes). Precedente: a placa "SAÍDA" do take 1 aprovado. O enquadramento de cada placa segue a referência (cortada onde a referência corta).
 
+- **Tamanho do diamante segue a referência de cada take.** No take 1 ele é grande ("do tamanho de um ovo"); no take 5 é pequeno, pinçado nos dedos, do tamanho da boca. A peça aceita escala; a Atuação usa a escala do take.
+
 ## Estilo
 
 Em `estilo.js`: paleta, tons do toon (`[150, 205, 255]`), contorno (0,0021, `#15151c`), legenda (Poppins 800, 8,2% da largura, a 71,5% da altura, blocos de até 16 caracteres ou 3 palavras) e voz (ElevenLabs, "Felipe Leão - Deep, Energetic, Powerful", eleven_v4).

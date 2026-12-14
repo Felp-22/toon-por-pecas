@@ -11,6 +11,7 @@ O vídeo é feito por uma equipe de subagentes de IA, cada um num papel especial
 5. **Uma fonte de verdade por coisa.** A biblioteca de peças tem um dono (Elementos); a ficha de cada take tem um dono (Medidor); a narração tem um dono (Roteiro e narração). Os outros papéis leem, não editam.
 7. **Nada do caso no núcleo** [I-15]. Tudo o que é de uma referência mora em `casos/<caso>/`. O núcleo só muda com um insight que valha para qualquer história.
 8. **Nada de `git stash`, `checkout` ou `reset` no repositório compartilhado.** Vários papéis trabalham na mesma pasta ao mesmo tempo; para comparar antes e depois, copie o arquivo para uma pasta temporária. O orquestrador faz commit antes de abrir papéis em paralelo.
+9. **Permissão negada não se contorna.** Se o sistema de permissões negar um comando (servidor local, navegador, rede), o subagente para essa parte e relata ao orquestrador, que leva a decisão ao Felipe. Nada de caminhos alternativos para fazer a mesma coisa.
 6. **Um render por vez.** Renders em paralelo já travaram o PC; a GPU tem uma fila única.
 
 ## Papéis
