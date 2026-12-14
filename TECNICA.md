@@ -1,8 +1,33 @@
 # Técnica
 
-Este arquivo cresce a cada insight. As regras estão em ordem de chegada; o número entre colchetes aponta o insight de origem em INSIGHTS.md.
+## Etapas
 
-## Regras
+0. **Alvo de fidelidade** [I-01]. Combinar em quatro eixos: tempo, câmera, composição, estilo. Neste projeto: tempo e câmera iguais aos da referência, elementos modelados do zero, qualidade nunca abaixo dela.
+1. **Medir a referência** [I-10]. Cortes por detecção de cena; duração de cada take; grade a 10 quadros por segundo; caminho da câmera e ações por momento.
+2. **Inventário do take** [I-04]. Tudo o que aparece, com forma, proporção, cor, peças e detalhes.
+3. **Galeria de elementos** [I-05]. Cada peça isolada, fundo neutro, sombra, enquadramento por tipo. Aprovar.
+4. **Melhoria com referência** [I-06]. Recorte de cada peça na referência, lista de diferenças, par referência × nosso.
+5. **Decupagem da atuação** [I-11]. Para cada intervalo do take: verbo, objeto e o que muda no mundo.
+6. **Montagem com regras de mundo** [I-12]. Cada sistema com uma regra única; nada escondido para facilitar o enquadramento; objetos segurados filhos da mão [I-07].
+7. **Texto e narração** [I-10]. Texto reescrito para caber no tempo medido; voz padrão; aceleração até 5%; tempos das palavras para a legenda.
+8. **Quadros de teste** [I-09]. 540x960 nos momentos de maior risco; grade referência × nosso nos mesmos instantes [I-03].
+9. **Render** 1080x1920 a 60 fps, som junto.
+10. **Revisão** [I-03, I-07, I-12]. Está quebrado? Está no nível? Close de todo ponto de contato; recorte em tamanho cheio da área da ação; o movimento faz sentido?
+11. **Entrega** com o comparativo lado a lado [I-01].
+12. **Ritual** [I-08]. Feedback → autoanálise → insight → commit (RITUAL.md).
+
+## Checklist antes de enviar
+
+- [ ] Duração igual à do take da referência.
+- [ ] Grade referência × nosso conferida nos mesmos instantes.
+- [ ] Nada entre a câmera e o personagem tampando a ação.
+- [ ] Todo ponto de contato conferido em close.
+- [ ] Toda ação tocando um objeto real, e o mundo mudando depois dela.
+- [ ] Todos os objetos de um sistema na mesma regra (velocidade, direção).
+- [ ] Som presente (volume médio por volta de -18 dB).
+- [ ] Comparativo lado a lado gerado.
+
+## Regras (em ordem de chegada)
 
 - [I-01] Fixar o alvo de fidelidade em quatro eixos antes de começar: tempo, câmera, composição e estilo. Neste projeto: tempo e movimento de câmera iguais aos da referência, elementos modelados do zero, qualidade nunca abaixo dela.
 - [I-01] Toda entrega vem com um comparativo lado a lado com a referência, nos mesmos instantes.
