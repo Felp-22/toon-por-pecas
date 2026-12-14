@@ -8,7 +8,7 @@
 - A biblioteca de peças com as interfaces de animação.
 
 ## Entrega
-- A atuação do take: uma função chamada a cada quadro com o tempo `t`.
+- `casos/<caso>/takes/tNN.html` e `tNN.js`: a página do take, que monta o ambiente, importa `tNN_camera.js` (do papel Câmera), faz a atuação a cada quadro, desenha a legenda com os tempos de `narracao/tNN_palavras.txt` e expõe `window.frame(t)` e `window.READY`, como `t01.js`.
 - Recortes em tamanho cheio da área de cada ação, nos instantes de pega, solta e contato.
 
 ## Fronteira com Elementos [I-16]

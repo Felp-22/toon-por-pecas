@@ -13,7 +13,7 @@
 
 ## Passos
 1. Combinar o alvo de fidelidade [I-01] e criar `casos/<caso>/` com CASO.md, estilo.js e vocabulario.txt [I-15].
-2. Fase A em sequência: Medidor, Roteiro e narração, Elementos; aprovação da galeria pelo Felipe.
+2. Fase A em sequência: Medidor, Roteiro e narração, Elementos; o Revisor é o portão, sem parar para aprovação do Felipe [I-18].
 3. Fase B em linha de produção, por lotes: Câmera e Atuação em paralelo, Revisor, Render.
 4. Montagem e entrega com o comparativo.
 5. Feedback do Felipe: separar por papel dono, registrar o insight, atualizar o arquivo do papel, commit, mandar as correções em paralelo.
@@ -26,6 +26,7 @@
 - [ ] `python nucleo/checar_generico.py` passou antes de cada commit no método.
 
 ## Erros conhecidos
+- **[I-18] Parar para pedir aprovação no meio.** O Felipe quer o vídeo; o feedback vem em cima do vídeo montado. Só pergunte quando houver um bloqueio que só ele resolve.
 - **[I-17] Briefing com a tarefa reescrita.** Uma lista de tarefas escrita pelo orquestrador contradisse o arquivo do papel e o subagente seguiu a lista. Briefing só no modelo fixo; instrução nova vai para o arquivo do papel.
 - **[I-16] Briefing que mistura pose com ação.** Pedir "segurando o objeto" na folha de personagem fez Elementos fazer trabalho da Atuação. O briefing diz o que entra e o que não entra.
 - **[I-16] Passar adiante defeito conhecido.** Um subagente avisou de um objeto atravessando a perna e a galeria foi para aprovação assim. Defeito relatado volta para o papel dono; toda entrega para aprovação passa pelo Revisor.

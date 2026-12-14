@@ -8,7 +8,7 @@
 - A cena do take com as peças posicionadas.
 
 ## Entrega
-- As teclas de câmera do take (`[tempo, posição, alvo]`), o campo de visão inicial e final, usadas por `caminhoDeCamera` de `nucleo/camera.js`.
+- `casos/<caso>/takes/tNN_camera.js`, exportando `TECLAS` (`[tempo, posição, alvo]`), `FOV` (`[inicial, final]`) e `DURACAO`, usados por `caminhoDeCamera` de `nucleo/camera.js` na página do take.
 - Tira de teste: 8 quadros em 540x960 nos mesmos instantes da grade da referência, com a referência em cima.
 
 ## Passos
