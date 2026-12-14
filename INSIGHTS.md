@@ -93,3 +93,18 @@ Formato de cada entrada: feedback do Felipe nas palavras dele, o que foi entregu
 **Regra nova:** melhorar uma peça = recortar a peça na referência, listar diferenças concretas (proporção, peças, cor, espessura de traço) e entregar o par referência × nosso.
 
 **Verificação:** a galeria de melhoria vem com a coluna da referência.
+
+## I-07 — "o diamante não está bem encaixado na mão"
+
+**Feedback do Felipe:** "o diamante não está bem encaixado na mão."
+
+**O que foi entregue antes:** o diamante posicionado em coordenadas soltas perto da luva; ele flutuava inclinado e atravessava a luva.
+
+**Autoanálise**
+- Erro: objeto posto "perto da mão", não preso a ela.
+- Causa raiz: qualquer mudança no braço desencaixava tudo, porque o diamante não era filho da mão.
+- Por que não vi antes: eu olhei a galeria antes de enviar e vi o diamante fora da luva, mas não marquei como erro. Eu revisava cada peça como objeto isolado, não os pontos onde uma coisa encosta na outra.
+
+**Regra nova:** objeto segurado é construído junto com a mão: palma em concha por baixo, dedos por trás, polegar pela frente, e o objeto dentro desse grupo. Assim ele acompanha o braço em qualquer pose.
+
+**Verificação:** antes de enviar, recortar em close todo ponto de contato (mão com objeto, pé com chão, carga com caçamba, personagem com esteira). Só passa se não houver espaço vazio nem uma coisa atravessando a outra.

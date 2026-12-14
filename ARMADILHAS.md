@@ -14,3 +14,4 @@ Problemas que já custaram tempo, com a correção. Número entre colchetes = in
 - [I-05] Cava em degraus: o anel interno de cada bancada é `r - fw × flat`, e a parede liga esse anel ao raio da bancada seguinte. Calcular errado deixa frestas.
 - [I-06] LatheGeometry: os pontos vão de baixo para cima (raio maior embaixo para pilha). Em ordem invertida as normais apontam para dentro e a peça fica preta.
 - [I-06] Brilho em plano: copiar o quaternion da câmera a cada quadro (billboard), senão ele aparece de lado.
+- [I-07] Personagem `worker2`: a mão direita é o grupo `H` (diamante dentro, em `userData.dia`); os braços são reconstruídos a cada quadro por `userData.arms(pulsoDireito, pulsoEsquerdo, rotacaoDaMao)`, em coordenadas locais do personagem.

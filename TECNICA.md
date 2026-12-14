@@ -11,3 +11,5 @@ Este arquivo cresce a cada insight. As regras estão em ordem de chegada; o núm
 - [I-04] Antes de modelar, inventariar tudo o que aparece no take: forma, proporção, cor, peças e detalhes de cada item. Nada entra na cena sem estar no inventário.
 - [I-05] Galeria de elementos isolados (fundo neutro, sombra no chão, enquadramento por tipo, rótulo) aprovada antes de montar o take.
 - [I-06] Melhorar uma peça começa pelo recorte dela na referência e por uma lista de diferenças concretas; a entrega é o par referência × nosso.
+- [I-07] Objeto segurado é filho da mão, com pegada construída (palma em concha, dedos atrás, polegar na frente).
+- [I-07] Antes de enviar, close de todo ponto de contato: nada flutuando, nada atravessando.
