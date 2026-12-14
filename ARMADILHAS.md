@@ -4,3 +4,9 @@ Problemas que já custaram tempo, com a correção. Número entre colchetes = in
 
 - [I-02] Módulos ES do three.js: os addons importam `'three'`, então a página precisa de `<script type="importmap">` apontando `three` para `./node_modules/three/build/three.module.js`.
 - [I-02] Filmar a página: relógio controlado por `window.frame(t)`, que desenha e devolve um JPEG (qualidade 0,92) para o ffmpeg por `image2pipe`; nunca gravar a tela em tempo real.
+- [I-03] Câmera dentro de cerca, de pilar ou atravessando a esteira apareceu em vários planos da v2. Conferir a posição da câmera contra a caixa de colisão dos objetos grandes em cada tecla de câmera.
+- [I-03] Tubo próprio para membros: a ordem dos índices tem que ser `idx.push(a, a + 1, b, b, a + 1, b + 1)`; invertida, as faces ficam de costas e o membro sai preto.
+- [I-03] Pálpebra: rotação `lerp(-PI/2, PI/2, lid)`.
+- [I-03] ffmpeg 8: `-filter_complex_script` saiu; usar `-/filter_complex arquivo`. Áudio de segunda entrada é `[1:a]`, não `[0:a]`; completar com `apad` até a duração do vídeo.
+- [I-03] Ponte com o PC: arquivos de texto pequenos passam; vídeos grandes falham. Montar comparativos no container e mandar só o resultado.
+- [I-03] Velocidade de render 1080x1920: GPU do PC (Chrome com `--use-angle=d3d11`) 25 a 40 ms por quadro; container (SwiftShader) cerca de 550 ms por quadro.

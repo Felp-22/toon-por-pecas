@@ -33,3 +33,18 @@ Formato de cada entrada: feedback do Felipe nas palavras dele, o que foi entregu
 **Regra nova:** fazer uma fatia vertical primeiro. Um take precisa chegar ao nível da referência, aprovado pelo Felipe, antes de construir o próximo.
 
 **Verificação:** comparativo lado a lado do take isolado antes de começar outro.
+
+## I-03 — v2 "muito inferior": o mesmo erro estrutural, com código melhor [repetido I-02]
+
+**Feedback do Felipe:** "o video está muito inferior"
+
+**O que foi entregue:** v2, 47 planos refeitos do zero: membros em tubo suave, IK de dois ossos, olhos com pálpebra, boca dinâmica, cenários mais cheios, 1080x1920 a 60 fps renderizado na GPU do PC, mais o comparativo lado a lado.
+
+**Autoanálise**
+- Erro: melhorei a ferramenta, mas continuei espalhando qualidade média por 47 planos.
+- Causa raiz: a regra da I-02 não existia ainda como regra escrita, só como sensação; voltei a escalar antes de fechar um take. Minha revisão foi caçar câmera dentro de cerca, dentro de pilar ou atravessando a esteira, por amostragem de 4 quadros por segundo.
+- Por que não vi antes: em nenhum momento pus um quadro nosso ao lado do quadro da referência no mesmo instante.
+
+**Regra nova:** a revisão tem duas perguntas separadas: (1) está quebrado? (2) está no nível da referência? A segunda só se responde com o quadro da referência ao lado, no mesmo instante.
+
+**Verificação:** grade com a referência em cima e o nosso embaixo, nos mesmos tempos, antes de cada entrega.
