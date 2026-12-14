@@ -280,3 +280,20 @@ Formato de cada entrada: feedback do Felipe nas palavras dele, o que foi entregu
 **Regra nova:** o briefing é o modelo fixo de `papeis/00-briefing.md`, preenchido só com papel, caso, takes, caminhos, papéis em paralelo e, numa correção, a frase literal do Felipe. Instrução nova sobre como fazer o trabalho vai para o arquivo do papel ou para a ficha, num commit, nunca só no briefing.
 
 **Verificação:** o briefing enviado é comparado com o modelo; qualquer texto fora dos campos é motivo para mover esse texto para o arquivo do papel.
+
+## I-18 — Sem esperar aprovação no meio: o portão é o Revisor, o Felipe vê o vídeo
+
+**Feedback do Felipe:** "aprovado, mas pq demorou tanto? nas proximas não espere minha aprovacão e parta direto para o video."
+
+**O que aconteceu:** a fase A dos takes 2 a 5 levou cerca de duas horas até a aprovação: medição, roteiro e duas partes de Elementos em paralelo, depois uma devolução do Felipe e três rodadas de revisão.
+
+**Autoanálise (por que demorou)**
+- Uma rodada inteira de retrabalho veio de um erro meu de briefing (I-16, I-17): ações pedidas na folha de personagem.
+- Mandei para aprovação uma galeria com defeito já relatado, o que gerou mais uma volta com o Felipe.
+- Cada subagente começa do zero e lê toda a documentação antes de trabalhar (cerca de 5 a 15 minutos por chamada), e cada rodada de revisão é uma chamada nova.
+- A bota exigiu três rodadas porque cada correção expunha o problema seguinte (perna fina, depois vão na boca, depois ponta em V). Um teste de capacidade com a vista certa desde o começo teria encurtado isso.
+- Os renders de teste rodam no ambiente de nuvem, sem placa de vídeo (cerca de meio segundo por quadro em tamanho cheio, minutos por galeria).
+
+**Regra nova:** o orquestrador não para para pedir aprovação entre as fases. O Revisor é o portão de cada entrega; o Felipe recebe o vídeo montado com o comparativo e dá o feedback em cima do vídeo. Testes de capacidade nascem com as vistas que os takes vão usar.
+
+**Verificação:** nenhuma pergunta de aprovação ao Felipe antes do vídeo montado, salvo bloqueio que só ele resolve.

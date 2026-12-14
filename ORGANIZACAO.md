@@ -32,7 +32,7 @@ O vídeo é feito por uma equipe de subagentes de IA, cada um num papel especial
 Fase A (uma vez, para o vídeo todo, em sequência)
   Medidor ──> fichas de todos os takes
   Roteiro e narração ──> texto que cabe, voz contínua, tempos das palavras
-  Elementos ──> inventário e galeria das peças novas ──> Revisor ──> aprovação do Felipe
+  Elementos ──> inventário e galeria das peças novas ──> Revisor (portão; sem parar para aprovação [I-18])
 
 Fase B (em linha de produção, por lotes de takes)
   Câmera ─┐
@@ -85,7 +85,8 @@ As fichas reais de cada caso ficam em `casos/<caso>/fichas/`.
 | `casos/<caso>/estilo.js` | Elementos (+ Roteiro para a voz) | paleta, tons do toon, contorno, fonte, legenda, voz |
 | `casos/<caso>/pecas.js` | Elementos | peças do caso |
 | `nucleo/` | Orquestrador | o que vale para qualquer vídeo; muda só com insight e promoção [I-15] |
-| `casos/<caso>/takes/` | Câmera e Atuação | uma página e um módulo por take |
+| `casos/<caso>/takes/tNN_camera.js` | Câmera | teclas de câmera do take: exporta `TECLAS`, `FOV` e `DURACAO` |
+| `casos/<caso>/takes/tNN.html` e `tNN.js` | Atuação | página do take: monta o ambiente, importa `tNN_camera.js`, faz a atuação, a legenda e expõe `window.frame(t)` |
 | `casos/<caso>/revisao/` | Revisor | um relatório por take |
 | `casos/<caso>/saida/` | Render e montagem | takes renderizados, vídeo montado, comparativos (fora do git) |
 
