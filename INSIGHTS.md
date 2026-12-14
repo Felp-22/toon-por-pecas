@@ -222,3 +222,26 @@ Formato de cada entrada: feedback do Felipe nas palavras dele, o que foi entregu
 **Regra nova:** o trabalho é dividido por papéis especializados, cada um com seu arquivo em `papeis/`. O orquestrador manda a cada subagente o arquivo do papel, a ficha do take e os erros conhecidos. Ninguém revisa o próprio trabalho.
 
 **Verificação:** todo briefing de subagente cita o arquivo do papel; todo take passa pelo revisor antes de ir para a montagem.
+
+## I-15 — O método não pode se atrelar ao vídeo de referência
+
+**Feedback do Felipe:** "sobre o tipo de video aqui há algo importante: esse é só o tipo de video que estamos usando de referencia e podeeria ser qualquer outro, é por isso que pedi invariantes pra começar, pois não podemos nos atrelar a esse video, isso vai criar um vicio em repetir elementos desse video nos proximos. temos que tornar generico, não mediocre, parar que possa ser usado em qualquer historia."
+
+**O que foi entregue antes:** um README que descrevia "o tipo de vídeo" como o tipo da referência (história em escada, visual low-poly, cortes a cada 2,5 a 3 s); uma técnica e arquivos de papéis cheios de exemplos da mina (ladrão, esteira, diamante, a voz do caso); parâmetros aprovados do take 1 escritos como padrão do método; uma pasta `codigo/` única misturando o que é geral com as peças da mina.
+
+**Autoanálise**
+- Erro: transformei o primeiro caso em definição do método.
+- Causa raiz: entendi "elementos genéricos e invariantes" (I-04) como peças reaproveitáveis dentro deste vídeo, quando o pedido era invariante entre vídeos. Generalizei a partir de um único exemplo, que é exatamente como se cria um vício.
+- Por que não vi antes: eu não tinha nenhum teste para separar o que é do método do que é do caso. Bastaria perguntar, frase por frase, se ela continuaria verdadeira num vídeo de outro assunto.
+- Cuidado com o outro lado: "genérico, não medíocre". Tirar tudo o que é específico e ficar com o mínimo comum faria peças que servem mal para todos. O genérico tem que expor parâmetros que permitam chegar ao nível de cada referência.
+
+**O que foi feito**
+- O repositório foi dividido em `nucleo/` (o que vale para qualquer vídeo) e `casos/mina-diamante/` (tudo deste vídeo: peças, estilo, take, narração, parâmetros aprovados).
+- Saíram do take 1 para o núcleo, sem mudar o resultado (os quadros renderizados ficaram idênticos pixel a pixel): o palco e o relógio controlado, o caminho de câmera, a legenda, os sistemas de mundo (`transportador`, `maisPerto`), os scripts de quadro e de render, e o estilo do toon como parâmetro (`aplicarEstilo`).
+- A aparência do caso (paleta, tons do toon, contorno, fonte, legenda, voz) foi para `casos/mina-diamante/estilo.js`.
+- A técnica, a organização e os papéis foram reescritos em termos gerais; os exemplos da mina ficaram marcados `[caso: mina-diamante]`.
+- Criado `nucleo/checar_generico.py`, que procura no método os termos de `casos/*/vocabulario.txt`.
+
+**Regra nova:** núcleo e caso separados. Teste da troca (a frase continua verdadeira num vídeo sobre outro assunto?). Nenhum termo do caso no método sem marca. Parâmetro aprovado é padrão do caso. Todo caso novo começa olhando a referência nova. Peça do núcleo é parametrizada pelo teto, não pela média, e só é promovida depois de funcionar numa segunda história.
+
+**Verificação:** `python nucleo/checar_generico.py` antes de cada commit no método.

@@ -7,13 +7,13 @@
 - O sentido de cada take na referência.
 
 ## Entrega
-- `narracao/texto.md`: o texto do vídeo inteiro, take por take.
+- `casos/<caso>/narracao/texto.md`: o texto do vídeo inteiro, take por take.
 - O áudio da narração contínua e os tempos de cada palavra.
-- Campos `texto` e `palavras` preenchidos em cada `fichas/tNN.json`.
+- Campos `texto` e `palavras` preenchidos em cada ficha.
 
 ## Passos
 1. Escrever o texto de cada take com o sentido da referência, cabendo na duração. Frases curtas e diretas; simplificar é permitido [I-10].
-2. Gravar o vídeo inteiro de uma vez, para a voz ficar contínua: voz "Felipe Leão - Deep, Energetic, Powerful", modelo eleven_v4.
+2. Gravar o vídeo inteiro de uma vez, para a voz ficar contínua, com a voz definida em `casos/<caso>/estilo.js` (`VOZ`).
 3. Medir com a transcrição de palavras (início e fim de cada palavra).
 4. Se um trecho passar do tempo, reescrever o texto. Acelerar só até 5% (`atempo=1.05`), dividindo os tempos das palavras pelo mesmo fator.
 5. Cortar a narração nos limites dos takes e conferir que nenhuma palavra fica cortada no meio.
@@ -25,6 +25,6 @@
 - [ ] Legenda em blocos de até 16 caracteres ou 3 palavras, sem terminar bloco em artigo ou preposição.
 
 ## Erros conhecidos
-- **[I-10] Tradução literal maior que o take.** "Your mine just found an egg-sized diamond" cabe em 2,57 s em inglês; a tradução literal deu 3,44 s. O texto se adapta ao tempo, não o contrário.
+- **[I-10] Tradução literal maior que o take.** Um texto traduzido costuma ficar mais longo que o original. Exemplo [caso: mina-diamante]: a frase original cabia em 2,57 s e a tradução literal deu 3,44 s. O texto se adapta ao tempo, não o contrário.
 - **[I-10] Download da voz.** O container não acessa o servidor de arquivos da ElevenLabs. Baixar no PC (Invoke-WebRequest) e trazer pela ponte.
 - **[Geral] Vídeo sem som é falha.** Toda entrega leva a narração.

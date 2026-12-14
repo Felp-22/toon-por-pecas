@@ -9,7 +9,7 @@ Toda tarefa que termina com feedback do Felipe (aprovação ou pedido de correç
    - Qual foi a causa de verdade, e não o sintoma?
    - Por que eu não vi antes de entregar, e que verificação teria pego?
 4. **Regra nova**: uma frase que muda a técnica, mais a forma de verificar essa regra sozinho da próxima vez.
-5. **Atualizar** TECNICA.md (regra) e ARMADILHAS.md (se foi problema técnico).
+5. **Decidir onde a regra mora** [I-15]: se ela continua verdadeira num vídeo sobre outro assunto, vai para o método (TECNICA.md, o arquivo do papel dono, ARMADILHAS.md); se não, vai para o caso (`casos/<caso>/CASO.md`). Rodar `python nucleo/checar_generico.py`.
 6. **Commit** com a mensagem `insight I-NN: <regra em poucas palavras>`.
 
 ## Erro repetido
