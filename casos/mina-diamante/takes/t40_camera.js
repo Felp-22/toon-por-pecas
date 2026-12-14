@@ -1,5 +1,5 @@
 /* Teclas de câmera do take 40 do caso mina-diamante (papel Câmera). [tempo, posição, alvo]; FOV [inicial, final].
-Cava por dentro (ambienteCava): ladrão no degrau 1 (y = -3) na marca ladraoDegrau40 (-1,5; -3; 32,88); levanta
+   Cava por dentro (ambienteCava): ladrão no degrau 1 (y = -3) na marca ladraoDegrau40 (-1,5; -3; 32,88); levanta
    (0 a 0,3 s), vira para a direita do quadro e anda devagar pela rampa a partir de 0,45 s (assumido: cerca de 1 m até
    1,383 s, curvando com o degrau para -z).
    Ficha: na altura do peito, ao lado e atrás do ladrão, olhando ao longo do degrau em curva (parede da cava à

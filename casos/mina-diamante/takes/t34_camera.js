@@ -1,5 +1,5 @@
 /* Teclas de câmera do take 34 do caso mina-diamante (papel Câmera). [tempo, posição, alvo]; FOV [inicial, final].
-Sala da máquina (ambienteSalaMaquina): caixa azul em (3,85; 0; 1,35), calha inclinada descendo da esquerda até a
+   Sala da máquina (ambienteSalaMaquina): caixa azul em (3,85; 0; 1,35), calha inclinada descendo da esquerda até a
    fenda; a lata de aço sobe no mesmo lugar (1,45 a 1,6 s).
    Ficha: na frente da caixa, um pouco alta, olhando para baixo de leve; avança muito devagar até 1,4 s, quase parada
    na troca, depois avança devagar e termina um pouco mais perto da lata. Faixa listrada da ficha: 15-19 % (0 s),

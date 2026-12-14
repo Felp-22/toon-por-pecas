@@ -1,5 +1,5 @@
 /* Teclas de câmera do take 30 do caso mina-diamante (papel Câmera). [tempo, posição, alvo]; FOV [inicial, final].
-Exterior do galpão (ambienteGalpao): fachada em z = 6; porta de enrolar em x = 4,4; placa de vagas em (2,9; 0; 6,35);
+   Exterior do galpão (ambienteGalpao): fachada em z = 6; porta de enrolar em x = 4,4; placa de vagas em (2,9; 0; 6,35);
    tambores verde (0,5; 7,5), azul (1,3; 7,0) e vermelho (2,6; 7,2). Ladrão na marca ladraoT30: agachado atrás do
    tambor azul em (1,3; 0; 6,45) até 1,4 s, depois em pé em (2,0; 0; 6,55).
    Ficha: baixa, longe, parede na diagonal fugindo para a direita; avança para o ladrão e a placa num movimento

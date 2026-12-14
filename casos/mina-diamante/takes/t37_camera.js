@@ -1,5 +1,5 @@
 /* Teclas de câmera do take 37 do caso mina-diamante (papel Câmera). [tempo, posição, alvo, rolo]; FOV [inicial, final].
-Mapa (ambienteMapa): o carro-forte anda pela rotaCarro (da beira da cava até a cidade), no tempo da página da
+   Mapa (ambienteMapa): o carro-forte anda pela rotaCarro (da beira da cava até a cidade), no tempo da página da
    Atuação (t37.js: s = 0, 14,5, 33,3, 95 e 108 m em 0, 0,3, 0,7, 1,25 e 1,533 s). As teclas seguem o carro:
    (13,1; -12,6) em 0 s, (23,7; -18,4) em 0,4 s, (28,8; -38,2) em 0,8 s, (42,6; -70,6) em 1,2 s. Partida e chegada
    nas marcas camT37 e camT37fim do ambiente (campo de visão 60, rolo -0,28 e -0,16).

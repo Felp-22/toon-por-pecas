@@ -1,5 +1,5 @@
 /* Teclas de câmera do take 46 do caso mina-diamante (papel Câmera). [tempo, posição, alvo]; FOV [inicial, final].
-Sala de compra (ambienteSalaCompra): suporte de diamante na frente do ladrão, na borda de lá do tampo, onde a
+   Sala de compra (ambienteSalaCompra): suporte de diamante na frente do ladrão, na borda de lá do tampo, onde a
    Atuação o põe (moverSuporte, SUPORTE_FL = 1): (0,61; 0,76; -0,67); ladrão sentado
    atrás dele na marca ladraoSentado (0,57; 0; -1,22); borda de trás da mesa em z ~ -0,65.
    Ficha: do outro lado da mesa (lado de cá), alta, olhando para baixo para o tampo e o suporte; parada. Borda de trás

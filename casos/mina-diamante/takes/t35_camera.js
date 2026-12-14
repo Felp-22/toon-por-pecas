@@ -1,5 +1,5 @@
 /* Teclas de câmera do take 35 do caso mina-diamante (papel Câmera). [tempo, posição, alvo]; FOV [inicial, final].
-Sala da máquina (ambienteSalaMaquina): lata de aço no lugar da caixa, onde a Atuação a assenta (lugarDaLata:
+   Sala da máquina (ambienteSalaMaquina): lata de aço no lugar da caixa, onde a Atuação a assenta (lugarDaLata:
    centro em ~(3,94; -0,32; 1,44), tampa em y ~ 0,68, para a ponta da calha entrar na fenda);
    braço robô de solda em (5,1; 0; 0,7), atrás e à direita da lata.
    Ficha: close da tampa, um pouco alta (1,6 m), na frente e à esquerda da lata; gira devagar em volta da lata para a

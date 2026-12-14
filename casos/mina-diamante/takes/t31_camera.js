@@ -1,5 +1,5 @@
 /* Teclas de câmera do take 31 do caso mina-diamante (papel Câmera). [tempo, posição, alvo]; FOV [inicial, final].
-Sala da máquina (ambienteSalaMaquina), caminho do ladrão na página da Atuação (t31.js): de macacão, anda em +x em
+   Sala da máquina (ambienteSalaMaquina), caminho do ladrão na página da Atuação (t31.js): de macacão, anda em +x em
    z = 3,2, de x = 0 (parado até 0,2 s, acelera até 1,8 m/s em 0,25 s) até x ~ 2,6 em 1,767 s, passando por baixo da
    placa SÓ AUTORIZADOS (x = 2,6); o guarda passa entre a câmera e ele, em z = 5, da esquerda para a direita.
    Ficha: de lado, na altura do peito, a uns 3 m, olhando para a parede; travelling para a direita que alcança a

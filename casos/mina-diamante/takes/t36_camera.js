@@ -1,5 +1,5 @@
 /* Teclas de câmera do take 36 do caso mina-diamante (papel Câmera). [tempo, posição, alvo]; FOV [inicial, final].
-Exterior do galpão (ambienteGalpao): porta de enrolar aberta em x = 4,4 (fachada em z = 6); carro-forte com a
+   Exterior do galpão (ambienteGalpao): porta de enrolar aberta em x = 4,4 (fachada em z = 6); carro-forte com a
    traseira para a porta, em (8,6; 0; 7,9). Guarda da lata sai da porta (marca guardaLata) e anda até a traseira do
    carro; o guarda de escolta entra pela esquerda (marca guardaEscolta).
    Ficha: baixa (1 m), olhando reto para a parede entre a porta (esquerda) e a traseira do carro-forte (direita);

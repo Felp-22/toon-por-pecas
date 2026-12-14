@@ -1,5 +1,5 @@
 /* Teclas de câmera do take 29 do caso mina-diamante (papel Câmera). [tempo, posição, alvo]; FOV [inicial, final].
-Sala da máquina (ambienteSalaMaquina): parede em z = 0 com a faixa listrada em y = 1,75; linha de queda em x = 0
+   Sala da máquina (ambienteSalaMaquina): parede em z = 0 com a faixa listrada em y = 1,75; linha de queda em x = 0
    (z = 1,3), caixa detectora em x = 1,9, bocais em x = -1,1, caçamba embaixo; calha inclinada de x = 0,9 a 3,8 até a
    caixa azul em (3,85; 0; 1,35).
    Ficha: começa aberta, na altura da caixa detectora, olhando reto para a queda (detector à direita, bocais na borda

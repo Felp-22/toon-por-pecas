@@ -4,16 +4,16 @@
    - 0 a 0,3 s: levanta do chão do degrau. Começa sentado (mesma pose do take 39, virado para -x, de costas para a câmera); os pés
      ficam parados no chão enquanto o corpo sobe e passa por cima deles (o quadril avança 0,5 m e sobe até ficar de pé),
      tronco inclinado para a frente no meio do movimento, braços à frente para equilibrar.
-   - 0,25 a 0,45 s: gira no lugar 0,75 rad para a direita dele (de costas para a câmera e depois para a direita do
+   - 0,25 a 0,45 s: gira no lugar 1 rad para a direita dele (de costas para a câmera e depois para a direita do
      quadro), com dois passinhos curtos.
    - 0,45 a 1,383 s: anda devagar pela rampa do degrau, cabeça baixa e braços soltos, em linha reta nesse rumo (para -x
-     e -z, aparecendo de perfil e indo para a direita do quadro, como na ficha), acelerando até 0,9 m/s: anda 0,75 m e
-     para a 1 m da quina do degrau; as pernas usam a passada com o pé de apoio parado no chão (passo
+     e -z, aparecendo de perfil e indo para a direita do quadro, como na ficha), acelerando até 1,2 m/s: anda cerca de 1 m (o que o papel Câmera
+     assumiu) e fica a 0,9 m da quina do degrau; as pernas usam a passada com o pé de apoio parado no chão (passo
      ligado à distância andada, sem escorregar). */
 import { THREE, lerp } from '../../../nucleo/core.js';
 import { pagina, V, closeEm, menorYde, solas, poseSentadoChao, joelhosParaCima, respira, seg, curvaMonotona, mix3 } from './t37_t52_atuacao.js';
 
-const DUR = 1.383, RY0 = -Math.PI / 2, RY_ANDA = -Math.PI / 2 - 0.75, A_PASSO = 0.16, VEL = 0.9;
+const DUR = 1.383, RY0 = -Math.PI / 2, RY_ANDA = -Math.PI / 2 - 1.0, A_PASSO = 0.16, VEL = 1.2;
 const S_ANDA = curvaMonotona([[0.45, 0], [0.7, 0.13], [DUR, 0.13 + (DUR - 0.7) * VEL]]);
 let lad, P, base, fr, esc, J;
 const MAO = [0, 0, Math.PI];
