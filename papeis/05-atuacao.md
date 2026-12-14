@@ -10,6 +10,9 @@
 - A atuação do take: uma função chamada a cada quadro com o tempo `t`.
 - Recortes em tamanho cheio da área de cada ação, nos instantes de pega, solta e contato.
 
+## Fronteira com Elementos [I-16]
+Elementos entrega personagens, poses e expressões, e a interface de animação. A Atuação monta toda ação: quem pega o quê, quando, encostando onde, e confere cada contato em close dentro do take.
+
 ## Passos
 1. Implementar cada sistema com uma regra única, usando `nucleo/sistemas.js` (ex.: `transportador`, onde tudo anda na mesma velocidade).
 2. Para cada ação: escolher o objeto real no instante da ação (o mais perto da mão, por exemplo), levar a mão até ele, mudar o mundo (o objeto sai do sistema, vai para a mão ou para outro lugar).

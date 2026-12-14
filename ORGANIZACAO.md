@@ -6,7 +6,7 @@ O vídeo é feito por uma equipe de subagentes de IA, cada um num papel especial
 
 1. **Divisão por papéis, não por takes** [I-14]. Cada papel faz a mesma parte em todos os takes. Isso garante consistência e faz um erro corrigido sumir de todos os takes de uma vez.
 2. **A especialização mora no arquivo do papel.** Subagente não guarda memória entre chamadas. Tudo o que ele precisa saber está em `papeis/<papel>.md`: o que recebe, o que entrega, os passos, o checklist e os erros conhecidos.
-3. **Ninguém revisa o próprio trabalho.** O revisor é um papel separado.
+3. **Ninguém revisa o próprio trabalho.** O revisor é um papel separado, e revisa também as entregas da fase A antes da aprovação [I-16].
 4. **Alertar evita erros conhecidos, não os novos.** Erro novo vira insight (RITUAL.md) e entra na lista de erros conhecidos do papel dono, num commit.
 5. **Uma fonte de verdade por coisa.** A biblioteca de peças tem um dono (Elementos); a ficha de cada take tem um dono (Medidor); a narração tem um dono (Roteiro e narração). Os outros papéis leem, não editam.
 7. **Nada do caso no núcleo** [I-15]. Tudo o que é de uma referência mora em `casos/<caso>/`. O núcleo só muda com um insight que valha para qualquer história.
@@ -31,7 +31,7 @@ O vídeo é feito por uma equipe de subagentes de IA, cada um num papel especial
 Fase A (uma vez, para o vídeo todo, em sequência)
   Medidor ──> fichas de todos os takes
   Roteiro e narração ──> texto que cabe, voz contínua, tempos das palavras
-  Elementos ──> inventário e galeria das peças novas ──> aprovação do Felipe
+  Elementos ──> inventário e galeria das peças novas ──> Revisor ──> aprovação do Felipe
 
 Fase B (em linha de produção, por lotes de takes)
   Câmera ─┐

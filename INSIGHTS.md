@@ -245,3 +245,22 @@ Formato de cada entrada: feedback do Felipe nas palavras dele, o que foi entregu
 **Regra nova:** núcleo e caso separados. Teste da troca (a frase continua verdadeira num vídeo sobre outro assunto?). Nenhum termo do caso no método sem marca. Parâmetro aprovado é padrão do caso. Todo caso novo começa olhando a referência nova. Peça do núcleo é parametrizada pelo teto, não pela média, e só é promovida depois de funcionar numa segunda história.
 
 **Verificação:** `python nucleo/checar_generico.py` antes de cada commit no método.
+
+## I-16 — Folha de personagem não é lugar de ação; defeito conhecido não vai para aprovação
+
+**Feedback do Felipe:** "a parte do pé no caixote está meio bugada. o diamante está atravessando a perna. o personagem segurando a meia não faz muito sentido estar na folha. a folha de personagens deveria ter apenas personagens, poses, expressões e não ações. nesse sentido parece até q teve trabalho duplicado ou desnecessario sendo feito."
+
+**O que foi entregue:** a galeria de personagens da fase A com 16 pares referência × nosso, incluindo ações inteiras (diamante entrando na bota, guarda cheirando a meia, mão no ombro, mão segurando a meia). O pé no caixote tinha coxa curta, joelho entrando no colete, bota grande demais e luva atravessando a perna. O próprio subagente tinha avisado que o diamante cruzava a perna dentro do cano.
+
+**Autoanálise**
+- Erro 1 (de organização): o papel Elementos fez trabalho do papel Atuação. Montar a ação (quem pega o quê, quando, encostando onde) é Atuação; Elementos entrega o personagem, as poses-chave paradas, as expressões e a interface que permite a ação. Na galeria, a ação ainda gastou tempo duas vezes, porque a Atuação vai ter que refazer cada uma dentro do take.
+- Causa raiz: o arquivo do papel Elementos não dizia o que fica de fora da folha, e o meu briefing pediu "cada pose pedida (andando, pé no caixote, ... segurando a meia ...)", misturando pose com ação. O erro começou no briefing do orquestrador.
+- Erro 2 (de revisão): o subagente relatou o diamante atravessando a perna e eu mandei a galeria mesmo assim, em vez de devolver para correção. Também não passei a fase A pelo Revisor; olhei a galeria só como um todo, sem o close de cada contato que a regra I-07 exige.
+- Por que não vi antes: tratei a fase A como "aprovação de aparência" e deixei a revisão de contatos para a fase B.
+
+**Regra nova**
+- A folha de personagem tem só: o personagem de frente, de três quartos e de costas; as poses-chave paradas que os takes pedem; as expressões. Nenhuma ação, nenhum objeto sendo usado. Elementos garante que a geometria permite a ação (por exemplo, cabe um objeto entre a perna e o cano da bota), mas quem monta e confere a ação é a Atuação.
+- Toda entrega para o Felipe, da fase A também, passa antes pelo Revisor, com close de cada contato.
+- Defeito conhecido, relatado por um subagente, volta para o papel dono antes de ir para aprovação.
+
+**Verificação:** o briefing do orquestrador cita a lista do que entra e do que não entra na folha; nenhuma galeria vai para aprovação sem o relatório do Revisor.

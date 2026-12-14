@@ -1,6 +1,6 @@
 # Papel 6 — Revisor
 
-**Missão:** decidir se um take pode ir para a montagem. Nunca revisa trabalho que ele mesmo fez.
+**Missão:** decidir se um take, ou qualquer entrega da fase A (galerias, folhas de personagem), pode ir para a montagem ou para a aprovação [I-16]. Nunca revisa trabalho que ele mesmo fez.
 
 ## Recebe
 - O take renderizado (ou a série de quadros de teste), a ficha e a grade da referência.

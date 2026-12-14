@@ -25,7 +25,7 @@ O método serve para qualquer vídeo curto animado em 3D estilizado, de qualquer
 1. **Medir a referência** [I-10]. Cortes por detecção de cena; duração de cada take; grade a 10 quadros por segundo; caminho da câmera e ações por momento. Uma ficha por take.
 2. **Inventário do take** [I-04]. Tudo o que aparece, com forma, proporção, cor, peças e detalhes. Começa do zero, olhando a referência [I-15].
 3. **Estilo do caso** [I-15]. Paleta, tons do sombreamento, contorno, fonte e voz em `casos/<caso>/estilo.js`, medidos na referência.
-4. **Galeria de elementos** [I-05]. Cada peça isolada, fundo neutro, sombra, enquadramento por tipo, ao lado do recorte da referência [I-06]. Aprovar.
+4. **Galeria de elementos** [I-05]. Cada peça isolada, fundo neutro, sombra, enquadramento por tipo, ao lado do recorte da referência [I-06]. Personagens: só frente, três quartos, costas, poses-chave e expressões [I-16]. Revisor confere, depois aprovação.
 5. **Decupagem da atuação** [I-11]. Para cada intervalo do take: quem, verbo, objeto e o que muda no mundo.
 6. **Montagem com regras de mundo** [I-12]. Cada sistema com uma regra única; nada escondido para facilitar o enquadramento; objetos segurados presos à mão [I-07].
 7. **Texto e narração** [I-10]. Texto reescrito para caber no tempo medido; voz do caso; aceleração até 5%; tempos das palavras para a legenda.
@@ -71,3 +71,4 @@ O método serve para qualquer vídeo curto animado em 3D estilizado, de qualquer
 - [I-13] Parâmetros de take aprovado viram padrão do caso e só mudam com motivo registrado.
 - [I-14] Trabalho dividido por papéis especializados; a especialização mora no arquivo do papel; ninguém revisa o próprio trabalho.
 - [I-15] O método não pode se atrelar a uma referência: núcleo e caso separados, teste da troca, nenhum termo do caso no núcleo, parametrizar pelo teto, promoção para o núcleo só com uma segunda história.
+- [I-16] Folha de personagem tem só personagem, poses e expressões; ação é da Atuação. Toda entrega para aprovação passa pelo Revisor; defeito conhecido volta ao papel dono.

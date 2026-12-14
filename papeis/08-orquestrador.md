@@ -26,6 +26,8 @@
 - [ ] `python nucleo/checar_generico.py` passou antes de cada commit no método.
 
 ## Erros conhecidos
+- **[I-16] Briefing que mistura pose com ação.** Pedir "segurando o objeto" na folha de personagem fez Elementos fazer trabalho da Atuação. O briefing diz o que entra e o que não entra.
+- **[I-16] Passar adiante defeito conhecido.** Um subagente avisou de um objeto atravessando a perna e a galeria foi para aprovação assim. Defeito relatado volta para o papel dono; toda entrega para aprovação passa pelo Revisor.
 - **[I-02, I-03] Escalar antes de fechar a qualidade.** Duas versões do vídeo inteiro foram rejeitadas. Primeiro um lote piloto no nível da referência, depois o resto.
 - **[I-14] Divisão por takes.** Um agente por take produz câmeras e atuações diferentes. Divisão por papéis.
 - **[I-08] Pular a autoanálise.** Sem o ritual, o aprendizado se perde na próxima tarefa.
