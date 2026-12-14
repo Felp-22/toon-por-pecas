@@ -6,3 +6,4 @@ Este arquivo cresce a cada insight. As regras estão em ordem de chegada; o núm
 
 - [I-01] Fixar o alvo de fidelidade em quatro eixos antes de começar: tempo, câmera, composição e estilo. Neste projeto: tempo e movimento de câmera iguais aos da referência, elementos modelados do zero, qualidade nunca abaixo dela.
 - [I-01] Toda entrega vem com um comparativo lado a lado com a referência, nos mesmos instantes.
+- [I-02] Fatia vertical: um take no nível da referência, aprovado, antes de escalar para o vídeo inteiro.

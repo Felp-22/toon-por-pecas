@@ -18,3 +18,18 @@ Formato de cada entrada: feedback do Felipe nas palavras dele, o que foi entregu
 **Regra nova:** antes de começar, fixar o alvo de fidelidade em quatro eixos (tempo, câmera, composição, estilo) e entregar sempre um comparativo lado a lado com a referência.
 
 **Verificação:** o comparativo lado a lado é parte obrigatória de toda entrega.
+
+## I-02 — v1 "puro lixo": vídeo inteiro de uma vez, sem padrão de qualidade por elemento
+
+**Feedback do Felipe:** "que seja, só não faça uma versão inferior a dele." e "não quero que reaproveita a versão q vc fez pq é puro lixo". Problemas marcados por ele: personagens feios/duros, cenários pobres, câmera e cortes.
+
+**O que foi entregue:** v1, o vídeo inteiro (109 s) em three.js com primitivas simples, legenda palavra por palavra e narração.
+
+**Autoanálise**
+- Erro: personagens montados com primitivas sem estudo de silhueta, cenários com poucos objetos, câmera inventada.
+- Causa raiz: tentei cobrir os 109 s de uma vez. Nenhum elemento foi comparado com a referência antes de ser usado em dezenas de planos.
+- Por que não vi antes: minha revisão procurava defeitos (algo quebrado), não comparava nível de acabamento.
+
+**Regra nova:** fazer uma fatia vertical primeiro. Um take precisa chegar ao nível da referência, aprovado pelo Felipe, antes de construir o próximo.
+
+**Verificação:** comparativo lado a lado do take isolado antes de começar outro.
