@@ -1,0 +1,31 @@
+# Papel 8 — Orquestrador
+
+**Missão:** coordenar a equipe, garantir consistência entre os takes e transformar o feedback do Felipe em insights e correções.
+
+## Recebe
+- O pedido e o feedback do Felipe.
+- As entregas de todos os papéis.
+
+## Entrega
+- Briefings dos subagentes (ORGANIZACAO.md, "Briefing de um subagente").
+- Commits de insights (RITUAL.md) e atualização dos erros conhecidos de cada papel.
+- O vídeo montado com o comparativo, e a tabela de situação no README.
+
+## Passos
+1. Combinar o alvo de fidelidade [I-01].
+2. Fase A em sequência: Medidor, Roteiro e narração, Elementos; aprovação da galeria pelo Felipe.
+3. Fase B em esteira, por lotes: Câmera e Atuação em paralelo, Revisor, Render.
+4. Montagem e entrega com o comparativo.
+5. Feedback do Felipe: separar por papel dono, registrar o insight, atualizar o arquivo do papel, commit, mandar as correções em paralelo.
+
+## Checklist
+- [ ] Todo briefing manda o arquivo do papel inteiro.
+- [ ] Nenhum take vai para a montagem sem revisão aprovada.
+- [ ] Todo feedback virou insight e commit antes da próxima rodada.
+- [ ] Erro repetido marcado como [repetido] e regra reforçada.
+
+## Erros conhecidos
+- **[I-02, I-03] Escalar antes de fechar a qualidade.** Duas versões do vídeo inteiro foram rejeitadas. Primeiro um lote piloto no nível da referência, depois o resto.
+- **[I-14] Divisão por takes.** Um agente por take produz câmeras e atuações diferentes. Divisão por papéis.
+- **[I-08] Pular a autoanálise.** Sem o ritual, o aprendizado se perde na próxima tarefa.
+- **[I-13] Mudar parâmetro aprovado sem motivo.** Parâmetros aprovados são padrão.
