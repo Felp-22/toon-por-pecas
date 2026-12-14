@@ -168,3 +168,20 @@ Formato de cada entrada: feedback do Felipe nas palavras dele, o que foi entregu
 **Regra nova:** cada batida da atuação tem um verbo de ação visível (separar, pegar, erguer). Pose sozinha não conta como ação.
 
 **Verificação:** a decupagem do take lista, para cada intervalo, o verbo e o objeto da ação.
+
+## I-12 — A esteira com velocidades diferentes e as mãos no nada
+
+**Feedback do Felipe:** "eu não sei como funcionam as camadas da esteira, parece que cada elemento tem uma velocidade propria, a sugeira vem em uma velocidade diferente do diamante, o diamante parece estar se movendo sozinho em direção ao trabalhador. as mãos do trabalhador estão dentro da esteira, e ele não está separando nada, está passando a mão no nada pois falta material na parte em que ele está diretamente a frente."
+
+**O que foi entregue antes:** pedras a 0,55 m/s; diamante animado à parte, a quase 3 m/s, em direção ao ladrão; pedras escondidas na frente dele para limpar o close; mãos balançando sem tocar em nada.
+
+**Autoanálise**
+- Erro: cada objeto tinha a própria animação; a esteira não era um sistema.
+- Causa raiz: animei para o resultado (o diamante chegar na mão), não para o mundo (a esteira leva tudo). E escondi material para facilitar o enquadramento, o que abriu um buraco na lógica da cena.
+- Por que não vi antes: minhas pranchas de revisão tinham 180 px de largura; não dava para ver as mãos. E eu procurava erro visual, não se o movimento fazia sentido.
+
+**O que foi feito:** velocidade única VB = 1 m/s para pedras, cascalho e diamante; o diamante está entre as pedras desde o começo e chega à mão porque a esteira o leva; 70 pedras grandes e 190 de cascalho em toda a esteira; a mão direita escolhe a pedra grande mais perto dela no instante da pega (0,3 s e 0,95 s), tira da esteira e joga num caixote; a mão esquerda espalha o cascalho; pega do diamante em 1,7 s.
+
+**Regra nova:** cada sistema tem uma regra de mundo única, e os objetos chegam aos lugares por causa do sistema, não por animação própria. Nunca esconder material para facilitar o enquadramento. Toda ação escolhe um objeto real e muda o mundo (a pedra pega some da esteira).
+
+**Verificação:** revisão com recorte em tamanho cheio da área da ação; para cada movimento, responder "em que a mão está tocando e o que muda no mundo depois disso?".

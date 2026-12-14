@@ -21,3 +21,5 @@ Problemas que já custaram tempo, com a correção. Número entre colchetes = in
 - [I-10] ElevenLabs: o container não acessa elevenlabsusercontent.com. Baixar no PC com Invoke-WebRequest e trazer para o container pela ponte (arquivo pequeno passa sem problema).
 - [I-10] Narração mais longa que o take: `atempo=1.04,apad,atrim=0:DUR,afade=t=out` e dividir os tempos das palavras por 1,04 na legenda.
 - [I-11] Mãos dadas em coordenadas locais sofrem a rotação do pai. Inclinar o personagem a partir dos pés leva as mãos para baixo; inclinar pouco (até 0,07 rad) ou compensar a altura das mãos.
+- [I-12] Servidor local cai quando o shell reinicia a pasta de trabalho: subir com `setsid nohup python3 -m http.server 8766 >/dev/null 2>&1 < /dev/null &`.
+- [I-12] Pedra escolhida para a pega: a de `z` no lado do personagem mais perto, em `x`, da mão no instante da pega; marcar `gone` para sumir da esteira a partir dali.

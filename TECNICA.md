@@ -18,3 +18,7 @@ Este arquivo cresce a cada insight. As regras estão em ordem de chegada; o núm
 - [I-10] Medir a referência antes de construir: cortes (detecção de cena), duração de cada take, caminho da câmera e ações por momento (grade a 10 quadros por segundo).
 - [I-10] O tempo do take vem da referência; o texto é reescrito para caber; aceleração da narração no máximo 5%.
 - [I-11] Cada batida da atuação tem um verbo de ação visível; pose sozinha não é ação.
+- [I-12] Cada sistema (esteira, estrada, correia) tem uma regra de mundo única; o objeto chega ao destino por causa do sistema.
+- [I-12] Nunca esconder material para facilitar o enquadramento.
+- [I-12] Toda ação escolhe um objeto real e muda o mundo; perguntar sempre: em que a mão está tocando e o que muda depois?
+- [I-12] Revisão da atuação com recorte em tamanho cheio da área da ação, não com pranchas pequenas.
