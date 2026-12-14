@@ -1,3 +1,6 @@
+/* Teclas de câmera do take 17 do caso mina-diamante (papel Câmera). [tempo, posição, alvo]; FOV [inicial, final].
+   Pátio do caminhão: ladrão de pé no caixote (marca ladraoNoCaixote (0,4; 0,42; 5,05)), de costas; diamante vai para pontoDiamante (0,05; 2,36; 3,6).
+   Ficha: à frente e à esquerda (-x), na altura da grade; empurrão por cima do ombro esquerdo dele até o close do motor (1,8 s); recua e desce até quase o quadro inicial em 2,917 s. Distância mínima ao ladrão ~0,45 m (ombro), conferida. */
 export const DURACAO = 2.917;
 export const FOV = [50, 50];
 export const TECLAS = [

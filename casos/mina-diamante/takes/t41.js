@@ -1,10 +1,10 @@
 /* Take 41 do caso mina-diamante: "tenta mais uma." (1,317 s). Papel Atuação. Câmera: t41_camera.js (papel Câmera).
-   Cava por dentro, céu laranja (ambienteCava), degrau 1, do lado -x da cava (ângulo PI do anel): ali a rampa corre para
-   -z, de frente para as instalações da borda (caixa-d'água, tremonhas, caminhão na borda). Sem marca de Elementos para
-   este take: ladrão parando em (-d1.r; d1.y; 0), d1 = degrau(1) da cava (cerca de (-32,9; -3; 0)).
+   Cava por dentro, céu laranja (ambienteCava), degrau 1 (y = -3), lado +z, perto da beira de dentro, de frente para a
+   cava e para as instalações do outro lado (-z). Sem marca de Elementos para este take: o lugar é o que o papel
+   Câmera assumiu, de (0; -3; 32,3) a (0; -3; 31,7).
    Ações com objeto real [I-12]:
-   - 0 a 0,3 s: dá os últimos passos no chão do degrau, se afastando da câmera (para -z), freando até parar (passada
-     com o pé de apoio parado no chão).
+   - 0 a 0,3 s: dá os últimos passos no chão do degrau, se afastando da câmera (para -z, 0,6 m), freando até parar
+     (passada com o pé de apoio parado no chão), a 0,47 m da quina do degrau.
    - 0,3 a 0,5 s: gira no lugar até ficar de frente para +z (para a câmera), com dois passinhos, e ergue a cabeça.
    - 0,5 a 1,317 s: a lâmpada de ideia (pecas_t21_t36) acende 0,75 m acima do capacete e cresce, sempre de frente
      para a câmera.
@@ -13,16 +13,16 @@ import { lerp } from '../../../nucleo/core.js';
 import { pagina, V, respira, seg, curvaMonotona, mix3 } from './t37_t52_atuacao.js';
 
 const DUR = 1.317, A_PASSO = 0.14;
-const S_ANDA = curvaMonotona([[0, -0.42], [0.3, 0], [DUR, 0]]); /* metros até o ponto de parada (freando) */
-let lad, P, lamp, Rw, y1, esc;
+const Z0 = 32.3, Z1 = 31.7, S_ANDA = curvaMonotona([[0, 0], [0.3, Z0 - Z1], [DUR, Z0 - Z1]]); /* metros andados (freando) */
+let lad, P, lamp, y1, esc;
 const MAO = [0, 0, Math.PI];
 
 function pose(t) {
   const u = lad.userData; u.root.position.y = 0;
-  const s = S_ANDA(t), a = Math.PI + s / Rw; lad.position.set(Math.cos(a) * Rw, y1, Math.sin(a) * Rw);
-  if (t < 0.3) { lad.rotation.y = -a; const ps = P.passada(0.5 + (s + 0.42) / esc / (4 * A_PASSO), { passo: A_PASSO * (1 - seg(t, 0.1, 0.3)), sobe: 0.06, quadrilX: 0.16, tornozelo: 0.121, balanco: 0.6 });
+  const s = S_ANDA(t); lad.position.set(0, y1, Z0 - s);
+  if (t < 0.3) { lad.rotation.y = Math.PI; const ps = P.passada(0.5 + s / esc / (4 * A_PASSO), { passo: A_PASSO * (1 - seg(t, 0.1, 0.3)), sobe: 0.06, quadrilX: 0.16, tornozelo: 0.121, balanco: 0.6 });
     u.legs(ps.pe, ps.pd); u.root.position.y = ps.dy * esc; u.arms(ps.pulsoE, ps.pulsoD, MAO, MAO); }
-  else { const k = seg(t, 0.3, 0.5); lad.rotation.y = lerp(-Math.PI, 0, k);
+  else { const k = seg(t, 0.3, 0.5); lad.rotation.y = lerp(Math.PI, 0, k);
     const ps = P.passada(2 * k, { passo: 0.04, sobe: 0.05, quadrilX: 0.16, tornozelo: 0.121 }); u.legs(k < 1 ? ps.pe : [0.16, 0.121, 0], k < 1 ? ps.pd : [-0.16, 0.121, 0]);
     /* mão +x sobe com o indicador em pé até a altura do ombro; a outra fica ao lado do corpo */
     const m = seg(t, 0.55, 0.8); u.indicador('E', t >= 0.55);
@@ -37,7 +37,7 @@ await pagina({ take: 41, duracao: DUR,
   provisoria: { FOV: [42, 41], TECLAS: [[0, [-32.9, -1.6, 4.6], [-32.9, -1.9, -8]], [0.5, [-32.9, -1.6, 4.4], [-32.9, -1.85, -8]], [DUR, [-32.9, -1.65, 3.6], [-32.9, -1.75, -8]]] },
   async montar(scene) {
     const E = await import('../pecas_t37_t52.js'); P = await import('../pecas_personagens.js'); const C21 = await import('../pecas_t21_t36.js');
-    const amb = E.ambienteCava(scene); const d1 = amb.pecas.cava.userData.degrau(1); Rw = d1.r; y1 = d1.y;
+    const amb = E.ambienteCava(scene); y1 = amb.pecas.cava.userData.degrau(1).y;
     lad = P.ladraoFigurino(); scene.add(lad); esc = lad.userData.escala;
     lamp = C21.lampadaIdeia(); lamp.userData.billboard = true; scene.add(lamp);
   },

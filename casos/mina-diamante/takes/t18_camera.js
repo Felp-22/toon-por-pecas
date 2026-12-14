@@ -1,3 +1,6 @@
+/* Teclas de câmera do take 18 do caso mina-diamante (papel Câmera). [tempo, posição, alvo]; FOV [inicial, final].
+   Pátio do caminhão: ladrão na marca ladraoT18 (4,6; 0; -1) de costas, tambor em tamborT18; caminhão estacionado de frente para -z em (-0,85; 0; -3,1) (t18.js), sai virando para a direita do quadro.
+   Ficha: baixa, atrás do ladrão, roda traseira perto à esquerda; gira devagar acompanhando o caminhão enquanto ele passa atrás do ladrão, que termina na borda esquerda. */
 export const DURACAO = 1.616;
 export const FOV = [52, 52];
 export const TECLAS = [

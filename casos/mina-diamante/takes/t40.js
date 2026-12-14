@@ -1,7 +1,7 @@
 /* Take 40 do caso mina-diamante: "Antes de desistir," (1,383 s). Papel Atuação. Câmera: t40_camera.js (papel Câmera).
    Cava por dentro, céu laranja (ambienteCava), degrau 1 (marca ladraoDegrau40); parede da cava à esquerda dele.
    Ações com objeto real [I-12]:
-   - 0 a 0,3 s: levanta do chão do degrau. Começa sentado (mesma pose do take 39, virado para rotation.y = -2,0); os pés
+   - 0 a 0,3 s: levanta do chão do degrau. Começa sentado (mesma pose do take 39, virado para -x, de costas para a câmera); os pés
      ficam parados no chão enquanto o corpo sobe e passa por cima deles (o quadril avança 0,5 m e sobe até ficar de pé),
      tronco inclinado para a frente no meio do movimento, braços à frente para equilibrar.
    - 0,25 a 0,45 s: gira no lugar para o sentido da rampa (tangente do anel do degrau), com dois passinhos curtos.
@@ -11,7 +11,7 @@
 import { THREE, lerp } from '../../../nucleo/core.js';
 import { pagina, V, poseSentadoChao, joelhosParaCima, respira, seg, curvaMonotona, mix3 } from './t37_t52_atuacao.js';
 
-const DUR = 1.383, RY0 = -2.0, A_PASSO = 0.16, VEL = 0.9;
+const DUR = 1.383, RY0 = -Math.PI / 2, A_PASSO = 0.16, VEL = 0.9;
 const S_ANDA = curvaMonotona([[0.45, 0], [0.7, 0.13], [DUR, 0.13 + (DUR - 0.7) * VEL]]);
 let lad, P, base, fr, Rw, a0, ryAnda, esc, J;
 const MAO = [0, 0, Math.PI];
@@ -20,14 +20,14 @@ function pose(t) {
   const u = lad.userData;
   if (t < 0.3) {
     /* levantar: pés parados no mundo; o corpo avança sobre eles e sobe */
-    const k = seg(t, 0, 0.3); const sent = poseSentadoChao(lad, t, { caido: 1 - k });
+    const k = seg(t, 0, 0.3); const sent = poseSentadoChao(lad, t, { caido: 0.25 * (1 - k) });
     const ry = lerp(J.rootY, 0, k); u.root.position.y = ry; const d = J.pe[2] * esc * k; /* avanço do quadril */
     lad.position.copy(base).addScaledVector(fr, d); lad.rotation.y = RY0;
     const zl = J.pe[2] - d / esc, yl = 0.121 - ry / esc; const pe = mix3([J.pe[0], yl, zl], [0.17, 0.121, zl], k), pd = mix3([J.pd[0], yl, zl], [-0.17, 0.121, zl], k);
     u.legs(pe, pd);
-    u.tronco(lerp(0.38, 0, k) + 0.45 * Math.sin(Math.PI * k), 0, 0);
+    u.tronco(lerp(0.17, 0, k) + 0.45 * Math.sin(Math.PI * k), 0, 0);
     u.arms(mix3(u.paraTronco(sent.joelhos[0]).map((v, i) => v + [0, 0.12, 0.15][i]), [0.4, 0.95, 0.35], k), mix3(u.paraTronco(sent.joelhos[1]).map((v, i) => v + [0, 0.12, 0.15][i]), [-0.4, 0.95, 0.35], k), [0.6, 0, Math.PI], [0.6, 0, Math.PI]);
-    u.cabeca(lerp(0.34, 0.15, k), 0, 0); u.olhar(0, -0.5); u.boca(0, -0.7, 0); return;
+    u.cabeca(lerp(0.2, 0.15, k), 0, 0); u.olhar(0, -0.5); u.boca(0, -0.7, 0); return;
   }
   const pe0 = base.clone().addScaledVector(fr, J.pe[2] * esc); /* onde ficou de pé */
   if (t < 0.45) {

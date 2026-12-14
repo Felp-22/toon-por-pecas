@@ -54,7 +54,7 @@ function atuar(t) {
   if (t < T_PARA) {
     /* andar: corpo avança na fase; pés e braços da passada (no espaço do root) */
     const f = fase(t); gd.position.copy(INICIO).addScaledVector(FRENTE, PASSO_MUNDO * f); const p = P.passada(f, DIM);
-    ug.root.position.y = p.dy * ESG; ug.legs(p.pe, p.pd); ug.tronco(0.06, 0, 0); ug.arms(p.pulsoE, p.pulsoD);
+    ug.root.position.y = p.dy * ESG; ug.legs([p.pe[0], p.pe[1] - p.dy, p.pe[2]], [p.pd[0], p.pd[1] - p.dy, p.pd[2]]); /* o corpo desce no passo, o pé de apoio não */ ug.tronco(0.06, 0, 0); ug.arms(p.pulsoE, p.pulsoD);
     const [px, py] = olharPara(gd, DIA0, 1); ug.cabeca(px * 0.7, py * 0.7, 0); ug.boca(0, 0.2, 0);
     return;
   }
@@ -77,7 +77,7 @@ function atuar(t) {
     ug.arms(mE.pulso, mD.pulso, mE.palma, mD.palma); ug.mao('E', 0.15 + 0.2 * vem); ug.mao('D', 0.15 + 0.2 * vem);
   } else {
     /* diamante na mão esquerda; ergue acima da cabeça; a direita volta para o lado do corpo */
-    const alto = [0.36, 2.28, 0.12];
+    const alto = [0.3, 2.62, 0.12]; /* acima do quepe (topo da cabeça em ~2,5 no root) */
     gd.updateMatrixWorld(true); const baixoE = DIA0.clone().addScaledVector(ESQ, 0.045); /* a mão sai de onde fechou no diamante */
     const alvo = baixoE.lerp(gd.userData.root.localToWorld(V(...alto)), ergue);
     const mE = palmaNoPonto(gd, 'E', alvo, V(0, 1, 0).lerp(ESQ, 1 - ergue).normalize(), CFG, 0.0);

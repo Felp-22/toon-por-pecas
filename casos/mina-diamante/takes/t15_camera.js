@@ -1,3 +1,7 @@
+/* Teclas de câmera do take 15 do caso mina-diamante (papel Câmera). [tempo, posição, alvo]; FOV [inicial, final].
+   Faixa rastelada de manhã (ambienteCercas manha): diamante em (2,1; 0; -7,59); guarda anda de (4,37; 0; -7,69) até (2,6; 0; -7,69) em 0,62 s (t15.js).
+   Ficha: na faixa, olhando ao longo da cerca (+x); guarda pequeno à direita e diamante embaixo à esquerda no início; desliza para a esquerda (-z) acompanhando o guarda até o centro; parada de 0,9 s ao fim, plano de corpo inteiro.
+   Desvio conhecido: câmera a ~1,5 m (ficha: ~0,8 m) para o guarda, que anda só 1,8 m, caber de corpo inteiro com o horizonte a 42 a 45%. */
 export const DURACAO = 1.233;
 export const FOV = [46, 46];
 export const TECLAS = [

@@ -37,7 +37,7 @@ function atuar(t) {
   ug.root.position.y = 0;
   if (t < T_PARA) {
     const f = fase(t); gd.position.copy(INICIO).add(V(-PASSO_MUNDO * f, 0, 0)); gd.rotation.y = -Math.PI / 2;
-    const p = P.passada(f, DIM); ug.root.position.y = p.dy * ESG; ug.legs(p.pe, p.pd); ug.arms(p.pulsoE, p.pulsoD); ug.tronco(0.04, 0, 0);
+    const p = P.passada(f, DIM); ug.root.position.y = p.dy * ESG; ug.legs([p.pe[0], p.pe[1] - p.dy, p.pe[2]], [p.pd[0], p.pd[1] - p.dy, p.pd[2]]); /* o corpo desce no passo, o pé de apoio não */ ug.arms(p.pulsoE, p.pulsoD); ug.tronco(0.04, 0, 0);
     ug.cabeca(0, 0.5, 0); ug.boca(0, -0.4, 0); return;
   }
   /* gira no lugar até ficar de frente (+z), passos curtos: o pé de trás vai para a pose final, depois o outro */

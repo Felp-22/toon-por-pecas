@@ -32,11 +32,18 @@ const ANOS = [1, 2, 5, 8, 11, 13, 16, 19, 22, 24, 27, 30];
 const anoEm = (t) => ANOS[Math.min(ANOS.length - 1, Math.max(0, Math.floor(t / 0.1)))];
 const anoContinuo = (t) => { const i = clamp(t / 0.1, 0, ANOS.length - 1); const a = Math.floor(i), b = Math.min(ANOS.length - 1, a + 1); return lerp(ANOS[a], ANOS[b], i - a); };
 
+const PROVISORIA = { DURACAO: 1.217, FOV: [52, 52], TECLAS: [[0.0, [2.0, 1.0, 9.0], [2.0, 1.6, -30]], [0.2, [1.8, 1.8, 9.2], [2.6, 0.6, -12]], [0.5, [0.8, 4.6, 9.4], [4.0, 0.2, -10]], [1.217, [-2.0, 8.5, 9.5], [7.0, 0.0, -9.0]]] };
+const CAMD = await carregarCamera(new URL('./t20_camera.js', import.meta.url).href, PROVISORIA);
+const DUR = CAMD.DURACAO;
+const { W, H, camera, quadro } = criarPalco({ fov: CAMD.FOV[0] });
+const CAM = vistaFixa() || caminhoDeCamera(CAMD.TECLAS, { duracao: DUR, fov: CAMD.FOV });
+
 /* ---------- pátio: ordem de pouso (perto primeiro), queda ---------- */
 const INTERVALO = 0.07, PRIMEIRO_POUSO = 0.12, ALTURA = mk.queda.altura, T_QUEDA = 0.25, G_QUEDA = 2 * ALTURA / (T_QUEDA * T_QUEDA);
-/* vagas ordenadas da mais perto da câmera (z maior) para a mais longe; na mesma fileira, alternando os lados */
 const vagas = pc.caminhoes.map((c, i) => ({ c, i, v: c.userData.vaga.clone() }));
-vagas.sort((a, b) => (b.v.z - a.v.z) || (Math.abs(a.v.x - 2 * 4.2) - Math.abs(b.v.x - 2 * 4.2)));
+/* (ordem: da vaga mais perto da câmera no início do take para a mais longe) */
+const C0 = V(CAMD.TECLAS[0][1][0], 0, CAMD.TECLAS[0][1][2]);
+vagas.sort((a, b) => a.v.distanceTo(C0) - b.v.distanceTo(C0));
 const N_CAM = Math.min(vagas.length, Math.floor((1.217 - PRIMEIRO_POUSO) / INTERVALO) + 1);
 const ordem = vagas.slice(0, N_CAM).map((x, k) => ({ ...x, pouso: PRIMEIRO_POUSO + k * INTERVALO }));
 for (const x of vagas) x.c.visible = false;
@@ -57,11 +64,6 @@ function patio(t) {
   });
 }
 
-const PROVISORIA = { DURACAO: 1.217, FOV: [52, 52], TECLAS: [[0.0, [2.0, 1.0, 9.0], [2.0, 1.6, -30]], [0.2, [1.8, 1.8, 9.2], [2.6, 0.6, -12]], [0.5, [0.8, 4.6, 9.4], [4.0, 0.2, -10]], [1.217, [-2.0, 8.5, 9.5], [7.0, 0.0, -9.0]]] };
-const CAMD = await carregarCamera(new URL('./t20_camera.js', import.meta.url).href, PROVISORIA);
-const DUR = CAMD.DURACAO;
-const { W, H, camera, quadro } = criarPalco({ fov: CAMD.FOV[0] });
-const CAM = vistaFixa() || caminhoDeCamera(CAMD.TECLAS, { duracao: DUR, fov: CAMD.FOV });
 
 /* ---------- contatos ---------- */
 const R = relatorio();

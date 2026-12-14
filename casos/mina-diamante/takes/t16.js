@@ -25,8 +25,8 @@ const TAMBOR = pc.tambor.position.clone(), HT = pc.tambor.userData.topo, RT = 0.
 /* sentado na borda da frente do tambor: o fundo do quadril (esfera da calça) encosta na quina da tampa */
 const AVANCO = 0.36;                                     /* centro do quadril à frente do eixo do tambor (m) */
 lad.position.set(TAMBOR.x, 0, TAMBOR.z + AVANCO); lad.rotation.y = 0;
-const ROOT_Y = HT - (M.QY - M.PR * 0.55) * ESC;            /* quadril apoiado na borda (encosta pela parte de baixo e de trás) */
-const PE = [M.HX ?? 0.12, 0, 0];
+const RQ = M.PR * ESC, DQ = AVANCO - RT;                  /* esfera do quadril (raio no mundo) e afastamento do centro dela além da borda */
+const ROOT_Y = HT + Math.sqrt(Math.max(0, RQ * RQ - DQ * DQ)) - M.QY * ESC; /* esfera do quadril tangente à quina da tampa */
 const PES = { e: [0.2, 0.121 - ROOT_Y / ESC, 0.3], d: [-0.2, 0.121 - ROOT_Y / ESC, 0.26] };
 const joelho = (q, a) => A.joelhoIK(q, a, M.L1, M.L2, [0, 0, 1]);
 

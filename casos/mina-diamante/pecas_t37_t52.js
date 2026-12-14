@@ -226,7 +226,7 @@ export function ambienteMapa(scene, o = {}) {
   p.estradas.forEach(e => scene.add(e));
   p.rotaAmarela = rotaAmarela(rotaCarro); scene.add(p.rotaAmarela);
   p.rastro = rastroCiano(rotaMarcador); scene.add(p.rastro);
-  p.prediosMina = [[6, -16.5, 4.2, 3.2, 4], [1.8, -17.6, 3.4, 2.4, 3.4], [9.6, -18.6, 3, 2.6, 3]].map(([x, z, w, h, d], i) => at(scene, predioBaixo(w, h, d, i === 1 ? C.predioMina2 : C.predioMina), x, 0, z, 0.1));
+  p.prediosMina = [[3.4, -17.8, 2.6, 4.4, 2.6], [6.4, -16.4, 3.6, 2.8, 3.6], [9.6, -18.4, 3, 2.4, 3]] /* um alto e estreito atrás, como na referência */.map(([x, z, w, h, d], i) => at(scene, predioBaixo(w, h, d, i === 1 ? C.predioMina2 : C.predioMina), x, 0, z, 0.1));
   setSeed(41); p.arbustos = [];
   const arbs = [[-14, -24], [-6, -30], [2, -26], [10, -36], [28, -22], [33, -6], [16, -44], [-4, -50], [24, -56], [46, -36], [56, -40], [64, -52], [46, -64], [26, -76], [70, -70], [78, -50], [96, -54], [100, -72], [34, 2], [40, -26], [-20, -14], [72, -84]];
   arbs.forEach(([x, z], i) => { const nearCity = z < -50; p.arbustos.push(at(scene, arbusto(1.4 + rnd() * 1.1, nearCity ? C.arbustoCidade : C.arbustoDeserto, 1 + (i % 3), i + 1), x, 0, z)); });
@@ -245,7 +245,7 @@ export function ambienteMapa(scene, o = {}) {
     carroInicio: { pos: c37, nota: 'traseira do carro-forte em s = 0 da rota amarela; pinta ate(s - comprimento do carro)' },
     cidade: { pos: V(62, 0, -72), nota: 'fim da rota do carro, entre os prédios' },
     camT37: { pos: V(15.4, 19.5, 38.8), alvo: V(11.3, 0, -10.7), fov: 60, rolo: -0.28, nota: 'aprox. o quadro de 0 s do take 37: atrás e acima do carro-forte (no centro), horizonte inclinado (23% à esquerda, 7% à direita), cava embaixo à esquerda, estrada em zigue-zague para cima à direita, cidade fora do quadro' },
-    camT37fim: { pos: V(80.4, 19.5, -20.5), alvo: V(43.7, 3.0, -120.8), fov: 60, rolo: -0.16, nota: 'aprox. o quadro de 1,5 s do take 37: sede (placa vermelha) no canto de cima à direita, prédios claros no centro-direita, rota amarela entrando pela esquerda até os prédios, horizonte a 41% e 32%' },
+    camT37fim: { pos: V(80.4, 19.5, -20.5), alvo: V(47.7, 3.0, -120.8), fov: 60, rolo: -0.16, nota: 'aprox. o quadro de 1,5 s do take 37: sede (placa vermelha) no canto de cima à direita, prédios claros no centro-direita, rota amarela entrando pela esquerda até os prédios, horizonte a 41% e 32%' },
     camT51: { pos: V(22.35, 13.9, 16.4), alvo: V(15.96, 0, -19.9), fov: 60, rolo: -0.16, nota: 'aprox. o quadro de 0,7 s do take 51 (presa ao marcador, de perto): marcador e etiqueta no centro, prédios da mina à esquerda, guarda-corpo embaixo à esquerda, rota em zigue-zague à direita' },
     camT51fim: { pos: V(80, 16, -40), alvo: V(90, 0, -66), fov: 40, nota: 'aprox. o quadro de 4,5 s do take 51 (marcador na porta da joalheria)' },
   } };
@@ -269,25 +269,35 @@ export function escavadeira(o = {}) {
   const pose = (p = {}) => { corpo.rotation.y = p.giro ?? 0; lanca.rotation.x = -0.45 + (p.lanca ?? 0); braco.rotation.x = 1.25 + (p.braco ?? 0); cac.rotation.x = 0.4 + (p.cacamba ?? 0); };
   pose(); g.userData = { pose, corpo, lanca, braco, cacamba: cac }; return g;
 }
-/* Torre de vigia: quatro pernas escuras quase retas, travessas, plataforma com meia parede, telhado e escada. */
-export function torreVigia(h = 6.5) {
-  const g = new THREE.Group(), c = C.torreVigia, b = 0.95, t = 0.85;
-  const pt = (sx, sz, y) => { const k = y / h; return [sx * (b + (t - b) * k), y, sz * (b + (t - b) * k)]; };
+/* Torre de vigia (take 40): baixa e larga (altura total ~2,8 vezes a largura da cabine, como na referência). Quatro
+   pernas escuras retas com travessas; em cima, a cabine é uma caixa MAIS LARGA que as pernas: piso, meia parede nos
+   quatro lados, postes nos cantos, uma janela (painel escuro) na lateral -x e telhado chato que passa um pouco da
+   cabine; escada na frente (+z). h = altura do piso da cabine. userData.cabine = { y, largura }. */
+export function torreVigia(h = 4.6) {
+  const g = new THREE.Group(), c = C.torreVigia, b = 0.8, L = 2.4, hc = 1.8;
   const cs = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
-  for (const [sx, sz] of cs) barra(pt(sx, sz, 0), pt(sx, sz, h + 1.4), 0.08, c, { parent: g });
-  for (const y of [h * 0.5, h]) for (let i = 0; i < 4; i++) { const a = cs[i], q = cs[(i + 1) % 4]; barra(pt(a[0], a[1], y), pt(q[0], q[1], y), 0.05, c, { parent: g }); }
-  box(2.0, 0.12, 2.0, c, { parent: g, pos: [0, h, 0], r: 0.02 });
-  for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2; const s = grp(g, [Math.sin(a) * 0.86, h + 0.38, Math.cos(a) * 0.86], [0, a, 0]); box(1.75, 0.65, 0.05, c, { parent: s, r: 0.01 }); }
-  box(2.3, 0.14, 2.3, c, { parent: g, pos: [0, h + 1.45, 0], r: 0.02 });
-  for (let i = 0; i < 7; i++) box(0.5, 0.04, 0.04, c, { parent: g, pos: [0, 0.6 + i * 0.8, 0.95], r: 0, out: false });
-  return g;
+  for (const [sx, sz] of cs) box(0.14, h, 0.14, c, { parent: g, pos: [sx * b, h / 2, sz * b], r: 0.02 });
+  for (const y of [h * 0.45, h - 0.2]) { for (const s of [-1, 1]) { box(2 * b, 0.08, 0.08, c, { parent: g, pos: [0, y, s * b], r: 0.01 }); box(0.08, 0.08, 2 * b, c, { parent: g, pos: [s * b, y, 0], r: 0.01 }); } }
+  box(L, 0.14, L, c, { parent: g, pos: [0, h + 0.07, 0], r: 0.02 });
+  for (const [sx, sz] of cs) box(0.1, hc, 0.1, c, { parent: g, pos: [sx * (L / 2 - 0.05), h + hc / 2, sz * (L / 2 - 0.05)], r: 0.01 });
+  const mp = 0.7; for (const s of [-1, 1]) { box(L, mp, 0.06, c, { parent: g, pos: [0, h + 0.14 + mp / 2, s * (L / 2 - 0.03)], r: 0.01 }); box(0.06, mp, L, c, { parent: g, pos: [s * (L / 2 - 0.03), h + 0.14 + mp / 2, 0], r: 0.01 }); }
+  for (const s of [-1, 1]) { box(L, 0.08, 0.08, c, { parent: g, pos: [0, h + 0.14 + mp, s * (L / 2 - 0.03)], r: 0.01, out: false }); box(0.08, 0.08, L, c, { parent: g, pos: [s * (L / 2 - 0.03), h + 0.14 + mp, 0], r: 0.01, out: false }); }
+  box(0.06, hc - mp - 0.35, L * 0.42, '#23262d', { parent: g, pos: [-(L / 2 - 0.03), h + 0.14 + mp + (hc - mp - 0.35) / 2 + 0.05, -L * 0.18], r: 0.01 }); /* janela/painel escuro na lateral */
+  box(L + 0.3, 0.14, L + 0.3, c, { parent: g, pos: [0, h + hc + 0.07, 0], r: 0.02 });
+  for (const dx of [-0.25, 0.25]) box(0.05, h, 0.05, c, { parent: g, pos: [dx, h / 2, b + 0.12], r: 0, out: false });
+  for (let i = 0; i < Math.floor(h / 0.45); i++) box(0.5, 0.04, 0.04, c, { parent: g, pos: [0, 0.4 + i * 0.45, b + 0.12], r: 0, out: false });
+  g.userData.cabine = { y: h, largura: L }; return g;
 }
-/* Tremonha (funil da esteira): caixa no alto de quatro pernas com funil quadrado de boca para baixo, cor de terra. */
+/* Tremonha (take 41): funil largo de boca para baixo, cor de terra, sentado em cima de um prédio bege baixo (como na
+   referência: o funil é mais largo que o prédio e o prédio tem laje um pouco mais escura). o.h = altura do prédio;
+   o.largura = largura da boca de cima do funil. */
 export function tremonha(o = {}) {
-  const g = new THREE.Group(), h = o.h ?? 2.6, c = C.tremonha, e = C.tremonhaEscura;
-  for (const [x, z] of [[-0.8, -0.8], [0.8, -0.8], [0.8, 0.8], [-0.8, 0.8]]) box(0.14, h, 0.14, e, { parent: g, pos: [x, h / 2, z], r: 0.02 });
-  const f = cyl(1.65, 0.35, 1.5, c, { parent: g, pos: [0, h + 0.55, 0], seg: 4 }); f.rotation.y = Math.PI / 4;
-  box(2.4, 0.5, 2.4, c, { parent: g, pos: [0, h + 1.55, 0], r: 0.04 }); box(0.5, 0.4, 0.5, e, { parent: g, pos: [0, h - 0.35, 0], r: 0.03 });
+  const g = new THREE.Group(), h = o.h ?? 2.4, W = o.largura ?? 3.8, c = C.tremonha, e = C.tremonhaEscura, pw = W * 0.82;
+  box(pw, h, pw * 0.85, C.predioMina2, { parent: g, pos: [0, h / 2, 0], r: 0.05 });
+  box(pw + 0.25, 0.18, pw * 0.85 + 0.25, C.predioMinaLaje, { parent: g, pos: [0, h + 0.09, 0], r: 0.03 });
+  box(0.7, 0.35, 0.7, e, { parent: g, pos: [0, h + 0.35, 0], r: 0.03 });
+  const f = cyl(W * 0.71, 0.45, 1.9, c, { parent: g, pos: [0, h + 0.5 + 0.95, 0], seg: 4 }); f.rotation.y = Math.PI / 4;
+  box(W + 0.05, 0.16, W + 0.05, e, { parent: g, pos: [0, h + 2.45, 0], r: 0.03 });
   return g;
 }
 /* Nuvem de chuva (take 39): cinza-arroxeada, três lóbulos facetados, base achatada, contorno e vincos finos.
@@ -325,7 +335,7 @@ export function ambienteCava(scene, o = {}) {
   /* instalações na borda, do lado -z (fundo dos takes 38 e 41) */
   const zb = -R - 6;
   p.esteira = at(scene, A.conveyor2(26), -8, 0, zb, 0);
-  p.tremonhas = [at(scene, tremonha(), 8, 0, zb - 1), at(scene, tremonha({ h: 3 }), 12, 0, zb - 1.5)];
+  p.tremonhas = [at(scene, tremonha(), 8, 0, zb - 1.5), at(scene, tremonha({ h: 2.8, largura: 3.4 }), 13, 0, zb - 2)];
   p.caixaDagua = at(scene, A.waterTank2(), 5, 0, zb - 7, 0, 1.2);
   p.escritorio = at(scene, A.office2(10, 2.6, 3, 6), -20, 0, zb - 4);
   p.torresLuz = [at(scene, A.lightTower2(7), -30, 0, zb + 1), at(scene, A.lightTower2(7), 18, 0, zb + 1)];
@@ -343,9 +353,9 @@ export function ambienteCava(scene, o = {}) {
   return { pecas: p, marcas: {
     ladraoSentado38: { pos: V(0, d5.y, d5.r), olha: '-z (de costas para a câmera, olhando o fundo da cava)', nota: 'sentado na beira do degrau 5, o mais fundo' },
     ladraoDegrau40: { pos: V(-1.5, d1.y, d1.r), olha: '-x, ao longo da rampa (curva para a direita, cava à direita)', nota: 'degrau 1, lado +z; cerca e torre de vigia ao fundo, no lado -x' },
-    camT38: { pos: V(0, d3.y + 3, d3.r), alvo: V(0, d5.y - 1, -R * 0.35), fov: 42, nota: 'aprox. o quadro de 0 s do take 38' },
+    camT38: { pos: V(0, 6.5, 43.4), alvo: V(0, -29.9, -41.3), fov: 50, nota: 'aprox. o quadro de 0 s do take 38: alta, na borda de cá da cava, atrás do ladrão, olhando por cima dele; borda de lá (instalações e morros) a ~14% do topo, céu só na faixa de cima, ladrão pequeno sentado no centro a ~68%' },
     camT40: { pos: V(2.5, d1.y + 1.5, d1.r + 0.6), alvo: V(-14, d1.y + 0.6, d1.r - 3.5), fov: 46, nota: 'aprox. o quadro de 0,3 s do take 40 (cerca e torre de vigia ao fundo)' },
-    camT52fim: { pos: V(0, 120, 12), alvo: V(0, 0, 0), fov: 42, nota: 'cava inteira vista de cima, fim do take 52' },
+    camT52fim: { pos: V(0, 148, -103), alvo: V(0, -10, 16), fov: 42, nota: 'cava inteira vista de cima e de leve na diagonal, fim do take 52: borda de lá a ~35%, de cá a ~79%, cava de borda a borda na largura; as instalações (lado -z) entram por baixo' },
   } };
 }
 

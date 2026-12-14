@@ -104,8 +104,10 @@ export async function montarSalaLadrao(scene) {
   const E = await import('../pecas_t37_t52.js'); const P = await import('../pecas_personagens.js');
   const a = E.ambienteSalaCompra(scene); const Mm = a.pecas.mesa.userData; moverSuporte(a); a.pecas.brilho.visible = false;
   const lad = P.ladraoFigurino({ figurino: 'terno' }); scene.add(lad); lad.userData.lupa(true);
-  const assento = sentarNaCadeira(P, lad, cadeiraPerto(a, a.marcas.ladraoSentado.pos), a.pecas.mesa);
-  const guarda = P.guarda(); scene.add(guarda); guarda.position.copy(a.marcas.guardaEmPe.pos); guarda.rotation.y = 0.45;
+  const cad = cadeiraPerto(a, a.marcas.ladraoSentado.pos), p0 = cad.position.clone();
+  const assento = sentarNaCadeira(P, lad, cad, a.pecas.mesa);
+  /* o guarda recua junto com a cadeira (mesma distância do ladrão que a marca dá) */
+  const guarda = P.guarda(); scene.add(guarda); guarda.position.copy(a.marcas.guardaEmPe.pos).add(cad.position.clone().sub(p0)); guarda.rotation.y = 0.45;
   const R = (v) => v.clone().applyAxisAngle(V(0, 1, 0), lad.rotation.y).add(lad.position);
   return { amb: a, E, P, lad, guarda, assento, M: Mm, R };
 }

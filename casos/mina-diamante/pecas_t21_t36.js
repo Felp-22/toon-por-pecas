@@ -80,18 +80,18 @@ export function caminhaoFora(o = {}) {
   /* plataforma preta larga na frente, de roda a roda, com corrimão fino */
   const pz0 = zf - 1.3, pz1 = gz + 0.95; box(xr * 2 + LR + 0.2, 0.16, pz1 - pz0, D, { parent: g, pos: [0, yD, (pz0 + pz1) / 2], r: 0.02 });
   /* cabine pequena e alta no canto oposto ao da roda que cai, com janela azul na frente e no lado de fora */
-  const cx = -lado * 1.75, cz = zf + 0.2, ch = 1.6; box(1.6, ch, 1.7, Y, { parent: g, pos: [cx, yD + 0.08 + ch / 2, cz], r: 0.06 });
+  const cx = -lado * 1.75, cz = zf + 0.2, ch = 1.25; box(1.6, ch, 1.7, Y, { parent: g, pos: [cx, yD + 0.08 + ch / 2, cz], r: 0.06 });
   box(1.2, 0.75, 0.03, '#2f3d4d', { parent: g, pos: [cx, yD + 0.08 + ch * 0.68, cz + 0.86], r: 0, out: false });
   box(0.03, 0.75, 1.1, '#2f3d4d', { parent: g, pos: [cx + lado * 0.81, yD + 0.08 + ch * 0.68, cz], r: 0, out: false });
   /* caçamba: caixa larga com nervuras e frente alta; a pala avança por cima da cabine */
-  const bw = xr * 2 + LR, b0 = yD + 0.35, bh = 1.4, bz0 = zt - 2.2, bz1 = zf - 0.9;
+  const bw = xr * 2 + LR, b0 = yD + 0.2, bh = 1.2, bz0 = zt - 2.2, bz1 = zf - 0.9;
   const cac = grp(g, [0, 0, 0]);
   box(bw, 0.2, bz1 - bz0, Y, { parent: cac, pos: [0, b0, (bz0 + bz1) / 2], r: 0.04 });
   for (const s of [-1, 1]) { box(0.16, bh, bz1 - bz0, Y, { parent: cac, pos: [s * (bw / 2 - 0.08), b0 + bh / 2, (bz0 + bz1) / 2], r: 0.04 });
     for (let i = 0; i < 4; i++) box(0.06, bh * 0.92, 0.1, Ye, { parent: cac, pos: [s * (bw / 2 + 0.01), b0 + bh / 2, bz0 + 0.6 + i * (bz1 - bz0 - 1.2) / 3], r: 0, out: false });
     box(0.06, 0.1, bz1 - bz0, Ye, { parent: cac, pos: [s * (bw / 2 + 0.01), b0 + bh - 0.06, (bz0 + bz1) / 2], r: 0, out: false }); }
   box(bw, bh * 0.75, 0.16, Y, { parent: cac, pos: [0, b0 + bh * 0.375, bz0 + 0.08], r: 0.04 });
-  const fh = bh + 0.3; box(bw, fh, 0.2, Y, { parent: cac, pos: [0, b0 + fh / 2, bz1], r: 0.04 }); /* frente da caçamba, mais alta */
+  const fh = bh + 0.25; box(bw, fh, 0.2, Y, { parent: cac, pos: [0, b0 + fh / 2, bz1], r: 0.04 }); /* frente da caçamba, mais alta */
   const palaZ = pz1 - 0.1 - bz1;
   box(bw + 0.1, 0.28, palaZ, Y, { parent: cac, pos: [0, b0 + fh - 0.14, bz1 + palaZ / 2], r: 0.04 }); /* pala (toldo) */
   box(bw + 0.14, 0.42, 0.2, Y, { parent: cac, pos: [0, b0 + fh - 0.2, bz1 + palaZ], r: 0.04 }); /* aba da frente da pala */
@@ -578,7 +578,7 @@ export function ambientePatioCaminhao(scene, o = {}) {
   return { pecas: p, marcas: {
     ladrao: { pos: V(3.45, 0, 4.4), olha: '-z no início (de três quartos de costas para a câmera, rotation.y ~ PI + 0,5); vira para +z de 0,5 a 0,7 s' },
     rodaNoEixo: { pos: rp, nota: 'roda no eixo; caminhao.userData.soltarRoda(u) de 0,2 a 0,5 s; deitada, ela fica à esquerda do ladrão, embaixo da plataforma' },
-    camT21: { pos: V(2.88, 1.4, 11.39), alvo: V(2.46, 1.4, 1.39), fov: 50, nota: 'aprox. o quadro de 0 s do take 21: olhando reto, horizonte a 50%; roda à esquerda (30 a 65%), grade e escada à direita do centro, caçamba saindo pelo topo' },
+    camT21: { pos: V(2.88, 1.4, 14.4), alvo: V(2.7, 1.4, 4.4), fov: 50, nota: 'aprox. o quadro de 0 s do take 21: olhando reto, horizonte a 50%; roda à esquerda (30 a 65%), grade e escada à direita do centro, caçamba saindo pelo topo' },
   } };
 }
 
@@ -644,14 +644,14 @@ export function ambienteGalpao(scene, o = {}) {
   p.placaVagas = at(scene, placaVagas(1.05, 0.78, 1.7), 2.9, 0, F + 0.35, -0.12);
   p.tambores = [[C.tamborVerde, 0.5, F + 1.5], [C.tamborAzul, 1.3, F + 1.0], [C.tamborVermelho, 2.6, F + 1.2]].map(([c, x, z]) => at(scene, tambor(c), x, 0, z));
   p.nuvens = o.nuvens === false ? [] : [[10, 10.5, -4, 3], [-12, 13, -18, 3.5]].map(([x, y, z, s]) => at(scene, nuvem(), x, y, z, 0, s));
-  if (o.carroForte !== false) p.carroForte = at(scene, carroForte(), 8.6, 0, F + 1.9, Math.PI / 2);
+  if (o.carroForte !== false) p.carroForte = at(scene, carroForte(), 9.6, 0, F + 1.9, Math.PI / 2); /* traseira a ~1,8 m da porta: vão por onde o guarda passa com a lata (referência do take 36) */
   return { pecas: p, marcas: {
     ladraoT30: { pos: V(1.3, 0, F + 0.45), olha: '+z; agachado atrás do tambor azul até 1,4 s, depois um passo para (2,0; 0; F + 0,55), entre o azul e o vermelho, ao lado da placa' },
     guardaLata: { pos: V(4.4, 0, F + 0.5), anda: 'até a traseira do carro-forte (carroForte.userData.vao)' },
     guardaEscolta: { pos: V(2.5, 0, F + 1.6), anda: '+x ao lado do guarda da lata' },
     camT27: { pos: V(-8.0, 1.0, F + 6.5), alvo: V(-0.5, 3.8, F), fov: 56, nota: 'aprox. 0 s: baixa, na diagonal, olhando para cima ao longo da parede' },
     camT30: { pos: V(-3.2, 1.0, F + 8.5), alvo: V(2.0, 1.4, F), fov: 46, nota: 'aprox. 0 s: baixa, a ~8 m, parede na diagonal' },
-    camT36: { pos: V(4.0, 1.0, F + 9.5), alvo: V(5.4, 1.4, F + 1.0), fov: 44, nota: 'aprox. 0 s: entre a porta (esquerda) e a traseira do carro-forte (direita)' },
+    camT36: { pos: V(4.0, 1.0, F + 9.5), alvo: V(5.9, 1.4, F + 1.0), fov: 48, nota: 'aprox. 0 s: entre a porta (esquerda) e a traseira do carro-forte (direita)' },
   } };
 }
 

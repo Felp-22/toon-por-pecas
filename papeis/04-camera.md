@@ -8,7 +8,7 @@
 - A cena do take com as peças posicionadas.
 
 ## Entrega
-- `casos/<caso>/takes/tNN_camera.js`, exportando `TECLAS` (`[tempo, posição, alvo]`), `FOV` (`[inicial, final]`) e `DURACAO`, usados por `caminhoDeCamera` de `nucleo/camera.js` na página do take.
+- `casos/<caso>/takes/tNN_camera.js`, exportando `TECLAS` (`[tempo, posição, alvo]` ou `[tempo, posição, alvo, rolo]`, com rolo em rad para horizonte inclinado), `FOV` (`[inicial, final]`) e `DURACAO`, usados por `caminhoDeCamera` de `nucleo/camera.js` na página do take.
 - Tira de teste: 8 quadros em 540x960 nos mesmos instantes da grade da referência, com a referência em cima.
 
 ## Passos

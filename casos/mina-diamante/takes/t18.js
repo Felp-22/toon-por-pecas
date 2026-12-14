@@ -37,7 +37,7 @@ function caminhaoEm(t) { /* integra o modelo de bicicleta até a distância s(t)
   for (let i = 0; i < n && S > 0; i++) { psi -= KAPPA * ds; rx += Math.sin(psi) * ds; rz += Math.cos(psi) * ds; }
   return { pos: V(rx - Math.sin(psi) * EIXO_TRAS, 0, rz - Math.cos(psi) * EIXO_TRAS), psi, s: S };
 }
-function moverCaminhao(t) { const c = caminhaoEm(t); cam.position.copy(c.pos); cam.rotation.y = c.psi; uc.rodar(c.s / R_RODA); cam.position.y = 0.015 * Math.sin(t * 40) * seg(t, 0.25, 0.35); cam.updateMatrixWorld(true); }
+function moverCaminhao(t) { const c = caminhaoEm(t); cam.position.copy(c.pos); cam.rotation.y = c.psi; uc.rodar(c.s / R_RODA); cam.position.y = 0.012 * Math.max(0, Math.sin(t * 40)) * seg(t, 0.25, 0.3) * (1 - seg(t, 0.4, 0.5)); /* tranco da partida (só sobe: pneu nunca entra no chão) */ cam.updateMatrixWorld(true); }
 
 /* ---------- fumaça: cada bola fica onde saiu ---------- */
 const T_FUMACA = 0.9, IV = 0.22, VIDA = 1.3, NB = Math.ceil(VIDA / IV) + 1;

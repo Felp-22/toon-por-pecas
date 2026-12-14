@@ -1,3 +1,7 @@
+/* Teclas de câmera do take 16 do caso mina-diamante (papel Câmera). [tempo, posição, alvo]; FOV [inicial, final].
+   Pátio do caminhão (ambientePatioCaminhao, sem caixote): ladrão sentado no tambor verde (marca ladraoSentado, (3; 0; 5,2)).
+   Ficha: baixa, à frente do caminhão em três-quartos, caminhão ocupando a largura e o ladrão pequeno no centro; empurrão lento até o ladrão de corpo inteiro, caçamba saindo pelo topo.
+   Desvio conhecido: o tambor está do lado +x do caminhão (marca), então a roda fica à direita do ladrão e a grade à esquerda (espelho da referência). */
 export const DURACAO = 2.05;
 export const FOV = [50, 50];
 export const TECLAS = [

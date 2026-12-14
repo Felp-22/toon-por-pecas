@@ -23,15 +23,15 @@ const colete = malhasDe(lad, (m) => m === u.pecas.vest || m === u.pecas.tor);
 const MAO_BAIXO = [0, 0, Math.PI];
 
 /* ponto da barriga (espaço do root, antes da escala): lado +x, abaixo do meio do colete; o círculo da mão */
-const BARRIGA = [0.1, 1.44, 0], RAIO_ESFREGA = 0.025;
+const BARRIGA = [0.13, 1.47, 0], RAIO_ESFREGA = 0.025;
 function maoNaBarriga(t) {
   const a = t * 5.0; const alvo = [BARRIGA[0] + RAIO_ESFREGA * Math.cos(a), BARRIGA[1] + RAIO_ESFREGA * 0.8 * Math.sin(a), 0];
   lad.updateMatrixWorld(true); const root = u.root;
   const o = root.localToWorld(V(alvo[0], alvo[1], 1.2)), d = V(0, 0, -1).transformDirection(root.matrixWorld);
   const h = superficie(colete, o, d); if (!h) return null;
-  /* centro de H: a concha (+y de H) mede 0,11 até a face; fica 0,105 para fora (encosta sem entrar) */
+  /* centro de H: a concha (+y de H) mede 0,11 até a face; fica 0,1 para fora (folga medida de 0 a 0,6 cm) (encosta sem entrar) */
   const nR = h.n.clone().transformDirection(new THREE.Matrix4().copy(root.matrixWorld).invert()).normalize();
-  const pR = root.worldToLocal(h.p.clone()).addScaledVector(nR, 0.105);
+  const pR = root.worldToLocal(h.p.clone()).addScaledVector(nR, 0.1);
   /* base da mão no espaço do tronco: +y de H para dentro (-n), dedos (-z de H) para o meio da barriga (-x) */
   const ui = u.upper.children[0]; const qui = ui.getWorldQuaternion(new THREE.Quaternion()).invert();
   const Y = h.n.clone().negate().applyQuaternion(qui).normalize(); let Z = V(1, -0.25, 0); Z.addScaledVector(Y, -Z.dot(Y)).normalize(); const X = V().crossVectors(Y, Z);
@@ -61,6 +61,6 @@ window.frame = (t) => { CAM(camera, t); atuar(t); return quadro(scene, (c) => K.
 /* folga (m) entre a luva H e o colete, para o relatório de contatos */
 window.medir = (ts) => ts.split(';').map(Number).map(t => { window.frame(t); lad.updateMatrixWorld(true); const H = u.H; const box = new THREE.Box3().setFromObject(H);
   const c = box.getCenter(V()); const n = V(0, 0, 1).transformDirection(lad.matrixWorld); const h = superficie(colete, c.clone().addScaledVector(n, 0.5), n.clone().negate());
-  let minD = 9; H.traverse(o => { if (!o.isMesh || o.name === 'outline') return; const p = o.geometry.attributes.position; const v = V(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); const hh = superficie(colete, v.clone().addScaledVector(n, 0.3), n.clone().negate()); if (hh) minD = Math.min(minD, v.clone().sub(hh.p).dot(hh.n)); } });
+  let minD = 9; H.traverse(o => { if (!o.isMesh || o.name === 'outline') return; const p = o.geometry.attributes.position; const v = V(); for (let i = 0; i < p.count; i += 9) { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); const hh = superficie(colete, v.clone().addScaledVector(n, 0.3), n.clone().negate()); if (hh) minD = Math.min(minD, v.clone().sub(hh.p).dot(hh.n)); } });
   return { t, folgaLuvaColete_cm: +(minD * 100).toFixed(2), achouColete: !!h }; });
 window.READY = true;

@@ -1,3 +1,6 @@
+/* Teclas de câmera do take 11 do caso mina-diamante (papel Câmera). [tempo, posição, alvo]; FOV [inicial, final].
+   Vestiário (ambienteVestiario): ladrão sentado no bancoDir em (1,9; 0; 1,18), de frente para os armários (-z), página t11.js.
+   Ficha: começa atrás e à direita dele (+x, +z), três-quartos de costas, olhando um pouco para baixo, armários ao fundo; avança e orbita para o lado direito dele; termina perto, de lado, com o rosto (virado para a câmera de 1,2 s em diante) no terço de cima à direita e o capacete cortado no topo. */
 export const DURACAO = 1.834;
 export const FOV = [42, 42];
 export const TECLAS = [

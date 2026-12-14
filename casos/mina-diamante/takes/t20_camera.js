@@ -1,3 +1,6 @@
+/* Teclas de câmera do take 20 do caso mina-diamante (papel Câmera). [tempo, posição, alvo]; FOV [inicial, final].
+   Pátio dos aposentados (ambientePatioAposentados): fileiras a partir da origem para +x e -z; o primeiro caminhão a cair é o da vaga (0; 0; 0).
+   Ficha: começa baixa (1 m) inclinada para baixo (horizonte a 22%), perto do primeiro caminhão; sobe e recua até a vista alta em diagonal do pátio cheio, sem horizonte. */
 export const DURACAO = 1.217;
 export const FOV = [52, 52];
 export const TECLAS = [

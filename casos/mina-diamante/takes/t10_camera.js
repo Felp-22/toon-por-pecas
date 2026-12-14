@@ -1,3 +1,7 @@
+/* Teclas de câmera do take 10 do caso mina-diamante (papel Câmera). [tempo, posição, alvo]; FOV [inicial, final].
+   Saída do posto: ladrão sentado na marca ladraoSentadoT10 (-2,2; 0; 9,4), de costas, olhando o pórtico (0,5; 0; 4,2).
+   Ficha: atrás e à esquerda do ladrão (lado -x, por cima do ombro esquerdo dele), olhando o pórtico; empurrão lento na direção da cabeça; capacete cresce à direita até quase a borda.
+   Desvio conhecido: o guarda (balcão em x = -4,6) fica do lado oposto ao da referência e não entra no quadro. */
 export const DURACAO = 1.466;
 export const FOV = [50, 50];
 export const TECLAS = [

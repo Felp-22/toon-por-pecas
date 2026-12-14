@@ -30,10 +30,13 @@ const PW = 400, PH = 400, AW = 396, AH = 704, LH = 46, COLS_P = 3, COLS_A = 3;
     ['estilingue puxado com o diamante', 't12_estilingue', () => { const g = new THREE.Group(); const e = N.estilingue(); e.userData.puxar(V(0.0, 0.2, -0.32)); const d = dia(0.05); e.userData.bolsa.add(d); g.add(e); e.position.y = 0.3; e.rotation.y = 0.5; return g; }, { bg: A.C.sky, dir: V(0.8, 0.2, 1), k: 2.2, semChao: true }],
     ['carrinho de mão azul', 't12_carrinho', () => N.carrinhoDeMao(), { bg: '#f2b778', dir: V(-0.9, 0.35, 1), k: 2.0 }],
     ['guarita alta de madeira', 't12_guarita', () => N.guaritaAlta(), { bg: A.C.sky, dir: V(0.4, 0.05, 1), k: 2.0 }],
-    ['luva de beisebol com o diamante', 't12_luva', () => { const l = N.luvaBeisebol(); const d = dia(0.045); d.position.copy(l.userData.bolso); l.add(d); l.rotation.set(-0.2, 0.3, 0.2); l.position.y = 0.3; return l; }, { bg: '#f2b778', dir: V(0.3, 0.2, 1), k: 3.2, semChao: true }],
+    /* vista de costas, como no recorte (disco com os dois pespontos); o diamante continua no bolso, do outro lado */
+    ['luva de beisebol (costas, diamante no bolso)', 't12_luva', () => { const l = N.luvaBeisebol(); const d = dia(0.045); d.position.copy(l.userData.bolso); l.add(d); l.rotation.set(0.15, Math.PI + 0.25, -0.15); l.position.y = 0.3; return l; }, { bg: '#f2b778', dir: V(0.15, 0.1, 1), k: 3.2, semChao: true }],
     ['cerca de tela e placa ENTRADA PROIBIDA', 't14_cerca_placa', () => { const g = new THREE.Group(); const c = N.cercaTela(9); c.position.x = -4.5; g.add(c); const p = N.placaProibida(); p.position.set(-2.2, 1.5, 0.07); g.add(p); return g; }, { bg: A.C.sky, dir: V(0.75, 0.12, 1), k: 0.85, alvo: V(-0.5, 1.5, 0) }],
     ['veículo de rastelar e faixa rastelada', 't13_rastelo', () => { const g = new THREE.Group(); const fx = N.faixaRastelada(5, [[0, -9], [0, -1.6]]); g.add(fx); g.add(N.veiculoRastelo()); return g; }, { bg: '#f2b778', dir: V(0.1, 0.9, -1), k: 1.1, alvo: V(0, 0.8, -1.5) }],
-    ['morro oliva e picape vermelha', 't13_deserto', () => { const g = new THREE.Group(); g.add(N.chaoAreia(80, 80)); const h = A.hill2(16, 3, C.t06_morroOliva); h.position.set(-4, 0, -8); g.add(h); const p = N.picapeVermelha(); p.position.set(4, 0, 0); p.rotation.y = -0.6; g.add(p); return g; }, { bg: A.C.sky, dir: V(0.2, 0.08, 1), k: 0.9, alvo: V(0, 1.2, -3) }],
+    /* plano geral baixo do início do take 13: chão de 400 m (cobre todo o campo), câmera a 0,6 m; morro oliva grande à
+       esquerda (60 m), amigo pequeno à direita do centro e picape cortada na borda direita (a 24 m) */
+    ['morro oliva e picape vermelha', 't13_deserto', () => { const g = new THREE.Group(); g.add(N.chaoAreia(400, 400)); const h = A.hill2(60, 9, C.t06_morroOliva); h.position.set(-30.7, 0, -60); g.add(h); const p = N.picapeVermelha(); p.position.set(6.6, 0, -24); p.rotation.y = -Math.PI / 2; g.add(p); pessoa(g, 'amigo', V(3.5, 0, -24), -0.35); return g; }, { bg: A.C.sky, semChao: true, cam: { pos: V(0, 0.6, 0), alvo: V(0, -0.43, -24), fov: 30 } }],
     ['caminhão de mina (grade fechada)', 't16_caminhao', () => { const g = new THREE.Group(); g.add(N.caminhaoMina()); pessoa(g, 'ladrao', V(3.0, 0, 5.4), 0); return g; }, { bg: A.C.sky, dir: V(0.6, 0.05, 1), k: 1.8, alvo: V(0.5, 3.0, 0) }],
     ['grade aberta e motor', 't17_motor', () => { const c = N.caminhaoMina({ grade: 1 }); c.userData.ventilador.rotation.z = 0.25; const d = dia(0.05); d.position.copy(c.userData.pontoDiamante); d.position.y += 0.05; c.add(d); return c; }, { bg: A.C.sky, dir: V(-0.3, 0.05, 1), k: 0.3, alvo: V(0, 2.85, 3.4), semChao: true }],
     ['tambor verde', 't16_tambor', () => N.tamborVerde(), { bg: '#cdbfa9', dir: V(0.3, 0.3, 1), k: 2.4 }],
@@ -56,10 +59,17 @@ const PW = 400, PH = 400, AW = 396, AH = 704, LH = 46, COLS_P = 3, COLS_A = 3;
     ['t06 porta da mina (0,6 s)', 't06_ambiente', (sc) => N.ambienteSaidaPosto(sc), 'camT06', (sc, m) => { pessoa(sc, 'ladrao', m.ladraoT06.pos, Math.PI); pessoa(sc, 'guarda', m.guardaT06.pos, 0); }],
     ['t07 balcão, antes do pórtico (0,3 s)', 't07_ambiente', (sc) => N.ambienteSaidaPosto(sc, { portico: false }), 'camT07', (sc, m) => { pessoa(sc, 'guarda', m.guarda.pos, 0); }],
     ['t09 portas fechadas e alarme (0,2 s)', 't09_portas', (sc) => N.ambienteSaidaPosto(sc, { portas: 1 }), 'camT09', (sc, m) => { pessoa(sc, 'ladrao', m.ladraoT09.pos, Math.PI); }, (x, w, h) => N.desenharAlarme(x, w, h, 1)],
-    ['t10 pórtico ao fundo (0,3 s)', 't10_ambiente', (sc) => N.ambienteSaidaPosto(sc), 'camT10', (sc, m) => { pessoa(sc, 'guarda', m.guarda.pos, 0); pessoa(sc, 'trabalhadorBranco', V(0.5, 0, 4.6), Math.PI); const b = S.banco(1.5); b.position.set(-2.2, 0, 9.6); sc.add(b); }],
+    ['t10 pórtico ao fundo (0,3 s)', 't10_ambiente', (sc) => N.ambienteSaidaPosto(sc, { arranjo: 't10' }), 'camT10', (sc, m) => { pessoa(sc, 'guarda', m.guarda.pos, 0); pessoa(sc, 'trabalhadorBranco', V(0.5, 0, 4.78), Math.PI);
+      const L = m.ladraoSentadoT10.pos; const b = S.banco(1.5); b.position.set(L.x, 0, L.z + 0.12); sc.add(b);
+      try { const l = P.ladraoFigurino(); l.position.copy(L); l.rotation.y = Math.PI; sc.add(l); P.sentar(l, 0.48, { frente: 0.5 }); } catch (e) { console.error('ladrão sentado indisponível', e.message); } }],
     ['t12 deserto, lado de dentro (0 s)', 't12_ambiente', (sc) => N.ambienteCercas(sc, { segunda: false }), 'camT12', (sc, m) => { pessoa(sc, 'ladrao', m.ladraoAtira.pos, Math.PI + 0.5); }],
     ['t14 cerca e faixa (0 s)', 't14_ambiente', (sc) => N.ambienteCercas(sc), 'camT14', (sc, m) => { pessoa(sc, 'ladrao', m.ladraoAtira.pos, Math.PI); }],
-    ['t15 faixa de manhã (0,2 s)', 't15_ambiente', (sc) => N.ambienteCercas(sc, { manha: true }), 'camT15', (sc, m) => { pessoa(sc, 'guarda', m.guardaT15.ate, -Math.PI / 2); const d = A.diamond(0.06); d.position.set(-1.2, 0.05, -4.6); sc.add(d); }],
+    /* diamante deitado onde o take 14 o deixa: mesma conta de fimDoVooT14 (Atuação, takes/t14_t20_atuacao.js): pouso
+       quedaT14 + 2,4 m na direção do arremesso (do ladrão para o pouso) */
+    ['t15 faixa de manhã (0,2 s)', 't15_ambiente', (sc) => N.ambienteCercas(sc, { manha: true }), 'camT15', (sc, m) => { 
+      const Q = m.quedaT14.pos, Lp = m.ladraoAtira.pos, dir = V(Q.x - Lp.x, 0, Q.z - Lp.z).normalize(); const d = A.diamond(0.06); d.position.set(Q.x, 0, Q.z).addScaledVector(dir, 2.4); d.quaternion.setFromUnitVectors(V(0, 1, 0), dir); d.position.y = 0.012 + 0.06; /* deitado: o raio maior (1,0 × tamanho) encosta na faixa */ sc.add(d);
+      /* guarda andando para -x pela faixa rumo ao diamante (mesma linha do take 15 da Atuação), ~1 m antes da parada */
+      pessoa(sc, 'guarda', d.position.clone().setY(0).add(V(1.5, 0, -0.1)), -Math.PI / 2); }],
     ['t16 pátio do caminhão (0 s)', 't16_ambiente', (sc) => N.ambientePatioCaminhao(sc), 'camT16', (sc, m) => { pessoa(sc, 'ladrao', m.ladraoSentado.pos.clone().add(V(0.7, 0, 0.3)), 0); }],
     ['t17 frente do caminhão (grade aberta)', 't17_ambiente', (sc) => { const a = N.ambientePatioCaminhao(sc); a.pecas.caminhao.userData.grade(1); return a; }, 'camT17', (sc, m) => { pessoa(sc, 'ladrao', m.ladraoNoCaixote.pos, Math.PI); }],
     ['t18 tchau ao caminhão (1,2 s)', 't18_ambiente', (sc) => { const a = N.ambientePatioCaminhao(sc, { caixote: false }); const f = N.fumacaEscape({ tempo: 0.9 }); f.position.copy(a.marcas.escapamento.pos); sc.add(f); return a; }, 'camT18', (sc, m, amb) => { pessoa(sc, 'ladrao', m.ladraoT18.pos, Math.PI); amb.pecas.tambor.position.copy(m.tamborT18.pos); }],
@@ -78,7 +88,9 @@ const PW = 400, PH = 400, AW = 396, AH = 704, LH = 46, COLS_P = 3, COLS_A = 3;
       if (!op.semChao) { const g = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.ShadowMaterial({ opacity: 0.18 })); g.rotation.x = -Math.PI / 2; g.receiveShadow = true; scene.add(g); }
       const bb = new THREE.Box3().setFromObject(obj); const c = op.alvo || bb.getCenter(new THREE.Vector3()), s = bb.getSize(new THREE.Vector3());
       const cam = new THREE.PerspectiveCamera(30, PW / PH, 0.05, 500); const R = Math.max(s.x, s.y, s.z, s.length() * 0.62, 0.5);
-      cam.position.copy(c).add(op.dir.clone().normalize().multiplyScalar(R * op.k)); cam.lookAt(c); t.scene = scene; t.cam = cam;
+      if (op.cam) { cam.fov = op.cam.fov; cam.updateProjectionMatrix(); cam.position.copy(op.cam.pos); cam.lookAt(op.cam.alvo); } /* enquadramento medido no recorte */
+      else { cam.position.copy(c).add(op.dir.clone().normalize().multiplyScalar(R * op.k)); cam.lookAt(c); }
+      t.scene = scene; t.cam = cam;
     } catch (e) { console.error('peça', nome, e.stack); t.erro = e.message; }
     tiles.push(t);
   }

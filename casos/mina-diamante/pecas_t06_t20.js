@@ -199,8 +199,9 @@ export function desenharEsqueleto(ctx, x, yPe, alt, fase = 0, o = {}) {
          alarme: 0..1,                                 fundo passa de azul-marinho para vinho
          detectado: 0..1,                              marcação "DIAMANTE DETECTADO" (entra crescendo)
          monitor: bool }                               layout do monitor: só "RAIO-X  PORTÃO 2" no canto, sem cantoneiras
-   Medidas (referência, take 8): pés a 80% da altura, corpo com 52% da altura sem zoom; "RAIO-X" e "PORTÃO 2" a 4% do
-   topo; cantoneiras e textos do topo fixos (não acompanham o zoom). */
+   Medidas (referência, take 8): pés a 80% da altura, corpo com 52% da altura sem zoom; cantoneiras em L nos quatro
+   cantos; "RAIO-X" e "PORTÃO 2" a 7,6% do topo, dentro das cantoneiras de cima; cantoneiras e textos fixos (não
+   acompanham o zoom). */
 export function desenharTelaRaioX(ctx, W, H, e = {}) {
   const al = e.alarme ?? 0; const mix = (a, b, u) => { const A = new THREE.Color(a), Bc = new THREE.Color(b); return '#' + A.lerp(Bc, u).getHexString(); };
   ctx.save(); ctx.fillStyle = mix(C.t06_tela, C.t06_telaAlarme, al); ctx.fillRect(0, 0, W, H);
@@ -225,11 +226,17 @@ export function desenharTelaRaioX(ctx, W, H, e = {}) {
   ctx.fillStyle = C.t06_telaTexto; ctx.strokeStyle = e.monitor ? C.t06_telaTexto : '#e8f4ff'; ctx.textBaseline = 'middle';
   if (e.monitor) { const fs = H * 0.075; ctx.font = `800 ${fs}px ${FONT}`; ctx.textAlign = 'left'; ctx.fillText('RAIO-X   PORTÃO 2', W * 0.05, H * 0.09); }
   else {
-    const fs = W * 0.05, m = W * 0.03, L = W * 0.08, lw = W * 0.008; ctx.lineWidth = lw; ctx.font = `800 ${fs}px ${FONT}`;
+    /* medidas da referência (quadro 720 × 1280 do take 8): canto das cantoneiras a 6,25% da largura e 3,5% da altura
+       da borda, braços de 10,4% da largura, traço de 0,55%; textos com o centro a 7,6% da altura, letras de 5,8% da
+       largura, "RAIO-X" começando a 9,3% e "PORTÃO 2" terminando a 90,6% da largura (sempre dentro das cantoneiras) */
+    const mx = W * 0.0625, my = H * 0.035, L = W * 0.104, lw = W * 0.0055; ctx.lineWidth = lw; ctx.lineCap = 'square';
     const cant = (cx, cy, sx, sy) => { ctx.beginPath(); ctx.moveTo(cx, cy + sy * L); ctx.lineTo(cx, cy); ctx.lineTo(cx + sx * L, cy); ctx.stroke(); };
-    cant(m, H - m, 1, -1); cant(W - m, H - m, -1, -1);
-    ctx.beginPath(); ctx.moveTo(m, H * 0.04 - fs * 0.6); ctx.lineTo(m, H * 0.04 + fs * 0.6); ctx.stroke(); ctx.beginPath(); ctx.moveTo(W - m, H * 0.04 - fs * 0.6); ctx.lineTo(W - m, H * 0.04 + fs * 0.6); ctx.lineTo(W - m - L * 0.5, H * 0.04 - fs * 0.6); ctx.stroke();
-    ctx.textAlign = 'left'; ctx.fillText('RAIO-X', m + fs * 0.4, H * 0.04); ctx.textAlign = 'right'; ctx.fillText('PORTÃO 2', W - m - fs * 0.4, H * 0.04);
+    cant(mx, my, 1, 1); cant(W - mx, my, -1, 1); cant(mx, H - my, 1, -1); cant(W - mx, H - my, -1, -1);
+    const xE = W * 0.093, xD = W * 0.906, yT = H * 0.076; let fs = W * 0.058; ctx.font = `800 ${fs}px ${FONT}`;
+    /* os dois textos cabem entre as cantoneiras com folga: se não couberem, a fonte diminui */
+    const larg = ctx.measureText('RAIO-X').width + ctx.measureText('PORTÃO 2').width, livre = (xD - xE) * 0.86;
+    if (larg > livre) { fs *= livre / larg; ctx.font = `800 ${fs}px ${FONT}`; }
+    ctx.textAlign = 'left'; ctx.fillText('RAIO-X', xE, yT); ctx.textAlign = 'right'; ctx.fillText('PORTÃO 2', xD, yT);
   }
   ctx.restore();
 }
@@ -378,6 +385,9 @@ export function luvaBeisebol(k = 1) {
   const pol = sph(0.05 * k, c, { parent: g, pos: [0.15 * k, 0.0, 0.01 * k], seg: 12, seg2: 8 }); pol.scale.set(0.9, 1.4, 0.8); pol.rotation.z = -0.6;
   const bol = sph(0.09 * k, e, { parent: g, pos: [-0.01 * k, 0.07 * k, 0.045 * k], seg: 16, seg2: 10, out: false }); bol.scale.set(1, 0.85, 0.3);
   for (const x of [-0.07, 0.07]) sph(0.012 * k, '#e3c79a', { parent: g, pos: [x * k, 0.16 * k, 0.03 * k], seg: 8, seg2: 6, out: false });
+  /* costas (como no recorte do take 12): dois pespontos claros e um tracejado entre eles, no alto do dorso */
+  for (const x of [-0.06, 0.06]) sph(0.013 * k, '#e3c79a', { parent: g, pos: [x * k, 0.11 * k, -0.058 * k], seg: 8, seg2: 6, out: false });
+  for (const x of [-0.025, 0, 0.025]) sph(0.005 * k, '#e3c79a', { parent: g, pos: [x * k, 0.11 * k, -0.064 * k], seg: 6, seg2: 4, out: false });
   g.userData.bolso = V(-0.01 * k, 0.07 * k, 0.07 * k); return g;
 }
 
@@ -575,7 +585,15 @@ function luzesExterior(scene, alvo, ext = 30, o = {}) {
    Fluxo: quem sai da mina entra pela porta "MINA" na parede da frente (z = 13), passa pela mesa e pela fila e
    atravessa o pórtico de raio-X (centro em (0,5; 0; 4,2), passagem ao longo de z) rumo à porta de saída "SAÍDA" na
    parede do fundo (z = 0). O balcão do guarda com o monitor fica à esquerda do pórtico, encostado no fundo.
-   o.portico = false: sala antes da queda do pórtico (take 7 até 1,2 s). o.portas = 0..1: portas de vidro (take 9). */
+   o.portico = false: sala antes da queda do pórtico (take 7 até 1,2 s). o.portas = 0..1: portas de vidro (take 9).
+   o.arranjo = 't10': o balcão do guarda (com o monitor e a marca `guarda`) fica à DIREITA do pórtico, visto da fila,
+   logo atrás da coluna, como no take 10 da referência. A referência troca o balcão de lado entre os takes 7 e 10 (no
+   take 7 o pórtico cai à direita do balcão; no 10 o guarda e o balcão estão à direita do pórtico, vistos do mesmo lado),
+   e não há uma posição única que sirva aos dois; o resto da sala não muda.
+   Corredor da porta MINA (takes 6 e 10): duas cordas de fila saem da porta para dentro da sala, uma de cada lado de
+   quem sai (x de -0,05 a -0,25 e x = 1,05); no take 10 o banco do ladrão fica dentro dele, de frente para o pórtico.
+   Fundo do take 9 (parede da frente, à direita da porta MINA, vista do pórtico): fileira de armários e placa SORRIA,
+   fora do campo do take 6. */
 export function ambienteSaidaPosto(scene, o = {}) {
   if (o.luzes !== false) luzesInterior(scene, V(0, 0, 5), 11);
   scene.background = new THREE.Color(C.paredeClara);
@@ -590,7 +608,7 @@ export function ambienteSaidaPosto(scene, o = {}) {
   /* fundo (z = 0): placa do posto alta, placa DIAMANTES à esquerda, balcão do guarda e porta de saída com placa SAÍDA */
   p.placa = at(scene, S.placaParede('POSTO DE SEGURANÇA', 5.45, 0.65), -2.4, 4.0, 0);
   p.placaDiamantes = at(scene, placaDiamantes(1.05, 0.82), -6.0, 2.15, 0);
-  p.balcao = at(scene, balcaoGuarda(), -4.6, 0, 1.15);
+  p.balcao = o.arranjo === 't10' ? at(scene, balcaoGuarda(), 2.3, 0, 4.2) : at(scene, balcaoGuarda(), -4.6, 0, 1.15);
   p.monitor = at(scene, monitorRaioX(), 0, 0, 0); p.monitor.position.copy(p.balcao.userData.pontoMonitor).add(p.balcao.position);
   p.portaSaida = at(scene, S.portaAzul(1.1, 2.3), 2.6, 0, 0);
   p.placaSaida = at(scene, placa([{ t: 'SAÍDA' }], 0.75, 0.24, { bg: C.green, borda: '#ffffff', bordaW: 0.09, e: 0.03 }), 2.6, 2.65, 0);
@@ -598,27 +616,28 @@ export function ambienteSaidaPosto(scene, o = {}) {
   /* pórtico (cai do teto no take 7: a Atuação anima position.y; aqui já no chão) */
   p.portico = at(scene, porticoRaioX(), 0.5, 0, 4.2); p.portico.visible = o.portico !== false;
   p.portas = at(scene, portasVidro(2.1, 1.12, { fechada: o.portas ?? 0 }), 0.5, 0, 4.78); p.portas.visible = (o.portas ?? 0) > 0;
-  /* antes do pórtico: mesa com bandeja e fila; frente (z = 13): porta MINA com a placa e a fila do take 6 */
-  p.mesa = at(scene, S.mesaAco(), -1.6, 0, 6.6); p.bandeja = S.bandejaAzul(); p.bandeja.position.copy(p.mesa.userData.pontoBandeja).add(p.mesa.position); scene.add(p.bandeja);
-  p.mesaSaida = at(scene, S.mesaAco(), 3.3, 0, 6.0, Math.PI / 2);
+  /* antes do pórtico: mesa com bandeja (à direita do pórtico vista da fila, takes 9 e 10; fora do campo dos takes 6
+     e 7) e fila; frente (z = 13): porta MINA com a placa e o corredor de cordas dos takes 6 e 10 */
+  p.mesa = at(scene, S.mesaAco(), 2.9, 0, 5.6); p.bandeja = S.bandejaAzul(); p.bandeja.position.copy(p.mesa.userData.pontoBandeja).add(p.mesa.position); scene.add(p.bandeja);
   p.fila = at(scene, S.filaComCorda([[-3.4, 7.6], [-3.4, 9.0], [-3.4, 10.4], [-2.2, 11.4]], { h: 1.0 }), 0, 0, 0);
-  p.filaMina = at(scene, S.filaComCorda([[1.6, 12.2], [2.0, 10.8], [2.4, 9.4], [2.8, 8.0]], { h: 1.0 }), 0, 0, 0);
+  p.filaMina = at(scene, S.filaComCorda([[-0.05, 12.4], [-0.25, 10.5]], { h: 1.0 }), 0, 0, 0);
+  p.filaMinaEsq = at(scene, S.filaComCorda([[1.05, 12.4], [1.05, 11.4]], { h: 1.0 }), 0, 0, 0);
   p.portaMina = at(scene, portaMina(), 0.3, 0, ZF, Math.PI);
   p.placaMina = at(scene, placaMina(), 0.3, 3.6, ZF, Math.PI);
-  p.armarios = at(scene, S.fileiraArmarios(9), -7.72, 0, 10.2, Math.PI / 2);
-  p.sorria = at(scene, S.placaSorria(), -7.93, 2.8, 6.4, Math.PI / 2);
-  p.placaFrente = at(scene, S.placaParede('POSTO DE SEGURANÇA', 5.45, 0.65), 4.6, 4.0, ZF, Math.PI);
+  p.armarios = at(scene, S.fileiraArmarios(9), -2.45, 0, ZF - 0.26, Math.PI);
+  p.sorria = at(scene, S.placaSorria(), -1.27, 2.95, ZF - 0.02, Math.PI);
+  p.placaFrente = at(scene, S.placaParede('POSTO DE SEGURANÇA', 5.45, 0.65), 4.3, 4.0, ZF, Math.PI);
   return { pecas: p, marcas: {
     porticoCentro: { pos: V(0.5, 0, 4.2), nota: 'passagem ao longo de z, de +z (fila) para -z (saída); vão 1,15 × 2,35' },
     porticoQueda: { de: V(0.5, PD + 0.1, 4.2), ate: V(0.5, 0, 4.2), nota: 'take 7: cai de 1,2 a 1,45 s; poeira (poeira()) no pé das colunas' },
     guarda: { pos: p.balcao.userData.guarda.clone().add(p.balcao.position), olha: '+z', mao: p.balcao.userData.pontoMao.clone().add(p.balcao.position) },
     ladraoT06: { pos: V(0.35, 0, 11.0), olha: '-z (de frente para o guarda; câmera atrás do guarda olhando +z)' }, guardaT06: { pos: V(0.3, 0, 8.4), olha: '+z' },
-    ladraoT09: { pos: V(0.5, 0, 7.6), olha: '-z (andando para o pórtico, na direção da câmera)', portas: 'portas de vidro em z = 4,78, na boca do pórtico do lado da fila, entre a câmera (dentro do pórtico) e o ladrão' },
-    ladraoSentadoT10: { pos: V(-2.2, 0, 9.4), olha: '-z', banco: 'S.banco(1.5) em (-2,2; 0; 9,6)' },
-    camT06: { pos: V(-0.35, 1.65, 7.35), alvo: V(0.3, 1.75, 11.0), fov: 44, nota: 'aprox. o quadro de 0,6 s do take 6 (por cima do ombro do guarda)' },
+    ladraoT09: { pos: V(0.5, 0, 5.2), olha: '-z (andando para o pórtico, na direção da câmera)', portas: 'portas de vidro em z = 4,78, na boca do pórtico do lado da fila, entre a câmera (do lado da saída) e o ladrão, que para logo atrás do vidro' },
+    ladraoSentadoT10: { pos: V(0.8, 0, 9.8), olha: '-z (de frente para o pórtico, dentro do corredor de cordas)', banco: 'S.banco(1.5) com o centro 0,12 atrás do quadril: (0,8; 0; 9,92)' },
+    camT06: { pos: V(-0.31, 1.92, 7.6), alvo: V(0.29, 1.7, 11.0), fov: 30, nota: 'tecla de 0,6 s de takes/t06_camera.js (papel Câmera): por cima do ombro do guarda; cordas do corredor dos dois lados do ladrão' },
     camT07: { pos: V(2.8, 1.65, 9.6), alvo: V(-3.2, 1.6, 0.5), fov: 52, nota: 'aprox. o quadro de 0,3 s do take 7 (sem o pórtico)' },
-    camT09: { pos: V(0.8, 1.2, 3.0), alvo: V(0.45, 1.2, 8.0), fov: 56, nota: 'aprox. o quadro de 0 s do take 9 (na boca do pórtico, olhando a fila; coluna do pórtico na borda direita)' },
-    camT10: { pos: V(-1.3, 1.25, 11.3), alvo: V(0.4, 1.3, 2.8), fov: 54, nota: 'aprox. o quadro de 0,3 s do take 10 (atrás do ladrão sentado)' },
+    camT09: { pos: V(0.35, 1.25, 1.2), alvo: V(0.2, 1.15, 8.0), fov: 40, nota: 'aprox. o quadro de 0,2 s do take 9: do lado da saída, olhando a fila pelo pórtico; ladrão inteiro logo atrás do vidro; placa do posto no alto à esquerda, armários e SORRIA à direita dele' },
+    camT10: { pos: V(0.2, 1.9, 12.2), alvo: V(0.85, 1.25, 4.2), fov: 54, nota: 'aprox. o quadro de 0,3 s do take 10, com { arranjo: "t10" } (atrás e à esquerda do ladrão sentado; guarda, balcão e placa SAÍDA à direita do pórtico; mesa com a bandeja à direita)' },
   } };
 }
 
@@ -633,24 +652,29 @@ export function ambienteCercas(scene, o = {}) {
   const p = {}; const vao = o.vao ?? 8.5;
   p.chao = at(scene, chaoAreia(400, 400), 0, 0, 0);
   p.cerca1 = at(scene, cercaTela(120, {}), -60, 0, 0);
-  p.placaProibida = at(scene, placaProibida(), -6.5, 1.5, 0.07);
+  p.placaProibida = at(scene, placaProibida(), -2.0, 1.5, 0.07); /* à esquerda do quadro do take 14, presa na cerca */
   p.segunda = o.segunda === false ? null : at(scene, cercaTela(120, {}), -60, 0, -vao);
   p.faixa = (o.faixa ?? (o.segunda === false ? 'nenhuma' : 'cheia')) === 'cheia' ? at(scene, faixaRastelada(vao - 0.6, [[-60, 0], [60, 0]]), 0, 0, -vao / 2) : null;
-  p.guarita = at(scene, guaritaAlta(4.2), 3.5, 0, 2.6);
+  p.guarita = at(scene, guaritaAlta(4.2), 4.6, 0, 2.6); /* fora do quadro de 0 s do take 14; entra na virada da câmera */
   p.torreLuz = at(scene, A.lightTower2(6.5), 1.6, 0, 1.4, Math.PI);
-  p.carrinho = at(scene, carrinhoDeMao(), 0.9, 0, 6.6, 2.4);
+  /* carrinho junto do ladrão, à +x dele: em primeiro plano embaixo à esquerda no take 12 e atrás dele à direita no
+     take 14 (roda virada para a cerca, a 1 m do ladrão, sem encostar nele) */
+  p.carrinho = at(scene, carrinhoDeMao(), -1.2, 0, 8.8, 2.84);
   p.picape = at(scene, picapeVermelha(), 9, 0, -26, -0.5);
   const oliva = manha ? C.t06_morroManha : C.t06_morroOliva, lar = manha ? C.t06_morroManha : C.t06_morroLaranja;
-  p.morros = [at(scene, A.hill2(60, 8, oliva), -28, 0, -70), at(scene, A.hill2(50, 6, lar), 30, 0, -85), at(scene, A.hill2(40, 5, lar), -5, 0, -110), at(scene, A.hill2(60, 6, oliva), 10, 0, 90, Math.PI)];
+  /* morros dos dois lados: atrás da segunda cerca (-z, takes 13 a 15) e do lado de dentro (+z, fundo do take 12:
+     morro marrom grande à direita do ladrão e oliva menor à esquerda) */
+  p.morros = [at(scene, A.hill2(60, 8, oliva), -28, 0, -70), at(scene, A.hill2(50, 6, lar), 30, 0, -85), at(scene, A.hill2(40, 5, lar), -5, 0, -110), at(scene, A.hill2(60, 6, oliva), 10, 0, 90, Math.PI),
+    at(scene, A.hill2(70, 8, lar), -46, 0, 66, 2.69), at(scene, A.hill2(50, 6, oliva), -10, 0, 84, 2.69), at(scene, A.hill2(60, 7, lar), -85, 0, 20, Math.PI / 2)];
   return { pecas: p, marcas: {
     ladraoAtira: { pos: V(-2.0, 0, 8.2), olha: '-z (para a cerca)' }, amigo: { pos: V(-1, 0, -30), olha: '+z' },
     quedaT14: { pos: V(1.5, 0, -vao * 0.62), nota: 'onde o diamante cai na faixa (take 14); rola até a borda em z ~ -vao + 0,6' },
     guardaT15: { de: V(11, 0, -vao * 0.55), ate: V(4.0, 0, -vao * 0.62), nota: 'guarda patrulha pela faixa até o diamante' },
     rasteloT13: { de: V(-1.0, 0, -vao / 2 + 0.0), nota: 'o veículo anda pela faixa; take 13: a faixa cresce atrás dele (faixaRastelada.caminho)' },
-    camT12: { pos: V(0.4, 1.3, 4.7), alvo: V(-2.0, 1.35, 8.2), fov: 40, nota: 'aprox. o quadro de 0 s do take 12 (ladrão de três-quartos)' },
+    camT12: { pos: V(-0.3, 1.4, 5.6), alvo: V(-1.78, 1.35, 8.6), fov: 40, nota: 'aprox. o quadro de 0 s do take 12: ladrão de três-quartos à direita do centro, carrinho em primeiro plano embaixo à esquerda, morros do lado de dentro no horizonte (a tecla de 0 s de takes/t12_camera.js põe o ladrão no centro e o carrinho fica fora, embaixo à esquerda)' },
     camT13: { pos: V(6, 0.6, 22), alvo: V(4, 0.8, -20), fov: 45, nota: 'aprox. o início do take 13 (plano baixo; ajustar com a segunda cerca vindo para a câmera)' },
-    camT14: { pos: V(-3.2, 1.5, 11.0), alvo: V(-0.5, 1.5, 0), fov: 48, nota: 'aprox. o quadro de 0 s do take 14 (atrás do ladrão, olhando a cerca)' },
-    camT15: { pos: V(-3.5, 0.8, -vao * 0.4), alvo: V(6, 0.9, -vao * 0.55), fov: 48, nota: 'aprox. o quadro de 0 s do take 15 (na faixa, ao longo da cerca)' },
+    camT14: { pos: V(-3.9, 1.45, 13.3), alvo: V(0.6, 1.45, 0), fov: 46, nota: 'aprox. o quadro de 0 s do take 14 (atrás e à esquerda do ladrão, olhando a cerca: placa à esquerda, torre de luz à direita, carrinho atrás dele à direita, ladrão do capacete aos pés)' },
+    camT15: { pos: V(-1.08, 0.86, -7.62), alvo: V(4.92, 0.55, -7.58), fov: 46, nota: 'tecla de ~0,2 s de takes/t15_camera.js (papel Câmera): na faixa, ao longo da segunda cerca; o diamante fica onde o take 14 o deixa (fimDoVooT14 da Atuação)' },
   } };
 }
 
@@ -687,7 +711,8 @@ export function ambienteSaidaVeiculos(scene, o = {}) {
   const p = {};
   p.chao = at(scene, chaoAreia(400, 400), 0, 0, 0);
   p.asfalto = at(scene, (() => { const g = new THREE.Group(); const m = plane(200, 6, T(C.t06_asfalto), { parent: g, rot: [-Math.PI / 2, 0, 0] }); m.receiveShadow = true; m.position.y = 0.01; return g; })(), 0, 0, -6);
-  p.cancelas = [at(scene, cancela(6), -9.5, 0, -4.2), at(scene, cancela(6), 9.5, 0, -4.2, Math.PI)];
+  /* duas cancelas que se encontram no meio da pista (barra fechada atravessa o quadro atrás do guarda) */
+  p.cancelas = [at(scene, cancela(9.35), -9.5, 0, -4.2), at(scene, cancela(9.35), 9.5, 0, -4.2, Math.PI)];
   p.portico = at(scene, porticoSaidaVeiculos(), 0, 0, -3.2);
   p.caminhao = at(scene, caminhaoMina(), -3.5, 0, -14, 0.08);
   p.placaNenhum = at(scene, placaNenhumVeiculo(), -0.6, 0, -1.0); p.placaNenhum.userData.subir(o.placa ?? 1);

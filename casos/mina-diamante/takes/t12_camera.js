@@ -1,3 +1,7 @@
+/* Teclas de câmera do take 12 do caso mina-diamante (papel Câmera). [tempo, posição, alvo]; FOV [inicial, final].
+   Deserto (ambienteCercas, sem a segunda cerca): ladrão na marca ladraoAtira (-2; 0; 8,2), amigo na marca amigo (-1; 0; -30).
+   Ficha: 0 a 0,8 s, à frente e à direita do ladrão, plano americano; 1,0 a 1,2 s, giro rápido seguindo o diamante; depois a câmera voa atrás e à esquerda (-x) do diamante, passa por cima da cerca (altura > 5 m em z = 0), revela o amigo à esquerda e chega perto dele em 4,333 s (cabeça às coxas, à esquerda do centro).
+   Voo suposto nas teclas: gravidade 9,8 da bolsa (1,0 s) até a luva do amigo (3,2 s), como em t12.js (window.voo). Se o voo mudar, conferir 1,35 a 3,0 s. */
 export const DURACAO = 4.333;
 export const FOV = [40, 46];
 export const TECLAS = [

@@ -22,7 +22,7 @@ const PW = 380, PH = 380, AW = 360, AH = 640, LH = 44, COLS_P = 2, COLS_A = 2;
 
   /* peças isoladas: [rótulo, recorte, construtor, opções de câmera] */
   const pecas = [
-    ['caminhão fora de estrada, roda solta deitada', 't21_caminhao', () => { const c = S.caminhaoFora({ lado: -1 }); c.userData.soltarRoda(1); return c; }, { bg: '#87c9ee', dir: V(-0.8, 0.1, 0.6), k: 1.25, alvo: V(-0.5, 2.6, 1.5) }],
+    ['caminhão fora de estrada, roda solta deitada', 't21_caminhao', () => { const c = S.caminhaoFora({ lado: -1 }); c.userData.soltarRoda(1); return c; }, { bg: '#87c9ee', dir: V(-0.8, 0.12, 0.6), k: 1.6, alvo: V(-0.5, 2.2, 1.0) }],
     ['fumaça do motor (0,35 s)', 't21_fumaca', () => { const g = S.fumacaMotor(); g.userData.t(0.35); return g; }, { bg: '#87c9ee', dir: V(0.2, 0.1, 1), k: 2.0, semChao: true }],
     ['caminhões marrons e arbusto', 't21_marrons', () => grupo([S.caminhaoQuebra({ marrom: true, carga: true }), 0, 0, 0, 0.2], [S.arbusto(0.5), -2.7, 0, 1.2]), { bg: '#87c9ee', dir: V(-0.6, 0.15, 1), k: 1.5 }],
     ['fios elétricos', 't22_fios', () => S.fiosEletricos([-3, 1.5, 0], [3, 2.2, 0], { n: 4, dy: 0.42, barriga: 0.3 }), { bg: '#87c9ee', dir: V(0.1, -0.15, 1), k: 1.5, semChao: true }],
@@ -89,7 +89,7 @@ const PW = 380, PH = 380, AW = 360, AH = 640, LH = 44, COLS_P = 2, COLS_A = 2;
   for (let i = 0; i < ambientes.length; i++) {
     const [nome, rn, monta, cm, ajuste] = ambientes[i]; const col = i % COLS_A, row = Math.floor(i / COLS_A);
     const scene = new THREE.Scene(); const amb = monta(scene); ajuste(scene, amb.marcas, amb);
-    const k = amb.marcas[cm]; const cam = new THREE.PerspectiveCamera(k.fov, AW / AH, 0.05, 600); cam.position.copy(k.pos); cam.lookAt(k.alvo);
+    const k = amb.marcas[cm]; const cam = new THREE.PerspectiveCamera(k.fov, AW / AH, 0.05, 600); cam.position.copy(k.pos); cam.lookAt(k.alvo); if (k.rolo) cam.rotateZ(k.rolo); /* rolo: giro da câmera em volta do próprio eixo (horizonte inclinado) */
     tiles.push({ nome, img: await ref(rn), x: col * AW * 2, y: y + row * (AH + LH), w: AW, h: AH, scene, cam });
   }
   const W = Math.max(COLS_P * PW * 2, COLS_A * AW * 2), H = y + Math.ceil(ambientes.length / COLS_A) * (AH + LH);

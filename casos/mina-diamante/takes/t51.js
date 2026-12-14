@@ -2,16 +2,17 @@
    Câmera: t51_camera.js (papel Câmera; presa ao marcador). Mapa completo (ambienteMapa, com lapidação e joalheria).
    Ações com objeto real [I-12]: o marcador do diamante anda SOBRE a estrada (rotaMarcador): sai da beira da cava,
    passa na frente do prédio LAPIDAÇÃO (2,4 a 2,6 s) e para na porta da JOALHERIA (4,5 s).
-   Posição do marcador na rota (s em metros): 0 (0 s), 70 (lapidação, 2,5 s), 119,5 (porta da joalheria, 4,45 s), parado.
+   Posição do marcador na rota: velocidade constante de 26,8 m/s (120,4 m em 4,5 s, o fim da rota, na porta da
+   joalheria; passa pela lapidação perto de 2,5 s), parado de 4,5 s ao fim.
    Sistema "rastro do marcador" (uma regra): o trecho que o marcador já percorreu fica azul-ciano (por cima da rota
    amarela, que ficou pintada inteira no take 37), a partir da traseira dele (s - raio); o anel pulsa sem parar,
    1,6 pulsos por segundo. Sinais de conferido: saída (aparece 0 a 0,25 s, fica para trás), lapidação (2,4 s, quando
    o marcador passa por ele) e joalheria (4,2 s, quando o marcador chega). */
 import { back, clamp } from '../../../nucleo/core.js';
-import { pagina, curvaMonotona } from './t37_t52_atuacao.js';
+import { pagina } from './t37_t52_atuacao.js';
 
 const DUR = 4.567;
-const S_MARC = curvaMonotona([[0, 0], [2.5, 70], [4.45, 119.5], [DUR, 119.5]]);
+const S_MARC = (t) => 120.4 * Math.min(t, 4.5) / 4.5; /* velocidade constante, a mesma que o papel Câmera seguiu */
 const T_SINAL = { saida: 0.0, lapidacao: 2.4, joalheria: 4.2 };
 let amb, marc, rastro;
 

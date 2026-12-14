@@ -1,7 +1,7 @@
 /* Take 52 do caso mina-diamante: "E agora ninguém rouba sua mina." (3,6 s). Papel Atuação. Câmera: t52_camera.js.
    Cava por dentro e vista de cima, céu azul de novo (ambienteCava com ceu = PALETA.sky). Sem marca de Elementos para
-   este take: o ladrão está sentado na beira do degrau 1, do lado +z da cava, de frente para o centro (-z):
-   quadril no chão a 0,32 m da quina (x = 0; z = quina + 0,32; y = d1.y), pernas para baixo com as solas apoiadas na
+   este take: o ladrão está sentado na beira do degrau 0 (a borda de cima, y = 0), do lado +z, de frente para o
+   centro (-z), onde o papel Câmera o pôs: quadril no chão a 0,35 m da quina (0; 0; 37,06), pernas para baixo com as solas apoiadas na
    parede inclinada do degrau (a parede desce para dentro: raio quina - 0,73 × profundidade; as solas ficam nela a
    0,45 m de profundidade).
    Ações com objeto real [I-12]:
@@ -15,7 +15,7 @@ import { THREE } from '../../../nucleo/core.js';
 import { pagina, V, respira, seg, maoParaObjeto, pulsoDoCentro, uiDe, paraUi } from './t37_t52_atuacao.js';
 import { caminhoesNaCava } from './t37_t52_cava.js';
 
-const DUR = 3.6, QUADRIL = 0.32, BASE_PAU = 0.02, FUNDO_SOLA = 0.45, INCL = 0.08;
+const DUR = 3.6, QUADRIL = 0.35, BASE_PAU = 0.02, FUNDO_SOLA = 0.45, INCL = 0.08;
 let lad, band, esc, quina, y1, cav, esc0, inclinacaoParede;
 const PEGA_H = 0.6, PEGA_L = 0.4; /* altura (m, no mundo) das mãos no pau, a partir do pé do pau */
 
@@ -53,8 +53,8 @@ await pagina({ take: 52, duracao: DUR,
   provisoria: { FOV: [42, 42], TECLAS: [[0, [0.9, -1.6, 32.7], [-0.4, -2.2, 29]], [0.6, [3, 4, 38], [0, -3, 28]], [1.8, [4, 50, 30], [0, -10, 2]], [DUR, [0, 120, 12], [0, 0, 0]]] },
   async montar(scene) {
     const E = await import('../pecas_t37_t52.js'); const P = await import('../pecas_personagens.js'); const A = await import('../pecas.js');
-    const amb = E.ambienteCava(scene, { ceu: A.C.sky }); const cu = amb.pecas.cava.userData, d1 = cu.degrau(1), fw = cu.largura;
-    quina = d1.r - fw * 0.6 / 2; y1 = d1.y; inclinacaoParede = (fw - fw * 0.6) / 3.0; /* parede: do raio quina (no piso) até r(2) = quina - fw*(1-0,6), em 3 m */
+    const amb = E.ambienteCava(scene, { ceu: A.C.sky }); const cu = amb.pecas.cava.userData, d0 = cu.degrau(0), fw = cu.largura;
+    quina = d0.r - fw * 0.6 / 2; y1 = d0.y; inclinacaoParede = (fw - fw * 0.6) / 3.0; /* parede: do raio quina (no piso) até r(2) = quina - fw*(1-0,6), em 3 m */
     lad = P.ladraoFigurino(); lad.position.set(0, y1, quina + QUADRIL); lad.rotation.y = Math.PI; scene.add(lad); esc = lad.userData.escala;
     band = E.bandeiraBranca(); /* pau ao longo de +y da mão H, passando pelo meio da concha da mão */
     lad.userData.H.add(band); band.position.set(0, -PEGA_H / esc, 0.02); band.rotation.set(0, Math.PI, 0); /* pano para o lado +x do mundo (esquerda do quadro de trás) */

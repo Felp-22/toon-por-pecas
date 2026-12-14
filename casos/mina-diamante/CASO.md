@@ -50,7 +50,7 @@ Todos os 52 cortes estão em `fichas/cortes.json`.
 
 ## Peças (`pecas.js`)
 
-Céu, morro, pilha cônica, chão, cava em degraus, pedra low-poly, caminhão basculante, picape, carrinho-gerador, escritório, guarita, galpão aberto, caixa-d'água, torre de iluminação, placa em dois postes, pórtico, cerca de três fios, cerca de tela, esteira, caixote, diamante, brilho em estrela e o personagem `worker2` (com mão que segura objeto e braços reconstruídos a partir dos pulsos).
+Céu, morro, pilha cônica, chão, cava em degraus, pedra low-poly, caminhão basculante, picape, carrinho-gerador, escritório, guarita, galpão aberto, caixa-d'água, torre de iluminação, placa em dois postes, pórtico, cerca de três fios, cerca de tela, esteira, caixote, diamante, brilho em estrela, `caminhaoFora` (caminhão fora de estrada gigante, take 21) e o personagem `worker2` (com mão que segura objeto e braços reconstruídos a partir dos pulsos).
 
 Candidatos a promoção para o núcleo [I-15], quando forem testados numa segunda história: os braços a partir dos pulsos e a mão com pegada; o brilho em estrela; a galeria de elementos.
 

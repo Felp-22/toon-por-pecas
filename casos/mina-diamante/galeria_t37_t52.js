@@ -29,9 +29,9 @@ const PW = 400, PH = 400, AW = 396, AH = 704, LH = 46, COLS = 2;
   const G = (...objs) => { const g = new THREE.Group(); objs.forEach(([o, x = 0, y = 0, z = 0, ry = 0]) => { o.position.set(x, y, z); o.rotation.y = ry; g.add(o); }); return g; };
   /* peças isoladas: [rótulo, recorte, construtor, opções de câmera] */
   const pecas = [
-    ['estrada, rota amarela e rastro azul-ciano', 't37_estrada_rota', () => { const pts = [[-6, 8], [4, 8], [-1, -4], [10, -14]]; const g = G([E.estrada(pts)], [E.estrada([[4, 8], [14, 8]])]); const r = E.rotaAmarela(pts); r.userData.ate(26); g.add(r); const c = E.rastroCiano(pts); c.userData.ate(9); g.add(c); const ch = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshToonMaterial({ color: C.areia })); ch.rotation.x = -Math.PI / 2; ch.receiveShadow = true; g.add(ch); g.userData.semCaixa = true; return g; }, { bg: '#99d0f0', dir: V(-0.35, 1.1, 1), k: 1.0, alvo: V(2, 0, -1), raio: 14 }],
+    ['estrada, rota amarela e rastro azul-ciano', 't37_estrada_rota', () => { const pts = [[-6, 8], [4, 8], [-1, -4], [10, -14]]; const g = G([E.estrada(pts)], [E.estrada([[4, 8], [14, 8]])]); const r = E.rotaAmarela(pts); r.userData.ate(26); g.add(r); const c = E.rastroCiano(pts); c.userData.ate(9); g.add(c); const ch = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshToonMaterial({ color: C.areia })); ch.rotation.x = -Math.PI / 2; ch.receiveShadow = true; g.add(ch); g.userData.semCaixa = true; return g; }, { bg: '#99d0f0', dir: V(-0.35, 1.6, 1), k: 1.0, alvo: V(1, 0, -2), raio: 19 }],
     ['arbustos (deserto e cidade)', 't37_arbusto', () => G([E.arbusto(1.6, C.arbustoDeserto, 2, 1), -1.8, 0, 0], [E.arbusto(1.3, C.arbustoCidade, 1, 2), 2.0, 0, -0.5]), { bg: C.areia, dir: V(-0.4, 0.9, 1), k: 1.6 }],
-    ['prédios baixos da mina', 't37_predios_mina', () => G([E.predioBaixo(4.2, 3.2, 4), 0, 0, 0], [E.predioBaixo(3.4, 2.4, 3.4, C.predioMina2), -4, 0, -1.2], [E.predioBaixo(3, 2.6, 3), 3.4, 0, -2.4]), { bg: C.areia, dir: V(-0.5, 1.0, 1), k: 1.5 }],
+    ['prédios baixos da mina', 't37_predios_mina', () => G([E.predioBaixo(2.6, 4.4, 2.6), -1.6, 0, -1.0], [E.predioBaixo(3.6, 2.8, 3.6, C.predioMina2), 1.4, 0, 0.4], [E.predioBaixo(3, 2.4, 3), 4.6, 0, -1.6]), { bg: C.areia, dir: V(-0.5, 1.0, 1), k: 1.5 }],
     ['sede (placa SEDE)', 't37_sede', () => E.torreSede(), { bg: '#99d0f0', dir: V(-0.55, 0.2, 1), k: 1.45 }],
     ['prédios da cidade', 't37_cidade', () => { const g = new THREE.Group(); [[0, 0, 6, 10], [7, -2, 5, 14], [-6, -3, 5, 8], [3, -9, 7, 18], [-3, 6, 4, 5], [9, 5, 5, 7]].forEach(([x, z, w, h], i) => { const b = E.predioCidade(w, h, w, C.cidade[i % 5], { janelas: i % 3 === 1 }); b.position.set(x, 0, z); g.add(b); }); return g; }, { bg: '#99d0f0', dir: V(-0.3, 0.55, 1), k: 1.5 }],
     ['prédio LAPIDAÇÃO (CUTTER) com sinal', 't51_lapidacao', () => { const g = E.predioLapidacao(); const s = E.sinalConferido(1.6); s.position.set(0, 7.6, 0); g.add(s); return g; }, { bg: C.areiaGrama, dir: V(0.5, 0.9, 1), k: 1.6 }],
@@ -40,7 +40,7 @@ const PW = 400, PH = 400, AW = 396, AH = 704, LH = 46, COLS = 2;
     ['sinal de conferido', 't51_sinal', () => { const s = E.sinalConferido(1.3); s.position.y = 1.5; return s; }, { bg: C.areia, dir: V(0, 0.2, 1), k: 1.6, semChao: true }],
     ['escavadeira', 't38_escavadeira', () => E.escavadeira(), { bg: C.cavaPiso, dir: V(-0.8, 1.2, 0.6), k: 1.35 }],
     ['torre de vigia', 't40_torre_vigia', () => G([E.torreVigia(), 0, 0, 0], [A.meshFence2(6, 2.6), 0, 0, 2.2]), { bg: C.ceuLaranja, dir: V(0, 0.1, 1), k: 1.5 }],
-    ['tremonhas (funis da esteira)', 't41_tremonhas', () => G([E.tremonha(), 0, 0, 0], [E.tremonha({ h: 3 }), 3.2, 0, -0.6]), { bg: C.ceuLaranja, dir: V(-0.2, 0.2, 1), k: 1.5 }],
+    ['tremonhas (funis da esteira)', 't41_tremonhas', () => G([E.tremonha(), 0, 0, 0], [E.tremonha({ h: 2.8, largura: 3.4 }), 4.6, 0, -1.2]), { bg: C.ceuLaranja, dir: V(-0.2, 0.2, 1), k: 1.5 }],
     ['nuvem de chuva e gotas', 't39_nuvem_chuva', () => { const g = E.nuvemChuva(); [[-0.6, -0.9], [0.1, -0.75], [0.7, -1.2], [-0.2, -1.5], [0.45, -1.8]].forEach(([x, y]) => { const d = E.gotaChuva(); d.position.set(x, y, 0.1); g.add(d); }); g.position.y = 2.2; return g; }, { bg: C.ceuLaranja, dir: V(0, 0.0, 1), k: 1.3, semChao: true }],
     ['bandeira branca', 't52_bandeira', () => E.bandeiraBranca(), { bg: C.cavaPiso, dir: V(0.6, 0.3, 1), k: 1.35 }],
     ['luminária de banqueiro', 't42_luminaria', () => E.luminariaBanqueiro(), { bg: C.mesaTampo, dir: V(0.5, 0.45, 1), k: 2.3 }],
@@ -61,7 +61,7 @@ const PW = 400, PH = 400, AW = 396, AH = 704, LH = 46, COLS = 2;
   /* ambientes: [rótulo, recorte, montagem, marca da câmera, pessoas, preparo] */
   const ambientes = [
     ['t37 mapa (0 s)', 't37_mapa_mina', (sc) => E.ambienteMapa(sc, { carroForte, lojas: false }), 'camT37', null, (a) => { a.pecas.rotaAmarela.userData.ate(0); a.pecas.rastro.userData.ate(0); a.pecas.marcador.visible = false; Object.values(a.pecas.sinais).forEach(s => s.visible = false); }],
-    ['t51 mapa (0,7 s): marcador, sinal e rota', 't51_mapa', (sc) => E.ambienteMapa(sc, {}), 'camT51', null, (a) => { a.pecas.rotaAmarela.userData.ate(999); a.pecas.rastro.userData.ate(2); const q = a.pecas.rastro.userData.ponto(4); a.pecas.marcador.position.set(q.pos.x, 0.05, q.pos.z); a.pecas.sinais.lapidacao.visible = a.pecas.sinais.joalheria.visible = false; }],
+    ['t51 mapa (0,7 s): marcador, sinal e rota', 't51_mapa', (sc) => E.ambienteMapa(sc, {}), 'camT51', null, (a) => { a.pecas.rotaAmarela.userData.ate(999); a.pecas.rastro.userData.ate(4); const q = a.pecas.rastro.userData.ponto(4); a.pecas.marcador.position.set(q.pos.x, 0.05, q.pos.z); a.pecas.sinais.lapidacao.visible = a.pecas.sinais.joalheria.visible = false; }],
     ['t37 cidade (1,5 s)', 't37_sede', (sc) => E.ambienteMapa(sc, { carroForte, lojas: false }), 'camT37fim', null, (a) => { a.pecas.rotaAmarela.userData.ate(999); a.pecas.rastro.userData.ate(0); a.pecas.marcador.visible = false; Object.values(a.pecas.sinais).forEach(s => s.visible = false); }],
     ['t51 joalheria (4,5 s)', 't51_joalheria', (sc) => E.ambienteMapa(sc, {}), 'camT51fim', null, (a) => { a.pecas.rotaAmarela.userData.ate(999); a.pecas.rastro.userData.ate(999); const r = a.pecas.rastro.userData; const q = r.ponto(r.comprimento - 6); a.pecas.marcador.position.set(q.pos.x, 0.05, q.pos.z); a.pecas.sinais.saida.visible = false; }],
     ['t38 cava por dentro (0 s)', 't38_cava_dentro', (sc) => E.ambienteCava(sc), 'camT38', (sc, m) => sentado(sc, m.ladraoSentado38.pos, Math.PI, 0.0), null],
@@ -94,7 +94,7 @@ const PW = 400, PH = 400, AW = 396, AH = 704, LH = 46, COLS = 2;
     for (let i = 0; i < ambientes.length; i++) {
       const [nome, rn, monta, cm, gente, prep] = ambientes[i]; const scene = new THREE.Scene(); let amb;
       try { amb = monta(scene); if (gente) gente(scene, amb.marcas); if (prep) prep(amb); } catch (e) { console.error(`ambiente ${nome}`, e.message); continue; }
-      const k = amb.marcas[cm]; const cam = new THREE.PerspectiveCamera(k.fov, AW / AH, 0.05, 900); cam.position.copy(k.pos); cam.lookAt(k.alvo);
+      const k = amb.marcas[cm]; const cam = new THREE.PerspectiveCamera(k.fov, AW / AH, 0.05, 900); cam.position.copy(k.pos); cam.lookAt(k.alvo); if (k.rolo) cam.rotateZ(k.rolo); /* rolo: giro da câmera em volta do próprio eixo (horizonte inclinado) */
       tiles.push({ nome, img: await ref(rn), x: (i % COLS) * AW * 2, y: Math.floor(i / COLS) * (AH + LH), w: AW, h: AH, scene, cam });
     }
     W = COLS * AW * 2; H = Math.ceil(ambientes.length / COLS) * (AH + LH);

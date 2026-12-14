@@ -42,7 +42,10 @@ function anguloGrade(t) {
   const k = clamp((t - T_FECHA[0]) / (T_FECHA[1] - T_FECHA[0])); return 1 - k * k; /* cai: aceleração constante */
 }
 /* ponto da borda de baixo da grade (mundo), na altura x dada */
-const bordaGrade = (u_, x = 0) => { const a = 1.48 * u_; return V(x, HING.y - GH * Math.cos(a), HING.z + 0.08 + GH * Math.sin(a)); };
+/* ponto da grade (mundo): a d da dobradiça descendo pelo painel, na altura x, afastado `fora` da face de dentro do painel
+   (0,08 = face da frente) */
+const pontoGrade = (u_, d, x = 0, fora = 0.08) => { const a = 1.48 * u_; return V(x, HING.y - d * Math.cos(a) + fora * Math.sin(a), HING.z + d * Math.sin(a) + fora * Math.cos(a)); };
+const T_LARGA = 0.207; /* até aqui a mão alcança a grade (grade a ~0,22 rad) */
 
 /* ---------- pose ---------- */
 const PEG = { e: [0.17, 0.121, 0.05], d: [-0.17, 0.121, -0.05] };
@@ -57,15 +60,15 @@ function pose(t) {
   u.root.position.y = -0.3 * ab; /* joelhos dobram */
   u.calcado('bota'); u.legs([PEG.e[0], PEG.e[1] + 0.3 * ab / ESC, PEG.e[2]], [PEG.d[0], PEG.d[1] + 0.3 * ab / ESC, PEG.d[2]]);
   /* tronco: recua no abaixar; inclina para dentro do motor e gira para o lado do braço +x */
-  u.tronco(-0.32 * ab + 0.42 * entra + 0.005 * Math.sin(t * 5), -0.18 * entra, -0.08 * entra);
+  u.tronco(-0.32 * ab + 0.32 * entra + 0.005 * Math.sin(t * 5), -0.18 * entra, 0.16 * entra); /* rola para subir o ombro +x acima da borda da abertura */
   u.cabeca(0.1 * entra - 0.15 * ab, 0.12 * entra, 0); u.olhar(0.2 * entra, -0.3 * entra); u.boca(0, 0.2 * seg(t, 2.1, 2.3), 1);
   lad.updateMatrixWorld(true);
-  /* mão -x: na grade até 0,26 s, acompanhando a borda de baixo; depois ao lado; bate na lateral do capô; ao lado */
-  const ug = seg(t, 0.2, 0.3);
-  const naGrade = bordaGrade(anguloGrade(Math.min(t, 0.255)), 0.28).add(V(0, 0.18, 0.06)); /* palma na face da grade, acima da borda */
+  /* mão -x: por baixo da borda de baixo da grade; levanta e acompanha a grade até T_LARGA (onde ainda
+     alcança); a grade segue sozinha pelo impulso; a mão sobe mais um pouco e desce para o lado do corpo */
   const lado = u.root.localToWorld(V(-0.38, 0.95, 0.12));
   const capo = V(LADO_ABERTURA + 0.05, 2.35, ZF + 0.22);                                     /* lateral da abertura (frente do capô) */
-  let mL = t < 0.26 ? naGrade : naGrade.clone().lerp(lado, seg(t, 0.26, 0.45));
+  const naGrade = pontoGrade(anguloGrade(Math.min(t, T_LARGA)), GH + 0.06, 0.55, 0.04); /* luva por baixo da borda, levantando */
+  let mL = t < T_LARGA ? naGrade : naGrade.clone().add(V(0, 0.12 * seg(t, T_LARGA, 0.26), 0.05 * seg(t, T_LARGA, 0.26))).lerp(lado, seg(t, 0.26, 0.45));
   if (t > 2.45) { const vai = seg(t, 2.45, T_BATE) * (1 - seg(t, 2.68, 2.85)); mL = lado.clone().lerp(capo, vai); }
   const tL = V(...u.paraTronco(u.root.worldToLocal(mL.clone()).toArray()));
   /* mão +x: diamante no peito, depois dentro do motor, depois volta vazia */
@@ -96,11 +99,12 @@ const CAM = vistaFixa() || caminhoDeCamera(CAMD.TECLAS, { duracao: DUR, fov: CAM
 /* ---------- contatos ---------- */
 const R = relatorio(); const WP = (o) => { lad.updateMatrixWorld(true); return o.getWorldPosition(V()); };
 const LUVA_L = u.luvas[0];
-R.medir('luva -x: centro − face da grade (m, até 0,26 s; raio da luva ~0,06)', (t) => { if (t >= 0.26) return null; const th = 1.48 * anguloGrade(t); const n = V(0, Math.sin(th), Math.cos(th)); return WP(LUVA_L).sub(HING).dot(n) - 0.08; });
+R.medir('luva -x: centro − borda de baixo da grade (m, até T_LARGA; raio da luva ~0,06)', (t) => { if (t > T_LARGA) return null; const th = 1.48 * anguloGrade(t); const baixo = V(0, -Math.cos(th), Math.sin(th)); return WP(LUVA_L).sub(HING).dot(baixo) - GH; });
 R.medir('capacete × grade (m, folga mínima no arco)', (t) => { const a = 1.48 * anguloGrade(t); const ponta = V(0, HING.y - GH * Math.cos(a), HING.z + 0.08 + GH * Math.sin(a)); const c = WP(u.head); c.x = 0; return distSeg(c, V(0, HING.y, HING.z + 0.08), ponta) - 0.33 * ESC; });
 R.medir('diamante: base − saliência (m, depois de 1,8 s)', (t) => t >= 1.8 ? baseDe(dia) - 2.34 : null);
 R.medir('luva +x × diamante solto (m, 1,9 a 2,1 s)', (t) => t >= 1.9 && t <= 2.1 ? WP(u.H).distanceTo(dia.getWorldPosition(V())) : null);
-R.medir('braço +x: altura no lábio da abertura − (borda + raio) (m)', (t) => { if (t < 0.6 || t > 2.3) return null; lad.updateMatrixWorld(true); const ui = u.upper.children[0]; const sh = ui.localToWorld(V(0.28, 1.46, 0)), w = WP(u.H); if ((sh.z - ZF) * (w.z - ZF) > 0) return null; const k = (sh.z - ZF) / (sh.z - w.z); return lerp(sh.y, w.y, k) - (GY - GH / 2) - 0.078 * ESC; });
+R.medir('braço +x: folga sobre a borda de baixo da abertura (m, frente e fundo da borda)', (t) => { if (t < 0.5 || t > 2.4) return null; lad.updateMatrixWorld(true); const ui = u.upper.children[0]; const sh = ui.localToWorld(V(0.28, 1.46, 0)), w = WP(u.H); let mn = null; for (const z of [ZF, ZF - 0.2]) { if ((sh.z - z) * (w.z - z) > 0) continue; const k = (sh.z - z) / (sh.z - w.z); const v = lerp(sh.y, w.y, k) - 0.02 - (GY - GH / 2) - 0.078 * ESC; mn = mn == null ? v : Math.min(mn, v); } return mn; });
+R.medir('ombro +x: altura (m)', () => { lad.updateMatrixWorld(true); return u.upper.children[0].localToWorld(V(0.28, 1.46, 0)).y; });
 R.medir('luva -x × lateral do capô (m, na batida)', (t) => Math.abs(t - T_BATE) < 0.03 ? WP(LUVA_L).distanceTo(V(LADO_ABERTURA + 0.05, 2.35, ZF + 0.22)) : null);
 R.medir('tronco: frente do peito × frente do capô (m)', () => { lad.updateMatrixWorld(true); const ui = u.upper.children[0]; const peito = ui.localToWorld(V(0, 1.35, 0.27)); return peito.z - (ZF + 0.0); });
 
