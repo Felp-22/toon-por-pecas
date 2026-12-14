@@ -48,3 +48,18 @@ Formato de cada entrada: feedback do Felipe nas palavras dele, o que foi entregu
 **Regra nova:** a revisão tem duas perguntas separadas: (1) está quebrado? (2) está no nível da referência? A segunda só se responde com o quadro da referência ao lado, no mesmo instante.
 
 **Verificação:** grade com a referência em cima e o nosso embaixo, nos mesmos tempos, antes de cada entrega.
+
+## I-04 — O método do Felipe: elementos genéricos e invariantes
+
+**Pedido do Felipe:** "vamos fazer o seguinte: vamos por elementos genericos e ivariantes. mapeie tudo, literalmente tudo q aparece no primeiro take e me fale."
+
+**O que foi entregue:** inventário completo do take 1: céu chapado, morro arredondado, pilha cônica, chão liso, cava em degraus, caminhão basculante, picape, carrinho-gerador, prédio de escritório, guarita, galpão aberto, caixa-d'água, torre de iluminação, placa em dois postes, placa de aviso, pórtico de aço, cerca de três fios, cerca de tela, esteira, pedra low-poly, caixote, diamante, brilho em estrela, personagem base, close do rosto e legenda.
+
+**Autoanálise**
+- O que mudou: até aqui eu pensava em planos; o Felipe passou a pensar em peças. Uma peça invariante é construída uma vez e reaparece em vários takes.
+- Por que funciona: com a cena dividida em peças, o defeito ganha nome ("o caminhão está alto demais", "o diamante fora da mão") e a correção atinge só aquela peça.
+- Por que eu não fiz isso antes: comecei pelo resultado (o vídeo) em vez de começar pelas partes.
+
+**Regra nova:** antes de modelar, fazer o inventário exaustivo do take: cada item com forma, proporção, cor, peças e detalhes visíveis na referência.
+
+**Verificação:** nada entra na cena sem estar no inventário.
