@@ -27,3 +27,5 @@ Problemas que já custaram tempo, com a correção. Número entre colchetes = in
 - [Fase A, rodada 3] Prova de que um take aprovado não mudou é a comparação pixel a pixel, não "renderiza sem erro".
 - [Vídeo completo, Elementos] Calçado de cano alto com a canela inclinada mais que uns 25° e o calcanhar no chão faz o cano entrar no chão. Em agachamentos e poses de joelho dobrado, apoiar na ponta do pé ou baixar o cano.
 - [Vídeo completo, PC] A ponte com o PC recusa arquivos acima de cerca de 25 MB; os recortes da referência são a maior parte do pacote. Levar só os recortes do papel (prefixo).
+- [Vídeo completo, PC] O PowerShell do PC cai por tempo esgotado em chamadas longas (esperando a fila de render). Rodar no PC com `Start-Process` em segundo plano gravando log, e ler o log depois.
+- [Vídeo completo, PC] O shell Linux do PC (device_bash) não abre: a virtualização está desligada. Usar o PowerShell.
