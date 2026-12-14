@@ -14,7 +14,7 @@
    - cabeca(x, y, z); olhos(fechado 0..1); olhar(dx, dy); boca(abertura, sorriso, lado).
    - pose de descanso pronta ao criar; ombros em userData.ombros, quadril em userData.quadrilY.
    Ajudante de andar: passada(fase, o) (no fim do arquivo). */
-import { THREE, T, box, cyl, sph, capsule, lathe, torus, grp, ctex, lerp, OUTLINE } from '../../nucleo/core.js';
+import { THREE, T, B, box, cyl, sph, capsule, cone, lathe, torus, grp, ctex, lerp, OUTLINE } from '../../nucleo/core.js';
 import { C, joelhoIK, refazTubo, botaAlta, montarBoca, worker2 } from './pecas.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 /* tubo de membro reconstruível (geometria refeita por refazTubo; o contorno acompanha) */
@@ -53,6 +53,60 @@ function quepe(head, r) {
   return q;
 }
 
+
+/* ---------------- figurino dos takes 6 a 52 (peças que se vestem; servem ao construtor genérico e ao ladrão) ---------------- */
+/* raio do perfil do tronco (lathe) na altura y */
+const raioPerfil = (perfil, y) => { for (let i = 0; i < perfil.length - 1; i++) { const [r0, y0] = perfil[i], [r1, y1] = perfil[i + 1]; if (y >= y0 && y <= y1 && y1 > y0) return r0 + (r1 - r0) * (y - y0) / (y1 - y0); } return 0; };
+/* polígono convexo [[x, y], ...] colado na frente do tronco (lathe com escala z = Z), afastado dz da superfície.
+   Os triângulos são subdivididos para a peça acompanhar a curva do tronco sem entrar nele. */
+function naFrente(parent, perfil, Z, poly, cor, dz = 0.004, contorno = false) {
+  let area = 0; for (let i = 0; i < poly.length; i++) { const [x0, y0] = poly[i], [x1, y1] = poly[(i + 1) % poly.length]; area += x0 * y1 - x1 * y0; } if (area < 0) poly = [...poly].reverse(); /* sempre anti-horário visto de frente */
+  let tris = []; for (let i = 1; i < poly.length - 1; i++) tris.push([poly[0], poly[i], poly[i + 1]]);
+  for (let n = 0; n < 3; n++) { const nt = []; for (const [a, b, c] of tris) { const m = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; const ab = m(a, b), bc = m(b, c), ca = m(c, a); nt.push([a, ab, ca], [ab, b, bc], [ca, bc, c], [ab, bc, ca]); } tris = nt; }
+  const pos = []; const z = (x, y) => Z * Math.sqrt(Math.max(0, raioPerfil(perfil, y) ** 2 - x * x)) + dz;
+  for (const t of tris) for (const [x, y] of t) pos.push(x, y, z(x, y));
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, T(cor)); m.castShadow = true; if (contorno) { const o = new THREE.Mesh(geo, OUTLINE); o.name = 'outline'; m.add(o); } parent.add(m); return m;
+}
+/* camisa branca em V, lapelas e gravata na frente do paletó (referência: terno_frente, t46). k = escala do tronco */
+function peitilho(ui, perfil, Z, o = {}) {
+  const top = o.topo ?? 1.5, k = o.k ?? 1, w = 0.115 * k, fundo = top - 0.3 * k;
+  const g = grp(ui);
+  naFrente(g, perfil, Z, [[-w, top], [0, fundo], [w, top]], o.camisa || '#f2f0ea', 0.004, true);
+  for (const s of [-1, 1]) naFrente(g, perfil, Z, [[s * w, top + 0.004], [s * (w + 0.055 * k), top - 0.02], [0.012 * s, fundo - 0.03 * k], [0, fundo]], o.lapela || '#2a2c33', 0.005);
+  naFrente(g, perfil, Z, [[-0.028 * k, top - 0.005], [0.028 * k, top - 0.005], [0.02 * k, top - 0.05 * k], [-0.02 * k, top - 0.05 * k]], o.gravata || '#c8202a', 0.008);
+  naFrente(g, perfil, Z, [[-0.022 * k, top - 0.05 * k], [0.022 * k, top - 0.05 * k], [0.04 * k, top - 0.34 * k], [0, top - 0.4 * k], [-0.04 * k, top - 0.34 * k]], o.gravata || '#c8202a', 0.008, true);
+  return g;
+}
+/* distintivo dourado no peito, do lado +x (aparece à direita do quadro com o personagem de frente; referência: guarda_distintivo) */
+function distintivo(ui, perfil, Z, o) { const y = o.y ?? 1.36, x = o.x ?? 0.15; const r = raioPerfil(perfil, y); const z = Z * Math.sqrt(Math.max(0, r * r - x * x));
+  const d = cyl(0.036, 0.036, 0.016, T('#e8b322', { emissive: new THREE.Color('#4a3300') }), { parent: ui, pos: [x, y, z + 0.004], rot: [Math.PI / 2, 0, 0], seg: 28 });
+  d.quaternion.setFromUnitVectors(V(0, 1, 0), V(x, 0, z / (Z * Z)).normalize()); return d; }
+/* chapéu-coco: copa arredondada preta, fita marrom-escura, aba estreita um pouco virada (referência: coco_rosto, terno_frente) */
+export function chapeuCoco(head, R, o = {}) { const k = R / 0.21; const g = grp(head, [0, R * (o.y ?? 0.42), o.z ?? 0], [o.incl ?? -0.06, 0, 0]);
+  lathe([[0.222, 0], [0.226, 0.04], [0.22, 0.12], [0.2, 0.185], [0.15, 0.225], [0.07, 0.24], [0, 0.243]].map(([r, y]) => [r * k, y * k]), o.cor || '#1d1d22', { parent: g, seg: 40 });
+  cyl(0.229 * k, 0.229 * k, 0.045 * k, o.fita || '#3b2418', { parent: g, pos: [0, 0.03 * k, 0], seg: 40, out: false });
+  const aba = lathe([[0.215 * k, -0.006 * k], [0.3 * k, -0.004 * k], [0.335 * k, 0.022 * k], [0.325 * k, 0.03 * k], [0.29 * k, 0.012 * k], [0.215 * k, 0.012 * k]], o.cor || '#1d1d22', { parent: g, seg: 40 }); aba.scale.z = 0.92;
+  return g; }
+/* boné reto vermelho (amigo): copa cilíndrica de topo chato, um pouco mais larga em cima, faixa mais escura e pala curta */
+function bone(head, R, cor = '#d8352b') { const g = grp(head, [0, R * 0.6, 0], [-0.05, 0, 0]);
+  cyl(R * 0.97, R * 0.93, R * 0.58, cor, { parent: g, pos: [0, R * 0.29, 0], seg: 40 });
+  cyl(R * 0.945, R * 0.945, R * 0.13, '#a3241d', { parent: g, pos: [0, R * 0.065, 0], seg: 40, out: false });
+  const pala = cyl(R * 0.62, R * 0.62, R * 0.05, '#a3241d', { parent: g, pos: [0, R * 0.03, R * 0.62], seg: 32 }); pala.scale.set(1, 1, 0.7);
+  return g; }
+/* óculos: 'escuros' = lentes pretas redondas pequenas; 'redondos' = aro preto grosso em volta do olho (olho visível) */
+function oculos(head, R, ER, tipo) { const g = grp(head);
+  for (const s of [-1, 1]) { const e = grp(g, [s * R * 0.32, R * 0.2, R * 0.9], [0, s * 0.3, 0]);
+    if (tipo === 'escuros') { const l = sph(ER * 1.12, '#121216', { parent: e, pos: [0, 0, ER * 0.62] }); l.scale.set(1, 0.92, 0.32); sph(ER * 0.3, B('#5a5f6e'), { parent: e, pos: [-ER * 0.35, ER * 0.35, ER * 0.98], out: false }).scale.set(1, 0.7, 0.3); }
+    else { torus(ER * 1.18, ER * 0.3, '#141418', { parent: e, pos: [0, 0, ER * 0.5] }); } }
+  capsule(R * 0.025, R * 0.16, tipo === 'escuros' ? '#121216' : '#141418', { parent: g, pos: [0, R * 0.24, R * 1.0], rot: [0, 0, Math.PI / 2] });
+  return g; }
+/* cabelo branco cacheado (comprador idoso): bolas grandes cobrindo topo, lados e nuca, sem tampar o rosto (referência: idoso_costas) */
+function cabeloCacheado(head, R, cor = '#e7e4df') { const g = grp(head);
+  const bolas = [[80, 0, 0.5], [68, 120, 0.5], [68, 240, 0.5], [40, 70, 0.44], [38, 130, 0.48], [36, 180, 0.48], [38, 230, 0.48], [40, 290, 0.44], [12, 110, 0.42], [14, 180, 0.46], [12, 250, 0.42], [-12, 150, 0.38], [-12, 210, 0.38], [55, 30, 0.38], [55, 330, 0.38]];
+  for (const [el, az, r] of bolas) { const a = az * Math.PI / 180, e = el * Math.PI / 180; const p = [Math.sin(a) * Math.cos(e) * R * 0.98, Math.sin(e) * R * 1.08 + R * 0.05, Math.cos(a) * Math.cos(e) * R * 0.95]; sph(R * r, cor, { parent: g, pos: p, seg: 20, seg2: 14 }); }
+  return g; }
+
 /* ---------------- construtor genérico ---------------- */
 function boneco(cfg) {
   cfg = { altura: 2.18, ...cfg };
@@ -64,7 +118,8 @@ function boneco(cfg) {
     const q = [s * HX, QY, 0], a = [s * (HX + 0.01), cfg.tornozelo, 0];
     pernas.push(tubo([q, joelhoIK(q, a, cfg.coxa, cfg.canela), a], cfg.pernaR, cfg.calca, root));
     const bg = grp(root, a); const canela = grp(bg);
-    if (cfg.calcado === 'sapato') { const p = sph(0.105, cfg.sapatoCor || '#15151a', { parent: bg, pos: [0, -cfg.tornozelo + 0.06, 0.07] }); p.scale.set(1.05, 0.62, 1.6); cyl(cfg.pernaR * 0.95, cfg.pernaR * 0.98, 0.06, cfg.calca, { parent: canela, pos: [0, 0.01, 0] }); }
+    if (cfg.calcado === 'sapato') { const p = sph(0.105, cfg.sapatoCor || '#15151a', { parent: bg, pos: [0, -cfg.tornozelo + 0.06, 0.07] }); p.scale.set(1.05, 0.62, 1.6);
+      if (cfg.sola) { const so = sph(0.106, cfg.sola, { parent: bg, pos: [0, -cfg.tornozelo + 0.035, 0.07], theta: Math.PI / 2 }); so.rotation.x = Math.PI; so.scale.set(1.07, 0.32, 1.62); } cyl(cfg.pernaR * 0.95, cfg.pernaR * 0.98, 0.06, cfg.calca, { parent: canela, pos: [0, 0.01, 0] }); }
     else { const b = botaAlta(bg, { cor: cfg.botaCor || '#4a2c1b' }); bg.userData.bota = b; }
     pes.push({ bg, canela });
   }
@@ -78,7 +133,7 @@ function boneco(cfg) {
   const pele = cfg.pele;
   const ht = ctex(512, 256, (x, w, h) => { x.fillStyle = pele; x.fillRect(0, 0, w, h); if (cfg.barba) { x.fillStyle = cfg.barba; x.beginPath(); x.ellipse(w * 0.25, h * 0.8, w * 0.16, h * 0.2, 0, 0, 7); x.fill(); } });
   const hm = sph(R, T('#ffffff', { map: ht }), { parent: head, seg: 40, seg2: 28 }); hm.scale.set(1, cfg.cabecaAlt || 1.1, 0.96);
-  sph(R * 0.3, pele, { parent: head, pos: [0, -R * 0.17, R * 0.97] }).scale.set(1, 0.9, 0.95);
+  { const nk = cfg.nariz || 1; sph(R * 0.3 * nk, pele, { parent: head, pos: [0, -R * 0.17 - R * 0.06 * (nk - 1), R * (0.97 + 0.12 * (nk - 1))] }).scale.set(1, 0.9, 0.95); }
   for (const s of [-1, 1]) sph(R * 0.21, pele, { parent: head, pos: [s * R * 0.97, -R * 0.05, -R * 0.05] }).scale.set(0.5, 1, 0.8);
   /* olhos com pálpebra (rotação lerp(-PI/2, PI/2, fechado)) */
   const olhos = [], pals = [];
@@ -88,13 +143,19 @@ function boneco(cfg) {
     const pl = sph(ER * 1.15, pele, { parent: e, theta: Math.PI / 2, seg: 24 }); pl.rotation.x = -Math.PI / 2; pals.push(pl);
     if (cfg.sobrancelha) capsule(R * 0.035, R * 0.2, cfg.sobrancelha, { parent: head, pos: [s * R * 0.34, R * 0.47, R * 0.83], rot: [0, 0, Math.PI / 2 + s * 0.12] });
   }
-  if (cfg.bigode) for (const s of [-1, 1]) { const b = sph(R * 0.17, cfg.bigode, { parent: head, pos: [s * R * 0.14, -R * 0.4, R * 0.9], rot: [0, 0, -s * 0.35] }); b.scale.set(1.2, 0.55, 0.6); }
+  if (cfg.bigode) for (const s of [-1, 1]) { const b = sph(R * 0.17, cfg.bigode, { parent: head, pos: [s * R * 0.14, -R * (0.4 + 0.16 * ((cfg.nariz || 1) - 1)), R * (0.9 + 0.04 * ((cfg.nariz || 1) - 1))], rot: [0, 0, -s * 0.35] }); b.scale.set(1.2, 0.55, 0.6); }
   const ex = R, ey = R * (cfg.cabecaAlt || 1.1), ez = R * 0.96;
   const by = -R * 0.55; const surf = (x, y) => ez * Math.sqrt(Math.max(0.05, 1 - (x / ex) ** 2 - (y / ey) ** 2));
   const base = [[-0.33, by + R * 0.07], [-0.1, by - R * 0.03], [0.12, by - R * 0.03], [0.34, by + R * 0.06]].map(([x, y]) => [x * R, y, surf(x * R, y) + 0.008]);
   const linha = tubo(base, R * 0.045, cfg.labio || '#3a1b12', head); linha.children[0].visible = false;
   if (cfg.chapeu === 'capacete') capacete(head, cfg.chapeuCor);
   if (cfg.chapeu === 'quepe') quepe(head, R);
+  if (cfg.chapeu === 'coco') chapeuCoco(head, R);
+  if (cfg.chapeu === 'bone') bone(head, R, cfg.chapeuCor);
+  if (cfg.oculos) oculos(head, R, ER, cfg.oculos);
+  if (cfg.cabelo === 'cacheado') cabeloCacheado(head, R, cfg.cabeloCor);
+  if (cfg.gravata) peitilho(ui, cfg.troncoPerfil, cfg.troncoZ, cfg.gravata);
+  if (cfg.distintivo) distintivo(ui, cfg.troncoPerfil, cfg.troncoZ, cfg.distintivo);
   /* braços */
   const bracos = [], maos = [];
   for (const s of [-1, 1]) { const m = tubo([[s * OX, OY, 0], [s * (OX + 0.05), OY - 0.3, -0.02], [s * (OX + 0.06), OY - 0.58, 0.03]], cfg.bracoR, cfg.manga, ui); bracos.push(m);
@@ -106,6 +167,7 @@ function boneco(cfg) {
   const pendurados = [];
   const ud = g.userData;
   ud.root = root; ud.head = head; ud.upper = up; ud.ombros = ombros; ud.quadrilY = QY; ud.maos = maos; ud.pes = pes;
+  ud.medidas = { L1: cfg.coxa, L2: cfg.canela, QY, PR: cfg.pernaR, tornozelo: cfg.tornozelo, HX, OX, OY, braco: cfg.braco1 + cfg.braco2 };
   ud.arms = (wE, wD, palmaE, palmaD) => { [wD, wE].forEach((w, i) => { const s = i ? 1 : -1; const sh = ombros[i];
       const e = joelhoIK(sh, w, cfg.braco1, cfg.braco2, [s * 0.35, -0.25, -1]); refazTubo(bracos[i], [sh, e, w], cfg.bracoR, 24);
       const mh = maos[i].g; mh.position.set(...w); const pal = (i ? palmaE : palmaD) || [-s, 0, 0.25];
@@ -123,7 +185,7 @@ function boneco(cfg) {
   ud.cabeca = (x = 0, y = 0, z = 0) => head.rotation.set(x, y, z);
   ud.olhos = (f = 0) => { pals.forEach(p => p.rotation.x = lerp(-Math.PI / 2, Math.PI / 2 * 0.98, f)); olhos.forEach(p => p.visible = f < 0.6); };
   ud.olhar = (dx = 0, dy = 0) => olhos.forEach(p => p.position.set(dx * ER * 0.4, -ER * 0.05 + dy * ER * 0.35, ER * 0.7));
-  ud.boca = montarBoca(head, linha, { ex, ey, ez, base, cy: by, raio: R * 0.045, escala: R / 0.21 });
+  ud.boca = montarBoca(head, linha, { ex, ey, ez, base, cy: by + R * (cfg.bocaAbertaDy || 0), raio: R * 0.045, escala: R / 0.21 });
   /* pose de descanso */
   const PX = cfg.peX ?? HX + 0.01; const rest = () => { ud.legs([PX, cfg.tornozelo, 0], [-PX, cfg.tornozelo, 0]); ud.arms([OX + 0.07, OY - (cfg.braco1 + cfg.braco2) * 0.97, 0.05], [-(OX + 0.07), OY - (cfg.braco1 + cfg.braco2) * 0.97, 0.05]); };
   rest(); ud.descanso = rest; if (E) { root.scale.setScalar(cfg.altura / (cfg.altura + E)); ud.escala = root.scale.x; }
@@ -155,7 +217,7 @@ export function guarda(o = {}) {
     quadril: 1.06, quadrilX: 0.13, tornozelo: 0.1, coxa: 0.5, canela: 0.48, pernaR: 0.125, ombro: 1.55, ombroX: 0.255, bracoR: 0.085, braco1: 0.355, braco2: 0.335, /* ombro dentro da linha do tronco (sem calombo) */
     troncoPerfil: [[0, 0.98], [0.27, 0.98], [0.29, 1.06], [0.3, 1.42], [0.29, 1.6], [0.23, 1.71], [0.11, 1.76], [0, 1.77]], troncoZ: 0.84,
     cinto: '#16161b', cintoY: 1.07, pernaExtra: 0.45, altura: 2.42, peX: 0.15, cintoR: 0.3, cabecaY: 2.03, cabecaR: 0.235, cabecaAlt: 1.04, chapeu: 'quepe', calcado: 'sapato', sapatoCor: '#16161b',
-    pele: '#e3a676', barba: '#cf9466', camisa: '#26397a', manga: '#26397a', calca: '#22346e', punho: '#1f2f66', sobrancelha: '#6b3a1e', bigode: '#6b3a1e', maoK: 1.12, olhoR: 0.15, ...o
+    bocaAbertaDy: -0.13, pele: '#e3a676', barba: '#cf9466', camisa: '#26397a', manga: '#26397a', calca: '#22346e', punho: '#1f2f66', sobrancelha: '#6b3a1e', bigode: '#6b3a1e', maoK: 1.12, olhoR: 0.15, ...o
   });
 }
 
@@ -182,4 +244,114 @@ export function ladrao(o = {}) {
   const rest = () => { u.calcado(descalco ? 'descalco' : 'bota'); if (descalco) u.legs([0.15, 0.122, 0], [-0.15, 0.122, 0]); else u.legs([0.17, 0.121, 0], [-0.17, 0.121, 0]);
     u.tronco(0, 0, 0); u.cabeca(0, 0, 0); u.arms([0.38, 0.84, 0.06], [-0.38, 0.84, 0.06], MAO, MAO); };
   rest(); u.descanso = rest; return m;
+}
+
+/* ======================= takes 6 a 52 ======================= */
+const PERFIL_W2 = [[0, 0.9], [0.25, 0.9], [0.27, 0.96], [0.27, 1.38], [0.255, 1.5], [0.19, 1.57], [0.09, 1.6], [0, 1.61]]; /* tronco do worker2 (lathe, escala z 0,8) */
+/* vestir(ladrão, figurino): troca o figurino do worker2 sem mexer na geometria aprovada.
+   'macacao' (takes 31 a 33): macacão azul-royal inteiriço (tronco, mangas, calça), capacete branco, mesma máscara,
+     luvas pretas e botas marrons; sem colete nem camisa listrada (referência: macacao_lado, macacao_agachado).
+   'terno' (takes 44 a 50, disfarce de comprador): paletó e calça cinza-escuros, camisa branca em V, gravata vermelha,
+     chapéu-coco preto no lugar do capacete, sapatos pretos; mesma máscara e luvas (referência: terno_frente, terno_lupa).
+     O terno usa a bota baixa (sapato) do worker2: criar com ladrao({ figurino: 'terno' }), que já passa botaAlta: false. */
+export function vestir(m, figurino) {
+  const u = m.userData, P = u.pecas; if (!figurino || figurino === 'listrado') return m;
+  const pintar = (mesh, cor) => { mesh.material = T(cor); };
+  const roupa = figurino === 'macacao' ? { tronco: '#2f5fcc', manga: '#2f5fcc', calca: '#2a56bd' } : { tronco: '#3a3c44', manga: '#3a3c44', calca: '#34363d' };
+  pintar(P.tor, roupa.tronco); P.vest.visible = false; pintar(P.ar, roupa.manga); pintar(P.al, roupa.manga); P.ombros.forEach(o => pintar(o, roupa.manga));
+  u.pernas.forEach(p => pintar(p, roupa.calca)); P.quadris.forEach(q => pintar(q, roupa.calca));
+  if (figurino === 'macacao') { P.capacete.forEach(c => pintar(c, '#f3f3ef'));
+    naFrente(P.ui, PERFIL_W2, 0.8, [[-0.008, 0.95], [0.008, 0.95], [0.008, 1.5], [-0.008, 1.5]], '#1d3f99', 0.003); /* zíper */
+    naFrente(P.ui, PERFIL_W2, 0.8, [[-0.1, 1.52], [0, 1.43], [0.1, 1.52], [0.05, 1.56], [-0.05, 1.56]], '#2a56bd', 0.005, true); } /* gola */
+  if (figurino === 'terno') { P.capacete.forEach(c => c.visible = false); u.chapeu = chapeuCoco(u.head, 0.21, { y: 0.4 });
+    peitilho(P.ui, PERFIL_W2, 0.8, { topo: 1.5, lapela: '#2a2c33' }); P.botasBaixas.forEach(b => pintar(b, '#17171b')); }
+  u.figurino = figurino; return m;
+}
+/* acessórios do ladrão (criados na primeira chamada; mostrar/esconder):
+   gota(v): gota de suor azul-clara na têmpora -x (lado esquerdo do quadro), take 50 (referência: susto_gota).
+   lupa(v): lupa de joalheiro (monóculo) no olho +x, takes 45 a 50 (referência: terno_lupa).
+   indicador(lado, v): dedo indicador esticado na luva ('E' = mão +x, a que segura o diamante; 'D' = mão -x), take 41.
+     Com a mão +x em rotação [0, 0, 0] o dedo aponta para cima (+y do tronco). */
+function acessoriosLadrao(m) {
+  const u = m.userData, h = u.head; let gota = null, lupa = null; const dedos = {};
+  u.gota = (v = true) => { if (!gota) { gota = grp(h, [-0.205, 0.075, 0.1], [0, 0, 0.25]); sph(0.026, '#8fd5f6', { parent: gota }); cone(0.0245, 0.045, '#8fd5f6', { parent: gota, pos: [0, 0.03, 0], seg: 20 }); sph(0.008, B('#ffffff'), { parent: gota, pos: [-0.004, 0.006, 0.022], out: false }); } gota.visible = v; };
+  u.lupa = (v = true) => { if (!lupa) { lupa = grp(h, [0.075, 0.04, 0.228]); torus(0.043, 0.012, '#9aa1aa', { parent: lupa, seg: 32 }); cyl(0.04, 0.04, 0.006, T('#d3ecf7', { transparent: true, opacity: 0.8 }), { parent: lupa, rot: [Math.PI / 2, 0, 0], seg: 28, out: false }); cyl(0.046, 0.05, 0.035, '#3a3d44', { parent: lupa, pos: [0, 0, -0.022], rot: [Math.PI / 2, 0, 0], seg: 28, open: true }); } lupa.visible = v; };
+  u.indicador = (lado = 'E', v = true) => { if (!dedos[lado]) { const L = u.luvas[lado === 'E' ? 1 : 0]; dedos[lado] = lado === 'E' ? capsule(0.026, 0.085, '#18181c', { parent: L, pos: [0.0, 0.1, -0.05] }) : capsule(0.025, 0.08, '#18181c', { parent: L, pos: [0, 0.12, 0] }); } dedos[lado].visible = v; };
+  return m;
+}
+/* ladrão dos takes 6 a 52: o mesmo ladrao() com figurino e acessórios. o.figurino: 'listrado' (padrão) | 'macacao' | 'terno'. */
+export function ladraoFigurino(o = {}) { const { figurino = 'listrado', ...op } = o; const m = ladrao({ ...(figurino === 'terno' ? { botaAlta: false } : {}), ...op }); vestir(m, figurino); return acessoriosLadrao(m); }
+
+/* sentar(m, h): senta o personagem (ladrão ou construtor genérico) num assento de altura h (no mundo, a partir do chão do
+   personagem): o quadril desce até a coxa apoiar no assento, coxas para a frente, pés no chão. Devolve os tornozelos
+   usados, para a Atuação ajustar. levantar(m) volta o corpo para a altura de pé (a pose de pernas fica por conta de descanso()). */
+export function sentar(m, h = 0.48, o = {}) { const u = m.userData, M = u.medidas, esc = u.escala || 1; const tz = M.tornozelo ?? 0.121, hx = (M.HX ?? 0.12) + (o.abre ?? 0.05);
+  const ry = h - (M.QY - M.PR) * esc + (o.folga ?? 0.014); /* folga: a coxa dobrada desce um pouco abaixo do quadril */ u.root.position.y = ry; const ay = tz - ry / esc, az = o.frente ?? M.L1 * 0.95;
+  const pe = [hx, ay, az], pd = [-hx, ay, az]; u.legs(pe, pd); return { pe, pd, rootY: ry }; }
+export function levantar(m) { m.userData.root.position.y = 0; }
+
+/* amigo (takes 12 e 13): pele morena, boné vermelho reto, óculos escuros redondos, blusa verde de manga comprida, calça
+   jeans azul, tênis brancos; mesma proporção do ladrão (pernas longas). Mãos sem luva (mao(lado, fecha) fecha o punho;
+   a luva de beisebol é objeto: segurar('D', luva)). Referência: amigo_34, amigo_corpo. */
+export function amigo(o = {}) {
+  return boneco({ ...PROP_TRAB, colete: null, luva: null, maoK: 1.05, barba: null, pele: '#c38654', camisa: '#2f9a60', manga: '#2f9a60', calca: '#2f4e8a', chapeu: 'bone', chapeuCor: '#d8352b',
+    oculos: 'escuros', sobrancelha: '#2a1a12', labio: '#5a2a14', calcado: 'sapato', sapatoCor: '#f4f4f0', sola: '#c4c8cf', ...o });
+}
+/* comprador idoso (takes 42, 47 e 48): cabelo branco cacheado, camisa branca, calça cinza, pele clara; aparece de costas e
+   sentado. Frente sem referência (só de costas). Referência: idoso_costas. */
+export function compradorIdoso(o = {}) {
+  return boneco({ ...PROP_TRAB, colete: null, luva: null, maoK: 1.0, barba: null, chapeu: null, cabelo: 'cacheado', cabeloCor: '#e7e4df', pele: '#f0c7a4', camisa: '#f1efe9', manga: '#f1efe9', calca: '#7f838c',
+    sobrancelha: '#d9d5cd', calcado: 'sapato', sapatoCor: '#3a2a20', ...o });
+}
+/* comprador de chapéu-coco (takes 42 e 43): chapéu-coco preto com fita, óculos redondos de aro preto grosso, nariz grande,
+   bigode marrom-escuro, terno cinza, camisa branca e gravata vermelha. Referência: coco_rosto, coco_corpo. */
+export function compradorCoco(o = {}) {
+  return boneco({ ...PROP_TRAB, colete: null, luva: null, maoK: 1.0, barba: null, chapeu: 'coco', oculos: 'redondos', nariz: 1.45, bigode: '#4a2c1c', pele: '#c98b5f', camisa: '#5b5e67', manga: '#5b5e67', calca: '#4c4f57',
+    gravata: { topo: 1.5, lapela: '#484b54' }, sobrancelha: '#3a2416', calcado: 'sapato', sapatoCor: '#18181c', olhoR: 0.22, ...o });
+}
+
+/* ---------------- pombo (takes 22 a 25) ----------------
+   Pombo cinza-azulado do tamanho da cabeça do ladrão (≈ 0,45 de altura de pé): peito lilás, colar verde-água no pescoço,
+   olho laranja com pupila preta, bico curto escuro com cera branca, pés rosados, asas cinza de ponta escura.
+   Referência: pombo_mao, pombo_pe, pombo_asas, pombo_voando. Origem nos pés (chão em y = 0), +z = para onde o bico aponta.
+   Interface (userData):
+   - asas(abre, bate): abre 0 (dobradas junto ao corpo) .. 1 (abertas para os lados); bate = rotação para cima (rad,
+     negativo = para baixo). Pouso (t22): abre 1, bate ~1,2 (asas para cima). Voo: bate oscilando entre -0,5 e 0,9.
+   - cabeca(x, y, z): gira a cabeça (o colar fica no corpo).  corpo(x): inclina o corpo a partir dos pés.
+   - pernas(recolhe): 0 = em pé; 1 = pernas para trás, encolhidas (voo).
+   - pega: grupo na perna -x, acima do pé, para prender o fio do diamante (o fio e o diamante são objetos). */
+export function pombo(o = {}) {
+  const g = new THREE.Group(); const k = o.escala ?? 1; const root = grp(g); root.scale.setScalar(k);
+  const CINZA = '#9097a8', ESC = '#5f6574', LIL = '#9a86b8', VERDE = '#4ea58c', ROSA = '#d77d8d';
+  /* pernas finas rosadas com 3 dedos para a frente e 1 para trás */
+  const pernas = []; let pega = null;
+  for (const s of [-1, 1]) { const p = grp(root, [s * 0.042, 0.115, -0.005]); cyl(0.011, 0.011, 0.11, ROSA, { parent: p, pos: [0, -0.055, 0], seg: 12 });
+    const pe = grp(p, [0, -0.108, 0]); for (const a of [-0.45, 0, 0.45]) capsule(0.0085, 0.04, ROSA, { parent: pe, pos: [Math.sin(a) * 0.026, 0.006, Math.cos(a) * 0.026], rot: [Math.PI / 2, 0, -a] }) ;
+    capsule(0.0085, 0.025, ROSA, { parent: pe, pos: [0, 0.006, -0.02], rot: [Math.PI / 2, 0, 0] });
+    if (s < 0) pega = grp(p, [0, -0.07, 0]); pernas.push(p); }
+  /* corpo */
+  const corpoG = grp(root, [0, 0.11, 0]);
+  const b = sph(0.12, CINZA, { parent: corpoG, pos: [0, 0.1, -0.02], seg: 32, seg2: 22 }); b.scale.set(0.95, 0.92, 1.32); b.rotation.x = -0.75;
+  const peito = sph(0.105, LIL, { parent: corpoG, pos: [0, 0.135, 0.06], seg: 28 }); peito.scale.set(0.92, 1.0, 0.95);
+  const colar = sph(0.078, VERDE, { parent: corpoG, pos: [0, 0.215, 0.075], seg: 28 }); colar.scale.set(1, 0.62, 1);
+  const rabo = box(0.15, 0.024, 0.17, ESC, { parent: corpoG, pos: [0, 0.0, -0.17], rot: [-0.85, 0, 0], r: 0.01 });
+  /* cabeça */
+  const cab = grp(corpoG, [0, 0.27, 0.085]);
+  sph(0.078, CINZA, { parent: cab, pos: [0, 0.02, 0], seg: 28 });
+  for (const s of [-1, 1]) { const e = grp(cab, [s * 0.052, 0.04, 0.035], [0, s * 0.95, 0]); const ir = sph(0.026, '#f0921e', { parent: e }); ir.scale.set(1, 1, 0.45); sph(0.013, '#111114', { parent: e, pos: [0, 0, 0.011], out: false }).scale.set(1, 1, 0.5); sph(0.004, B('#ffffff'), { parent: e, pos: [0.004, 0.005, 0.017], out: false }); }
+  const cera = sph(0.02, '#f3f3f1', { parent: cab, pos: [0, 0.035, 0.07] }); cera.scale.set(0.9, 0.75, 1.1);
+  cone(0.014, 0.05, '#4b4347', { parent: cab, pos: [0, 0.022, 0.1], rot: [Math.PI / 2 + 0.25, 0, 0], seg: 16 });
+  /* asas: pá cinza com ponta escura; dobradas, correm ao longo do corpo para trás */
+  const asas = [];
+  for (const s of [-1, 1]) { const bat = grp(corpoG, [s * 0.1, 0.17, 0.02]); const ab = grp(bat); const a = grp(ab, [0, 0, 0], [-0.5, 0, 0]); /* ponta da asa para baixo e para trás, colada ao corpo */
+    const pa = sph(0.1, CINZA, { parent: a, pos: [0, 0, -0.095], seg: 24 }); pa.scale.set(0.22, 0.5, 1.1);
+    const ponta = sph(0.075, ESC, { parent: a, pos: [0, -0.005, -0.18], seg: 20 }); ponta.scale.set(0.2, 0.42, 0.85);
+    asas.push({ bat, ab, s }); }
+  const ud = g.userData; ud.root = root; ud.cab = cab; ud.pega = pega;
+  ud.asas = (abre = 0, bate = 0) => asas.forEach(({ bat, ab, s }) => { ab.rotation.set(0, -s * abre * Math.PI / 2, 0); bat.rotation.set(0, 0, s * bate); });
+  ud.cabeca = (x = 0, y = 0, z = 0) => cab.rotation.set(x, y, z);
+  ud.corpo = (x = 0) => { corpoG.rotation.x = x; };
+  ud.pernas = (r = 0) => pernas.forEach(p => { p.rotation.x = -r * 1.2; p.position.y = 0.115 + r * 0.03; });
+  ud.asas(0, 0);
+  return g;
 }

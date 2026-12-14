@@ -19,7 +19,7 @@ O vídeo é feito por uma equipe de subagentes de IA, cada um num papel especial
 - **Nuvem:** edição dos arquivos do repositório, leitura e análise da referência (ffmpeg nos quadros da referência).
 - **PC do Felipe (placa de vídeo):** tudo o que desenha: quadros de teste, galerias, tiras de comparação, testes de capacidade e renders.
 - **Como mandar ao PC:**
-  1. `bash nucleo/pc/empacotar.sh <papel>` (gera `/mnt/user-data/outputs/pc_<papel>.tar.gz`);
+  1. `bash nucleo/pc/empacotar.sh <papel> [prefixo-dos-recortes]` (gera `/mnt/user-data/outputs/pc_<papel>.tar.gz`; leva só os recortes da referência com o prefixo pedido, porque a ponte aceita cerca de 25 MB por arquivo);
   2. enviar o pacote para `C:\Users\felip\Duet\mina_diamante_threejs\pc_<papel>.tar.gz` pela ponte com o PC;
   3. no PowerShell do PC: `powershell -ExecutionPolicy Bypass -File C:\Users\felip\Duet\mina_diamante_threejs\rodar.ps1 -Pacote <pacote> -Raiz C:\Users\felip\Duet\mina_diamante_threejs\tecnica-elementos-invariantes-threejs -Comando "node nucleo/quadro.mjs pagina=... saida=casos/<caso>/saida/..."`;
   4. trazer a imagem de volta pela ponte para conferir.

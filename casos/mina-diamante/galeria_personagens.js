@@ -1,5 +1,7 @@
-/* Galeria dos personagens dos takes 2 a 5: cada par = recorte da referência (esquerda) × nosso (direita).
-   Rodar: PORTA=8767 node nucleo/quadro.mjs pagina=casos/mina-diamante/galeria_personagens.html w=1 h=1 t=0 saida=/tmp/galp */
+/* Galeria dos personagens: cada par = recorte da referência (esquerda) × nosso (direita).
+   Lote 1 (takes 2 a 5): pagina=casos/mina-diamante/galeria_personagens.html
+   Lote 2 (takes 6 a 52): pagina=casos/mina-diamante/galeria_personagens.html?t06 (personagens e animais novos, figurinos, poses e expressões)
+   Rodar: PORTA=8767 node nucleo/quadro.mjs pagina=... w=1 h=1 t=0 saida=/tmp/galp */
 import { THREE, aplicarEstilo, box } from '../../nucleo/core.js';
 import * as A from './pecas.js';
 import * as P from './pecas_personagens.js';
@@ -50,6 +52,61 @@ const items = [
   ['guarda: neutro', 'guarda_rosto', (s) => { vista(P.guarda(), 0, s); return { cam: rosto(2.1) }; }],
   ['guarda: olhos fechados', 'guarda_olhos_fechados', (s) => { const g = vista(P.guarda(), -0.9, s); g.userData.olhos(1); g.userData.cabeca(0.12, 0, 0); return { cam: [[0.0, 2.15, 1.8], [0, 2.05, 0], 36] }; }],
 ];
+
+
+/* ---------- lote 2: takes 6 a 52 ---------- */
+const LF = (o = {}) => P.ladraoFigurino(o);
+const banco = (s, h = 0.48, z = -0.05) => { const b = box(0.62, h, 0.55, '#9ea7b1', { parent: s, pos: [0, h / 2, z], r: 0.02 }); return b; }; /* apoio neutro para as poses sentadas */
+const sentadoLadrao = (m) => { const u = m.userData; P.sentar(m, 0.48); u.arms([0.25, 1.16, 0.36], [-0.25, 1.16, 0.36], [-1.45, 0, 0], [-1.45, 0, 0]); };
+const sentadoBoneco = (m, mesa = false) => { const u = m.userData; P.sentar(m, 0.48); const y = mesa ? 1.2 : 1.02, z = mesa ? 0.5 : 0.42; u.arms([0.24, y, z], [-0.24, y, z], [0, 1, 0.2], [0, 1, 0.2]); };
+const DIM_GUARDA = { passo: 0.4, balanco: 0.75, tornozelo: 0.1, quadrilX: 0.13, ombroX: 0.255, ombro: 1.55, braco: 0.66 };
+const pomboCam = (d = 1.25, y = 0.24) => [[0, y + 0.08, d], [0, y, 0], 34];
+const DE_LADO = ' (ref.: de lado)', SO_COSTAS = ' (ref.: só de costas)';
+const items2 = [
+  ['ladrão macacão: frente' + DE_LADO, 'macacao_lado', (s) => { vista(LF({ figurino: 'macacao' }), 0, s); return { cam: corpo() }; }],
+  ['ladrão macacão: três quartos', 'macacao_lado', (s) => { vista(LF({ figurino: 'macacao' }), 0.9, s); return { cam: corpo() }; }],
+  ['ladrão macacão: costas' + DE_LADO, 'macacao_lado', (s) => { vista(LF({ figurino: 'macacao' }), Math.PI, s); return { cam: corpo() }; }],
+  ['ladrão terno: frente', 'terno_frente', (s) => { vista(LF({ figurino: 'terno' }), 0, s); return { cam: corpo() }; }],
+  ['ladrão terno: três quartos', 'terno_corpo', (s) => { vista(LF({ figurino: 'terno' }), -0.6, s); return { cam: corpo() }; }],
+  ['ladrão terno: costas' + DE_LADO, 'terno_corpo', (s) => { vista(LF({ figurino: 'terno' }), Math.PI, s); return { cam: corpo() }; }],
+  ['amigo: frente', 'amigo_corpo', (s) => { vista(P.amigo(), 0, s); return { cam: corpo() }; }],
+  ['amigo: três quartos', 'amigo_34', (s) => { vista(P.amigo(), 0.7, s); return { cam: corpo() }; }],
+  ['amigo: costas' + DE_LADO, 'amigo_corpo', (s) => { vista(P.amigo(), Math.PI, s); return { cam: corpo() }; }],
+  ['comprador idoso: frente' + SO_COSTAS, 'idoso_costas', (s) => { vista(P.compradorIdoso(), 0, s); return { cam: corpo() }; }],
+  ['comprador idoso: três quartos' + SO_COSTAS, 'idoso_costas', (s) => { vista(P.compradorIdoso(), 0.8, s); return { cam: corpo() }; }],
+  ['comprador idoso: costas', 'idoso_costas', (s) => { vista(P.compradorIdoso(), Math.PI, s); return { cam: corpo() }; }],
+  ['comprador chapéu-coco: frente', 'coco_corpo', (s) => { vista(P.compradorCoco(), 0, s); return { cam: corpo() }; }],
+  ['comprador chapéu-coco: três quartos', 'coco_corpo', (s) => { vista(P.compradorCoco(), -0.7, s); return { cam: corpo() }; }],
+  ['comprador chapéu-coco: costas' + SO_COSTAS.replace('só de costas', 'sem costas'), 'coco_corpo', (s) => { vista(P.compradorCoco(), Math.PI, s); return { cam: corpo() }; }],
+  ['guarda com distintivo: frente', 'guarda_distintivo', (s) => { vista(P.guarda({ distintivo: true }), 0, s); return { cam: corpo(1.2, 4.8) }; }],
+  ['pombo: de lado', 'pombo_mao', (s) => { vista(P.pombo(), Math.PI / 2, s); return { cam: pomboCam() }; }],
+  ['pombo: frente', 'pombo_pe', (s) => { vista(P.pombo(), 0, s); return { cam: pomboCam() }; }],
+  ['pombo: costas (três quartos)', 'pombo_pe', (s) => { vista(P.pombo(), Math.PI * 0.8, s); return { cam: pomboCam() }; }],
+  ['pose: sentado (lado)', 'ladrao_sentado_lado', (s) => { const m = vista(LF(), -1.1, s); banco(s); sentadoLadrao(m); return { cam: [[0.3, 1.1, 3.9], [0, 0.85, 0], 36] }; }],
+  ['pose: sentado (costas)', 'ladrao_sentado_costas', (s) => { const m = vista(LF(), Math.PI - 0.5, s); banco(s); sentadoLadrao(m); return { cam: [[0.3, 1.3, 3.6], [0, 0.85, 0], 36] }; }],
+  ['pose: sentado (frente)', 'ladrao_sentado_tambor', (s) => { const m = vista(LF(), 0, s); banco(s); sentadoLadrao(m); return { cam: [[0.2, 1.0, 3.8], [0, 0.85, 0], 36] }; }],
+  ['pose: mão na barriga, sorriso', 'ladrao_barriga', (s) => { const m = vista(LF(), 0, s); const u = m.userData; u.arms([0.02, 1.12, 0.34], [-0.38, 0.84, 0.06], [0, -0.2, Math.PI / 2], [0, 0, Math.PI]); u.boca(0, 1, 0); return { cam: [[0, 1.55, 2.3], [0, 1.4, 0], 36] }; }],
+  ['pose: indicador em pé, sorriso', 'ladrao_indicador', (s) => { const m = vista(LF(), 0, s); const u = m.userData; u.arms([0.5, 1.72, 0.18], [-0.38, 0.84, 0.06], [0, 0, -0.15], [0, 0, Math.PI]); u.indicador('E'); u.boca(0, 1, 0); return { cam: [[0, 1.35, 3.6], [0, 1.25, 0], 36] }; }],
+  ['pose: andando de cabeça baixa', 'ladrao_cabeca_baixa', (s) => { const m = vista(LF(), -1.2, s); passo(m); m.userData.tronco(0.12, 0, 0); m.userData.cabeca(0.45, 0, 0); m.userData.olhar(0, -0.6); return { cam: [[0.3, 1.25, 3.8], [0, 0.95, 0], 36] }; }],
+  ['pose: macacão agachado', 'macacao_agachado', (s) => { const m = vista(LF({ figurino: 'macacao' }), -1.3, s); const u = m.userData; const d = 0.17; u.root.position.y = -d; const ay = 0.236 + d / u.escala; u.legs([0.17, ay, 0.3], [-0.17, ay, -0.12], [0.35, 0, 0], [0.35, 0, 0]); /* na ponta dos pés: com o calcanhar no chão o cano da bota alta entraria no chão */ u.tronco(0.35, 0, 0); u.cabeca(-0.2, 0, 0); u.arms([0.3, 1.0, 0.45], [-0.3, 1.0, 0.45], [-1.4, 0, 0], [-1.4, 0, 0]); return { cam: [[0.2, 0.95, 3.6], [0, 0.65, 0], 36] }; }],
+  ['pose: macacão deitado de costas', 'macacao_deitado', (s) => { const m = LF({ figurino: 'macacao' }); s.add(m); const u = m.userData; m.rotation.x = -Math.PI / 2; m.position.set(0, 0.2, 0.9); const zp = -0.1; u.cabeca(0.7, 0, 0); u.legs([0.2, 0.55, zp], [-0.2, 0.62, zp], [Math.PI / 2, 0, 0], [Math.PI / 2, 0, 0]); u.arms([0.3, 1.62, 0.5], [-0.3, 1.5, 0.45], [-1.6, 0, 0], [-1.6, 0, 0]); return { cam: [[3.6, 2.4, -0.1], [0, 0.3, -0.15], 40] }; }],
+  ['pose: terno sentado, lupa', 'terno_lupa', (s) => { const m = vista(LF({ figurino: 'terno' }), 0, s); banco(s); const u = m.userData; P.sentar(m, 0.48); u.arms([0.1, 1.24, 0.42], [-0.22, 1.1, 0.42], [-1.2, 0, 0.3], [-1.35, 0, 0]); u.lupa(); u.boca(0, 1, 1); return { cam: [[0, 1.3, 2.7], [0, 1.1, 0], 36] }; }],
+  ['pose: guarda andando (contato)', 'guarda_andando', (s) => { const g = vista(P.guarda({ distintivo: true }), -1.2, s); const u = g.userData; const p = P.passada(0, DIM_GUARDA); u.legs(p.pe, p.pd); u.root.position.y = -0.05; u.arms(p.pulsoE, p.pulsoD); return { cam: [[0.3, 1.3, 4.6], [0, 1.1, 0], 36] }; }],
+  ['pose: guarda acenando', 'guarda_aceno', (s) => { const g = vista(P.guarda({ distintivo: true }), 0, s); const u = g.userData; u.arms([0.5, 2.0, 0.12], [-0.33, 0.95, 0.06], [0, 0, 1], undefined); u.mao('E', 0); return { cam: [[0.2, 1.4, 5.0], [0, 1.25, 0], 36] }; }],
+  ['pose: guarda mão estendida, palma para cima', 'guarda_palma', (s) => { const g = vista(P.guarda({ distintivo: true }), 0, s); const u = g.userData; u.arms([0.33, 0.95, 0.06], [-0.32, 1.12, 0.52], undefined, [0, 1, 0]); u.mao('D', 0.15); return { cam: [[-0.4, 1.5, 3.4], [0, 1.3, 0], 36] }; }],
+  ['pose: amigo punho fechado, mão no peito', 'amigo_34', (s) => { const m = vista(P.amigo(), 0.7, s); const u = m.userData; u.arms([0.27, 1.4, 0.4], [-0.04, 1.3, 0.38], [-0.3, 0, 1], [0.3, 0, 1]); u.mao('E', 1); u.mao('D', 0.4); u.boca(0, 1, 0); return { cam: [[0, 1.45, 3.2], [0, 1.3, 0], 36] }; }],
+  ['pose: comprador idoso sentado (costas)', 'idoso_costas', (s) => { const m = vista(P.compradorIdoso(), Math.PI - 0.3, s); banco(s); sentadoBoneco(m, true); return { cam: [[0.2, 2.1, 2.8], [0, 1.2, 0], 36] }; }],
+  ['pose: comprador chapéu-coco sentado', 'coco_corpo', (s) => { const m = vista(P.compradorCoco(), -0.3, s); banco(s); sentadoBoneco(m, true); return { cam: [[0.2, 1.5, 3.2], [0, 1.1, 0], 36] }; }],
+  ['pose: pombo asas para cima (pouso)', 'pombo_asas', (s) => { const m = vista(P.pombo(), 0.3, s); m.userData.asas(1, 1.25); return { cam: pomboCam(1.6, 0.3) }; }],
+  ['pose: pombo voando', 'pombo_voando', (s) => { const m = vista(P.pombo(), 0.5, s); const u = m.userData; u.root.position.y = 0.2; u.asas(1, 0.35); u.pernas(1); u.corpo(0.3); return { cam: pomboCam(1.7, 0.42) }; }],
+  ['ladrão: triste', 'ladrao_triste', (s) => { const m = vista(LF(), 0, s); const u = m.userData; u.boca(0, -1.6, 0); u.olhar(0, -0.7); u.cabeca(0.18, 0, 0); return { cam: rosto(1.86) }; }],
+  ['ladrão terno: susto e gota de suor', 'susto_gota', (s) => { const m = vista(LF({ figurino: 'terno' }), 0, s); const u = m.userData; u.boca(0.85, 0, 0); u.gota(); return { cam: rosto(1.92) }; }],
+  ['ladrão terno: lupa e sorriso de canto', 'terno_lupa', (s) => { const m = vista(LF({ figurino: 'terno' }), -0.25, s); const u = m.userData; u.lupa(); u.boca(0, 1, 1); return { cam: rosto(1.92) }; }],
+  ['amigo: sorriso', 'amigo_34', (s) => { const m = vista(P.amigo(), 0.5, s); m.userData.boca(0, 1, 0); return { cam: rosto(1.92) }; }],
+  ['comprador chapéu-coco: rosto', 'coco_rosto', (s) => { vista(P.compradorCoco(), 0, s); return { cam: [[0.12, 1.95, 1.3], [0.04, 1.88, 0], 34] }; }],
+  ['guarda: falando (boca aberta)', 'guarda_palma', (s) => { const g = vista(P.guarda({ distintivo: true }), 0, s); g.userData.boca(0.55, 0, 0); return { cam: rosto(2.1) }; }],
+];
+if (location.search.includes('t06')) { items.length = 0; items.push(...items2); }
 
 /* ---------- render ---------- */
 const SO = CL ? CL[1].split('.').map(Number) : []; if (SO.length) { const keep = SO.map(i => items[i - 1]); items.length = 0; items.push(...keep); }

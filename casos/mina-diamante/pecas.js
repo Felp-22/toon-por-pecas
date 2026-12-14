@@ -444,7 +444,7 @@ export function worker2(o = {}) {
   const mouth = tube(BOCA0, 0.01, '#3a1b12', { parent: head, out: false });
   /* capacete */
   const hh = sph(0.235, C.yellow, { parent: head, pos: [0, 0.065, -0.01], theta: Math.PI / 2, seg: 40 }); hh.scale.set(1, 0.98, 1.03);
-  cyl(0.315, 0.315, 0.03, C.yellow, { parent: head, pos: [0, 0.07, 0.015], seg: 48 }); sph(0.04, C.yellow, { parent: head, pos: [0, 0.3, 0] }).scale.set(1, 1.35, 1.2);
+  const hAba = cyl(0.315, 0.315, 0.03, C.yellow, { parent: head, pos: [0, 0.07, 0.015], seg: 48 }); const hTopo = sph(0.04, C.yellow, { parent: head, pos: [0, 0.3, 0] }); hTopo.scale.set(1, 1.35, 1.2);
   /* braços grossos */
   const glove = (pos, rot, s) => { const h = grp(ui, pos, rot); sph(0.085, '#18181c', { parent: h }).scale.set(0.85, 1.12, 0.65); capsule(0.03, 0.05, '#18181c', { parent: h, pos: [s * 0.06, 0.03, 0.03], rot: [0, 0, -s * 0.7] }); cyl(0.07, 0.075, 0.06, '#18181c', { parent: h, pos: [0, -0.09, 0], out: false }); return h; };
   const ar = tube([[0.28, 1.46, 0], [0.42, 1.22, 0.12], [0.29, 1.53, 0.33]], 0.078, '#ffffff', { parent: ui }); ar.material = slv();
@@ -468,7 +468,7 @@ export function worker2(o = {}) {
     const eR = elbow(SR, wr, 1); setTube(ar, [SR, eR, wr]); H.position.set(...ext(eR, wr, 0.1)); if (hrot) H.rotation.set(...hrot);
     const eL = elbow(SL, wl, -1); setTube(al, [SL, eL, wl]); lg.position.set(...ext(eL, wl, 0.08)); if (lrot) lg.rotation.set(...lrot); };
   g.userData.lift = (k) => g.userData.arms([lerp(0.3, 0.29, k), lerp(0.98, 1.53, k), lerp(0.46, 0.33, k)], [-0.3, 1.0, 0.36], [lerp(-0.5, 0, k), lerp(0, -0.35, k), lerp(0, 0.12, k)]);
-  for (const s of [-1, 1]) sph(0.085, slv(), { parent: ui, pos: [s * 0.27, 1.46, 0], out: false });
+  const ombrosM = [-1, 1].map(s => sph(0.085, slv(), { parent: ui, pos: [s * 0.27, 1.46, 0], out: false }));
 
   /* ---------- extras dos takes 2 a 5 (criados por último; invisíveis até serem pedidos) ---------- */
   const PANTS = '#25262e';
@@ -506,7 +506,9 @@ export function worker2(o = {}) {
       const qc = new THREE.Quaternion().setFromUnitVectors(UPV, dir); const e = extras[i];
       e.alta.cano.quaternion.copy(qc); e.canela.quaternion.copy(qc);
       if (o.botaAlta && tipos[i] === 'bota') dentroDaBota(pernas[i], a, bg.quaternion.clone().multiply(qc)); }); };
-  g.userData.medidas = { L1, L2, QY }; g.userData.pernas = pernas; g.userData.botasAltas = extras.map(e => e.alta); g.userData.luvas = [lg, H];
+  /* peças expostas para trocar o figurino (pecas_personagens.js: vestir) sem mudar o padrão aprovado */
+  g.userData.pecas = { tor, vest, ar, al, ombros: ombrosM, capacete: [hh, hAba, hTopo], mask, quadris, ui, botasBaixas: extras.map(e => e.baixa) };
+  g.userData.medidas = { L1, L2, QY, PR }; g.userData.pernas = pernas; g.userData.botasAltas = extras.map(e => e.alta); g.userData.luvas = [lg, H];
   if (E) { root.scale.setScalar(2.18 / (2.18 + E)); g.userData.escala = root.scale.x; g.userData.legs([0.155, 0.122, 0], [-0.155, 0.122, 0]); }
   /* tronco a partir do quadril */
   g.userData.upper = up;
