@@ -20,11 +20,11 @@
     },
     {
       "t": 1.8,
-      "descricao": "Câmera quase parada, atrás e à direita do guarda, olhando para o ladrão de frente (três-quartos). O rótulo vermelho 'BODY SEARCH' surge pequeno no topo e cresce até o tamanho final em 1,9 s (aprox. 8% do topo). Linha piso-parede a aprox. 70% do topo. Guarda de costas ocupa o centro-direita; ladrão atrás dele, centro-esquerda."
+      "descricao": "Câmera quase parada, atrás e à direita do guarda, olhando para o ladrão de frente (três-quartos). O rótulo de tela 'BODY SEARCH' (letras brancas com contorno vermelho, sem caixa) surge no topo com um pulo em 1,8 s e assenta até 1,9 s, na faixa de 15,6% a 19,6% do topo, um pouco à esquerda do centro (18% a 71% da largura). Linha piso-parede a aprox. 70% do topo. Guarda de costas ocupa o centro-direita; ladrão atrás dele, centro-esquerda."
     },
     {
       "t": 2.8,
-      "descricao": "Câmera avançou um pouco e desceu levemente acompanhando o guarda que se abaixa; ladrão de frente com o rosto no terço superior, braços abertos de borda a borda (o braço esquerdo do quadro sai pela borda). Linha piso-parede a aprox. 75% do topo. Rótulo 'BODY SEARCH' fixo no topo; costas e ombro do guarda em primeiro plano à direita."
+      "descricao": "Câmera avançou um pouco e desceu levemente acompanhando o guarda que se abaixa; ladrão de frente com o rosto no terço superior, braços abertos de borda a borda (o braço esquerdo do quadro sai pela borda). Linha piso-parede a aprox. 75% do topo. Rótulo 'BODY SEARCH' fixo no topo até 2,73 s; some encolhendo entre 2,77 e 2,8 s; costas e ombro do guarda em primeiro plano à direita."
     }
   ],
   "acoes": [
@@ -80,7 +80,7 @@
     "mesa de aço (novo): tampo cinza-claro fino, pernas finas cinza, altura da cintura",
     "bandeja azul (novo): bandeja rasa azul em cima da mesa",
     "poste de fila com corda vermelha (novo): postes cinza metálicos finos na altura da cintura, corda/fita vermelha entre eles",
-    "rótulo 'BODY SEARCH' (novo): caixa vermelha com letras brancas em negrito e borda branca, no topo do quadro, aparece crescendo em 1,8 s"
+    "rótulo de tela 'BODY SEARCH' (desenharRotulo): sem caixa: letras brancas maiúsculas, fonte sem serifa bem grossa, com contorno vermelho grosso (aprox. #e8352d, cerca de 0,6% da altura do quadro, enchendo os miolos das letras) e uma borda vermelho-escura fina por fora (aprox. #8c2620), com sombra suave embaixo; faixa de 15,6% a 19,6% do topo (letras com aprox. 2,7% da altura do quadro); entra com um pulo (em 1 a 2 quadros cresce, passa um pouco do tamanho e assenta, aprox. 0,1 s) e sai encolhendo em 1 a 2 quadros. Neste take, de 18% a 71% da largura do quadro. Aparece em 1,8 s e some em 2,8 s."
   ],
   "fala_referencia": "so now every worker gets searched at the gate (os primeiros 0,18 s ainda mostram \"and walks out\" do take 2)",
   "texto": "Agora todos são revistados.",

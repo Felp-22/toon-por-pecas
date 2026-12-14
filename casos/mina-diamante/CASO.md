@@ -23,6 +23,7 @@ Vídeo vertical de 109 s em inglês, narrado, sobre como uma mina de diamante im
 - **Forma do diamante segue a referência de cada trecho.** Takes 1 a 41: `diamond` de 10 lados; takes 42 a 49 (sala de compra, cópia e scanner): `diamanteOito`, de 8 faces, com a cópia azul-clara sem brilho.
 - **Rótulos de tela seguem a referência:** letras brancas com contorno vermelho, sem caixa. Vale para todos os takes, inclusive o REVISTA do take 3 já aprovado, que será renderizado de novo com o rótulo novo. Dono: Elementos (função `desenharRotulo`).
 - **Pele do ladrão:** fica como no take 1 aprovado.
+- **Pendências para a próxima rodada:** luva do ladrão com dedos abertos (opção nova, sem mudar o take 1) para os gestos de mão aberta; sapato do guarda 0,4 cm dentro do chão (`sapatoY: 0.067`), corrigir e renderizar de novo os takes 3 e 4; REVISTA do take 3 some em 2,8 s.
 
 ## Estilo
 

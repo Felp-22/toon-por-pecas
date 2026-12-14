@@ -4,9 +4,11 @@
 
    Interface de animação comum (coordenadas locais do personagem, antes da escala; +z = frente; +x = lado
    ESQUERDO dele, que aparece à direita do quadro quando ele olha para a câmera; chão em y = 0):
-   - arms(pulsoEsq, pulsoDir, palmaEsq, palmaDir): pulsos [x,y,z] no espaço do tronco; cotovelo por IK.
+   - arms(pulsoEsq, pulsoDir, palmaEsq, palmaDir, poloEsq, poloDir): pulsos [x,y,z] no espaço do tronco; cotovelo por IK
+     (polo = para onde o cotovelo aponta; padrão: para trás, para baixo e para fora).
      palma = direção para onde a palma vira (padrão: para dentro, para o corpo). A mão aponta pelo antebraço.
    - mao(lado, fecha): lado 'E' (+x) ou 'D' (-x); fecha 0 (aberta) .. 1 (punho). Pegada de objeto ~0,55.
+     apontar(lado, v): punho com o indicador esticado para a frente da mão (gesto de 'não'); v = false desfaz.
    - segurar(lado, obj, pos, rot, pendura): prende obj na pega da mão (filho do grupo da mão) [I-07].
      pendura = true: o objeto fica sempre na vertical (pendurado pela pega), como a meia. soltar(lado).
    - legs(peEsq, peDir, rotPeEsq, rotPeDir): tornozelos [x,y,z]; joelho por IK; calçado acompanha o pé.
@@ -35,7 +37,9 @@ function maoDedos(parent, cor, s, k = 1, luva = false) {
   const pega = grp(inner, [0, 0.085 * k, 0.05 * k]);
   const fechar = (f) => { dedos.forEach((d, i) => d.rotation.set(f * (1.45 + i * 0.04), 0, 0)); pol.rotation.set(f * 0.5, -s * f * 0.5, -s * lerp(0.75, 0.2, f)); };
   fechar(0.15);
-  return { g: h, pega, fechar };
+  /* apontar(v): só o indicador (o dedo junto do polegar) esticado e mais comprido, os outros e o polegar fechados (gesto de 'não', t19) */
+  const apontar = (v = true) => { if (!v) { dedos[0].scale.set(1, 1, 1); return fechar(0.15); } fechar(1); dedos[0].rotation.set(0, 0, 0); dedos[0].scale.set(1, 1.9, 1); pol.rotation.set(0.9, -s * 0.7, -s * 0.05); };
+  return { g: h, pega, fechar, apontar };
 }
 
 /* capacete de obra (mesma forma do worker2: cúpula, aba larga, ressalto no topo) */
@@ -118,7 +122,7 @@ function boneco(cfg) {
     const q = [s * HX, QY, 0], a = [s * (HX + 0.01), cfg.tornozelo, 0];
     pernas.push(tubo([q, joelhoIK(q, a, cfg.coxa, cfg.canela), a], cfg.pernaR, cfg.calca, root));
     const bg = grp(root, a); const canela = grp(bg);
-    if (cfg.calcado === 'sapato') { const p = sph(0.105, cfg.sapatoCor || '#15151a', { parent: bg, pos: [0, -cfg.tornozelo + 0.06, 0.07] }); p.scale.set(1.05, 0.62, 1.6);
+    if (cfg.calcado === 'sapato') { const p = sph(0.105, cfg.sapatoCor || '#15151a', { parent: bg, pos: [0, -cfg.tornozelo + (cfg.sapatoY ?? 0.06), 0.07] }); p.scale.set(1.05, 0.62, 1.6);
       if (cfg.sola) { const so = sph(0.106, cfg.sola, { parent: bg, pos: [0, -cfg.tornozelo + 0.035, 0.07], theta: Math.PI / 2 }); so.rotation.x = Math.PI; so.scale.set(1.07, 0.32, 1.62); } cyl(cfg.pernaR * 0.95, cfg.pernaR * 0.98, 0.06, cfg.calca, { parent: canela, pos: [0, 0.01, 0] }); }
     else { const b = botaAlta(bg, { cor: cfg.botaCor || '#4a2c1b' }); bg.userData.bota = b; }
     pes.push({ bg, canela });
@@ -126,7 +130,7 @@ function boneco(cfg) {
   /* tronco */
   const up = grp(root, [0, QY - 0.03, 0]); const ui = grp(up, [0, -(QY - 0.03 - E), 0]);
   const tor = lathe(cfg.troncoPerfil, T(cfg.camisa), { parent: ui, seg: 40 }); tor.scale.z = cfg.troncoZ;
-  if (cfg.colete) { const [y0, y1] = cfg.colete; const r = cfg.coleteR; const v = lathe([[r - 0.005, y0], [r, y0 + 0.08], [r, y1 - 0.06], [r - 0.005, y1]], T('#ffffff', { map: coleteTex(), side: THREE.DoubleSide }), { parent: ui, seg: 40 }); v.scale.z = cfg.troncoZ + 0.02; }
+  let colete = null; if (cfg.colete) { const [y0, y1] = cfg.colete; const r = cfg.coleteR; const v = colete = lathe([[r - 0.005, y0], [r, y0 + 0.08], [r, y1 - 0.06], [r - 0.005, y1]], T('#ffffff', { map: coleteTex(), side: THREE.DoubleSide }), { parent: ui, seg: 40 }); v.scale.z = cfg.troncoZ + 0.02; }
   if (cfg.cinto) { const c = torus(cfg.cintoR, 0.042, cfg.cinto, { parent: ui, pos: [0, cfg.cintoY, 0], rot: [Math.PI / 2, 0, 0], seg: 40 }); c.scale.set(1, cfg.troncoZ + 0.04, 1.25); }
   /* cabeça */
   const R = cfg.cabecaR; const head = grp(ui, [0, cfg.cabecaY, 0.01]);
@@ -143,7 +147,10 @@ function boneco(cfg) {
     const pl = sph(ER * 1.15, pele, { parent: e, theta: Math.PI / 2, seg: 24 }); pl.rotation.x = -Math.PI / 2; pals.push(pl);
     if (cfg.sobrancelha) capsule(R * 0.035, R * 0.2, cfg.sobrancelha, { parent: head, pos: [s * R * 0.34, R * 0.47, R * 0.83], rot: [0, 0, Math.PI / 2 + s * 0.12] });
   }
-  if (cfg.bigode) for (const s of [-1, 1]) { const b = sph(R * 0.17, cfg.bigode, { parent: head, pos: [s * R * 0.14, -R * (0.4 + 0.16 * ((cfg.nariz || 1) - 1)), R * (0.9 + 0.04 * ((cfg.nariz || 1) - 1))], rot: [0, 0, -s * 0.35] }); b.scale.set(1.2, 0.55, 0.6); }
+  if (cfg.bigode) for (const s of [-1, 1]) { /* bigodeY (fração de R, negativo = abaixo do centro): com nariz grande, o bigode vai abaixo da ponta do nariz e cobre a boca (referência: coco_rosto) */
+    const yb = cfg.bigodeY != null ? cfg.bigodeY * R : -R * (0.4 + 0.16 * ((cfg.nariz || 1) - 1)); const xb = s * R * 0.14;
+    const zb = cfg.bigodeY != null ? R * 0.96 * Math.sqrt(Math.max(0.05, 1 - (xb / R) ** 2 - (yb / (R * (cfg.cabecaAlt || 1.1))) ** 2)) + R * 0.03 : R * (0.9 + 0.04 * ((cfg.nariz || 1) - 1));
+    const b = sph(R * 0.17, cfg.bigode, { parent: head, pos: [xb, yb, zb], rot: [0, 0, -s * (cfg.bigodeGiro ?? 0.35)] }); b.scale.set(...(cfg.bigodeEscala || [1.2, 0.55, 0.6])); }
   const ex = R, ey = R * (cfg.cabecaAlt || 1.1), ez = R * 0.96;
   const by = -R * 0.55; const surf = (x, y) => ez * Math.sqrt(Math.max(0.05, 1 - (x / ex) ** 2 - (y / ey) ** 2));
   const base = [[-0.33, by + R * 0.07], [-0.1, by - R * 0.03], [0.12, by - R * 0.03], [0.34, by + R * 0.06]].map(([x, y]) => [x * R, y, surf(x * R, y) + 0.008]);
@@ -166,14 +173,14 @@ function boneco(cfg) {
   const basis = (y, p) => { const Y = y.clone().normalize(); let Z = p.clone().sub(Y.clone().multiplyScalar(p.dot(Y))); if (Z.lengthSq() < 1e-6) Z = V(0, 0, 1).sub(Y.clone().multiplyScalar(Y.z)); Z.normalize(); const X = V().crossVectors(Y, Z); return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z)); };
   const pendurados = [];
   const ud = g.userData;
-  ud.root = root; ud.head = head; ud.upper = up; ud.ombros = ombros; ud.quadrilY = QY; ud.maos = maos; ud.pes = pes;
+  ud.root = root; ud.head = head; ud.upper = up; ud.ombros = ombros; ud.pecas = { tor, ui, colete }; ud.pernas = pernas; ud.quadrilY = QY; ud.maos = maos; ud.pes = pes;
   ud.medidas = { L1: cfg.coxa, L2: cfg.canela, QY, PR: cfg.pernaR, tornozelo: cfg.tornozelo, HX, OX, OY, braco: cfg.braco1 + cfg.braco2 };
-  ud.arms = (wE, wD, palmaE, palmaD) => { [wD, wE].forEach((w, i) => { const s = i ? 1 : -1; const sh = ombros[i];
-      const e = joelhoIK(sh, w, cfg.braco1, cfg.braco2, [s * 0.35, -0.25, -1]); refazTubo(bracos[i], [sh, e, w], cfg.bracoR, 24);
+  ud.arms = (wE, wD, palmaE, palmaD, poloE, poloD) => { [wD, wE].forEach((w, i) => { const s = i ? 1 : -1; const sh = ombros[i];
+      const e = joelhoIK(sh, w, cfg.braco1, cfg.braco2, (i ? poloE : poloD) || [s * 0.35, -0.25, -1]); refazTubo(bracos[i], [sh, e, w], cfg.bracoR, 24);
       const mh = maos[i].g; mh.position.set(...w); const pal = (i ? palmaE : palmaD) || [-s, 0, 0.25];
       mh.quaternion.copy(basis(V(w[0] - e[0], w[1] - e[1], w[2] - e[2]), V(...pal))); });
     if (pendurados.length) { g.updateMatrixWorld(true); const qg = new THREE.Quaternion(); root.getWorldQuaternion(qg); for (const o of pendurados) { const qp = new THREE.Quaternion(); o.parent.getWorldQuaternion(qp); o.quaternion.copy(qp.invert().multiply(qg)); } } };
-  ud.mao = (lado, f) => maos[lado === 'E' ? 1 : 0].fechar(f);
+  ud.mao = (lado, f) => maos[lado === 'E' ? 1 : 0].fechar(f); ud.apontar = (lado, v = true) => maos[lado === 'E' ? 1 : 0].apontar(v);
   ud.segurar = (lado, obj, pos = [0, 0, 0], rot = [0, 0, 0], pendura = false) => { const m = maos[lado === 'E' ? 1 : 0]; m.pega.add(obj); obj.position.set(...pos); obj.rotation.set(...rot); if (pendura) pendurados.push(obj); };
   ud.soltar = (lado) => { const m = maos[lado === 'E' ? 1 : 0]; for (const o of [...m.pega.children]) { const i = pendurados.indexOf(o); if (i >= 0) pendurados.splice(i, 1); m.pega.remove(o); } };
   ud.legs = (pE, pD, rE, rD) => { [pD, pE].forEach((a, i) => { const s = i ? 1 : -1; const q = [s * HX, QY, 0]; const kn = joelhoIK(q, a, cfg.coxa, cfg.canela, [0, 0, 1]); refazTubo(pernas[i], [q, kn, a], cfg.pernaR, 24);
@@ -282,32 +289,105 @@ function acessoriosLadrao(m) {
 /* ladrão dos takes 6 a 52: o mesmo ladrao() com figurino e acessórios. o.figurino: 'listrado' (padrão) | 'macacao' | 'terno'. */
 export function ladraoFigurino(o = {}) { const { figurino = 'listrado', ...op } = o; const m = ladrao({ ...(figurino === 'terno' ? { botaAlta: false } : {}), ...op }); vestir(m, figurino); return acessoriosLadrao(m); }
 
-/* sentar(m, h): senta o personagem (ladrão ou construtor genérico) num assento de altura h (no mundo, a partir do chão do
-   personagem): o quadril desce até a coxa apoiar no assento, coxas para a frente, pés no chão. Devolve os tornozelos
-   usados, para a Atuação ajustar. levantar(m) volta o corpo para a altura de pé (a pose de pernas fica por conta de descanso()). */
+/* ---------------- medidas (usadas pelas poses abaixo e pelo teste de capacidade; uma fonte só) ----------------
+   malhasVisiveis(o): malhas visíveis de o, sem contorno.  pontosEm(o, ref): todos os vértices dessas malhas no espaço de ref.
+   minYEm(o, ref): altura do ponto mais baixo de o no espaço de ref (ref = o próprio personagem: chão em y = 0).
+   solidoTorneado(mesh): distância assinada (m, negativa = dentro) de um ponto do mundo até um sólido de LatheGeometry
+     (tronco, colete), com a transformação atual da malha (escala não uniforme incluída); erro < 1 mm. */
+export const malhasVisiveis = (o) => { const r = []; o.traverse(m => { if (!m.isMesh || m.name === 'outline' || !m.geometry.attributes.position) return; let p = m, v = true; while (p) { if (!p.visible) { v = false; break; } p = p.parent; } if (v) r.push(m); }); return r; };
+export function pontosEm(o, ref) { o.updateWorldMatrix(true, true); const inv = ref ? ref.matrixWorld.clone().invert() : null; const out = [];
+  for (const m of malhasVisiveis(o)) { const p = m.geometry.attributes.position; const M = inv ? inv.clone().multiply(m.matrixWorld) : m.matrixWorld; for (let i = 0; i < p.count; i++) out.push(V(p.getX(i), p.getY(i), p.getZ(i)).applyMatrix4(M)); } return out; }
+export const minYEm = (o, ref) => { let y = Infinity; for (const p of pontosEm(o, ref)) y = Math.min(y, p.y); return y; };
+export function solidoTorneado(mesh) {
+  mesh.updateWorldMatrix(true, false); const MW = mesh.matrixWorld.clone(), inv = MW.clone().invert(); const P = mesh.geometry.parameters.points.map(v => [v.x, v.y]);
+  const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); const TOT = L[L.length - 1];
+  const perfil = (s) => { s = Math.min(TOT, Math.max(0, s)); let i = 1; while (i < P.length - 1 && L[i] < s) i++; const k = L[i] > L[i - 1] ? (s - L[i - 1]) / (L[i] - L[i - 1]) : 0; return [P[i - 1][0] + (P[i][0] - P[i - 1][0]) * k, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * k]; };
+  const sup = (s, a) => { const [r, y] = perfil(s); return V(r * Math.sin(a), y, r * Math.cos(a)).applyMatrix4(MW); };
+  const NS = Math.ceil(TOT / 0.01), NA = 160, amostras = [];
+  for (let i = 0; i <= NS; i++) for (let j = 0; j < NA; j++) { const s = i / NS * TOT, a = j / NA * Math.PI * 2; amostras.push([sup(s, a), s, a]); }
+  const ys = P.map(p => p[1]), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const raio = (y) => { let r = 0; for (let i = 0; i < P.length - 1; i++) { const [ra, a] = P[i], [rb, b] = P[i + 1]; if (b !== a && y >= Math.min(a, b) && y <= Math.max(a, b)) r = Math.max(r, ra + (rb - ra) * (y - a) / (b - a)); } return r; };
+  return (pw) => { const l = pw.clone().applyMatrix4(inv); const dentro = l.y > y0 && l.y < y1 && Math.hypot(l.x, l.z) < raio(l.y);
+    let best = Infinity, bs = 0, ba = 0; for (const [q, s, a] of amostras) { const e = q.distanceToSquared(pw); if (e < best) { best = e; bs = s; ba = a; } }
+    let ds = TOT / NS, da = Math.PI * 2 / NA; for (let it = 0; it < 4; it++) { let nb = best, ns = bs, na = ba; for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) { const s = bs + i * ds / 3, a = ba + j * da / 3; const e = sup(s, a).distanceToSquared(pw); if (e < nb) { nb = e; ns = s; na = a; } } best = nb; bs = ns; ba = na; ds /= 3; da /= 3; }
+    const d = Math.sqrt(best); return dentro ? -d : d; };
+}
+/* corpo(u): distância assinada até o tronco e, se visível, o colete (o menor dos dois) */
+export function corpo(u) { const P = u.pecas; const ss = [solidoTorneado(P.tor)]; const ve = P.vest || P.colete; if (ve && ve.visible) ss.push(solidoTorneado(ve)); return (pw) => Math.min(...ss.map(f => f(pw))); }
+/* folgaAoCorpo(u, obj): menor distância assinada dos vértices de obj (mão, luva) até o corpo */
+export function folgaAoCorpo(u, obj) { const f = corpo(u); let d = Infinity; for (const p of pontosEm(obj)) d = Math.min(d, f(p)); return d; }
+
+/* sentar(m, h, o): senta o personagem (ladrão ou construtor genérico) num assento de altura h (no espaço do personagem, chão
+   em y = 0): coxas para a frente, pés no chão, e o quadril desce até a parte de baixo da coxa encostar no assento (folga
+   o.folga, padrão 0,2 cm), medida nos vértices da calça entre o quadril e o.fundo à frente dele (padrão 0,2 = fundo do
+   assento). Devolve os tornozelos usados, para a Atuação ajustar. levantar(m) volta o corpo para a altura de pé
+   (a pose de pernas fica por conta de descanso()). */
 export function sentar(m, h = 0.48, o = {}) { const u = m.userData, M = u.medidas, esc = u.escala || 1; const tz = M.tornozelo ?? 0.121, hx = (M.HX ?? 0.12) + (o.abre ?? 0.05);
-  const ry = h - (M.QY - M.PR) * esc + (o.folga ?? 0.014); /* folga: a coxa dobrada desce um pouco abaixo do quadril */ u.root.position.y = ry; const ay = tz - ry / esc, az = o.frente ?? M.L1 * 0.95;
-  const pe = [hx, ay, az], pd = [-hx, ay, az]; u.legs(pe, pd); return { pe, pd, rootY: ry }; }
-export function levantar(m) { m.userData.root.position.y = 0; }
+  const az = o.frente ?? M.L1 * 0.95, fundo = o.fundo ?? 0.2, alvo = o.folga ?? 0.002; let ry = h - (M.QY - M.PR) * esc + 0.014;
+  const pose = () => { u.root.position.y = ry; const ay = tz - ry / esc; const pe = [hx, ay, az], pd = [-hx, ay, az]; u.legs(pe, pd); return { pe, pd, rootY: ry }; };
+  const coxa = () => { let y = Infinity; for (const p of u.pernas) for (const q of pontosEm(p, m)) if (q.z < fundo && q.z > -0.3) y = Math.min(y, q.y); return y; };
+  for (let it = 0; it < 4; it++) { pose(); const c = coxa(); if (!isFinite(c)) break; ry += h + alvo - c; }
+  return pose(); }
+/* agachar(m, o): ladrão agachado na ponta dos pés (takes 32 e 33; referência: macacao_agachado), tronco inclinado para a
+   frente (o.inclina, rad), mãos à frente e abaixo (o.pulsoE / o.pulsoD no espaço do tronco). Na ponta dos pés porque, com o
+   calcanhar no chão, o cano da bota alta entraria no chão (ARMADILHAS). O corpo desce até o ponto mais baixo (a sola) ficar
+   a o.folga do chão (padrão 0,2 cm). Mexe em root, pernas, tronco, cabeça e braços. */
+export function agachar(m, o = {}) { const u = m.userData, esc = u.escala || 1, d = o.desce ?? 0.17;
+  u.root.position.set(0, -d, 0); const ay = 0.236 + d / esc; u.legs([0.17, ay, 0.3], [-0.17, ay, -0.12], [0.35, 0, 0], [0.35, 0, 0]);
+  u.tronco(o.inclina ?? 0.62, 0, 0); u.cabeca(o.cabeca ?? -0.3, 0, 0);
+  u.arms(o.pulsoE ?? [0.38, 1.05, 0.62], o.pulsoD ?? [-0.38, 1.02, 0.6], [-1.3, 0, 0], [-1.3, 0, 0]);
+  u.root.position.y -= minYEm(m, m) - (o.folga ?? 0.002); }
+/* deitarDeCostas(m, o): ladrão deitado de costas no chão (take 32; referência: macacao_deitado). Gira o root (frente para
+   cima, cabeça para -z do personagem); as costas encostam no chão (folga 0,2 cm); a cabeça inclina para a frente só o
+   bastante para o capacete não entrar no chão; joelhos dobrados para cima com as solas no chão; braço -x ao longo do
+   corpo com a luva no chão e luva +x apoiada no peito. o.joelho = altura dos tornozelos ao longo do corpo (menor = joelho
+   mais dobrado). Para pôr no mundo, posicione/gire o próprio m (o root é da pose). */
+export function deitarDeCostas(m, o = {}) { const u = m.userData, esc = u.escala || 1, r = u.root, P = u.pecas, F = o.folga ?? 0.002;
+  r.rotation.set(-Math.PI / 2, 0, 0); u.tronco(0, 0, 0); let ry = 0.2;
+  const costas = () => minYEm(P.tor, m);
+  for (let it = 0; it < 3; it++) { r.position.set(0, ry, 0); ry += F - costas(); } r.position.set(0, ry, 0);
+  let c = 0; for (; c <= 1.4; c += 0.05) { u.cabeca(c, 0, 0); if (minYEm(u.head, m) >= F - 1e-4) break; }
+  const zc = -ry / esc, j = o.joelho ?? 0.6; /* chão no espaço do root (e do tronco: o tronco só desloca em y) */
+  const pernas = (dz) => u.legs([0.2, j, zc + 0.121 + dz], [-0.2, j + 0.05, zc + 0.121 + dz], [Math.PI / 2, 0, 0], [Math.PI / 2, 0, 0]);
+  let dz = 0; for (let it = 0; it < 3; it++) { pernas(dz); dz += F - Math.min(...u.botas.map(b => minYEm(b, m))); } pernas(dz);
+  const [lg, H] = u.luvas; const MP = [0.1, 1.2], MC = [-0.37, 0.96]; const RP = [0, 0, -0.5], RC = [0, 0, Math.PI];
+  const bracos = (zp, zcost) => u.arms([MP[0], MP[1], zp], [MC[0], MC[1], zcost], RP, RC);
+  /* luva do braço ao longo do corpo: desce até encostar no chão */
+  let z2 = zc + 0.1; for (let it = 0; it < 4; it++) { bracos(0.4, z2); z2 += F - minYEm(lg, m); }
+  /* luva no peito: aproxima até encostar no tronco (busca binária na altura do pulso) */
+  let a = 0.2, b = 0.7; for (let it = 0; it < 18; it++) { const z = (a + b) / 2; bracos(z, z2); if (folgaAoCorpo(u, H) > F) b = z; else a = z; } bracos(b, z2);
+  return { rootY: ry, cabeca: c }; }
+/* poses paradas da folha do ladrão (takes 6, 26, 41 e 44), as mesmas na galeria e no teste de capacidade:
+   barriga(m): luva +x apoiada na barriga, por cima do colete (busca a profundidade até encostar: folga 0,2 cm), luva -x baixa;
+   indicador(m): luva +x erguida acima do ombro com o indicador em pé; susto(m): as duas mãos para cima dos lados do rosto;
+   maosNoPeito(m): as duas luvas juntas na frente do peito. */
+export const poseLadrao = {
+  barriga(m, F = 0.002) { const u = m.userData, H = u.luvas[1]; const p = (z) => u.arms([0.02, 1.12, z], [-0.38, 0.84, 0.06], [0, -0.2, Math.PI / 2], [0, 0, Math.PI]);
+    let a = 0.2, b = 0.6; for (let it = 0; it < 18; it++) { const z = (a + b) / 2; p(z); if (folgaAoCorpo(u, H) > F) b = z; else a = z; } p(b); },
+  indicador(m) { const u = m.userData; u.arms([0.5, 1.72, 0.18], [-0.38, 0.84, 0.06], [0, 0, -0.15], [0, 0, Math.PI]); u.indicador('E'); },
+  susto(m) { const u = m.userData; u.arms([0.44, 1.74, 0.3], [-0.44, 1.74, 0.3], [0, 0, -0.25], [0, 0, 0.25]); },
+  maosNoPeito(m) { const u = m.userData; u.arms([0.05, 1.27, 0.43], [-0.1, 1.24, 0.43], [0, -0.3, Math.PI / 2], [0, 0.3, -Math.PI / 2]); }
+};
+export function levantar(m) { const r = m.userData.root; r.position.set(0, 0, 0); r.rotation.set(0, 0, 0); }
 
 /* amigo (takes 12 e 13): pele morena, boné vermelho reto, óculos escuros redondos, blusa verde de manga comprida, calça
    jeans azul, tênis brancos; mesma proporção do ladrão (pernas longas). Mãos sem luva (mao(lado, fecha) fecha o punho;
    a luva de beisebol é objeto: segurar('D', luva)). Referência: amigo_34, amigo_corpo. */
 export function amigo(o = {}) {
   return boneco({ ...PROP_TRAB, colete: null, luva: null, maoK: 1.05, barba: null, pele: '#c38654', camisa: '#2f9a60', manga: '#2f9a60', calca: '#2f4e8a', chapeu: 'bone', chapeuCor: '#d8352b',
-    oculos: 'escuros', sobrancelha: '#2a1a12', labio: '#5a2a14', calcado: 'sapato', sapatoCor: '#f4f4f0', sola: '#c4c8cf', ...o });
+    oculos: 'escuros', sobrancelha: '#2a1a12', labio: '#5a2a14', calcado: 'sapato', sapatoCor: '#f4f4f0', sola: '#c4c8cf', sapatoY: 0.067, ...o });
 }
 /* comprador idoso (takes 42, 47 e 48): cabelo branco cacheado, camisa branca, calça cinza, pele clara; aparece de costas e
    sentado. Frente sem referência (só de costas). Referência: idoso_costas. */
 export function compradorIdoso(o = {}) {
   return boneco({ ...PROP_TRAB, colete: null, luva: null, maoK: 1.0, barba: null, chapeu: null, cabelo: 'cacheado', cabeloCor: '#e7e4df', pele: '#f0c7a4', camisa: '#f1efe9', manga: '#f1efe9', calca: '#7f838c',
-    sobrancelha: '#d9d5cd', calcado: 'sapato', sapatoCor: '#3a2a20', ...o });
+    sobrancelha: '#d9d5cd', calcado: 'sapato', sapatoCor: '#3a2a20', sapatoY: 0.067, ...o });
 }
 /* comprador de chapéu-coco (takes 42 e 43): chapéu-coco preto com fita, óculos redondos de aro preto grosso, nariz grande,
    bigode marrom-escuro, terno cinza, camisa branca e gravata vermelha. Referência: coco_rosto, coco_corpo. */
 export function compradorCoco(o = {}) {
-  return boneco({ ...PROP_TRAB, colete: null, luva: null, maoK: 1.0, barba: null, chapeu: 'coco', oculos: 'redondos', nariz: 1.45, bigode: '#4a2c1c', pele: '#c98b5f', camisa: '#5b5e67', manga: '#5b5e67', calca: '#4c4f57',
-    gravata: { topo: 1.5, lapela: '#484b54' }, sobrancelha: '#3a2416', calcado: 'sapato', sapatoCor: '#18181c', olhoR: 0.22, ...o });
+  return boneco({ ...PROP_TRAB, colete: null, luva: null, maoK: 1.0, barba: null, chapeu: 'coco', oculos: 'redondos', nariz: 1.45, bigode: '#4a2c1c', bigodeY: -0.66, bigodeEscala: [1.35, 0.72, 0.62], bigodeGiro: 0.28, pele: '#c98b5f', camisa: '#5b5e67', manga: '#5b5e67', calca: '#4c4f57',
+    gravata: { topo: 1.5, lapela: '#484b54' }, sobrancelha: '#3a2416', calcado: 'sapato', sapatoCor: '#18181c', olhoR: 0.22, sapatoY: 0.067, ...o });
 }
 
 /* ---------------- pombo (takes 22 a 25) ----------------
@@ -326,7 +406,7 @@ export function pombo(o = {}) {
   /* pernas finas rosadas com 3 dedos para a frente e 1 para trás */
   const pernas = []; let pega = null;
   for (const s of [-1, 1]) { const p = grp(root, [s * 0.042, 0.115, -0.005]); cyl(0.011, 0.011, 0.11, ROSA, { parent: p, pos: [0, -0.055, 0], seg: 12 });
-    const pe = grp(p, [0, -0.108, 0]); for (const a of [-0.45, 0, 0.45]) capsule(0.0085, 0.04, ROSA, { parent: pe, pos: [Math.sin(a) * 0.026, 0.006, Math.cos(a) * 0.026], rot: [Math.PI / 2, 0, -a] }) ;
+    const pe = grp(p, [0, -0.1105, 0]); /* dedos (raio 0,0085, centro 0,006 acima) a 0,2 cm do chão */ for (const a of [-0.45, 0, 0.45]) capsule(0.0085, 0.04, ROSA, { parent: pe, pos: [Math.sin(a) * 0.026, 0.006, Math.cos(a) * 0.026], rot: [Math.PI / 2, 0, -a] }) ;
     capsule(0.0085, 0.025, ROSA, { parent: pe, pos: [0, 0.006, -0.02], rot: [Math.PI / 2, 0, 0] });
     if (s < 0) pega = grp(p, [0, -0.07, 0]); pernas.push(p); }
   /* corpo */

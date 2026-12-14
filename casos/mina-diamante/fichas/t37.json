@@ -12,7 +12,7 @@
     },
     {
       "t": 0.4,
-      "descricao": "Câmera avança acompanhando o carro-forte pela estrada, mantendo-o perto do centro do quadro (aprox. 48% do topo). Horizonte a aprox. 26% à esquerda e 13% à direita. A cava sai pela borda esquerda e de baixo; o rótulo 'HEAD OFFICE' (vermelho, letras brancas) já está fixo no topo, centrado, a aprox. 18% do topo (surge em 0,1 s)."
+      "descricao": "Câmera avança acompanhando o carro-forte pela estrada, mantendo-o perto do centro do quadro (aprox. 48% do topo). Horizonte a aprox. 26% à esquerda e 13% à direita. A cava sai pela borda esquerda e de baixo; o rótulo de tela 'HEAD OFFICE' (letras brancas com contorno vermelho, sem caixa) já está fixo no topo, à direita do centro (38% a 86% da largura), na faixa de 15,6% a 19,6% do topo (surge com um pulo em 0,03 a 0,1 s)."
     },
     {
       "t": 0.8,
@@ -20,11 +20,11 @@
     },
     {
       "t": 1.2,
-      "descricao": "Câmera mais perto da cidade, mesma direção. Horizonte a aprox. 40% à esquerda e 31% à direita. O carro-forte chega aos prédios e some entre eles (1,2 a 1,3 s); o prédio alto azul-marinho entra pela direita com a placa 'HEAD OFFICE' no topo; o rótulo de tela 'HEAD OFFICE' ainda está no alto, à esquerda do centro."
+      "descricao": "Câmera mais perto da cidade, mesma direção. Horizonte a aprox. 40% à esquerda e 31% à direita. O carro-forte chega aos prédios e some entre eles (1,2 a 1,3 s); o prédio alto azul-marinho entra pela direita com a placa 'HEAD OFFICE' no topo; o rótulo de tela 'HEAD OFFICE' ainda está no alto, quase no mesmo lugar (33% a 81% da largura), à esquerda do prédio."
     },
     {
       "t": 1.5,
-      "descricao": "Fim: câmera quase parada olhando a cidade. Horizonte a aprox. 41% à esquerda e 32% à direita. Prédio 'HEAD OFFICE' no canto superior direito com a placa vermelha no topo; prédios claros no centro-direita; a rota amarela entra pela esquerda até os prédios. O rótulo de tela some (só fica a placa no prédio)."
+      "descricao": "Fim: câmera quase parada olhando a cidade. Horizonte a aprox. 41% à esquerda e 32% à direita. Prédio 'HEAD OFFICE' no canto superior direito com a placa vermelha no topo; prédios claros no centro-direita; a rota amarela entra pela esquerda até os prédios. O rótulo de tela some encolhendo em 1,45 s (só fica a placa no prédio)."
     }
   ],
   "acoes": [
@@ -62,7 +62,7 @@
     "céu",
     "prédio alto 'HEAD OFFICE' (novo): torre azul-marinho com faixas de janelas azul-claro e placa vermelha com letras brancas no topo",
     "prédios da cidade (novo): blocos baixos e médios em creme, lilás, rosa-claro e cinza-claro",
-    "rótulo de tela (ver take 3, 'BODY SEARCH'): 'HEAD OFFICE' em caixa vermelha com borda branca"
+    "rótulo de tela 'HEAD OFFICE' (desenharRotulo): sem caixa: letras brancas maiúsculas, fonte sem serifa bem grossa, com contorno vermelho grosso (aprox. #e8352d, cerca de 0,6% da altura do quadro, enchendo os miolos das letras) e uma borda vermelho-escura fina por fora (aprox. #8c2620), com sombra suave embaixo; faixa de 15,6% a 19,6% do topo (letras com aprox. 2,7% da altura do quadro); entra com um pulo (em 1 a 2 quadros cresce, passa um pouco do tamanho e assenta, aprox. 0,1 s) e sai encolhendo em 1 a 2 quadros. Neste take, de 38% a 86% (33% a 81% a partir de 1,0 s) da largura do quadro. Aparece em 0,03 s e some em 1,45 s. Não confundir com a placa vermelha de verdade no topo do prédio, que tem caixa."
   ],
   "fala_referencia": "head office in another city (\"head office\" até aprox. 0,6 s; \"in another city\" de 0,7 s até o fim e invade 0,1 s do take 38)",
   "texto": "em outra cidade.",

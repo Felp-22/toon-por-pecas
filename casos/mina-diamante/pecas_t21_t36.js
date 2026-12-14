@@ -19,9 +19,9 @@ const chapado = (cor, o = {}) => new THREE.MeshBasicMaterial({ color: cor, ...o 
 
 /* ============================== TAKE 21: caminhão que quebra ============================== */
 
-/* Caminhão basculante grande do take 21: o dumpTruck2 (pecas.js) em escala de caminhão fora de estrada (roda da
-   altura do ladrão: escala 1,7 dá roda de 2,1 m de diâmetro). o.marrom = caçamba e cabine marrons (caminhões do
-   fundo, ver take 20). Os materiais trocados são novos (não mexem no cache de T, que outras peças usam).
+/* Caminhão basculante com roda que solta: o dumpTruck2 (pecas.js) em escala maior (escala 1,7 dá roda de 2,1 m de
+   diâmetro). Hoje serve aos caminhões marrons do fundo do take 21 (o.marrom = caçamba e cabine marrons, ver take
+   20); o caminhão grande da frente do take 21 é o caminhaoFora, logo abaixo. Os materiais trocados são novos (não mexem no cache de T, que outras peças usam).
    o.lado = 1 (padrão) ou -1: de que lado (x) fica a roda dianteira que se solta.
    Interface: userData.roda (o grupo da própria roda do caminhão; é ELA que cai, não uma cópia);
    userData.soltarRoda(u): u = 0 roda no eixo; 0 a 1 a roda sai para fora, tomba e fica deitada no chão de cubo
@@ -40,6 +40,71 @@ export function caminhaoQuebra(o = {}) {
     const R = 0.62, meia = 0.25; const ang = a * Math.PI / 2;
     roda.rotation.set(0, 0, -lado * ang);
     roda.position.set(p0.x + lado * (R * Math.sin(ang) + 0.1 * a), lerp(R, meia, a) + q, p0.z + 0.25 * a);
+  };
+  g.userData.soltarRoda(0); return g;
+}
+
+/* Caminhão fora de estrada do take 21 (o "caminhão grande" da referência, 47,9 a 49,1 s): NÃO é o dumpTruck2.
+   Medido na referência: roda de diâmetro ~1,4 vez a altura do ladrão (2,9 m), cubo amarelo com furos quadrados;
+   na frente, uma plataforma preta larga (de roda a roda) na altura do alto das rodas; embaixo dela, a grade amarela
+   do motor com frisos escuros horizontais e uma escada vertical preta na frente; em cima da plataforma, a cabine
+   pequena e alta, num canto, com janela azul; a caçamba avança por cima da cabine como um toldo (pala), com a
+   parte de baixo escura à vista. Sem farol redondo.
+   Frente = +z, base em y = 0, centrado em x. o.lado = 1 ou -1: lado (x) da roda dianteira que se solta; a cabine
+   fica do lado oposto (-lado). o.escala (padrão 1) multiplica tudo.
+   Interface (a mesma de caminhaoQuebra): userData.roda (o grupo da roda dianteira do lado o.lado, é ELA que cai);
+   userData.soltarRoda(u): 0 roda no eixo; 0 a 1 a roda sai para fora, tomba e fica deitada no chão de cubo para
+   cima, um pouco à frente do eixo (quique curto no fim); userData.pontoCapo = ponto (local, antes da escala) em cima
+   da plataforma, acima da grade do motor, de onde sai a fumaça; userData.dims = { largura, altura, comprimento, raioRoda }. */
+export function caminhaoFora(o = {}) {
+  const g = new THREE.Group(); const lado = o.lado ?? 1, Y = C0.yellow, Ye = '#d6a10c', D = '#1d1d22', Dk = '#2a2a30';
+  const R = 1.45, LR = 1.0, xr = 2.45, zf = 2.3, zt = -3.3, yD = 3.1; /* raio e largura da roda, x das rodas, z dos eixos, altura da plataforma */
+  /* chassi e eixos */
+  box(2.4, 1.0, 7.6, D, { parent: g, pos: [0, 1.5, -0.4], r: 0.06 });
+  for (const z of [zf, zt]) box(xr * 2 - LR, 0.35, 0.35, D, { parent: g, pos: [0, R, z], r: 0.04, out: false });
+  /* rodas: pneu preto e cubo amarelo com 6 furos quadrados e um no meio */
+  const roda = (x, z, larg = LR) => { const w = grp(g, [x, R, z]);
+    cyl(R, R, larg, '#1b1b1f', { parent: w, rot: [0, 0, Math.PI / 2], seg: 40 });
+    cyl(R * 0.52, R * 0.52, larg + 0.04, Y, { parent: w, rot: [0, 0, Math.PI / 2], seg: 32, out: false });
+    for (const f of [-1, 1]) for (let k = 0; k < 7; k++) { const a = k * Math.PI / 3, q = k < 6 ? R * 0.3 : 0; box(0.05, 0.16, 0.16, '#1b1b1f', { parent: w, pos: [f * (larg / 2 + 0.03), Math.cos(a) * q, Math.sin(a) * q], r: 0, out: false }); } /* furos nas duas faces: deitada, a face de cima mostra o cubo */
+    return w; };
+  const rodas = []; for (const s of [-1, 1]) { rodas.push(roda(s * xr, zf)); rodas.push(roda(s * (xr + 0.15), zt, LR * 1.3)); }
+  const rd = rodas.find(w => Math.abs(w.position.x - lado * xr) < 0.01 && Math.abs(w.position.z - zf) < 0.01);
+  /* grade do motor (amarela) com frisos escuros e escada preta na frente */
+  const gw = 2.6, gh = yD - 0.9, gz = zf + 0.6; box(gw, gh, 1.6, Y, { parent: g, pos: [0, 0.9 + gh / 2, gz], r: 0.06 });
+  for (let i = 0; i < 7; i++) box(gw * 0.78, 0.07, 0.04, Dk, { parent: g, pos: [-0.05, 1.2 + i * 0.26, gz + 0.81], r: 0, out: false });
+  for (const s of [-1, 1]) box(0.06, 0.06, 1.62, Ye, { parent: g, pos: [s * gw * 0.49, 0.9 + gh * 0.5, gz], r: 0, out: false });
+  const ex = lado * 0.75, ez = gz + 0.95; for (const dx of [-0.22, 0.22]) box(0.06, yD + 0.15, 0.06, D, { parent: g, pos: [ex + dx, (yD + 0.15) / 2, ez], r: 0.01 });
+  for (let i = 0; i < 9; i++) box(0.5, 0.045, 0.05, D, { parent: g, pos: [ex, 0.35 + i * 0.33, ez], r: 0, out: false });
+  box(2.9, 0.3, 0.5, D, { parent: g, pos: [0, 0.75, gz + 0.75], r: 0.04 }); /* para-choque baixo */
+  /* plataforma preta larga na frente, de roda a roda, com corrimão fino */
+  const pz0 = zf - 1.3, pz1 = gz + 0.95; box(xr * 2 + LR + 0.2, 0.16, pz1 - pz0, D, { parent: g, pos: [0, yD, (pz0 + pz1) / 2], r: 0.02 });
+  /* cabine pequena e alta no canto oposto ao da roda que cai, com janela azul na frente e no lado de fora */
+  const cx = -lado * 1.75, cz = zf + 0.2, ch = 1.6; box(1.6, ch, 1.7, Y, { parent: g, pos: [cx, yD + 0.08 + ch / 2, cz], r: 0.06 });
+  box(1.2, 0.75, 0.03, '#2f3d4d', { parent: g, pos: [cx, yD + 0.08 + ch * 0.68, cz + 0.86], r: 0, out: false });
+  box(0.03, 0.75, 1.1, '#2f3d4d', { parent: g, pos: [cx + lado * 0.81, yD + 0.08 + ch * 0.68, cz], r: 0, out: false });
+  /* caçamba: caixa larga com nervuras e frente alta; a pala avança por cima da cabine */
+  const bw = xr * 2 + LR, b0 = yD + 0.35, bh = 1.4, bz0 = zt - 2.2, bz1 = zf - 0.9;
+  const cac = grp(g, [0, 0, 0]);
+  box(bw, 0.2, bz1 - bz0, Y, { parent: cac, pos: [0, b0, (bz0 + bz1) / 2], r: 0.04 });
+  for (const s of [-1, 1]) { box(0.16, bh, bz1 - bz0, Y, { parent: cac, pos: [s * (bw / 2 - 0.08), b0 + bh / 2, (bz0 + bz1) / 2], r: 0.04 });
+    for (let i = 0; i < 4; i++) box(0.06, bh * 0.92, 0.1, Ye, { parent: cac, pos: [s * (bw / 2 + 0.01), b0 + bh / 2, bz0 + 0.6 + i * (bz1 - bz0 - 1.2) / 3], r: 0, out: false });
+    box(0.06, 0.1, bz1 - bz0, Ye, { parent: cac, pos: [s * (bw / 2 + 0.01), b0 + bh - 0.06, (bz0 + bz1) / 2], r: 0, out: false }); }
+  box(bw, bh * 0.75, 0.16, Y, { parent: cac, pos: [0, b0 + bh * 0.375, bz0 + 0.08], r: 0.04 });
+  const fh = bh + 0.3; box(bw, fh, 0.2, Y, { parent: cac, pos: [0, b0 + fh / 2, bz1], r: 0.04 }); /* frente da caçamba, mais alta */
+  const palaZ = pz1 - 0.1 - bz1;
+  box(bw + 0.1, 0.28, palaZ, Y, { parent: cac, pos: [0, b0 + fh - 0.14, bz1 + palaZ / 2], r: 0.04 }); /* pala (toldo) */
+  box(bw + 0.14, 0.42, 0.2, Y, { parent: cac, pos: [0, b0 + fh - 0.2, bz1 + palaZ], r: 0.04 }); /* aba da frente da pala */
+  for (const s of [-1, 1]) { const tri = new THREE.Shape(); tri.moveTo(0, 0); tri.lineTo(palaZ, 0); tri.lineTo(0, -fh * 0.55); tri.closePath();
+    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(tri, { depth: 0.12, bevelEnabled: false }), T(Y)); m.rotation.y = -Math.PI / 2; m.position.set(s * (bw / 2) + (s > 0 ? 0 : 0.12), b0 + fh - 0.28, bz1); m.castShadow = true; addOutline(m); cac.add(m); } /* abas laterais embaixo da pala */
+  if (o.escala) g.scale.setScalar(o.escala);
+  const p0 = rd.position.clone();
+  g.userData.roda = rd; g.userData.pontoCapo = V(lado * 0.6, yD + 0.1, gz + 0.3);
+  g.userData.dims = { largura: bw, altura: b0 + fh, comprimento: pz1 - bz0, raioRoda: R };
+  g.userData.soltarRoda = (u) => {
+    u = clamp(u); const a = ease(clamp(u / 0.85)); const q = u > 0.85 ? Math.sin((u - 0.85) / 0.15 * Math.PI) * 0.12 : 0;
+    const ang = a * Math.PI / 2; rd.rotation.set(0, 0, -lado * ang);
+    rd.position.set(p0.x + lado * (R * Math.sin(ang) + 0.3 * a), lerp(R, LR / 2, a) + q, p0.z + 0.3 * a);
   };
   g.userData.soltarRoda(0); return g;
 }
@@ -292,14 +357,17 @@ export function nuvemAr(o = {}) {
   g.userData.t = (tempo) => { for (const b of bolas) { const v = (tempo - b.a) / 0.4; b.m.visible = v > 0 && v < 1; if (!b.m.visible) continue; const e = easeOut(clamp(v * 2)); b.m.position.set(b.x * (0.5 + e * 0.7), b.y, b.z); b.m.scale.setScalar(R * b.k * (0.3 + 0.9 * e) * (v > 0.7 ? 1 - (v - 0.7) / 0.3 * 0.6 : 1)); b.mat.opacity = v > 0.6 ? 1 - (v - 0.6) / 0.4 : 1; } };
   g.userData.t(-1); return g;
 }
-/* Caçamba de rejeito: caixa cinza-escura aberta com monte de terra e pedras marrons dentro. userData.boca = y do
-   topo (para o sistema da queda saber onde as pedras param). */
+/* Caçamba de rejeito: caixa cinza-escura aberta, cheia de terra marrom até 0,8 da altura, com o monte passando da
+   borda (até 1,3 da altura no meio) e pedras em cima. userData.boca = y do topo da caixa; userData.monte(x, z) = y da
+   superfície do monte no ponto local (para o sistema da queda saber onde as pedras param). */
 export function cacambaRejeito(w = 2.6, d = 1.8, h = 1.0) {
   const g = new THREE.Group(); const e = 0.08, Cc = C.cacamba;
   box(w, e, d, Cc, { parent: g, pos: [0, e / 2, 0], r: 0.01 }); for (const s of [-1, 1]) { box(e, h, d, Cc, { parent: g, pos: [s * (w / 2 - e / 2), h / 2, 0], r: 0.01 }); box(w, h, e, Cc, { parent: g, pos: [0, h / 2, s * (d / 2 - e / 2)], r: 0.01 }); }
-  const monte = sph(1, C.terra, { parent: g, pos: [0, h * 0.55, 0], seg: 28, seg2: 12, theta: Math.PI / 2 }); monte.scale.set(w * 0.44, h * 0.42, d * 0.42);
-  setSeed(28); for (let i = 0; i < 8; i++) { const k = A.rock(0.1 + rnd() * 0.06, A.C.rock, i + 300); k.position.set((rnd() - 0.5) * w * 0.6, h * 0.75 + rnd() * 0.15, (rnd() - 0.5) * d * 0.5); g.add(k); }
-  g.userData.boca = h; return g;
+  /* terra até 0,8 da altura e o monte passando da borda (na referência o monte sobe acima da caçamba) */
+  box(w - 2 * e - 0.01, h * 0.8 - e, d - 2 * e - 0.01, C.terra, { parent: g, pos: [0, e + (h * 0.8 - e) / 2, 0], r: 0, out: false });
+  const monte = sph(1, C.terra, { parent: g, pos: [0, h * 0.8, 0], seg: 28, seg2: 12, theta: Math.PI / 2 }); monte.scale.set(w * 0.46, h * 0.5, d * 0.44);
+  setSeed(28); for (let i = 0; i < 8; i++) { const a = rnd() * 6.28, q = 0.2 + rnd() * 0.5; const x = Math.cos(a) * q * w * 0.4, z = Math.sin(a) * q * d * 0.4; const k = A.rock(0.1 + rnd() * 0.06, A.C.rock, i + 300); k.position.set(x, h * 0.8 + h * 0.5 * Math.sqrt(Math.max(0, 1 - q * q)) * 0.95, z); g.add(k); }
+  g.userData.boca = h; g.userData.monte = (x, z) => { const q = Math.hypot(x / (w * 0.46), z / (d * 0.44)); return q >= 1 ? h * 0.8 : h * 0.8 + h * 0.5 * Math.sqrt(1 - q * q); }; return g;
 }
 /* Calha inclinada: calha clara (lilás-acinzentada) de duas abas em V sobre pés escuros finos. Começa no alto em
    (0, hTopo, 0) e desce ao longo de +x até (comp, hFim, 0). Interface: userData.ponto(u) = ponto (local) no fundo
@@ -370,7 +438,7 @@ export function maquinaTriagem(w = 6, h = 2.4, d = 2.2, o = {}) {
   const cores = [C.luzVerde, C.luzAmarela, C.luzVerde, C.luzVermelha]; cores.forEach((c, i) => box(0.42, 0.09, 0.05, c, { parent: g, pos: [-w / 2 + 0.6 + i * 0.62, vao + h * 0.78, d / 2 + 0.025], r: 0.01 }));
   box(w * 0.96, 1.6, d * 0.9, C.maquinaTopo, { parent: g, pos: [0, vao + h + 0.8, 0], r: 0.02 });
   for (const x of [-w / 2 + 0.4, -w / 6, w / 6, w / 2 - 0.4]) box(0.24, 2.6, 0.24, C.amareloMaq, { parent: g, pos: [x, vao + h + 1.3, d / 2 - 0.1], r: 0.01 });
-  g.userData.vao = vao; g.userData.tampaPos = V(w * 0.25, vao - 0.03, 0.2); return g;
+  g.userData.vao = vao; g.userData.tampaPos = V(-0.2, vao - 0.03, 0.2); return g;
 }
 /* Tampa de baixo da máquina: painel cinza que cai depois de solto. Origem no centro. */
 export function tampaMaquina(w = 0.8, d = 0.6) { const g = new THREE.Group(); box(w, 0.04, d, C.tampaMaq, { parent: g, r: 0.008 }); return g; }
@@ -397,7 +465,8 @@ export function faiscas(o = {}) {
    Interface: userData.tampa (grupo da tampa: a Atuação desce com userData.fecharTampa(u): 0 a tampa fica 0,9
    acima, 1 encaixada); userData.soldar(u, inicio): costura de solda de 0 a u volta(s) a partir do ângulo inicio
    (rad, em volta de y); os últimos 0,2 da costura ficam brancos-amarelos (quentes) e o resto laranja; com
-   u = 1 e esfriar = 1 fica toda laranja. userData.soldar(u, inicio, esfriar). userData.raio, userData.altura. */
+   u = 1 e esfriar = 1 fica toda laranja. userData.soldar(u, inicio, esfriar). userData.pontoSolda(u, inicio) = onde a
+   ponta do braço encosta (em cima do tampo, rente à borda) para a costura estar em u. userData.raio, userData.altura. */
 export function lataAco(r = 0.44, h = 1.0, o = {}) {
   const g = new THREE.Group(); cyl(r, r, h, C.lata, { parent: g, pos: [0, h / 2, 0], seg: 40 });
   for (const y of [h * 0.36, h * 0.7]) torus(r + 0.012, 0.024, C.lata, { parent: g, pos: [0, y, 0], rot: [Math.PI / 2, 0, 0], seg: 48 });
@@ -411,8 +480,14 @@ export function lataAco(r = 0.44, h = 1.0, o = {}) {
   g.userData.fecharTampa(1);
   /* costura de solda */
   const mQ = chapado(C.soldaQuente), mF = chapado(C.soldaFria); const quente = new THREE.Mesh(new THREE.BufferGeometry(), mQ), fria = new THREE.Mesh(new THREE.BufferGeometry(), mF); g.add(quente, fria);
-  const anel = (m, a0, a1) => { m.geometry.dispose(); m.visible = a1 - a0 > 0.001; if (!m.visible) return; m.geometry = new THREE.TorusGeometry(r + 0.012, 0.018, 6, Math.max(2, Math.ceil((a1 - a0) * 12)), a1 - a0); m.rotation.set(Math.PI / 2, 0, -a0); m.position.y = h + 0.005; };
+  /* a costura fica POR FORA da borda da tampa (raio da tampa r + 0,02), na metade da espessura dela, como na
+     referência (74,0 s): faixa laranja na lateral da borda, visível por cima e de lado. Ângulos na convenção
+     (cos a, -sin a) em x e z, os mesmos de pontoSolda. */
+  const anel = (m, a0, a1) => { m.geometry.dispose(); m.visible = a1 - a0 > 0.001; if (!m.visible) return; m.geometry = new THREE.TorusGeometry(r + 0.034, 0.02, 6, Math.max(2, Math.ceil((a1 - a0) * 12)), a1 - a0); m.rotation.set(-Math.PI / 2, 0, a0); m.position.y = h + 0.025; };
   g.userData.soldar = (u, inicio = 0, esfriar = 0) => { u = clamp(u); const tot = u * Math.PI * 2, q = Math.min(tot, Math.PI * 2 * 0.2 * (1 - clamp(esfriar))); anel(fria, inicio, inicio + tot - q); anel(quente, inicio + tot - q, inicio + tot); };
+  /* pontoSolda(u, inicio): ponto (local) onde a ponta da solda encosta para a costura chegar a u volta(s): em cima do
+     tampo, rente à borda (raio r - 0,04, fora da fenda), y = topo da tampa. Passe a alcancar() do braço. */
+  g.userData.pontoSolda = (u = 0, inicio = 0) => { const a = inicio + clamp(u) * Math.PI * 2, q = r - 0.04; return V(Math.cos(a) * q, h + 0.05, -Math.sin(a) * q); };
   g.userData.soldar(0); g.userData.tampa = tampa; g.userData.raio = r; g.userData.altura = h; g.userData.fenda = V(-r * 0.45, h + 0.06, 0);
   return g;
 }
@@ -486,21 +561,24 @@ function luzesSala(scene, alvo = V(0, 0, 2)) {
 }
 const chao = (scene, cor, n = 400) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(n, n), T(cor)); m.rotation.x = -Math.PI / 2; m.receiveShadow = true; scene.add(m); return m; };
 
-/* Take 21: pátio com o caminhão grande. Caminhão de frente para +z com a frente em z ~ 3,4; ladrão em pé na frente
-   do caminhão, à direita da roda que cai (x+). Ao fundo à direita, caminhões marrons em fila e um arbusto. */
+/* Take 21: pátio com o caminhão fora de estrada (caminhaoFora). O caminhão fica com a origem em (0, 0, 0), girado
+   1,35 rad: a lateral do lado da câmera (com a roda dianteira que cai, local -x) e a frente (grade, escada,
+   plataforma) ficam à vista, como na referência, onde a roda aparece quase redonda à esquerda e a grade à direita.
+   O ladrão fica em pé à frente da quina da plataforma, entre a câmera e a grade. Ao fundo à direita, caminhões
+   marrons em fila e um arbusto. */
 export function ambientePatioCaminhao(scene, o = {}) {
-  scene.background = new THREE.Color(C0.sky); if (o.luzes !== false) luzesDia(scene, V(0, 0, 0));
+  scene.background = new THREE.Color(C0.sky); if (o.luzes !== false) luzesDia(scene, V(1.5, 0, 2), { L: 26 });
   const p = {}; p.chao = chao(scene, C.chaoClaro);
-  p.caminhao = at(scene, caminhaoQuebra({ lado: -1, escala: 2.0 }), -2.0, 0, -1.0, Math.PI / 2 - 0.3); p.caminhao.updateMatrixWorld(true);
-  p.fumaca = fumacaMotor(); p.fumaca.position.copy(p.caminhao.localToWorld(p.caminhao.userData.pontoCapo.clone())); scene.add(p.fumaca);
-  p.marrons = [[5.5, -9, 0.0], [11, -10, 0.05], [16.5, -11, 0.1]].map(([x, z, r]) => at(scene, caminhaoQuebra({ marrom: true, carga: true }), x, 0, z, r));
-  p.arbustos = [[4.2, -4.5, 0.5], [9, -6.5, 0.6], [-9, -12, 0.8]].map(([x, z, r]) => at(scene, arbusto(r), x, 0, z));
+  p.caminhao = at(scene, caminhaoFora({ lado: -1 }), 0, 0, 0, 1.35); p.caminhao.updateMatrixWorld(true);
+  p.fumaca = fumacaMotor({ raio: 0.8, sobe: 3.4 }); p.fumaca.position.copy(p.caminhao.localToWorld(p.caminhao.userData.pontoCapo.clone())); scene.add(p.fumaca);
+  p.marrons = [[6.2, -5, 1.35], [10.5, -8, 1.4], [14.8, -11, 1.45]].map(([x, z, r]) => at(scene, caminhaoQuebra({ marrom: true, carga: true }), x, 0, z, r));
+  p.arbustos = [[6.8, -2.5, 0.55], [11, -5, 0.6], [-9, -12, 0.8]].map(([x, z, r]) => at(scene, arbusto(r), x, 0, z));
   p.terra = at(scene, A.hill2(90, 3, C0.hill), 10, 0, -70);
   const rp = p.caminhao.localToWorld(p.caminhao.userData.roda.position.clone());
   return { pecas: p, marcas: {
-    ladrao: { pos: V(0.5, 0, 1.6), olha: '-z no início (de três quartos de costas para a câmera, rotation.y ~ PI + 0,5); vira para +z de 0,5 a 0,7 s' },
-    rodaNoEixo: { pos: rp, nota: 'roda no eixo; caminhao.userData.soltarRoda(u) de 0,2 a 0,5 s' },
-    camT21: { pos: V(1.4, 1.25, 6.6), alvo: V(-0.5, 1.5, 0.5), fov: 52, nota: 'aprox. o quadro de 0 s do take 21' },
+    ladrao: { pos: V(3.45, 0, 4.4), olha: '-z no início (de três quartos de costas para a câmera, rotation.y ~ PI + 0,5); vira para +z de 0,5 a 0,7 s' },
+    rodaNoEixo: { pos: rp, nota: 'roda no eixo; caminhao.userData.soltarRoda(u) de 0,2 a 0,5 s; deitada, ela fica à esquerda do ladrão, embaixo da plataforma' },
+    camT21: { pos: V(2.88, 1.4, 11.39), alvo: V(2.46, 1.4, 1.39), fov: 50, nota: 'aprox. o quadro de 0 s do take 21: olhando reto, horizonte a 50%; roda à esquerda (30 a 65%), grade e escada à direita do centro, caçamba saindo pelo topo' },
   } };
 }
 
@@ -605,7 +683,7 @@ export function ambienteSalaMaquina(scene, o = {}) {
   p.faiscasSolda = faiscas({ taxa: 50, duracao: 0.8, vel: 1.4 }); p.braco.userData.ponta.add(p.faiscasSolda);
   p.maquina = at(scene, maquinaTriagem(6, 2.4, 2.2), -8.0, 0, 1.4);
   p.tampaMaquina = tampaMaquina(); p.tampaMaquina.position.copy(p.maquina.userData.tampaPos).add(p.maquina.position); scene.add(p.tampaMaquina);
-  p.faiscasParafuso = faiscas({ taxa: 25, duracao: 0.6, vel: 1.1, comp: 0.04, semente: 32 }); p.faiscasParafuso.position.set(-7.7, 0.45, 2.6); scene.add(p.faiscasParafuso);
+  p.faiscasParafuso = faiscas({ taxa: 25, duracao: 0.6, vel: 1.1, comp: 0.04, semente: 32 }); p.faiscasParafuso.position.set(-9.6, 0.45, 2.6); scene.add(p.faiscasParafuso);
   p.placaAutorizados = at(scene, placaAviso(TX.autorizados, 2.2, 0.42), 2.6, 3.4, 0.01);
   p.quina = at(scene, (() => { const g = new THREE.Group(); box(1.2, 7, 2.5, C.paredeInterna, { parent: g, pos: [0, 3.5, 1.25], r: 0 }); return g; })(), -4.2, 0, 0);
   return { pecas: p, marcas: {
@@ -613,12 +691,12 @@ export function ambienteSalaMaquina(scene, o = {}) {
     sopro: { pos: p.sopro.position.clone(), nota: 'nuvemAr.userData.t(tempo); o diamante sai da queda para +x até calhaInclinada.userData.ponto(0)' },
     caixa: { pos: p.caixa.position.clone(), nota: 'fenda = caixa.position + caixa.userData.fenda; lata no mesmo lugar (take 34)' },
     ladraoAndaT31: { de: V(-4.5, 0, 3.2), ate: V(1.2, 0, 3.2), nota: 'de macacão, andando em +x; o guarda passa mais perto da câmera (z ~ 5)' },
-    ladraoDeitadoT32: { pos: V(-7.5, 0, 2.6), nota: 'deitado de costas, cabeça em -z (embaixo da máquina, vão de 0,48), botas para +z; faíscas em faiscasParafuso' },
+    ladraoDeitadoT32: { pos: V(-9.4, 0, 2.7), nota: 'deitado de costas, cabeça em -z (embaixo da máquina, vão de 0,48), botas para +z; faíscas em faiscasParafuso' },
     ladraoAjoelhadoT33: { pos: V(p.caixa.position.x + 0.75, 0, ZL + 0.6), olha: '-x (para a caixa), de joelhos' },
     camT28: { pos: V(1.0, 2.5, ZL + 3.8), alvo: V(-0.3, 2.4, ZL), fov: 50, nota: 'boca da calha, olhando reto' },
     camT29: { pos: V(0.6, 1.9, ZL + 4.2), alvo: V(0.6, 1.6, ZL), fov: 52 },
     camT31: { pos: V(-1.0, 1.4, 7.5), alvo: V(-1.0, 1.5, 3.0), fov: 52 },
-    camT32: { pos: V(-6.7, 0.3, 5.8), alvo: V(-7.7, 0.55, 1.4), fov: 55 },
+    camT32: { pos: V(-9.5, 0.5, 8.5), alvo: V(-9.5, 0.5, 2.5), fov: 55, nota: 'aprox. 0 s: baixa, a 6 m da frente da máquina, olhando reto; linha máquina-piso a ~50%, luzes (verde, amarela, verde, vermelha) a ~22%, pilares amarelos no topo; o ladrão deitado no centro-esquerda' },
     camT33: { pos: V(5.3, 2.4, ZL + 2.4), alvo: V(3.9, 0.6, ZL), fov: 50 },
     camT34: { pos: V(3.9, 1.5, ZL + 2.6), alvo: V(3.9, 0.6, ZL), fov: 50 },
     camT35: { pos: V(3.1, 1.6, ZL + 1.4), alvo: V(3.9, 1.0, ZL), fov: 50 },

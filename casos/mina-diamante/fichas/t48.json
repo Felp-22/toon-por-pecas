@@ -12,7 +12,7 @@
     },
     {
       "t": 0.5,
-      "descricao": "Empurrão rápido em direção ao topo do diamante, descendo. Diamante maior no centro-baixo (mesa a aprox. 40%); feixe verde desce do canto superior direito até a mesa do diamante; rótulo vermelho 'LASER SERIAL' surge no topo, centrado (aprox. 12%)."
+      "descricao": "Empurrão rápido em direção ao topo do diamante, descendo. Diamante maior no centro-baixo (mesa a aprox. 40%); feixe verde desce do canto superior direito até a mesa do diamante; rótulo de tela 'LASER SERIAL' (letras brancas com contorno vermelho, sem caixa) surge com um pulo no topo em 0,5 s, centrado (25% a 75% da largura), na faixa de 15,6% a 19,6% do topo."
     },
     {
       "t": 1.0,
@@ -20,7 +20,7 @@
     },
     {
       "t": 1.5,
-      "descricao": "Câmera muito perto da mesa do diamante, olhando quase de cima, girada aprox. 20 graus. O número ocupa o terço de cima; rótulo 'LASER SERIAL' ainda no topo (some em 1,8 s)."
+      "descricao": "Câmera muito perto da mesa do diamante, olhando quase de cima, girada aprox. 20 graus. O número ocupa o terço de cima; rótulo 'LASER SERIAL' ainda no topo (some encolhendo em 1,75 a 1,8 s)."
     },
     {
       "t": 2.3,
@@ -42,7 +42,7 @@
     "diamante (ver take 47), visto em close extremo; facetas grandes e chapadas",
     "número de série gravado (novo): 'No. 2194731' em letras azul-acinzentadas escuras, fonte arredondada grossa, na mesa do diamante",
     "feixe de laser verde (novo): faixa verde-menta translúcida e larga",
-    "rótulo de tela 'LASER SERIAL' (ver take 3): caixa vermelha com borda branca (texto de cena; em português pelas decisões do caso)",
+    "rótulo de tela 'LASER SERIAL' (desenharRotulo): sem caixa: letras brancas maiúsculas, fonte sem serifa bem grossa, com contorno vermelho grosso (aprox. #e8352d, cerca de 0,6% da altura do quadro, enchendo os miolos das letras) e uma borda vermelho-escura fina por fora (aprox. #8c2620), com sombra suave embaixo; faixa de 15,6% a 19,6% do topo (letras com aprox. 2,7% da altura do quadro); entra com um pulo (em 1 a 2 quadros cresce, passa um pouco do tamanho e assenta, aprox. 0,1 s) e sai encolhendo em 1 a 2 quadros. Neste take, de 25% a 75% da largura do quadro. Aparece em 0,5 s e some em 1,8 s.",
     "scanner de diamante (ver take 47): pedestal e cúpula",
     "comprador idoso (ver take 42), cortado ao fundo no começo",
     "monitor do scanner (ver take 47), no topo no começo"

@@ -197,21 +197,29 @@ export function banco(len = 1.6, o = {}) {
   return g;
 }
 
-/* Rótulo da revista: NÃO é objeto da cena. Na referência ele fica parado na tela enquanto a câmera anda
-   (mesma posição e tamanho de 1,9 a 2,8 s, sem perspectiva), então é desenho 2D por cima do quadro.
+/* Rótulo de tela (REVISTA e os outros rótulos do vídeo): NÃO é objeto da cena. Na referência ele fica parado na
+   tela enquanto a câmera anda (mesma posição e tamanho, sem perspectiva), então é desenho 2D por cima do quadro.
    Chame dentro do `depois` de quadro(): desenharRotulo(ctx, W, H, 'REVISTA', u), u de 0 a 1 = entrada
-   (cresce de 35% a 100% com leve passada de 106%; u <= 0 não desenha). Medidas da referência: centro em
-   45,6% da largura e 17,5% da altura; altura da caixa 4,1% da altura do quadro; caixa vermelha arredondada,
-   borda vermelha escura fina, letras brancas Poppins 800. */
+   (cresce de 35% a 100% com leve passada de 106%; u <= 0 não desenha).
+   Visual [decisão do caso, medido em quadro cheio 720 × 1280 aos 7,5, 59,0, 60,8, 74,0 e 95,5 s]: SEM caixa;
+   letras brancas Poppins 800 com contorno vermelho grosso de cantos redondos (cerca de 1% da largura do quadro de
+   cada lado), uma borda vermelho-escura fina por fora do contorno e um fio vermelho-escuro fino na beira das letras.
+   Altura das letras (maiúsculas) cerca de 2,8% da altura do quadro; altura total com o contorno cerca de 4%.
+   o.x, o.y = centro em fração do quadro (padrão 45,6% e 17,5%: o REVISTA do take 3); o.altura = tamanho da fonte
+   em fração da altura do quadro, dividido por 0,98 (padrão 0,041, o mesmo de antes: os takes que já passavam
+   altura continuam com letras do mesmo tamanho); o.cor = vermelho do contorno; o.borda = vermelho-escuro. */
 export function desenharRotulo(ctx, W, H, texto = 'REVISTA', u = 1, o = {}) {
   if (u <= 0) return; u = Math.min(1, u);
   const s = u < 0.7 ? 0.35 + (1.06 - 0.35) * (u / 0.7) : 1.06 - 0.06 * ((u - 0.7) / 0.3);
-  const cx = W * (o.x ?? 0.456), cy = H * (o.y ?? 0.175), bh = H * (o.altura ?? 0.041), fs = bh * 0.98;
+  const cx = W * (o.x ?? 0.456), cy = H * (o.y ?? 0.175), fs = H * (o.altura ?? 0.041) * 0.98;
+  const cont = fs * 0.13, borda = Math.max(1, fs * 0.03), fio = Math.max(0.6, fs * 0.022);
   ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s);
-  ctx.font = `800 ${fs}px ${o.fonte || 'Poppins'}`; const tw = ctx.measureText(texto).width; const bw = tw + fs * 0.42, r = bh * 0.22;
-  const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
-  rr(-bw / 2, -bh / 2, bw, bh, r); ctx.fillStyle = o.cor || C.rotulo; ctx.fill(); ctx.lineWidth = Math.max(1.5, W * 0.0042); ctx.strokeStyle = o.borda || C.rotuloBorda; ctx.stroke();
-  ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(texto, 0, fs * 0.05);
+  ctx.font = `800 ${fs}px ${o.fonte || 'Poppins'}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  const y = fs * 0.05;
+  ctx.lineWidth = 2 * (cont + borda); ctx.strokeStyle = o.borda || C.rotuloBorda; ctx.strokeText(texto, 0, y);
+  ctx.lineWidth = 2 * cont; ctx.strokeStyle = o.cor || C.rotulo; ctx.strokeText(texto, 0, y);
+  ctx.lineWidth = 2 * fio; ctx.strokeStyle = o.borda || C.rotuloBorda; ctx.strokeText(texto, 0, y);
+  ctx.fillStyle = '#ffffff'; ctx.fillText(texto, 0, y);
   ctx.restore();
 }
 

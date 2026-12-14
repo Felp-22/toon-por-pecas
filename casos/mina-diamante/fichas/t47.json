@@ -20,15 +20,15 @@
     },
     {
       "t": 2.4,
-      "descricao": "Câmera subindo e recuando. Diamante a aprox. 60%; topo da cúpula a aprox. 40%. Monitor ocupa o terço de cima com o diamante em arame azul-ciano; rótulo vermelho '3D SCAN' entra (surge pequeno em 2,2 s e cresce até 2,3 s)."
+      "descricao": "Câmera subindo e recuando. Diamante a aprox. 60%; topo da cúpula a aprox. 40%. Monitor ocupa o terço de cima com o diamante em arame azul-ciano; rótulo de tela '3D SCAN' (letras brancas com contorno vermelho, sem caixa) entra com um pulo em 2,2 s e assenta até 2,3 s, na faixa de 15,6% a 19,6% do topo, centrado (32% a 65% da largura)."
     },
     {
       "t": 2.8,
-      "descricao": "Câmera mais alta e mais longe, de frente para o monitor. Diamante a aprox. 72%. Monitor ocupa de 5% a 60%: arame do diamante à esquerda, '3D SCAN', barra de progresso azul e porcentagem (79% em 2,6 s, 85% em 2,8 s, 99% em 3,2 s) à direita."
+      "descricao": "Câmera mais alta e mais longe, de frente para o monitor. Diamante a aprox. 72%. A partir de 2,9 s o rótulo '3D SCAN' desce no quadro junto com o monitor, como se estivesse preso a ele (topo do rótulo a aprox. 17% em 2,9 s, 25% em 3,07 s e 34% em 3,4 s). Monitor ocupa de 5% a 60%: arame do diamante à esquerda, '3D SCAN', barra de progresso azul e porcentagem (79% em 2,6 s, 85% em 2,8 s, 99% em 3,2 s) à direita."
     },
     {
       "t": 3.3,
-      "descricao": "Recuo quase no fim. Parede verde-escura e quadro marrom no topo (até aprox. 30%); monitor de 30% a 70% mostrando 'SERIAL 2194731' em verde e 'MATCH ✓'; cúpula pequena embaixo (diamante a aprox. 80%). Rótulo '3D SCAN' some até 3,5 s."
+      "descricao": "Recuo quase no fim. Parede verde-escura e quadro marrom no topo (até aprox. 30%); monitor de 30% a 70% mostrando 'SERIAL 2194731' em verde e 'MATCH ✓'; cúpula pequena embaixo (diamante a aprox. 80%). Rótulo '3D SCAN' (a aprox. 33% a 37% do topo) some encolhendo em 3,45 s."
     },
     {
       "t": 3.7,
@@ -75,7 +75,7 @@
     "feixe vermelho do scanner (novo): linha vermelha fina e reta que varre a cúpula",
     "diamante (no pedestal; incerto se é o verdadeiro de outro comprador ou só uma demonstração; a narração fala de 'todo diamante grande')",
     "monitor do scanner (novo): tela azul-escura com listras verticais finas, diamante em arame azul-ciano girando, barra de progresso azul-ciano, textos '3D SCAN', porcentagem, 'SERIAL', '2194731' e 'MATCH ✓' em verde (textos de cena; em português pelas decisões do caso)",
-    "rótulo de tela '3D SCAN' (ver take 3): caixa vermelha com borda branca",
+    "rótulo de tela '3D SCAN' (desenharRotulo): sem caixa: letras brancas maiúsculas, fonte sem serifa bem grossa, com contorno vermelho grosso (aprox. #e8352d, cerca de 0,6% da altura do quadro, enchendo os miolos das letras) e uma borda vermelho-escura fina por fora (aprox. #8c2620), com sombra suave embaixo; faixa de 15,6% a 19,6% do topo (letras com aprox. 2,7% da altura do quadro); entra com um pulo (em 1 a 2 quadros cresce, passa um pouco do tamanho e assenta, aprox. 0,1 s) e sai encolhendo em 1 a 2 quadros. Neste take, de 32% a 65% da largura do quadro. Aparece em 2,2 s; a partir de 2,9 s desce junto com o monitor até aprox. 35% do topo e some em 3,45 s.",
     "comprador idoso (ver take 42)",
     "mesa de compra (tampo verde; ver take 42)",
     "parede verde-escura (ver take 44) e quadro marrom pendurado (novo: retângulo marrom liso)",

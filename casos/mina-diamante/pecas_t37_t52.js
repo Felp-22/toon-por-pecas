@@ -71,10 +71,12 @@ function texFaixa(miolo, traco, borda, o = {}) {
 }
 /* Estrada: asfalto cinza com tracejado branco e borda escura. */
 export function estrada(pts, o = {}) { return faixaCaminho(pts, o.largura ?? 3.2, texFaixa(C.asfalto, C.tracejado, C.asfaltoBorda), { camada: 1, y: 0.06, ...o }); }
-/* Rota amarela (take 37): cobre a estrada percorrida; mesma largura, tracejado amarelo-escuro. Use ate(s). */
-export function rotaAmarela(pts, o = {}) { const m = faixaCaminho(pts, o.largura ?? 3.3, texFaixa(C.rota, C.rotaTraco, C.asfaltoBorda), { camada: 2, y: 0.12, ...o }); m.userData.ate(0); return m; }
-/* Rastro azul-ciano (take 51): cobre o amarelo onde houver. Use ate(s). */
-export function rastroCiano(pts, o = {}) { const m = faixaCaminho(pts, o.largura ?? 3.35, texFaixa(C.rastro, C.rastroTraco, C.rastroBorda), { camada: 3, y: 0.18, ...o }); m.userData.ate(0); return m; }
+/* Rota amarela (take 37): faixa amarela DENTRO da estrada percorrida, mais estreita que ela (0,62 da largura da
+   estrada, como na referência: asfalto cinza à vista dos dois lados), sem borda, com traços escuros por dentro.
+   Siga os mesmos pts da estrada que ela pinta. Use ate(s). */
+export function rotaAmarela(pts, o = {}) { const m = faixaCaminho(pts, o.largura ?? 2.0, texFaixa(C.rota, C.rotaTraco, C.rota, { borda: 0 }), { camada: 2, y: 0.12, ...o }); m.userData.ate(0); return m; }
+/* Rastro azul-ciano (take 51): mesma largura da rota amarela, por cima dela onde houver, dentro da estrada. Use ate(s). */
+export function rastroCiano(pts, o = {}) { const m = faixaCaminho(pts, o.largura ?? 2.05, texFaixa(C.rastro, C.rastroTraco, C.rastroBorda, { borda: 0.05 }), { camada: 3, y: 0.18, ...o }); m.userData.ate(0); return m; }
 
 /* Chão do mapa: areia com pintas que vira grama perto da cidade, com buraco redondo para a cava.
    o.tam = lado (m); o.centro = [x, z]; o.buraco = { x, z, r }; o.transicao = [[x, z] areia, [x, z] grama]. */
@@ -111,16 +113,19 @@ export function cava(o = {}) {
   }
   const rb = R - n * fw, yb = -n * dh; const bot = new THREE.Mesh(new THREE.CircleGeometry(rb + 0.02, 120), T(o.fundo ?? C.cavaFundo)); bot.rotation.x = -Math.PI / 2; bot.position.y = yb; bot.receiveShadow = true; g.add(bot);
   setSeed(5); for (let i = 0; i < (o.pedras ?? 14); i++) { const a = rnd() * 6.28, q = rnd() * rb * 0.8, s = fw * (0.05 + rnd() * 0.05); const k = A.rock(s, C.cavaPedra, i + 70); k.position.set(Math.cos(a) * q, yb + s * 0.5, Math.sin(a) * q); g.add(k); }
-  if (o.guardaCorpo) g.add(guardaCorpo(R + (o.folgaGuarda ?? fw * 0.25), o.alturaGuarda ?? 1.1, o.vaoGuarda));
+  if (o.guardaCorpo) g.add(guardaCorpo(R + (o.folgaGuarda ?? fw * 0.25), o.alturaGuarda ?? 1.1, o.vaoGuarda, o.estiloGuarda || {}));
   g.userData = { R, raioFundo: rb, yFundo: yb, largura: fw, degrau: (i) => ({ r: R - i * fw - fw * fl / 2, y: -i * dh }) };
   return g;
 }
 /* Guarda-corpo circular: postes finos cinza e corrimão em cima. vao = [ângulo inicial, final] sem guarda (entrada). */
-export function guardaCorpo(r, h = 1.1, vao) {
-  const g = new THREE.Group(); const n = Math.max(12, Math.round(2 * Math.PI * r / 3)), ok = (a) => !vao || a < vao[0] || a > vao[1];
-  for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; if (ok(a)) cyl(0.05, 0.05, h, C.guarda, { parent: g, pos: [Math.cos(a) * r, h / 2, Math.sin(a) * r], seg: 6 }); }
+/* o: poste (raio do poste, padrão 0,05), corrimao (raio do corrimão de cima, padrão 0,07), passo (distância entre
+   postes, padrão 3), meio (false tira o corrimão do meio). No mapa (maquete vista de longe) os postes são grossos e
+   espaçados, como na referência do take 51, onde cada poste se vê. */
+export function guardaCorpo(r, h = 1.1, vao, o = {}) {
+  const g = new THREE.Group(); const n = Math.max(12, Math.round(2 * Math.PI * r / (o.passo ?? 3))), ok = (a) => !vao || a < vao[0] || a > vao[1];
+  for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; if (ok(a)) cyl(o.poste ?? 0.05, o.poste ?? 0.05, h, C.guarda, { parent: g, pos: [Math.cos(a) * r, h / 2, Math.sin(a) * r], seg: 8 }); }
   const a0 = vao ? vao[1] : 0, a1 = vao ? vao[0] + Math.PI * 2 : Math.PI * 2;
-  for (const yy of [h, h * 0.55]) { const t = new THREE.Mesh(new THREE.TorusGeometry(r, yy === h ? 0.07 : 0.04, 6, 200, a1 - a0), T(C.guarda)); t.rotation.set(Math.PI / 2, 0, 0); t.rotation.z = a0; t.position.y = yy; addOutline(t, true); g.add(t); }
+  for (const yy of (o.meio === false ? [h] : [h, h * 0.55])) { const t = new THREE.Mesh(new THREE.TorusGeometry(r, yy === h ? (o.corrimao ?? 0.07) : (o.corrimao ?? 0.07) * 0.6, 8, 200, a1 - a0), T(C.guarda)); t.rotation.set(Math.PI / 2, 0, 0); t.rotation.z = a0; t.position.y = yy; addOutline(t, true); g.add(t); }
   return g;
 }
 /* Prédio baixo da mina (vistos de cima no mapa): bloco branco/creme com laje. */
@@ -213,17 +218,17 @@ export function ambienteMapa(scene, o = {}) {
   if (o.luzes !== false) { scene.add(new THREE.HemisphereLight('#ffffff', '#c9a27e', 1.5)); const sun = new THREE.DirectionalLight('#fff4e2', 2.1); sun.position.set(40, 80, 30); sun.target.position.set(30, 0, -40); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -110, right: 110, top: 110, bottom: -110, near: 1, far: 260 }); sun.shadow.bias = -0.0008; scene.add(sun, sun.target); }
   const p = {}; const RC = 16;
   p.chao = chaoMapa({ buraco: { x: 0, z: 0, r: RC } }); scene.add(p.chao);
-  p.cava = cava({ R: RC, degraus: 5, dh: 1.3, plano: 0.66, piso: C.mapaCavaPiso, parede: C.mapaCavaParede, fundo: C.mapaCavaFundo, pedras: 0, rachaduras: false, guardaCorpo: true, folgaGuarda: 1.0, alturaGuarda: 1.0, vaoGuarda: [5.35, 5.55] }); scene.add(p.cava);
+  p.cava = cava({ R: RC, degraus: 5, dh: 1.3, plano: 0.66, piso: C.mapaCavaPiso, parede: C.mapaCavaParede, fundo: C.mapaCavaFundo, pedras: 0, rachaduras: false, guardaCorpo: true, folgaGuarda: 1.0, alturaGuarda: 1.0, vaoGuarda: [5.35, 5.55], estiloGuarda: { poste: 0.16, corrimao: 0.15, passo: 3.2, meio: false } }); scene.add(p.cava);
   const ROTA0 = [[11.5, -12.6], [26, -12.6], [19, -30], [38, -46]];
-  const rotaCarro = [...ROTA0, [52, -64], [60, -76]];
+  const rotaCarro = [...ROTA0, [34, -70], [62, -72]]; /* último trecho atravessa o quadro da esquerda para a direita no fim do take 37 */
   const rotaMarcador = [...ROTA0, [48, -58], [58, -60], [86, -60], [92, -66]];
-  p.estradas = [estrada(rotaCarro), estrada([[38, -46], [48, -58], [58, -60], [92, -60]]), estrada([[26, -12.6], [48, -12.6], [62, -20]]), estrada([[19, -30], [4, -40], [-10, -44]]), estrada([[60, -76], [80, -90]]), estrada([[86, -60], [92, -66], [96, -80]])];
+  p.estradas = [estrada(rotaCarro), estrada([[38, -46], [48, -58], [58, -60], [92, -60]]), estrada([[26, -12.6], [48, -12.6], [62, -20]]), estrada([[19, -30], [4, -40], [-10, -44]]), estrada([[62, -72], [80, -88]]), estrada([[86, -60], [92, -66], [96, -80]])];
   p.estradas.forEach(e => scene.add(e));
   p.rotaAmarela = rotaAmarela(rotaCarro); scene.add(p.rotaAmarela);
   p.rastro = rastroCiano(rotaMarcador); scene.add(p.rastro);
   p.prediosMina = [[6, -16.5, 4.2, 3.2, 4], [1.8, -17.6, 3.4, 2.4, 3.4], [9.6, -18.6, 3, 2.6, 3]].map(([x, z, w, h, d], i) => at(scene, predioBaixo(w, h, d, i === 1 ? C.predioMina2 : C.predioMina), x, 0, z, 0.1));
   setSeed(41); p.arbustos = [];
-  const arbs = [[-14, -24], [-6, -30], [2, -26], [10, -36], [28, -22], [33, -6], [16, -44], [-4, -50], [24, -56], [46, -36], [56, -40], [64, -52], [44, -72], [30, -70], [70, -70], [78, -50], [96, -54], [100, -72], [34, 2], [40, -26], [-20, -14], [72, -84]];
+  const arbs = [[-14, -24], [-6, -30], [2, -26], [10, -36], [28, -22], [33, -6], [16, -44], [-4, -50], [24, -56], [46, -36], [56, -40], [64, -52], [46, -64], [26, -76], [70, -70], [78, -50], [96, -54], [100, -72], [34, 2], [40, -26], [-20, -14], [72, -84]];
   arbs.forEach(([x, z], i) => { const nearCity = z < -50; p.arbustos.push(at(scene, arbusto(1.4 + rnd() * 1.1, nearCity ? C.arbustoCidade : C.arbustoDeserto, 1 + (i % 3), i + 1), x, 0, z)); });
   /* cidade: blocos baixos e médios em volta do fim da rota do carro, sede alta à direita */
   setSeed(77); p.cidade = [];
@@ -233,15 +238,15 @@ export function ambienteMapa(scene, o = {}) {
   if (o.lojas !== false) { p.lapidacao = at(scene, predioLapidacao(), 44, 0, -56.5, 0.85); p.joalheria = at(scene, lojaJoalheria(), 92, 0, -71.5, -0.25); }
   p.morros = [at(scene, A.hill2(140, 10, C.mapaMorro), -60, 0, -190), at(scene, A.hill2(120, 8, C.mapaMorro), 120, 0, -200)];
   if (o.carroForte) { try { p.carroForte = o.carroForte(); const q = p.rotaAmarela.userData.ponto(0); at(scene, p.carroForte, q.pos.x, 0, q.pos.z, q.ang, o.escalaCarro ?? 0.75); } catch (e) { console.error('carro-forte indisponível', e.message); } }
-  p.marcador = marcadorDiamante(); const q0 = p.rastro.userData.ponto(0); at(scene, p.marcador, q0.pos.x, 0.05, q0.pos.z);
+  p.marcador = marcadorDiamante({ r: 1.3 }); const q0 = p.rastro.userData.ponto(0); at(scene, p.marcador, q0.pos.x, 0.05, q0.pos.z);
   p.sinais = { saida: at(scene, sinalConferido(), q0.pos.x - 3.5, 4.2, q0.pos.z - 0.5), lapidacao: at(scene, sinalConferido(1.6), 44, 7.6, -56.5), joalheria: at(scene, sinalConferido(1.6), 92, 8.4, -71.5) };
   const c37 = p.rotaAmarela.userData.ponto(0).pos;
   return { pecas: p, caminhos: { rotaCarro, rotaMarcador }, marcas: {
     carroInicio: { pos: c37, nota: 'traseira do carro-forte em s = 0 da rota amarela; pinta ate(s - comprimento do carro)' },
-    cidade: { pos: V(62, 0, -76), nota: 'fim da rota do carro, entre os prédios' },
-    camT37: { pos: V(-26, 66, 56), alvo: V(12, 0, -16), fov: 40, nota: 'aprox. o quadro de 0 s do take 37' },
-    camT37fim: { pos: V(40, 16, -48), alvo: V(66, 8, -82), fov: 40, nota: 'aprox. o quadro de 1,5 s do take 37' },
-    camT51: { pos: V(-20, 58, 48), alvo: V(12, 0, -14), fov: 40, nota: 'aprox. o quadro de 0 s do take 51 (presa ao marcador)' },
+    cidade: { pos: V(62, 0, -72), nota: 'fim da rota do carro, entre os prédios' },
+    camT37: { pos: V(15.4, 19.5, 38.8), alvo: V(11.3, 0, -10.7), fov: 60, rolo: -0.28, nota: 'aprox. o quadro de 0 s do take 37: atrás e acima do carro-forte (no centro), horizonte inclinado (23% à esquerda, 7% à direita), cava embaixo à esquerda, estrada em zigue-zague para cima à direita, cidade fora do quadro' },
+    camT37fim: { pos: V(80.4, 19.5, -20.5), alvo: V(43.7, 3.0, -120.8), fov: 60, rolo: -0.16, nota: 'aprox. o quadro de 1,5 s do take 37: sede (placa vermelha) no canto de cima à direita, prédios claros no centro-direita, rota amarela entrando pela esquerda até os prédios, horizonte a 41% e 32%' },
+    camT51: { pos: V(22.35, 13.9, 16.4), alvo: V(15.96, 0, -19.9), fov: 60, rolo: -0.16, nota: 'aprox. o quadro de 0,7 s do take 51 (presa ao marcador, de perto): marcador e etiqueta no centro, prédios da mina à esquerda, guarda-corpo embaixo à esquerda, rota em zigue-zague à direita' },
     camT51fim: { pos: V(80, 16, -40), alvo: V(90, 0, -66), fov: 40, nota: 'aprox. o quadro de 4,5 s do take 51 (marcador na porta da joalheria)' },
   } };
 }
@@ -372,13 +377,17 @@ export function mesaCompra(o = {}) {
   g.userData = { alturaTampo: h - 0.04, noTampo: (fa = 0, fl = 0.5) => { const a = fa * (ang / 2 - 0.05), r = R + L / 2 - 0.1 - fl * (L - 0.2); return V(Math.sin(a) * r, h - 0.04, -R + Math.cos(a) * r); }, raio: R, largura: L };
   return g;
 }
-/* Cadeira vermelha de encosto alto, pés pretos. Assento em y = 0,48; frente = +z. userData.assento (altura). */
+/* Cadeira vermelha de encosto largo e baixo (referência 18_..., t42 e t45): encosto em placa grossa mais largo que os
+   ombros de quem senta (0,9 m) e baixo (topo a ~1,16 m do chão, na altura dos ombros de quem está sentado), assento
+   largo, pés pretos curtos. Assento (topo) em y = 0,54; frente = +z; encosto atrás (z = -0,27).
+   userData.assento = altura do topo do assento; userData.encostoZ = z da face da frente do encosto (para pôr quem
+   senta: o quadril fica ~0,12 à frente dela). */
 export function cadeiraVermelha() {
   const g = new THREE.Group(), c = C.cadeira;
-  box(0.56, 0.12, 0.54, c, { parent: g, pos: [0, 0.48, 0], r: 0.04 });
-  box(0.6, 1.05, 0.12, c, { parent: g, pos: [0, 1.02, -0.26], r: 0.05 });
-  for (const [x, z] of [[-0.24, -0.22], [0.24, -0.22], [-0.24, 0.22], [0.24, 0.22]]) box(0.06, 0.43, 0.06, C.cadeiraPe, { parent: g, pos: [x, 0.21, z], r: 0.01 });
-  g.userData.assento = 0.54; return g;
+  box(0.8, 0.12, 0.56, c, { parent: g, pos: [0, 0.48, 0.02], r: 0.04 });
+  box(0.9, 0.66, 0.15, c, { parent: g, pos: [0, 0.54 + 0.29, -0.27], r: 0.05 });
+  for (const [x, z] of [[-0.33, -0.22], [0.33, -0.22], [-0.33, 0.24], [0.33, 0.24]]) box(0.06, 0.43, 0.06, C.cadeiraPe, { parent: g, pos: [x, 0.21, z], r: 0.01 });
+  g.userData.assento = 0.54; g.userData.encostoZ = -0.195; return g;
 }
 /* Luminária de banqueiro: base redonda e haste fina douradas, cúpula verde em calha. Base em y = 0. */
 export function luminariaBanqueiro(o = {}) {
@@ -519,26 +528,26 @@ export function ambienteSalaCompra(scene, o = {}) {
   if (o.luzes !== false) { scene.add(new THREE.HemisphereLight('#ffffff', '#6a4a30', 1.45)); const sun = new THREE.DirectionalLight('#fff4e2', 1.9); sun.position.set(4, 9, 6); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 0.5, far: 30 }); sun.shadow.bias = -0.0005; scene.add(sun); }
   const p = {};
   p.piso = pisoTabuas(20, 20); scene.add(p.piso);
-  box(20, 5, 0.2, C.salaParede, { parent: scene, pos: [0, 2.5, -4.5], r: 0 }); box(0.2, 5, 20, C.salaParede, { parent: scene, pos: [-6, 2.5, 0], r: 0 }); box(0.2, 5, 20, C.salaParede, { parent: scene, pos: [6, 2.5, 0], r: 0 });
+  box(20, 5, 0.2, C.salaParede, { parent: scene, pos: [0, 2.5, -3.5], r: 0 }); box(0.2, 5, 20, C.salaParede, { parent: scene, pos: [-6, 2.5, 0], r: 0 }); box(0.2, 5, 20, C.salaParede, { parent: scene, pos: [6, 2.5, 0], r: 0 });
   p.mesa = at(scene, mesaCompra(), 0, 0, 0); const M = p.mesa.userData;
   const lado = (fa, fl, dz) => { const q = M.noTampo(fa, fl); return V(q.x, 0, q.z + dz); };
-  p.cadeirasLa = [-0.85, -0.45, 0.0, 0.45, 0.85].map(fa => { const q = lado(fa, 1, -0.55); const c = at(scene, cadeiraVermelha(), q.x, 0, q.z, -fa * 0.45 * 0.9); return c; });
-  p.cadeirasCa = [-0.55, 0.15, 0.7].map(fa => { const q = lado(fa, 0, 0.55); return at(scene, cadeiraVermelha(), q.x, 0, q.z, Math.PI - fa * 0.4); });
+  p.cadeirasLa = [-0.8, -0.47, -0.15, 0.17, 0.5, 0.82].map(fa => { const q = lado(fa, 1, -0.55); const c = at(scene, cadeiraVermelha(), q.x, 0, q.z, fa * 0.4); return c; }); /* viradas para a mesa: normal da curva no ângulo 0,4 × fa */
+  p.cadeirasCa = [-0.3, 0.7].map(fa => { const q = lado(fa, 0, 0.55); return at(scene, cadeiraVermelha(), q.x, 0, q.z, Math.PI + fa * 0.4); });
   const tampo = (fa, fl) => M.noTampo(fa, fl);
-  let q = tampo(-0.15, 0.55); p.luminaria = at(scene, luminariaBanqueiro(), q.x, q.y, q.z, 0.3);
+  let q = tampo(-0.11, 0.57); p.luminaria = at(scene, luminariaBanqueiro(), q.x, q.y, q.z, 0.3);
   q = tampo(0.6, 0.5); p.luminaria2 = at(scene, luminariaBanqueiro(), q.x, q.y, q.z, -0.2);
-  q = tampo(-0.35, 0.7); p.suporte = at(scene, suporteDiamante(), q.x, q.y, q.z); p.diamante = diamanteOito(0.03); p.diamante.position.set(q.x, q.y + p.suporte.userData.topo + 0.8 * 0.03, q.z); scene.add(p.diamante);
-  q = tampo(0.02, 0.5); p.suporteLadrao = at(scene, suporteDiamante(), q.x, q.y, q.z);
-  p.papeis = [[-0.05, 0.45, 0.4], [-0.25, 0.4, -0.3], [0.3, 0.6, 0.2], [-0.6, 0.55, 0.6]].map(([fa, fl, r]) => { const k = tampo(fa, fl); return at(scene, folhaPapel(), k.x, k.y, k.z, r); });
-  q = tampo(0.35, 0.65); p.bandeja = at(scene, bandejaDiamantes(), q.x, q.y, q.z, 0.15);
+  q = tampo(-0.2, 0.85); p.suporte = at(scene, suporteDiamante(), q.x, q.y, q.z); p.diamante = diamanteOito(0.03); p.diamante.position.set(q.x, q.y + p.suporte.userData.topo + 0.8 * 0.03, q.z); scene.add(p.diamante);
+  q = tampo(0.17, 0.5); p.suporteLadrao = at(scene, suporteDiamante(), q.x, q.y, q.z);
+  p.papeis = [[-0.06, 0.78, 0.4], [-0.38, 0.45, -0.3], [0.3, 0.75, 0.2], [-0.6, 0.55, 0.6]].map(([fa, fl, r]) => { const k = tampo(fa, fl); return at(scene, folhaPapel(), k.x, k.y, k.z, r); });
+  q = tampo(0.07, 0.62); p.bandeja = at(scene, bandejaDiamantes(), q.x, q.y, q.z, 0.15);
   p.brilho = A.sparkle2(0.12); p.brilho.position.copy(p.diamante.position).add(V(0, 0.05, 0)); p.brilho.userData.billboard = true; scene.add(p.brilho);
-  const cl = lado(0.02, 1, -0.55), cc = lado(-0.55, 0, 0.55);
+  const cl = lado(0.17, 1, -0.55), cc = lado(-0.3, 0, 0.55);
   return { pecas: p, marcas: {
-    ladraoSentado: { pos: cl, olha: '+z', nota: 'cadeira do meio do lado de lá (takes 45, 46, 50); suporte vazio à frente em pecas.suporteLadrao' },
+    ladraoSentado: { pos: cl, olha: '+z', giro: 0.068, nota: 'centro da cadeira do lado de lá em fa = 0,17 (takes 45, 46, 50), virada para +z girada 0,068 rad (giro); o quadril fica 0,07 atrás da marca, no sentido da cadeira; sentar(m, 0,54) de pecas_personagens.js; suporte vazio à frente em pecas.suporteLadrao' },
     guardaEmPe: { pos: V(cl.x - 0.75, 0, cl.z - 0.45), olha: '+z, virado para o ladrão' },
     compradorIdoso: { pos: cc, olha: '-z (de costas para a câmera do take 42)' },
-    compradorChapeu: { pos: lado(0.85, 1, -0.55), olha: '+z' },
-    camT42: { pos: V(cc.x + 0.3, 1.6, cc.z - 0.1), alvo: V(cc.x + 1.2, 0.95, M.noTampo(0, 1).z - 0.2), fov: 40, nota: 'aprox. o quadro de 0 s do take 42' },
+    compradorChapeu: { pos: lado(0.17, 1, -0.55), olha: '+z', nota: 'take 42: na mesma cadeira em que o ladrão senta depois (takes 45 a 50)' },
+    camT42: { pos: V(-0.3, 2.25, 1.75), alvo: V(-0.3, 0.59, -1.25), fov: 50, nota: 'aprox. o quadro de 0 s do take 42: por cima da mesa, olhando o lado de lá; borda de trás da mesa a ~55%, pé da parede a ~39%, luminária no centro-esquerda, suporte com diamante à esquerda dela, bandeja à direita, comprador de chapéu-coco cortado à direita; o comprador idoso fica à esquerda, fora do quadro (entra quando a câmera desliza para a esquerda)' },
     camT45: { pos: V(cl.x - 0.15, 1.15, M.noTampo(0, 0).z + 2.2), alvo: V(cl.x - 0.15, 1.05, cl.z), fov: 40, nota: 'aprox. o quadro de 0 s do take 45' },
   } };
 }

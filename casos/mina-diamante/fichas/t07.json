@@ -20,7 +20,7 @@
     },
     {
       "t": 1.7,
-      "descricao": "Câmera atravessando: o poste do pórtico passa em primeiro plano (faixa branca vertical no centro-direita) e sai pela direita até 2,3 s. Rótulo vermelho 'X-RAY SCANNER' aparece no topo (aprox. 17% do topo). O guarda fica à esquerda, o monitor à direita."
+      "descricao": "Câmera atravessando: o poste do pórtico passa em primeiro plano (faixa branca vertical no centro-direita) e sai pela direita até 2,3 s. Rótulo de tela 'X-RAY SCANNER' (letras brancas com contorno vermelho, sem caixa) aparece no topo com um pulo em 1,65 s, na faixa de 15,6% a 19,6% do topo, à direita do centro (31% a 93% da largura). O guarda fica à esquerda, o monitor à direita."
     },
     {
       "t": 2.3,
@@ -28,7 +28,7 @@
     },
     {
       "t": 2.9,
-      "descricao": "Câmera perto, monitor centrado na metade de cima (tela com esqueleto desde 2,5 s). Rótulo 'X-RAY SCANNER' fixo no topo. O trabalhador de capacete branco entra pela borda direita em primeiro plano, de três-quartos de costas, cobrindo a direita do quadro."
+      "descricao": "Câmera perto, monitor centrado na metade de cima (tela com esqueleto desde 2,5 s). Rótulo 'X-RAY SCANNER' fixo no topo até 2,87 s; some encolhendo em 2,9 s. O trabalhador de capacete branco entra pela borda direita em primeiro plano, de três-quartos de costas, cobrindo a direita do quadro."
     }
   ],
   "acoes": [
@@ -77,7 +77,7 @@
     "balcão do guarda (novo): balcão cinza-chumbo em L, com coluna mais alta à esquerda (tubo vertical vermelho/cinza na frente) e tampo comprido à direita na altura da cintura",
     "monitor de raio-X (novo): monitor preto em haste, tela azul-escura quadriculada com 'X-RAY GATE 2' no canto e esqueleto branco-azulado",
     "pórtico de raio-X (novo): pórtico branco alto e grosso, com faixa listrada preta e amarela no alto e placa preta 'X-RAY' inclinada, painel de vidro azulado dentro",
-    "rótulo 'X-RAY SCANNER' (novo texto; mesma caixa vermelha de 'BODY SEARCH' do take 3)",
+    "rótulo de tela 'X-RAY SCANNER' (desenharRotulo): sem caixa: letras brancas maiúsculas, fonte sem serifa bem grossa, com contorno vermelho grosso (aprox. #e8352d, cerca de 0,6% da altura do quadro, enchendo os miolos das letras) e uma borda vermelho-escura fina por fora (aprox. #8c2620), com sombra suave embaixo; faixa de 15,6% a 19,6% do topo (letras com aprox. 2,7% da altura do quadro); entra com um pulo (em 1 a 2 quadros cresce, passa um pouco do tamanho e assenta, aprox. 0,1 s) e sai encolhendo em 1 a 2 quadros. Neste take, de 31% a 93% da largura do quadro. Aparece em 1,65 s e some em 2,9 s.",
     "poeira (novo): nuvenzinhas bege arredondadas no chão na queda do pórtico"
   ],
   "fala_referencia": "to stop this, you put an x-ray scanner at the gate that (os primeiros 0,15 s ainda mostram \"the guard\" do take 6)",

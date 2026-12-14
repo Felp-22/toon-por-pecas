@@ -16,11 +16,11 @@
     },
     {
       "t": 1.4,
-      "descricao": "Câmera continua recuando e subindo devagar. Placa de 28% a 42%. Pé da parede a aprox. 90%. A borda do telhado entra pelo topo; rótulo 'SEALED BUILDING' aparece no topo central (a aprox. 18%) e cresce."
+      "descricao": "Câmera continua recuando e subindo devagar. Placa de 28% a 42%. Pé da parede a aprox. 90%. A borda do telhado entra pelo topo; rótulo de tela 'SEALED BUILDING' (letras brancas com contorno vermelho, sem caixa) aparece no topo, centrado, com um pulo em 1,4 s (faixa de 15,6% a 19,6% do topo)."
     },
     {
       "t": 2.15,
-      "descricao": "Fim: câmera mais longe e mais alta. Placa de 37% a 45%; persianas a aprox. 45-52%; porta (fechada) de 65% a 85%. Pé da parede perto da borda de baixo. Chaminé cinza entra pelo canto superior esquerdo; rótulo 'SEALED BUILDING' no topo."
+      "descricao": "Fim: câmera mais longe e mais alta. Placa de 37% a 45%; persianas a aprox. 45-52%; porta (fechada) de 65% a 85%. Pé da parede perto da borda de baixo. Chaminé cinza entra pelo canto superior esquerdo; o rótulo 'SEALED BUILDING' já saiu (some encolhendo em 2,1 s)."
     }
   ],
   "acoes": [
@@ -50,10 +50,10 @@
     },
     {
       "de": 1.4,
-      "ate": 2.2,
+      "ate": 2.1,
       "quem": "rótulo",
-      "verbo": "aparece crescendo no topo e fica",
-      "objeto": "rótulo 'SEALED BUILDING' (caixa vermelha, letras brancas)",
+      "verbo": "aparece com um pulo no topo, fica e some encolhendo",
+      "objeto": "rótulo 'SEALED BUILDING' (sem caixa: letras brancas com contorno vermelho grosso; some encolhendo em 2,1 s)",
       "muda_no_mundo": "nada no mundo (texto de tela)"
     }
   ],
@@ -66,7 +66,7 @@
     "placa 'HELP WANTED / MACHINE REPAIR / ask inside' (novo; ver take 30)",
     "tambores (novo; ver take 30): verde e vermelho, com aros escuros",
     "nuvem",
-    "rótulo 'SEALED BUILDING' (desenharRotulo)",
+    "rótulo de tela 'SEALED BUILDING' (desenharRotulo): sem caixa: letras brancas maiúsculas, fonte sem serifa bem grossa, com contorno vermelho grosso (aprox. #e8352d, cerca de 0,6% da altura do quadro, enchendo os miolos das letras) e uma borda vermelho-escura fina por fora (aprox. #8c2620), com sombra suave embaixo; faixa de 15,6% a 19,6% do topo (letras com aprox. 2,7% da altura do quadro); entra com um pulo (em 1 a 2 quadros cresce, passa um pouco do tamanho e assenta, aprox. 0,1 s) e sai encolhendo em 1 a 2 quadros. Neste take, de 18% a 83% da largura do quadro. Aparece em 1,4 s e some em 2,1 s.",
     "groundTile (terra laranja)",
     "skyTile"
   ],

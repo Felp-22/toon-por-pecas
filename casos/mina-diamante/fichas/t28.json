@@ -20,11 +20,11 @@
     },
     {
       "t": 1.3,
-      "descricao": "Câmera quase parada, seguindo o diamante. Feixe a aprox. 47-50%; faixa listrada a aprox. 55-61%. Diamante e brilho a aprox. 61%; pedras caindo acima e abaixo. Rótulo 'X-RAY SORTING' aparece no topo (1,4 s)."
+      "descricao": "Câmera quase parada, seguindo o diamante. Feixe a aprox. 47-50%; faixa listrada a aprox. 55-61%. Diamante e brilho a aprox. 61%; pedras caindo acima e abaixo. Rótulo de tela 'X-RAY SORTING' (letras brancas com contorno vermelho, sem caixa) aparece no topo com um pulo em 1,3 s e assenta até 1,4 s (faixa de 15,6% a 19,6% do topo, 18% a 77% da largura)."
     },
     {
       "t": 2.0,
-      "descricao": "Fim: câmera parada. Faixa listrada a aprox. 53-59%; diamante e brilho a aprox. 61%. Entra pela direita a caixa escura com luz ciano (aprox. 30-55%). Rótulo 'X-RAY SORTING' no topo (aprox. 18%)."
+      "descricao": "Fim: câmera parada. Faixa listrada a aprox. 53-59%; diamante e brilho a aprox. 61%. Entra pela direita a caixa escura com luz ciano (aprox. 30-55%). O rótulo 'X-RAY SORTING' já saiu (some encolhendo em 1,9 s)."
     }
   ],
   "acoes": [
@@ -45,11 +45,11 @@
       "muda_no_mundo": "o diamante fica marcado com brilho; as pedras comuns não brilham"
     },
     {
-      "de": 1.4,
-      "ate": 2.017,
+      "de": 1.3,
+      "ate": 1.93,
       "quem": "rótulo",
-      "verbo": "aparece crescendo no topo e fica",
-      "objeto": "rótulo 'X-RAY SORTING' (caixa vermelha, letras brancas)",
+      "verbo": "aparece com um pulo no topo, fica e some encolhendo",
+      "objeto": "rótulo 'X-RAY SORTING' (sem caixa: letras brancas com contorno vermelho grosso; some encolhendo em 1,9 s)",
       "muda_no_mundo": "nada no mundo (texto de tela)"
     }
   ],
@@ -71,7 +71,7 @@
     "caixa detectora (novo; ver take 29): caixa cinza-escura com faixa de luz ciano",
     "painel roxo-escuro com letreiro (novo; cortado no canto, letreiro ilegível)",
     "parede interna cinza-escura (novo)",
-    "rótulo 'X-RAY SORTING' (desenharRotulo)"
+    "rótulo de tela 'X-RAY SORTING' (desenharRotulo): sem caixa: letras brancas maiúsculas, fonte sem serifa bem grossa, com contorno vermelho grosso (aprox. #e8352d, cerca de 0,6% da altura do quadro, enchendo os miolos das letras) e uma borda vermelho-escura fina por fora (aprox. #8c2620), com sombra suave embaixo; faixa de 15,6% a 19,6% do topo (letras com aprox. 2,7% da altura do quadro); entra com um pulo (em 1 a 2 quadros cresce, passa um pouco do tamanho e assenta, aprox. 0,1 s) e sai encolhendo em 1 a 2 quadros. Neste take, de 18% a 77% da largura do quadro. Aparece em 1,3 s e some em 1,93 s."
   ],
   "fala_referencia": "diamonds glow under x-rays and a puff (os primeiros 0,1 s ainda mostram \"building\" do take 27; \"diamonds glow under\" de 0,2 a 1,2 s; \"x-rays\" de 1,3 a 1,7 s; \"and a puff\" de 1,8 s até o fim e continua nos primeiros 0,1 s do take 29)",
   "texto": "O diamante brilha,",

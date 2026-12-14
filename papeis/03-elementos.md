@@ -32,6 +32,7 @@
 - [ ] Interface de animação documentada.
 
 ## Erros conhecidos
+- **[Vídeo completo] Teste que passa sem medir.** Uma medida que devolve o valor inicial (ex.: 900 cm) quando nenhum ponto entra na conta saiu verde. Toda medida conta os pontos medidos e falha com zero pontos; contato vale de 0 a 0,5 cm, nem flutuando nem afundando.
 - **[I-16] Ação na folha de personagem.** A folha da fase A trouxe ações inteiras (guardar um objeto, segurar um objeto de outro personagem), duplicando o trabalho da Atuação. Folha = personagem, poses e expressões.
 - **[I-16] Pose apoiada quebrada.** Num pé apoiado, coxa curta e joelho entrando no tronco; calçado grande demais; mão atravessando a perna [caso: mina-diamante]. Conferir proporções de coxa e canela contra a referência e fazer close de joelho, quadril e mão em cada pose-chave.
 - **[I-02] Personagem de primitivas sem silhueta.** Personagem montado peça por peça sem estudar a silhueta sai "feio/duro". Começar pela silhueta da referência: proporção entre cabeça, tronco e membros, espessura dos membros, tamanho das mãos. Exemplo [caso: mina-diamante]: tronco largo, colete cobrindo quase tudo, braços grossos, luvas grandes.

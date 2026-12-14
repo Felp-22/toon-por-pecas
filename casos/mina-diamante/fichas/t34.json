@@ -24,11 +24,11 @@
     },
     {
       "t": 2.0,
-      "descricao": "Câmera avança devagar. Faixa listrada a aprox. 9-14%. Lata no centro (37% a 85%); poeira em volta já sumindo. Rótulo 'WELDED STEEL CAN' no topo (aprox. 18%)."
+      "descricao": "Câmera avança devagar. Faixa listrada a aprox. 9-14%. Lata no centro (37% a 85%); poeira em volta já sumindo. Rótulo de tela 'WELDED STEEL CAN' (letras brancas com contorno vermelho, sem caixa) aparece no topo com um pulo em 2,0 s (faixa de 15,9% a 19,5% do topo, 17% a 82% da largura)."
     },
     {
       "t": 2.75,
-      "descricao": "Fim: câmera um pouco mais perto. Faixa listrada a aprox. 11-15%. Lata com a tampa encaixada no topo (35% a 90%); rótulo no topo; nada entra nem sai."
+      "descricao": "Fim: câmera um pouco mais perto. Faixa listrada a aprox. 11-15%. Lata com a tampa encaixada no topo (35% a 90%); rótulo no topo (continua no take 35 até 0,7 s); nada entra nem sai."
     }
   ],
   "acoes": [
@@ -77,7 +77,7 @@
       "ate": 2.783,
       "quem": "rótulo",
       "verbo": "aparece no topo e fica",
-      "objeto": "rótulo 'WELDED STEEL CAN' (caixa vermelha, letras brancas)",
+      "objeto": "rótulo 'WELDED STEEL CAN' (sem caixa: letras brancas com contorno vermelho grosso; continua no take 35 até 0,7 s)",
       "muda_no_mundo": "nada no mundo (texto de tela)"
     }
   ],
@@ -91,7 +91,7 @@
     "faixa listrada amarela e preta (novo; ver take 28)",
     "parede interna cinza-escura (novo; ver take 28)",
     "piso de ladrilho grande cinza-azulado (novo; ver take 29)",
-    "rótulo 'WELDED STEEL CAN' (desenharRotulo)"
+    "rótulo de tela 'WELDED STEEL CAN' (desenharRotulo): sem caixa: letras brancas maiúsculas, fonte sem serifa bem grossa, com contorno vermelho grosso (aprox. #e8352d, cerca de 0,6% da altura do quadro, enchendo os miolos das letras) e uma borda vermelho-escura fina por fora (aprox. #8c2620), com sombra suave embaixo; faixa de 15,6% a 19,6% do topo (letras com aprox. 2,7% da altura do quadro); entra com um pulo (em 1 a 2 quadros cresce, passa um pouco do tamanho e assenta, aprox. 0,1 s) e sai encolhendo em 1 a 2 quadros. Neste take, de 17% a 82% da largura do quadro. Aparece em 2,0 s e segue até 0,7 s do take 35."
   ],
   "fala_referencia": "to stop this the box becomes a steel can (os primeiros 0,1 s ainda mostram \"repair\" do take 33; \"to stop this\" de 0,2 a 0,9 s; \"the box becomes\" de 1,0 a 1,7 s; \"a steel can\" de 1,8 s até o fim)",
   "texto": "A caixa vira uma lata,",
