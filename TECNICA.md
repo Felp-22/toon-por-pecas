@@ -14,3 +14,4 @@ Este arquivo cresce a cada insight. As regras estão em ordem de chegada; o núm
 - [I-07] Objeto segurado é filho da mão, com pegada construída (palma em concha, dedos atrás, polegar na frente).
 - [I-07] Antes de enviar, close de todo ponto de contato: nada flutuando, nada atravessando.
 - [I-08] Depois de cada feedback, autoanálise registrada (RITUAL.md) antes da próxima tarefa.
+- [I-09] Antes do render completo, quadros de teste em 540x960 nos momentos de maior risco, olhando principalmente o que fica entre a câmera e o personagem.

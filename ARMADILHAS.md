@@ -15,3 +15,5 @@ Problemas que já custaram tempo, com a correção. Número entre colchetes = in
 - [I-06] LatheGeometry: os pontos vão de baixo para cima (raio maior embaixo para pilha). Em ordem invertida as normais apontam para dentro e a peça fica preta.
 - [I-06] Brilho em plano: copiar o quaternion da câmera a cada quadro (billboard), senão ele aparece de lado.
 - [I-07] Personagem `worker2`: a mão direita é o grupo `H` (diamante dentro, em `userData.dia`); os braços são reconstruídos a cada quadro por `userData.arms(pulsoDireito, pulsoEsquerdo, rotacaoDaMao)`, em coordenadas locais do personagem.
+- [I-09] Horizonte: com a câmera inclinada para baixo mais do que metade do campo de visão vertical, o céu some. Para a abertura com céu, alvo da câmera mais alto e campo de visão maior.
+- [I-09] Morros gigantes ao fundo cobrem o céu: altura moderada (6 a 9 unidades) e distância grande (80 a 120).

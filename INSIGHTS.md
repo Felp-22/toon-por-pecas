@@ -122,3 +122,17 @@ Formato de cada entrada: feedback do Felipe nas palavras dele, o que foi entregu
 **Regra nova:** depois de cada feedback, autoanálise com as três perguntas do RITUAL.md, registrada antes de começar a próxima tarefa.
 
 **Verificação:** nenhuma tarefa nova começa sem a entrada correspondente em INSIGHTS.md.
+
+## I-09 — "faça o primeiro take": quadros de teste pegaram quatro problemas
+
+**Pedido do Felipe:** "faça o primeiro take."
+
+**O que foi entregue:** take 1 com 3,66 s, um plano contínuo do alto da cava até o close do ladrão, com narração e legenda.
+
+**Autoanálise**
+- O que funcionou: renderizei 7 quadros de teste em 540x960 nos momentos críticos antes do render completo, e eles pegaram quatro problemas: o guarda-corpo da esteira e uma cerca de fios tampando o personagem no close; os morros cobrindo o céu inteiro na abertura; os caminhões fora do quadro.
+- Custo: cada rodada de teste levou menos de um minuto; um render completo leva minutos.
+
+**Regra nova:** antes do render completo, quadros de teste em resolução reduzida nos momentos de maior risco (início, cruzamentos de objetos, pega, close final), conferindo o que está na frente da câmera.
+
+**Verificação:** a série de testes vira uma tira horizontal e é olhada inteira antes do render.
