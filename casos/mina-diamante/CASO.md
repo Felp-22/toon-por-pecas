@@ -38,6 +38,7 @@ Em `estilo.js`: paleta, tons do toon (`[150, 205, 255]`), contorno (0,0021, `#15
 | 3 | 5,567 a 8,433 s | 2,867 s | Agora todos são revistados. | aprovado no piloto [I-19] |
 | 4 | 8,433 a 9,717 s | 1,283 s | Até as meias. | aprovado no piloto [I-19] |
 | 5 | 9,717 a 12,333 s | 2,617 s | O próximo engole a pedra. | aprovado no piloto [I-19] |
+| 6 a 52 | 12,333 a 109,017 s | — | ver `narracao/texto.md` | aprovados no vídeo completo [I-21] |
 
 Todos os 52 cortes estão em `fichas/cortes.json`.
 

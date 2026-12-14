@@ -331,3 +331,22 @@ Formato de cada entrada: feedback do Felipe nas palavras dele, o que foi entregu
 **Regra nova:** todo comando que desenha (quadros de teste, galerias, tiras, renders) roda no PC: o subagente empacota o repositório com `nucleo/pc/empacotar.sh`, manda o pacote ao PC e roda `rodar.ps1` com o comando; o resultado volta para conferência. Na nuvem ficam só a edição dos arquivos e a análise da referência.
 
 **Verificação:** nenhum `node nucleo/quadro.mjs` ou `render.mjs` rodando na nuvem.
+
+## I-21 — Vídeo completo aprovado
+
+**Feedback do Felipe:** "video aprovado."
+
+**O que foi entregue:** o vídeo completo do caso, com 52 takes e 109,017 s, 1080x1920 a 60 fps, com a narração inteira, e o comparativo lado a lado. Entregue com a lista de defeitos conhecidos (take 16 espelhado, estilingue do lado oposto, cava rasa, mesa sem vão para as pernas, pequenos contatos).
+
+**O que funcionou**
+- Fase A em lotes paralelos (3 Medidores, Roteiro único, 4 partes de Elementos) com o Revisor como portão, e a fase B (2 Câmeras, 4 Atuações) começando enquanto as correções de Elementos ainda rodavam, com avisos do orquestrador a cada mudança de ambiente.
+- Tudo o que desenha no PC: o render dos 52 takes levou cerca de 2 minutos.
+- O briefing fixo: nenhum subagente recebeu tarefa reescrita; cada um tirou o trabalho do arquivo do papel e das fichas.
+
+**Autoanálise**
+- O que atrasou: correções de ambiente chegando enquanto Câmera e Atuação já trabalhavam (cada mudança precisou de aviso e de reconferência), a ponte com o PC recusando pacotes grandes, e o PowerShell do PC caindo por tempo em chamadas longas.
+- Os defeitos conhecidos não impediram a aprovação: para o Felipe, o vídeo montado e coerente vale mais que acertar todos os detalhes antes de ver o todo.
+
+**Regra nova:** num vídeo completo, entregar o montado assim que todos os takes abrem sem erro, com a lista de defeitos conhecidos; as correções finas só entram se o Felipe pedir. Mudanças de ambiente durante a fase B passam por aviso do orquestrador aos papéis que usam aquele ambiente.
+
+**Verificação:** a entrega do vídeo completo sempre traz a lista de defeitos conhecidos e diz como foi revisada.
