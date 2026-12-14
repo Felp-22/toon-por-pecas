@@ -22,3 +22,4 @@ Este arquivo cresce a cada insight. As regras estão em ordem de chegada; o núm
 - [I-12] Nunca esconder material para facilitar o enquadramento.
 - [I-12] Toda ação escolhe um objeto real e muda o mundo; perguntar sempre: em que a mão está tocando e o que muda depois?
 - [I-12] Revisão da atuação com recorte em tamanho cheio da área da ação, não com pranchas pequenas.
+- [I-13] Parâmetros de take aprovado viram padrão (câmera, legenda, voz, velocidades) e só mudam com motivo registrado.

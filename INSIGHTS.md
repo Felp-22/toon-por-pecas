@@ -185,3 +185,24 @@ Formato de cada entrada: feedback do Felipe nas palavras dele, o que foi entregu
 **Regra nova:** cada sistema tem uma regra de mundo única, e os objetos chegam aos lugares por causa do sistema, não por animação própria. Nunca esconder material para facilitar o enquadramento. Toda ação escolhe um objeto real e muda o mundo (a pedra pega some da esteira).
 
 **Verificação:** revisão com recorte em tamanho cheio da área da ação; para cada movimento, responder "em que a mão está tocando e o que muda no mundo depois disso?".
+
+## I-13 — Take 1 aprovado
+
+**Feedback do Felipe:** "gostei, está aprovado."
+
+**O que foi entregue:** take 1 com 2,567 s, 1080x1920 a 60 fps, narração "Sua mina achou um diamante enorme." e comparativo lado a lado.
+
+**O que funcionou**
+- O processo: inventário → galeria → melhoria com referência → take medido na referência → quadros de teste → correções com causa raiz → aprovação.
+- Um take por vez, com o comparativo.
+
+**Parâmetros aprovados (padrão para os próximos takes)**
+- Câmera do take 1 (tempo, posição, alvo): 0 s (-4,5; 7,5; 18) → (1; -1,2; -8); 0,95 s (-1,4; 4,6; 4) → (0,8; 1; -11); 1,7 s (0,5; 2,7; -4,6) → (0,75; 1,35; -10,2); 2,567 s (0,85; 2,05; -7,35) → (0,75; 1,62; -10,15). Campo de visão de 48 para 36. Curva Catmull-Rom centrípeta.
+- Esteira: VB = 1 m/s, topo em y = 1,08.
+- Legenda: Poppins 800, 8,2% da largura, branca com sombra suave, a 71,5% da altura, blocos de até 16 caracteres ou 3 palavras.
+- Voz: "Felipe Leão - Deep, Energetic, Powerful", modelo eleven_v4.
+
+**Autoanálise**
+- Por que deu certo: cada correção atacou a causa (tempo medido, regra de mundo, ação com objeto), não o sintoma.
+
+**Regra nova:** parâmetros aprovados viram padrão e só mudam com motivo registrado.
