@@ -12,3 +12,5 @@ Problemas que já custaram tempo, com a correção. Número entre colchetes = in
 - [I-03] Velocidade de render 1080x1920: GPU do PC (Chrome com `--use-angle=d3d11`) 25 a 40 ms por quadro; container (SwiftShader) cerca de 550 ms por quadro.
 - [I-05] Enquadramento da galeria: raio R = max(dimensões, diagonal × 0,62, 0,5); distância R × 1,7 para personagem, × 1,9 para cava, × 4,2 para objeto pequeno, × 2,5 para o resto.
 - [I-05] Cava em degraus: o anel interno de cada bancada é `r - fw × flat`, e a parede liga esse anel ao raio da bancada seguinte. Calcular errado deixa frestas.
+- [I-06] LatheGeometry: os pontos vão de baixo para cima (raio maior embaixo para pilha). Em ordem invertida as normais apontam para dentro e a peça fica preta.
+- [I-06] Brilho em plano: copiar o quaternion da câmera a cada quadro (billboard), senão ele aparece de lado.

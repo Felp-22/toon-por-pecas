@@ -78,3 +78,18 @@ Formato de cada entrada: feedback do Felipe nas palavras dele, o que foi entregu
 **Regra nova:** galeria de elementos com fundo neutro, sombra e enquadramento por tipo (personagem, cava, objeto pequeno, céu, brilho), antes de qualquer montagem.
 
 **Verificação:** a galeria é aprovada antes de o take ser montado.
+
+## I-06 — "melhore": melhoria guiada pelo recorte da referência
+
+**Pedido do Felipe:** "melhore"
+
+**O que foi entregue:** versão 2 de todas as peças. Caminhão refeito (caçamba retangular com nervuras, pala sobre a cabine, carga com pedras, rodas grandes com cubo amarelo), personagem com tronco largo, colete cobrindo quase tudo, braços grossos, luvas com polegar, cabeça maior com barba por fazer; cava com rachaduras grossas e espaçadas; cercas, esteira, prédios e brilho melhorados.
+
+**Autoanálise**
+- O que funcionou: recortei a referência de cada peça principal (caminhão, personagem, cava, escritório) e listei diferenças concretas antes de editar.
+- O que faltou: eu tinha planejado entregar cada peça lado a lado com o recorte da referência e não entreguei; comparar só com a minha memória deixa erros de proporção passarem.
+- Defeitos que eu achei no teste: a pilha cônica ficou preta (pontos do lathe em ordem invertida, normais para dentro) e o brilho aparecia de lado (plano sem virar para a câmera).
+
+**Regra nova:** melhorar uma peça = recortar a peça na referência, listar diferenças concretas (proporção, peças, cor, espessura de traço) e entregar o par referência × nosso.
+
+**Verificação:** a galeria de melhoria vem com a coluna da referência.
