@@ -350,3 +350,30 @@ Formato de cada entrada: feedback do Felipe nas palavras dele, o que foi entregu
 **Regra nova:** num vídeo completo, entregar o montado assim que todos os takes abrem sem erro, com a lista de defeitos conhecidos; as correções finas só entram se o Felipe pedir. Mudanças de ambiente durante a fase B passam por aviso do orquestrador aos papéis que usam aquele ambiente.
 
 **Verificação:** a entrega do vídeo completo sempre traz a lista de defeitos conhecidos e diz como foi revisada.
+
+## I-22 — Por que o vídeo completo levou quase 2 horas
+
+**Pergunta do Felipe:** "porque demorou tanto pra produzir?"
+
+**Medido:** dos takes 6 a 52 (97 s de vídeo), do início da medição (00:44) à entrega montada (02:35): cerca de 1h50. O render dos 52 takes no PC levou cerca de 2 minutos; quase todo o resto foi tempo de subagente.
+
+| Etapa (caminho crítico) | Duração |
+|---|---|
+| Medidores (3 em paralelo) | 8 a 23 min |
+| Elementos (4 em paralelo) | 15 a 21 min |
+| Revisores da fase A (2) | cerca de 7 min |
+| Correções de Elementos | 5 a 27 min |
+| Câmeras (2) | 36 e 49 min |
+| Atuações (4) | 33 a 45 min |
+| Render, montagem, envio | cerca de 10 min |
+
+**Autoanálise**
+- O gargalo foi a fase B: lotes grandes (até 24 takes por Câmera, 16 por Atuação) e várias rodadas de quadros de teste por subagente (uma Câmera fez 5 rodadas).
+- Todo subagente começa do zero e lê toda a documentação, o que custa vários minutos por chamada.
+- A fila única do PC ficou disputada por até 8 subagentes ao mesmo tempo; houve esperas e chamadas caindo por tempo.
+- Correções de ambiente chegando no meio da fase B obrigaram Câmera e Atuação a reconferir.
+- O Roteiro (26 min) não estava no caminho crítico, mas a narração foi gravada e conferida com transcrição duas vezes.
+
+**Regra nova:** para encurtar o caminho crítico: lotes menores na fase B (no máximo 6 a 8 takes por subagente, mais subagentes em paralelo); Câmera começa direto das fichas e dos ambientes, sem esperar a Atuação; no máximo 2 rodadas de quadros de teste por subagente antes de entregar; fase B só começa depois que as correções de ambiente da fase A fecharem.
+
+**Verificação:** o orquestrador registra o horário de início e fim de cada subagente e compara com esta tabela no próximo caso.
