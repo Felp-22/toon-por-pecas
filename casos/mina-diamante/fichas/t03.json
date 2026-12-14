@@ -1,0 +1,110 @@
+{
+  "take": 3,
+  "referencia": {
+    "inicio": 5.567,
+    "fim": 8.433
+  },
+  "duracao": 2.867,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Interior do posto de segurança. Câmera na altura da cabeça dos personagens (aprox. 1,6 m), atrás e à direita da fila, olhando na diagonal para a parede do fundo; vê os dois trabalhadores de costas/três-quartos de costas. Sem horizonte (interior): a linha piso-parede fica a aprox. 62% do topo. Primeiro plano: postes de fila cinza com corda vermelha embaixo à esquerda e no centro. Topo: placa 'SECURITY CHECKPOINT' cortada à esquerda ('URITY CHECKPOINT'). Mesa de aço com bandeja azul à direita dos trabalhadores."
+    },
+    {
+      "t": 0.6,
+      "descricao": "A câmera desliza para a esquerda ao longo da fila e avança um pouco (tudo escorrega para a direita no quadro; a placa do topo agora corta à direita). Linha piso-parede a aprox. 64% do topo. O trabalhador de capacete branco fica no centro; o de camisa marrom sai pela borda direita; o guarda entra pela borda esquerda e o braço listrado estendido do ladrão aparece atrás dele. O poste de fila sai pela esquerda/baixo."
+    },
+    {
+      "t": 1.2,
+      "descricao": "Câmera mais à esquerda e mais perto, na altura do ombro, atrás do guarda, olhando por cima do ombro dele para o ladrão de braços abertos. Linha piso-parede a aprox. 67% do topo. O trabalhador de capacete branco sai pela borda direita até 1,4 s; mesas de aço vazias à direita no fundo."
+    },
+    {
+      "t": 1.8,
+      "descricao": "Câmera quase parada, atrás e à direita do guarda, olhando para o ladrão de frente (três-quartos). O rótulo vermelho 'BODY SEARCH' surge pequeno no topo e cresce até o tamanho final em 1,9 s (aprox. 8% do topo). Linha piso-parede a aprox. 70% do topo. Guarda de costas ocupa o centro-direita; ladrão atrás dele, centro-esquerda."
+    },
+    {
+      "t": 2.8,
+      "descricao": "Câmera avançou um pouco e desceu levemente acompanhando o guarda que se abaixa; ladrão de frente com o rosto no terço superior, braços abertos de borda a borda (o braço esquerdo do quadro sai pela borda). Linha piso-parede a aprox. 75% do topo. Rótulo 'BODY SEARCH' fixo no topo; costas e ombro do guarda em primeiro plano à direita."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 0.5,
+      "quem": "trabalhador camisa marrom",
+      "verbo": "apoia as mãos na mesa de inspeção",
+      "objeto": "mesa de aço / bandeja azul em cima dela",
+      "muda_no_mundo": "incerto: não dá para ver se ele coloca algo na bandeja (mãos pequenas e de costas)"
+    },
+    {
+      "de": 0.0,
+      "ate": 1.4,
+      "quem": "trabalhador capacete branco",
+      "verbo": "pose marcada: espera na fila de pé, braços ao lado do corpo",
+      "objeto": "nenhum (pose)",
+      "muda_no_mundo": "nada"
+    },
+    {
+      "de": 0.6,
+      "ate": 2.8,
+      "quem": "worker2 (ladrão)",
+      "verbo": "pose marcada: fica de braços abertos (em T) para ser revistado",
+      "objeto": "nenhum (pose); mãos de luva preta abertas nas pontas dos braços",
+      "muda_no_mundo": "nada"
+    },
+    {
+      "de": 0.6,
+      "ate": 1.7,
+      "quem": "guarda",
+      "verbo": "apalpa o tronco do ladrão",
+      "objeto": "laterais do peito e do colete do ladrão (as duas mãos do guarda à frente do corpo, de costas para a câmera; contato exato incerto porque o corpo do guarda tampa)",
+      "muda_no_mundo": "revista do tronco feita"
+    },
+    {
+      "de": 1.7,
+      "ate": 2.8,
+      "quem": "guarda",
+      "verbo": "se abaixa e desce as mãos apalpando o ladrão até as pernas",
+      "objeto": "cintura e coxas do ladrão; em 2,8 s uma mão está na lateral da perna, perto do joelho",
+      "muda_no_mundo": "a revista desce do tronco para as pernas (prepara o take 4: pés)"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "worker2",
+    "guarda (novo): uniforme azul-marinho (jaqueta e calça), boné azul-marinho de topo achatado, cinto preto grosso, sapatos pretos arredondados grandes, pele morena-clara, mãos sem luva; mesma altura do worker2, tronco cilíndrico; distintivo dourado no peito visto em takes posteriores (incerto neste take)",
+    "trabalhador camisa marrom (novo; mesmo do take 2): de costas, capacete amarelo",
+    "trabalhador capacete branco (novo): pele escura, camisa de manga comprida azul, colete laranja com faixas cinza-claras, luvas amarelas, calça escura, botas marrons, capacete branco",
+    "interior do posto de segurança (novo): piso de ladrilho cinza-claro com rejunte cinza, faixas amarelas no chão, parede em dois tons (cinza-claro em cima, azul-petróleo embaixo, até aprox. um terço da altura)",
+    "placa de parede 'SECURITY CHECKPOINT' (novo): faixa azul-marinho com letras brancas e filete branco, alta na parede, inclinada pela perspectiva",
+    "mesa de aço (novo): tampo cinza-claro fino, pernas finas cinza, altura da cintura",
+    "bandeja azul (novo): bandeja rasa azul em cima da mesa",
+    "poste de fila com corda vermelha (novo): postes cinza metálicos finos na altura da cintura, corda/fita vermelha entre eles",
+    "rótulo 'BODY SEARCH' (novo): caixa vermelha com letras brancas em negrito e borda branca, no topo do quadro, aparece crescendo em 1,8 s"
+  ],
+  "fala_referencia": "so now every worker gets searched at the gate (os primeiros 0,18 s ainda mostram \"and walks out\" do take 2)",
+  "texto": "Agora todos são revistados.",
+  "palavras": [
+    {
+      "w": "Agora",
+      "a": 0.25,
+      "b": 0.81
+    },
+    {
+      "w": "todos",
+      "a": 1.01,
+      "b": 1.21
+    },
+    {
+      "w": "são",
+      "a": 1.29,
+      "b": 1.37
+    },
+    {
+      "w": "revistados.",
+      "a": 1.45,
+      "b": 2.33
+    }
+  ],
+  "grade_referencia": "referencia/grades/t03.jpg"
+}

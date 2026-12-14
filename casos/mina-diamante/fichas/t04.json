@@ -1,0 +1,95 @@
+{
+  "take": 4,
+  "referencia": {
+    "inicio": 8.433,
+    "fim": 9.717
+  },
+  "duracao": 1.283,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Câmera bem baixa, na altura dos tornozelos (aprox. 0,2 m), à frente do ladrão, olhando reto para os pés descalços dele. Sem horizonte (interior): a linha piso-parede fica a aprox. 32% do topo. Quadro: as duas pernas de calça preta descendo do topo até os pés descalços no centro-baixo; faixa amarela no chão atrás; ladrilhos em primeiro plano."
+    },
+    {
+      "t": 0.3,
+      "descricao": "Câmera recua rápido e sobe ao mesmo tempo, mantendo-se de frente para o ladrão. Linha piso-parede a aprox. 40% do topo. Entram pelo topo o colete laranja e as mãos de luva; entram pela direita o braço e o corpo azul do guarda e, no canto superior direito, a meia branca erguida."
+    },
+    {
+      "t": 0.5,
+      "descricao": "Câmera ainda recuando e subindo, quase na altura do peito. Linha piso-parede a aprox. 48% do topo. O ladrão aparece do colete aos pés; o guarda ocupa a borda direita, cortado; sapatos pretos do guarda embaixo à direita."
+    },
+    {
+      "t": 0.7,
+      "descricao": "Câmera para na altura do peito (aprox. 1,3 m), à frente e um pouco à esquerda, enquadrando os dois de corpo inteiro (ladrão à esquerda, guarda à direita de perfil virado para ele). Linha piso-parede a aprox. 59% do topo. Placa azul-marinho no alto da parede entra pelo topo; mesa de aço com as botas marrons do ladrão em cima, à direita no fundo."
+    },
+    {
+      "t": 1.2,
+      "descricao": "Câmera quase parada, com leve recuo; mesmo enquadramento de corpo inteiro. Linha piso-parede a aprox. 61% do topo. Linhas verdes onduladas de mau cheiro sobem por cima da cabeça do guarda até a borda superior."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 1.283,
+      "quem": "worker2 (ladrão)",
+      "verbo": "pose marcada: fica de pé descalço, braços ao lado do corpo",
+      "objeto": "nenhum (pose); está sem as botas",
+      "muda_no_mundo": "nada"
+    },
+    {
+      "de": 0.3,
+      "ate": 0.6,
+      "quem": "guarda",
+      "verbo": "põe a mão no ombro do ladrão",
+      "objeto": "ombro/braço esquerdo do ladrão (a mão do guarda encosta na manga listrada perto do ombro)",
+      "muda_no_mundo": "o ladrão fica seguro no lugar"
+    },
+    {
+      "de": 0.3,
+      "ate": 0.8,
+      "quem": "guarda",
+      "verbo": "ergue a meia do ladrão e cheira",
+      "objeto": "meia branca, segura pela ponta de cima (faixa vermelha) com a outra mão, erguida até a altura do rosto em 0,6 a 0,7 s e depois baixada até o peito",
+      "muda_no_mundo": "linhas verdes de mau cheiro começam a subir (a partir de 0,7 s)"
+    },
+    {
+      "de": 0.8,
+      "ate": 1.283,
+      "quem": "guarda",
+      "verbo": "segura a meia na frente do peito, com a mão ainda no ombro do ladrão",
+      "objeto": "meia branca (pendurada para baixo, segura pelo topo); mão no ombro do ladrão",
+      "muda_no_mundo": "o cheiro continua subindo; o rosto do guarda fica de olhos fechados/careta (expressão exata incerta, rosto pequeno de perfil)"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "worker2 (variação nova: descalço, pés cor de pele com dedos marcados, sem botas)",
+    "guarda (novo; ver take 3)",
+    "meia branca (novo): meia de cano alto branca, faixa vermelha na boca, comprimento aprox. o do antebraço do guarda, segura pelo topo",
+    "linhas de mau cheiro (novo): três ou quatro traços verdes ondulados verticais, finos, subindo da meia/cabeça do guarda",
+    "botas soltas (novo): par de botas marrons do ladrão em cima da mesa de aço, ao fundo à direita",
+    "mesa de aço (novo; ver take 3)",
+    "interior do posto de segurança (novo; ver take 3)",
+    "placa de parede 'SECURITY CHECKPOINT' (novo; ver take 3; aqui só a borda inferior entra pelo topo)"
+  ],
+  "fala_referencia": "right down to his socks (\"his socks\" continua até 0,18 s do take 5)",
+  "texto": "Até as meias.",
+  "palavras": [
+    {
+      "w": "Até",
+      "a": 0.0,
+      "b": 0.28
+    },
+    {
+      "w": "as",
+      "a": 0.32,
+      "b": 0.48
+    },
+    {
+      "w": "meias.",
+      "a": 0.56,
+      "b": 1.32
+    }
+  ],
+  "grade_referencia": "referencia/grades/t04.jpg"
+}

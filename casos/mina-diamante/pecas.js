@@ -252,50 +252,192 @@ export function sparkle2(size = 0.6) {
     for (let i = 0; i < 4; i++) { arm(122, 16); x.rotate(Math.PI / 2); } x.rotate(Math.PI / 4); for (let i = 0; i < 4; i++) { arm(45, 8); x.rotate(Math.PI / 2); } x.beginPath(); x.arc(0, 0, 12, 0, 7); x.fill(); });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false })); m.renderOrder = 50; return m;
 }
+/* ================= personagem: utilitários de estrutura =================
+   Estrutura reaproveitável por qualquer personagem do caso (pernas por tornozelos, boca, pés, botas, meia).
+   A aparência (cores, tamanhos) vem sempre por parâmetro. */
+const UPV = new THREE.Vector3(0, 1, 0);
+/* refaz a geometria de um tubo de membro passando pelos pontos (o contorno acompanha) */
+export function refazTubo(m, pts, r, seg = 24) { const c = new THREE.CatmullRomCurve3(pts.map(p => V(...p))); const geo = new THREE.TubeGeometry(c, seg, r, 8, false); m.geometry.dispose(); m.geometry = geo; m.children.forEach(ch => { if (ch.name === 'outline') ch.geometry = geo; }); }
+/* joelho (ou cotovelo) por cinemática inversa de dois ossos: q = quadril, a = tornozelo, L1/L2 = coxa/canela,
+   frente = para onde o joelho dobra (local). Esticado demais: o membro estica sem quebrar. */
+export function joelhoIK(q, a, L1, L2, frente = [0, 0, 1]) {
+  const Q = V(...q), Aa = V(...a); const d = Aa.clone().sub(Q); const n = Math.max(1e-4, d.length()); const u = d.clone().divideScalar(n);
+  if (n >= (L1 + L2) * 0.999) { const k = Q.add(u.multiplyScalar(n * L1 / (L1 + L2))); return [k.x, k.y, k.z]; }
+  const x = (L1 * L1 - L2 * L2 + n * n) / (2 * n), h = Math.sqrt(Math.max(0, L1 * L1 - x * x));
+  let p = V(...frente); p.sub(u.clone().multiplyScalar(p.dot(u))); if (p.lengthSq() < 1e-6) p = V(0, 0, 1).cross(u); p.normalize();
+  const k = Q.add(u.multiplyScalar(x)).add(p.multiplyScalar(h)); return [k.x, k.y, k.z];
+}
+/* pé descalço: planta arredondada cor de pele e cinco dedos na frente; origem no tornozelo, sola em y = -alt */
+export function pePelado(parent, pele, s = 1, o = {}) {
+  const g = grp(parent); const alt = o.alt ?? 0.12, k = o.k ?? 1;
+  cyl(0.05 * k, 0.056 * k, alt * 0.75, pele, { parent: g, pos: [0, -alt * 0.45, 0] });
+  const pl = sph(0.068 * k, pele, { parent: g, pos: [0, -alt + 0.04 * k, 0.04 * k] }); pl.scale.set(1.08, 0.62, 1.5);
+  const dedos = [[-0.042, 0.026], [-0.019, 0.022], [0.004, 0.021], [0.025, 0.019], [0.044, 0.016]];
+  dedos.forEach(([x, r], i) => { const xx = (s > 0 ? -x : x) * k; const z = (0.122 - Math.abs(x) * 0.55) * k; const d = sph(r * k, pele, { parent: g, pos: [xx, -alt + r * k * 0.95, z] }); d.scale.set(0.95, 0.85, 1.05); });
+  return g;
+}
+/* pé de meia: mesma forma do pé, sem dedos, branco */
+export function peDeMeia(parent, o = {}) {
+  const g = grp(parent); const alt = o.alt ?? 0.12, k = o.k ?? 1, cor = o.cor || '#f3f2ee';
+  cyl(0.055 * k, 0.06 * k, alt * 0.8, cor, { parent: g, pos: [0, -alt * 0.42, 0] });
+  const pl = sph(0.072 * k, cor, { parent: g, pos: [0, -alt + 0.042 * k, 0.045 * k] }); pl.scale.set(1.08, 0.64, 1.55);
+  return g;
+}
+/* bota de cano alto: pé arredondado + cano aberto que acompanha a canela. Origem no tornozelo.
+   Devolve { g, pe, cano, boca }: 'cano' é girado para a canela; 'boca' é o centro da boca do cano (para enfiar coisas). */
+export function botaAlta(parent, o = {}) {
+  const cor = o.cor || '#4a2c1b', esc = o.escuro || '#24150c', k = o.k ?? 1;
+  const g = grp(parent); const pe = grp(g); const cano = grp(g);
+  const p = sph(0.1 * k, cor, { parent: pe, pos: [0, -0.052 * k, 0.065 * k] }); p.scale.set(1.08, 0.72, 1.62);
+  box(0.205 * k, 0.03 * k, 0.33 * k, esc, { parent: pe, pos: [0, -0.106 * k, 0.065 * k], r: 0.012 * k });
+  const H = 0.33 * k, y0 = -0.07 * k;
+  cyl(0.146 * k, 0.116 * k, H, T(cor, { side: THREE.DoubleSide }), { parent: cano, pos: [0, y0 + H / 2, 0], open: true });
+  cyl(0.138 * k, 0.108 * k, H * 0.98, T(esc, { side: THREE.BackSide }), { parent: cano, pos: [0, y0 + H / 2, 0], open: true, out: false });
+  torus(0.146 * k, 0.015 * k, cor, { parent: cano, pos: [0, y0 + H, 0], rot: [Math.PI / 2, 0, 0], seg: 28 });
+  const boca = grp(cano, [0, y0 + H, 0]);
+  return { g, pe, cano, boca, alto: y0 + H };
+}
+/* bota solta (para pôr em cima da mesa): a mesma bota alta, de pé, com a sola em y = 0 */
+export function botaSolta(o = {}) { const g = new THREE.Group(); const b = botaAlta(g, o); b.g.position.y = 0.122 * (o.k ?? 1); const k = o.k ?? 1; cyl(0.1 * k, 0.1 * k, 0.02, '#15151a', { parent: b.cano, pos: [0, 0.2 * k, 0], out: false }); return g; }
+/* meia branca de cano alto com faixa vermelha na boca. Origem na boca (ponto de pega), pendurada para -y. */
+export function meia(o = {}) {
+  const L = o.comp ?? 0.5, r = o.raio ?? 0.1, g = new THREE.Group();
+  lathe([[0, -L], [r * 0.55, -L + 0.012], [r * 0.88, -L + r * 0.35], [r, -L + r], [r, -0.05], [r * 1.02, -0.012], [r * 0.94, 0.004], [0, 0.006]], o.cor || '#f4f4f0', { parent: g, seg: 28 });
+  cyl(r * 1.045, r * 1.045, 0.036, o.faixa || '#d6252b', { parent: g, pos: [0, -0.03, 0], seg: 28 });
+  g.userData.raio = r; g.userData.comp = L; return g;
+}
+/* boca reconstruível sobre uma cabeça elipsoide (semi-eixos ex, ey, ez).
+   'linha' = tubo da boca já existente; base = 4 pontos [x, y, z] da boca neutra.
+   Devolve f(abertura 0..1, sorriso 0..1, lado -1|0|1). Lado +1 = só o canto +x sobe (sorriso de canto). */
+export function montarBoca(head, linha, o) {
+  const { ex, ey, ez, base } = o; const raio = o.raio ?? 0.01, esc = o.escala ?? 1;
+  const surf = (x, y) => ez * Math.sqrt(Math.max(0.05, 1 - (x / ex) ** 2 - (y / ey) ** 2));
+  const cx = o.cx ?? 0, cy = o.cy ?? -0.115;
+  const O = grp(head, [cx, cy, surf(cx, cy) - 0.004]); O.quaternion.setFromUnitVectors(V(0, 0, 1), V(cx / (ex * ex), cy / (ey * ey), surf(cx, cy) / (ez * ez)).normalize());
+  const lab = sph(0.036, o.labio || '#6a2b15', { parent: O }); lab.scale.set(1, 1, 0.32);
+  const fun = sph(0.028, o.dentro || '#2b0e07', { parent: O, pos: [0, -0.002, 0.008], out: false }); fun.scale.set(1, 1, 0.3);
+  O.visible = false;
+  return (a = 0, s = 0, lado = 0) => {
+    if (a > 0.04) { linha.visible = false; O.visible = true; O.scale.set(lerp(0.6, 0.9, a) * esc, lerp(0.5, 1.15, a) * esc, 1); return; }
+    O.visible = false; linha.visible = true;
+    const kp = lado >= 0 ? 1 : 0.12, kn = lado <= 0 ? 1 : 0.12; const x0 = base[0][0], x1 = base[base.length - 1][0];
+    const pts = base.map(([x, y, z]) => { const w = (x - x0) / (x1 - x0); const dx = s * 0.02 * (kp * w * w - kn * (1 - w) * (1 - w)); const dy = lado === 0 ? s * 0.042 * (w * w * w + Math.pow(1 - w, 3)) : s * (0.032 * (lado > 0 ? w * w : (1 - w) * (1 - w)) - 0.012 * (lado > 0 ? 1 - w : w) + 0.012); const nx = x + dx, ny = y + dy; return [nx, ny, z + surf(nx, ny) - surf(x, y)]; });
+    refazTubo(linha, pts, raio, 24);
+  };
+}
+
+/* ================= worker2: o ladrão =================
+   Interface de animação (tudo em coordenadas locais do personagem; +z = frente; +x = lado ESQUERDO dele,
+   que aparece à direita do quadro quando ele olha para a câmera):
+   - arms(pulsoX, pulsoMenosX, rotMaoX, rotMaoMenosX): pulsos [x,y,z] no espaço do TRONCO (igual ao espaço do
+     personagem com o tronco reto). Mão do lado +x = grupo H (segura o diamante). rotMaoMenosX é opcional.
+   - lift(k): atalho do take 1 (ergue o diamante até o rosto).
+   - legs(peEsq, peDir, rotPeEsq, rotPeDir): tornozelos [x,y,z] (pé +x primeiro); joelho calculado; bota segue o pé.
+     Em pé parado: [0.13, 0.12, 0] e [-0.13, 0.12, 0]. Sola no chão quando o tornozelo está em y = 0,12.
+   - tronco(x, y, z): inclina/gira o tronco a partir do quadril (y = 0,95), não dos pés [I-11].
+   - paraTronco([x,y,z]): converte um ponto do espaço do personagem para o espaço do tronco (para arms).
+   - pulsoPara(alvo, rotMao, ponto): pulso que põe o diamante ('diamante') ou o centro da mão ('mao') no alvo
+     (alvo no espaço do personagem). Use com tronco inclinado.
+   - cabeca(x, y, z): gira a cabeça.  olhar(dx, dy): mexe as pupilas (-1..1).
+   - boca(abertura, sorriso, lado): 0..1, 0..1, -1|0|1 (lado +1 = canto +x sobe).
+   - calcado(tipoEsq, tipoDir): 'bota' | 'descalco' | 'meia'. botas[i].userData.boca = boca do cano (i: 0 = -x, 1 = +x).
+   - diamante(true|false): mostra/esconde o diamante na mão H.
+   - diamanteNaBota(lado, fundo): passa o diamante para dentro do cano da bota (lado +1 ou -1; fundo 0 = na boca,
+     1 = sumiu lá dentro). diamanteNaMao(): devolve para a mão.
+   Opções: o.botaAlta (bota de cano alto da referência dos takes 2 a 5; padrão false = bota baixa do take 1),
+   o.diamond (false = sem diamante). */
 export function worker2(o = {}) {
   const skin = o.skin || '#e2a679', g = new THREE.Group(); const root = grp(g);
   const shirt = ctex(64, 512, (x, w, h) => { for (let i = 0; i < 14; i++) { x.fillStyle = i % 2 ? '#1c1c21' : '#f4f3ef'; x.fillRect(0, i * h / 14, w, h / 14 + 1); } });
   const slv = () => { const t = ctex(64, 256, (x, w, h) => { for (let i = 0; i < 9; i++) { x.fillStyle = i % 2 ? '#1c1c21' : '#f4f3ef'; x.fillRect(0, i * h / 9, w, h / 9 + 1); } }); return T('#ffffff', { map: t }); };
-  /* pernas e botas */
-  for (const s of [-1, 1]) { tube([[s * 0.12, 0.98, 0], [s * 0.13, 0.52, 0.02], [s * 0.13, 0.12, 0]], 0.095, '#25262e', { parent: root }); box(0.2, 0.14, 0.34, '#4a3020', { parent: root, pos: [s * 0.13, 0.07, 0.06], r: 0.06 }); }
-  /* tronco: cilindro largo */
-  const tor = lathe([[0, 0.9], [0.25, 0.9], [0.27, 0.96], [0.27, 1.38], [0.255, 1.5], [0.19, 1.57], [0.09, 1.6], [0, 1.61]], T('#ffffff', { map: shirt }), { parent: root, seg: 40 }); tor.scale.z = 0.8;
+  /* pernas e botas (bota baixa do take 1 dentro de um grupo no tornozelo) */
+  const pernas = [], botas = [];
+  for (const s of [-1, 1]) { pernas.push(tube([[s * 0.12, 0.98, 0], [s * 0.13, 0.52, 0.02], [s * 0.13, 0.12, 0]], 0.095, '#25262e', { parent: root })); const bg = grp(root, [s * 0.13, 0.12, 0]); box(0.2, 0.14, 0.34, '#4a3020', { parent: bg, pos: [0, -0.05, 0.06], r: 0.06 }); botas.push(bg); }
+  /* tronco: tudo de cima gira em torno do quadril (y = 0,95) */
+  const up = grp(root, [0, 0.95, 0]); const ui = grp(up, [0, -0.95, 0]);
+  const tor = lathe([[0, 0.9], [0.25, 0.9], [0.27, 0.96], [0.27, 1.38], [0.255, 1.5], [0.19, 1.57], [0.09, 1.6], [0, 1.61]], T('#ffffff', { map: shirt }), { parent: ui, seg: 40 }); tor.scale.z = 0.8;
   const vt = ctex(512, 256, (x, w, h) => { x.fillStyle = '#ff7d10'; x.fillRect(0, 0, w, h); x.fillStyle = '#eeebe4'; x.fillRect(0, h * 0.5, w, h * 0.13); x.fillRect(0, h * 0.75, w, h * 0.13); x.fillStyle = '#b4520a'; x.fillRect(w * 0.245, 0, w * 0.012, h); x.fillStyle = 'rgba(0,0,0,0.12)'; x.fillRect(0, 0, w, h * 0.04); });
-  const vest = lathe([[0.285, 0.92], [0.29, 1.0], [0.29, 1.36], [0.285, 1.42]], T('#ffffff', { map: vt, side: THREE.DoubleSide }), { parent: root, seg: 40 }); vest.scale.z = 0.82; vest.rotation.y = 0;
+  const vest = lathe([[0.285, 0.92], [0.29, 1.0], [0.29, 1.36], [0.285, 1.42]], T('#ffffff', { map: vt, side: THREE.DoubleSide }), { parent: ui, seg: 40 }); vest.scale.z = 0.82; vest.rotation.y = 0;
   /* cabeça */
-  const head = grp(root, [0, 1.84, 0.01]);
+  const head = grp(ui, [0, 1.84, 0.01]);
   const ht = ctex(512, 256, (x, w, h) => { x.fillStyle = skin; x.fillRect(0, 0, w, h); x.fillStyle = '#b8855e'; x.beginPath(); x.ellipse(w * 0.25, h * 0.78, w * 0.17, h * 0.2, 0, 0, 7); x.fill(); });
   const hm = sph(0.21, T('#ffffff', { map: ht }), { parent: head, seg: 40, seg2: 28 }); hm.scale.set(1, 1.1, 0.96);
   sph(0.064, skin, { parent: head, pos: [0, -0.035, 0.205] }).scale.set(1, 0.9, 0.95);
   for (const s of [-1, 1]) sph(0.045, skin, { parent: head, pos: [s * 0.205, -0.01, -0.01] }).scale.set(0.5, 1, 0.8);
   const mask = cyl(0.216, 0.216, 0.095, T('#18181c', { side: THREE.DoubleSide }), { parent: head, pos: [0, 0.04, 0], open: true, out: false, seg: 40 }); mask.scale.z = 0.965;
-  for (const s of [-1, 1]) { const e = sph(0.052, '#ffffff', { parent: head, pos: [s * 0.075, 0.04, 0.185] }); e.scale.set(1, 1.05, 0.65); sph(0.026, '#111114', { parent: head, pos: [s * 0.07, 0.035, 0.22], out: false }); sph(0.008, B('#ffffff'), { parent: head, pos: [s * 0.065 + 0.008, 0.045, 0.24], out: false }); }
-  tube([[-0.075, -0.1, 0.185], [-0.02, -0.125, 0.198], [0.04, -0.12, 0.195], [0.08, -0.09, 0.18]], 0.01, '#3a1b12', { parent: head, out: false });
+  const pupilas = [];
+  for (const s of [-1, 1]) { const e = sph(0.052, '#ffffff', { parent: head, pos: [s * 0.075, 0.04, 0.185] }); e.scale.set(1, 1.05, 0.65); pupilas.push(sph(0.026, '#111114', { parent: head, pos: [s * 0.07, 0.035, 0.22], out: false })); pupilas.push(sph(0.008, B('#ffffff'), { parent: head, pos: [s * 0.065 + 0.008, 0.045, 0.24], out: false })); }
+  const BOCA0 = [[-0.075, -0.1, 0.185], [-0.02, -0.125, 0.198], [0.04, -0.12, 0.195], [0.08, -0.09, 0.18]];
+  const mouth = tube(BOCA0, 0.01, '#3a1b12', { parent: head, out: false });
   /* capacete */
   const hh = sph(0.235, C.yellow, { parent: head, pos: [0, 0.065, -0.01], theta: Math.PI / 2, seg: 40 }); hh.scale.set(1, 0.98, 1.03);
   cyl(0.315, 0.315, 0.03, C.yellow, { parent: head, pos: [0, 0.07, 0.015], seg: 48 }); sph(0.04, C.yellow, { parent: head, pos: [0, 0.3, 0] }).scale.set(1, 1.35, 1.2);
   /* braços grossos */
-  const glove = (pos, rot, s) => { const h = grp(root, pos, rot); sph(0.085, '#18181c', { parent: h }).scale.set(0.85, 1.12, 0.65); capsule(0.03, 0.05, '#18181c', { parent: h, pos: [s * 0.06, 0.03, 0.03], rot: [0, 0, -s * 0.7] }); cyl(0.07, 0.075, 0.06, '#18181c', { parent: h, pos: [0, -0.09, 0], out: false }); return h; };
-  const ar = tube([[0.28, 1.46, 0], [0.42, 1.22, 0.12], [0.29, 1.53, 0.33]], 0.078, '#ffffff', { parent: root }); ar.material = slv();
+  const glove = (pos, rot, s) => { const h = grp(ui, pos, rot); sph(0.085, '#18181c', { parent: h }).scale.set(0.85, 1.12, 0.65); capsule(0.03, 0.05, '#18181c', { parent: h, pos: [s * 0.06, 0.03, 0.03], rot: [0, 0, -s * 0.7] }); cyl(0.07, 0.075, 0.06, '#18181c', { parent: h, pos: [0, -0.09, 0], out: false }); return h; };
+  const ar = tube([[0.28, 1.46, 0], [0.42, 1.22, 0.12], [0.29, 1.53, 0.33]], 0.078, '#ffffff', { parent: ui }); ar.material = slv();
   const armPts = (k) => [[0.28, 1.46, 0], [lerp(0.4, 0.42, k), lerp(1.12, 1.22, k), lerp(0.22, 0.12, k)], [lerp(0.3, 0.29, k), lerp(0.98, 1.53, k), lerp(0.46, 0.33, k)]];
-  /* mão direita segurando o diamante: palma em concha por baixo, dedos por trás, polegar na frente */
-  const H = grp(root, [0.27, 1.65, 0.36], [0, -0.35, 0.12]); const GL = '#18181c';
+  /* mão do lado +x (esquerda dele) segurando o diamante: palma em concha por baixo, dedos por trás, polegar na frente */
+  const H = grp(ui, [0.27, 1.65, 0.36], [0, -0.35, 0.12]); const GL = '#18181c';
   cyl(0.068, 0.072, 0.07, GL, { parent: H, pos: [0, -0.1, -0.01], out: false });
   sph(0.088, GL, { parent: H, pos: [0, -0.035, -0.015] }).scale.set(1.05, 0.78, 0.95);
   sph(0.075, GL, { parent: H, pos: [0, 0.035, -0.075] }).scale.set(1.1, 1.0, 0.6);
   const th = capsule(0.028, 0.06, GL, { parent: H, pos: [-0.035, 0.0, 0.07], rot: [0.35, 0, -0.75] });
-  if (o.diamond !== false) { const d = diamond(0.11); d.position.set(0, 0.075, 0.005); d.rotation.set(0.12, 0.3, 0); H.add(d); g.userData.dia = d; }
-  const al = tube([[-0.28, 1.46, 0], [-0.36, 1.18, 0.06], [-0.3, 1.0, 0.36]], 0.078, '#ffffff', { parent: root }); al.material = slv();
+  const DIA_P = [0, 0.075, 0.005], DIA_R = [0.12, 0.3, 0];
+  if (o.diamond !== false) { const d = diamond(0.11); d.position.set(...DIA_P); d.rotation.set(...DIA_R); H.add(d); g.userData.dia = d; }
+  const al = tube([[-0.28, 1.46, 0], [-0.36, 1.18, 0.06], [-0.3, 1.0, 0.36]], 0.078, '#ffffff', { parent: ui }); al.material = slv();
   g.userData.root = root; g.userData.head = head; g.userData.H = H;
   const lg = glove([-0.3, 0.93, 0.4], [0.7, 0, 0], -1);
   const ext = (e, w, k) => { const d = [w[0] - e[0], w[1] - e[1], w[2] - e[2]]; const n = Math.hypot(...d) || 1; return [w[0] + d[0] / n * k, w[1] + d[1] / n * k, w[2] + d[2] / n * k]; };
   const setTube = (m, pts) => { const c = new THREE.CatmullRomCurve3(pts.map(p => V(...p))); const geo = new THREE.TubeGeometry(c, 24, 0.078, 8, false); m.geometry.dispose(); m.geometry = geo; m.children.forEach(ch => { if (ch.name === 'outline') ch.geometry = geo; }); };
   const elbow = (sh, w, side) => { const m = [(sh[0] + w[0]) / 2, (sh[1] + w[1]) / 2, (sh[2] + w[2]) / 2]; const d = Math.hypot(w[0] - sh[0], w[1] - sh[1], w[2] - sh[2]); const bend = Math.max(0, 0.5 - d) * 0.6 + 0.03; return [m[0] + side * bend, m[1] - bend * 0.7, m[2] - bend * 0.15]; };
-  /* pulsos em coordenadas locais; mão direita = pulso + 0,1 para cima */
-  g.userData.arms = (wr, wl, hrot) => { const SR = [0.28, 1.46, 0], SL = [-0.28, 1.46, 0];
+  /* pulsos em coordenadas locais do tronco; mão H = pulso + 0,1 na direção do antebraço */
+  g.userData.arms = (wr, wl, hrot, lrot) => { const SR = [0.28, 1.46, 0], SL = [-0.28, 1.46, 0];
     const eR = elbow(SR, wr, 1); setTube(ar, [SR, eR, wr]); H.position.set(...ext(eR, wr, 0.1)); if (hrot) H.rotation.set(...hrot);
-    const eL = elbow(SL, wl, -1); setTube(al, [SL, eL, wl]); lg.position.set(...ext(eL, wl, 0.08)); };
+    const eL = elbow(SL, wl, -1); setTube(al, [SL, eL, wl]); lg.position.set(...ext(eL, wl, 0.08)); if (lrot) lg.rotation.set(...lrot); };
   g.userData.lift = (k) => g.userData.arms([lerp(0.3, 0.29, k), lerp(0.98, 1.53, k), lerp(0.46, 0.33, k)], [-0.3, 1.0, 0.36], [lerp(-0.5, 0, k), lerp(0, -0.35, k), lerp(0, 0.12, k)]);
-  for (const s of [-1, 1]) sph(0.085, slv(), { parent: root, pos: [s * 0.27, 1.46, 0], out: false });
+  for (const s of [-1, 1]) sph(0.085, slv(), { parent: ui, pos: [s * 0.27, 1.46, 0], out: false });
+
+  /* ---------- extras dos takes 2 a 5 (criados por último; invisíveis até serem pedidos) ---------- */
+  const PANTS = '#25262e';
+  const extras = botas.map((bg, i) => { const s = i ? 1 : -1;
+    const baixa = bg.children[0];
+    const alta = botaAlta(bg); alta.g.visible = false;
+    const nu = pePelado(bg, skin, s); nu.visible = false;
+    const mp = peDeMeia(bg); mp.visible = false;
+    const canela = grp(bg); const bainha = sph(0.094, PANTS, { parent: canela, pos: [0, 0.005, 0], out: false }); bainha.scale.set(1, 0.35, 1); bainha.visible = false;
+    bg.userData.boca = alta.boca; return { baixa, alta, nu, mp, bainha, canela }; });
+  let tipos = ['bota', 'bota'];
+  const calcado = (te = 'bota', td = te) => { tipos = [td, te]; extras.forEach((e, i) => { const t = tipos[i];
+    e.baixa.visible = t === 'bota' && !o.botaAlta; e.alta.g.visible = t === 'bota' && !!o.botaAlta; e.nu.visible = t === 'descalco'; e.mp.visible = t === 'meia'; e.bainha.visible = t !== 'bota' || !!o.botaAlta; }); };
+  g.userData.calcado = calcado; g.userData.botas = botas; calcado('bota');
+  /* pernas por tornozelos */
+  const L1 = 0.44, L2 = 0.43;
+  g.userData.legs = (pe, pd, rpe, rpd) => { [pd, pe].forEach((a, i) => { const s = i ? 1 : -1; const q = [s * 0.12, 0.98, 0];
+      const k = joelhoIK(q, a, L1, L2, [0, 0, 1]); refazTubo(pernas[i], [q, k, a], 0.095, 24);
+      const bg = botas[i]; bg.position.set(...a); const r = i ? rpe : rpd; bg.rotation.set(...(r || [0, 0, 0])); bg.updateMatrix();
+      const dir = V(k[0] - a[0], k[1] - a[1], k[2] - a[2]).normalize(); const qi = bg.quaternion.clone().invert(); dir.applyQuaternion(qi);
+      const qc = new THREE.Quaternion().setFromUnitVectors(UPV, dir); const e = extras[i];
+      e.alta.cano.quaternion.copy(qc); e.canela.quaternion.copy(qc); }); };
+  /* tronco a partir do quadril */
+  g.userData.upper = up;
+  g.userData.tronco = (x = 0, y = 0, z = 0) => { up.rotation.set(x, y, z); };
+  g.userData.paraTronco = (p) => { up.updateMatrix(); const v = V(...p).sub(up.position).applyQuaternion(up.quaternion.clone().invert()).add(up.position); return [v.x, v.y, v.z]; };
+  g.userData.pulsoPara = (alvo, hrot = [0, 0, 0], ponto = 'diamante') => { const tl = V(...g.userData.paraTronco(alvo)); const off = ponto === 'diamante' ? V(...DIA_P).applyEuler(new THREE.Euler(...hrot)) : V(); const hc = tl.sub(off);
+    const SR = [0.28, 1.46, 0]; let dir = V(hc.x - SR[0], hc.y - SR[1], hc.z - SR[2]).normalize(); let w = hc.clone().sub(dir.clone().multiplyScalar(0.1));
+    for (let it = 0; it < 6; it++) { const e = elbow(SR, [w.x, w.y, w.z], 1); dir = V(w.x - e[0], w.y - e[1], w.z - e[2]).normalize(); w = hc.clone().sub(dir.multiplyScalar(0.1)); }
+    return [w.x, w.y, w.z]; };
+  g.userData.cabeca = (x = 0, y = 0, z = 0) => head.rotation.set(x, y, z);
+  const pup0 = pupilas.map(p => p.position.clone());
+  g.userData.olhar = (dx = 0, dy = 0) => pupilas.forEach((p, i) => p.position.set(pup0[i].x + dx * 0.018, pup0[i].y + dy * 0.014, pup0[i].z - Math.abs(dx) * 0.004));
+  g.userData.boca = montarBoca(head, mouth, { ex: 0.21, ey: 0.231, ez: 0.2016, base: BOCA0, cy: -0.112, raio: 0.01 });
+  /* diamante: mão ou bota */
+  g.userData.diamante = (v) => { if (g.userData.dia) g.userData.dia.visible = v; };
+  g.userData.diamanteNaMao = () => { const d = g.userData.dia; if (!d) return; solto = null; H.add(d); d.position.set(...DIA_P); d.rotation.set(...DIA_R); d.visible = true; };
+  /* na passagem, o diamante guarda a posição e o giro que tinha na mão (attach) e daí desce pelo eixo do cano
+     até o fundo, endireitando (ponta para baixo); nada pula de lugar */
+  let solto = null; const QD = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.1, 0.3, 0.05));
+  g.userData.diamanteNaBota = (lado = 1, fundo = 0) => { const d = g.userData.dia; if (!d) return; const bc = botas[lado > 0 ? 1 : 0].userData.boca;
+    if (d.parent !== bc) { g.updateMatrixWorld(true); bc.attach(d); solto = { p: d.position.clone(), q: d.quaternion.clone() }; }
+    const u = Math.min(1, Math.max(0, fundo)); d.position.lerpVectors(solto.p, V(0, -0.3, 0.07), u); d.quaternion.slerpQuaternions(solto.q, QD, Math.min(1, u * 2.5)); d.visible = u < 0.98; };
   return g;
 }

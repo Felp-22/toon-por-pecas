@@ -5,3 +5,4 @@ node_modules
 !casos/*/docs/*.jpg
 casos/*/referencia/
 casos/*/saida/
+casos/*/docs/*_t0[2-9]*.jpg

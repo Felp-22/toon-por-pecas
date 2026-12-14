@@ -1,0 +1,121 @@
+{
+  "take": 5,
+  "referencia": {
+    "inicio": 9.717,
+    "fim": 12.333
+  },
+  "duracao": 2.617,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Interior do vestiário. Câmera de frente para o ladrão, na altura do peito/pescoço dele (um pouco abaixo dos olhos), olhando reto; plano médio do capacete até a cintura. Sem horizonte (interior): topo da fileira de armários azuis a aprox. 33% do topo do quadro; banco de madeira e piso à esquerda aprox. a 70%. Placa 'SMILE! YOU'RE ON CAMERA' no alto, à esquerda do centro. Primeiro plano: mão com o diamante embaixo à direita."
+    },
+    {
+      "t": 0.6,
+      "descricao": "Câmera avança devagar (empurrão contínuo) e continua de frente, na mesma altura. Topo dos armários a aprox. 32%. Mão com o diamante na altura do peito, lado direito do quadro; a placa sobe e fica no topo, já quase encostando na borda."
+    },
+    {
+      "t": 1.5,
+      "descricao": "Câmera continua avançando devagar, de frente; o ladrão ocupa a largura toda, braços cortados nas bordas. Topo dos armários a aprox. 31%. A mão com o diamante sobe até a boca, no centro do quadro; o texto 'SMILE!' da placa começa a sair pelo topo."
+    },
+    {
+      "t": 2.1,
+      "descricao": "Câmera mais perto, de frente, olhando reto; enquadramento do capacete até o meio do colete. Topo dos armários a aprox. 30%. A mão sai pela borda de baixo; só 'YOU'RE ON CAMERA' fica visível da placa no topo."
+    },
+    {
+      "t": 2.6,
+      "descricao": "Fim do empurrão: rosto grande no terço superior-central, capacete quase encostando no topo da placa. Topo dos armários a aprox. 30%. Nada entra nem sai; o ladrão sorri para a câmera."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 0.5,
+      "quem": "worker2 (ladrão)",
+      "verbo": "ergue o diamante da cintura até o peito",
+      "objeto": "diamante na mão esquerda do personagem (lado direito do quadro), luva preta, pinçado entre dedos e polegar; brilho em estrela no diamante em 0,3 a 0,5 s",
+      "muda_no_mundo": "o diamante fica à vista na altura do peito"
+    },
+    {
+      "de": 0.5,
+      "ate": 1.4,
+      "quem": "worker2 (ladrão)",
+      "verbo": "segura o diamante na frente do peito e olha de lado (olhos mexem)",
+      "objeto": "diamante na mesma mão",
+      "muda_no_mundo": "nada (preparação)"
+    },
+    {
+      "de": 1.4,
+      "ate": 1.7,
+      "quem": "worker2 (ladrão)",
+      "verbo": "leva o diamante à boca e põe dentro",
+      "objeto": "diamante e a boca (o diamante aparece entre os lábios em 1,5 a 1,6 s, a mão encostada no queixo)",
+      "muda_no_mundo": "o diamante some dentro da boca"
+    },
+    {
+      "de": 1.7,
+      "ate": 2.0,
+      "quem": "worker2 (ladrão)",
+      "verbo": "engole, com a mão ainda no queixo/boca",
+      "objeto": "mão de luva encostada na boca e no queixo",
+      "muda_no_mundo": "o diamante não aparece mais; a mão fica vazia"
+    },
+    {
+      "de": 2.0,
+      "ate": 2.1,
+      "quem": "worker2 (ladrão)",
+      "verbo": "baixa a mão",
+      "objeto": "a mão vazia desce e sai pela borda de baixo",
+      "muda_no_mundo": "rosto livre"
+    },
+    {
+      "de": 2.1,
+      "ate": 2.617,
+      "quem": "worker2 (ladrão)",
+      "verbo": "pose marcada: sorri de canto para a câmera",
+      "objeto": "nenhum (pose)",
+      "muda_no_mundo": "nada"
+    }
+  ],
+  "sistemas": [],
+  "elementos": [
+    "worker2",
+    "diamante",
+    "brilho em estrela",
+    "armários do vestiário (novo): fileira de armários metálicos azul-médio com contorno azul-escuro, portas altas com grade de ventilação (frisos horizontais) no alto e embaixo, altura aprox. 1,5 vez a do personagem até o ombro",
+    "banco de madeira (novo): banco baixo de tábua marrom-avermelhada na frente dos armários, à esquerda, altura do joelho",
+    "placa 'SMILE! YOU'RE ON CAMERA' (novo): placa retangular branca com borda azul-marinho, 'SMILE!' em letras grandes azul-marinho e 'YOU'RE ON CAMERA' menor embaixo, levemente inclinada, presa alta na parede",
+    "parede do vestiário (novo): cinza-claro lisa acima dos armários",
+    "piso de ladrilho (novo; ver take 3), visto só no canto inferior esquerdo"
+  ],
+  "fala_referencia": "however the worker just swallows the diamond and smiles at (os primeiros 0,18 s ainda mostram \"his socks\" do take 4; \"and smiles at\" continua no take 6)",
+  "texto": "O próximo engole a pedra.",
+  "palavras": [
+    {
+      "w": "O",
+      "a": 0.25,
+      "b": 0.41
+    },
+    {
+      "w": "próximo",
+      "a": 0.45,
+      "b": 0.97
+    },
+    {
+      "w": "engole",
+      "a": 1.05,
+      "b": 1.45
+    },
+    {
+      "w": "a",
+      "a": 1.53,
+      "b": 1.61
+    },
+    {
+      "w": "pedra.",
+      "a": 1.73,
+      "b": 2.25
+    }
+  ],
+  "grade_referencia": "referencia/grades/t05.jpg"
+}

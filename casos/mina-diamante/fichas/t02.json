@@ -1,0 +1,161 @@
+{
+  "take": 2,
+  "referencia": {
+    "inicio": 2.567,
+    "fim": 5.567
+  },
+  "duracao": 3.0,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Câmera baixa, na altura do tampo do caixote (aprox. meio metro do chão), à frente do ladrão e um pouco à direita dele, olhando de frente e levemente para cima para o ladrão que vem andando na direção dela. Horizonte (fundo de chão encontrando o céu atrás do corrimão amarelo) a aprox. 48% do topo. Primeiro plano: caixote 'SAMPLES' no canto inferior esquerdo. Ao fundo: corrimão amarelo da esteira à esquerda, prédio alto cinza de chapa ondulada à direita, nuvens no céu à esquerda, cones laranja e um segundo trabalhador andando no fundo à direita."
+    },
+    {
+      "t": 0.6,
+      "descricao": "A câmera avança para perto do ladrão e desce um pouco; ele vira o corpo e ocupa o centro do quadro do capacete até a cintura. Horizonte a aprox. 45% do topo. O segundo trabalhador sai pela borda direita; os cones saem pela direita; o caixote continua embaixo, agora no centro."
+    },
+    {
+      "t": 1.0,
+      "descricao": "Câmera continua avançando e inclina para baixo, seguindo a bota que sobe no caixote; quadro do peito até o caixote. Horizonte a aprox. 41% do topo (corrimão amarelo atrás das pernas). O rosto sai pelo topo do quadro."
+    },
+    {
+      "t": 1.6,
+      "descricao": "Close na boca do cano da bota apoiada no caixote: câmera bem perto, na altura do joelho, olhando levemente para baixo. Horizonte (esteira distante atrás) a aprox. 45% do topo. Ocupam o quadro: colete e barriga no topo, mão com o diamante no meio, bota marrom e o tampo do caixote ('SAMPLES') embaixo."
+    },
+    {
+      "t": 2.0,
+      "descricao": "Câmera sobe (inclina para cima) acompanhando o ladrão que tira o pé do caixote e se endireita; o capacete entra pelo topo e em 2,2 s o rosto está no centro, olhando para a câmera. Horizonte a aprox. 45% do topo. O caixote sai por baixo."
+    },
+    {
+      "t": 2.4,
+      "descricao": "O ladrão vira de costas e a câmera passa para trás dele, na altura da cintura, seguindo-o enquanto anda para longe. Horizonte a aprox. 35% do topo (esteira e outro trabalhador pequenos no fundo à esquerda; parede cinza de prédio com janela à direita). O caixote passa por baixo do quadro em 2,4 a 2,6 s e sai."
+    },
+    {
+      "t": 2.9,
+      "descricao": "Câmera atrás do ladrão, na altura da cintura, olhando para a frente na direção da saída; ele está no centro, menor, de costas. Horizonte a aprox. 47% do topo (base do escritório branco de janelas azuis). Entram pelo topo a placa verde 'EXIT' e os postes escuros do pórtico; cerca de tela à esquerda; morro ao fundo."
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0.0,
+      "ate": 0.6,
+      "quem": "worker2 (ladrão)",
+      "verbo": "anda na direção da câmera segurando o diamante",
+      "objeto": "diamante na mão esquerda do personagem (lado direito do quadro), na altura do peito; a outra mão solta ao lado do corpo",
+      "muda_no_mundo": "o ladrão chega perto do caixote"
+    },
+    {
+      "de": 0.0,
+      "ate": 0.6,
+      "quem": "trabalhador camisa marrom (fundo)",
+      "verbo": "anda",
+      "objeto": "chão de terra, ao fundo à direita",
+      "muda_no_mundo": "sai do quadro pela direita"
+    },
+    {
+      "de": 0.6,
+      "ate": 1.0,
+      "quem": "worker2 (ladrão)",
+      "verbo": "vira o corpo e apoia uma bota em cima do caixote",
+      "objeto": "caixote 'SAMPLES' (a sola da bota encosta no tampo; qual pé é incerto pelo ângulo)",
+      "muda_no_mundo": "a boca do cano da bota fica na altura das mãos"
+    },
+    {
+      "de": 1.0,
+      "ate": 1.9,
+      "quem": "worker2 (ladrão)",
+      "verbo": "enfia o diamante dentro da bota",
+      "objeto": "diamante seguro pela mão (lado direito do quadro) e boca do cano da bota marrom; a mão desce e empurra o diamante para dentro do cano; brilho em estrela no diamante em 1,6 a 1,7 s",
+      "muda_no_mundo": "o diamante some dentro da bota (em 1,9 s não aparece mais)"
+    },
+    {
+      "de": 1.9,
+      "ate": 2.2,
+      "quem": "worker2 (ladrão)",
+      "verbo": "tira o pé do caixote e se endireita",
+      "objeto": "caixote (a bota sai do tampo e volta ao chão); a mão solta a boca da bota",
+      "muda_no_mundo": "fica de pé, de mãos vazias"
+    },
+    {
+      "de": 2.2,
+      "ate": 2.3,
+      "quem": "worker2 (ladrão)",
+      "verbo": "pose marcada: olha para a câmera com meio sorriso",
+      "objeto": "nenhum (pose)",
+      "muda_no_mundo": "nada"
+    },
+    {
+      "de": 2.3,
+      "ate": 3.0,
+      "quem": "worker2 (ladrão)",
+      "verbo": "vira de costas e anda para fora",
+      "objeto": "chão de terra, na direção do pórtico 'EXIT'; braços balançando, mãos vazias",
+      "muda_no_mundo": "se afasta da câmera e se aproxima da saída"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "esteira (fundo)",
+      "regra": "pedras em cima da esteira andam juntas com a esteira; no take 2 a esteira aparece só no fundo, pequena; velocidade incerta (pequena demais para medir na grade); no take 1 aprovado é 1 m/s"
+    }
+  ],
+  "elementos": [
+    "céu",
+    "nuvem (novo): nuvens cartoon brancas em gomos arredondados com contorno preto, no céu à esquerda",
+    "chão",
+    "morro",
+    "esteira (com corrimão amarelo de madeira/metal em primeiro plano lateral)",
+    "pedra low-poly",
+    "caixote (com a palavra 'SAMPLES' em estêncil escuro no tampo e na lateral: detalhe novo)",
+    "diamante",
+    "brilho em estrela",
+    "worker2",
+    "trabalhador camisa marrom (novo): sem máscara, camisa de manga comprida marrom, colete laranja com faixas cinza-claras, capacete amarelo, calça escura, botas marrons; mesma proporção do worker2",
+    "cone (novo): cone de trânsito laranja, base quadrada laranja mais escura; altura aprox. a do joelho do personagem; faixa branca incerta (pequeno no quadro)",
+    "prédio alto de chapa ondulada (novo): torre/galpão alto cinza com chapas verticais, mais alto que o quadro, à direita no fundo; parede lateral cinza com janela de moldura branca vista em 2,4 s",
+    "escritório",
+    "cerca de tela",
+    "pórtico",
+    "placa em dois postes (texto 'EXIT', fundo verde, letras brancas, presa no alto do pórtico de postes escuros)"
+  ],
+  "fala_referencia": "but then a worker slips it into his boot and walks out (\"but then a\" já começa no fim do take 1; \"and walks out\" continua até 0,18 s do take 3)",
+  "texto": "Mas alguém esconde na bota e sai.",
+  "palavras": [
+    {
+      "w": "Mas",
+      "a": 0.3,
+      "b": 0.54
+    },
+    {
+      "w": "alguém",
+      "a": 0.62,
+      "b": 0.86
+    },
+    {
+      "w": "esconde",
+      "a": 0.98,
+      "b": 1.34
+    },
+    {
+      "w": "na",
+      "a": 1.42,
+      "b": 1.5
+    },
+    {
+      "w": "bota",
+      "a": 1.58,
+      "b": 1.98
+    },
+    {
+      "w": "e",
+      "a": 2.06,
+      "b": 2.14
+    },
+    {
+      "w": "sai.",
+      "a": 2.22,
+      "b": 2.78
+    }
+  ],
+  "grade_referencia": "referencia/grades/t02.jpg"
+}
