@@ -13,3 +13,4 @@ Este arquivo cresce a cada insight. As regras estão em ordem de chegada; o núm
 - [I-06] Melhorar uma peça começa pelo recorte dela na referência e por uma lista de diferenças concretas; a entrega é o par referência × nosso.
 - [I-07] Objeto segurado é filho da mão, com pegada construída (palma em concha, dedos atrás, polegar na frente).
 - [I-07] Antes de enviar, close de todo ponto de contato: nada flutuando, nada atravessando.
+- [I-08] Depois de cada feedback, autoanálise registrada (RITUAL.md) antes da próxima tarefa.

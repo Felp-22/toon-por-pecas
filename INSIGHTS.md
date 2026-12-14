@@ -108,3 +108,17 @@ Formato de cada entrada: feedback do Felipe nas palavras dele, o que foi entregu
 **Regra nova:** objeto segurado é construído junto com a mão: palma em concha por baixo, dedos por trás, polegar pela frente, e o objeto dentro desse grupo. Assim ele acompanha o braço em qualquer pose.
 
 **Verificação:** antes de enviar, recortar em close todo ponto de contato (mão com objeto, pé com chão, carga com caçamba, personagem com esteira). Só passa se não houver espaço vazio nem uma coisa atravessando a outra.
+
+## I-08 — "o que vc aprendeu com as 3 ultimas tarefas?"
+
+**Pedido do Felipe:** "o que vc aprendeu com as 3 ultimas tarefas?"
+
+**O que foi entregue:** três aprendizados (montar por peças, revisar pontos de contato, construir objeto junto com a mão) e uma pendência admitida (não tinha feito o comparativo peça a peça com a referência).
+
+**Autoanálise**
+- O que funcionou: parar para responder a pergunta expôs um erro de processo (eu vi o diamante fora da mão e não marquei) que não teria aparecido corrigindo só o defeito.
+- Causa: sem uma pausa formal, o aprendizado fica implícito e se perde na próxima tarefa.
+
+**Regra nova:** depois de cada feedback, autoanálise com as três perguntas do RITUAL.md, registrada antes de começar a próxima tarefa.
+
+**Verificação:** nenhuma tarefa nova começa sem a entrada correspondente em INSIGHTS.md.
