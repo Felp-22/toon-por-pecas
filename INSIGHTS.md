@@ -206,3 +206,19 @@ Formato de cada entrada: feedback do Felipe nas palavras dele, o que foi entregu
 - Por que deu certo: cada correção atacou a causa (tempo medido, regra de mundo, ação com objeto), não o sintoma.
 
 **Regra nova:** parâmetros aprovados viram padrão e só mudam com motivo registrado.
+
+## I-14 — Organização por papéis, não por takes
+
+**Proposta do Felipe:** "vc vai ser o orquestrador dos subagentes, vc pode esperar que eles não cometam erros se vc alertar eles de quais erros cometer. dito isso, não acha interessante documentar também a organização de trabalho tipo roles? eu sugeri cada subagente fazer um take, mas e se fizermos diferente? cada subagente pode ficar responsal por uma parte repetitiva do video e fazer só essa parte e te devolver o resultado. enquanto vc coorderna tudo."
+
+**O que eu tinha proposto antes:** um subagente por take, em paralelo, com uma fase comum antes (medição, narração e elementos novos).
+
+**Autoanálise**
+- O que estava fraco na minha proposta: com um subagente por take, cada take teria a própria câmera, o próprio jeito de animar e a própria revisão. A consistência entre takes ficaria por sorte.
+- Por que a divisão por papéis é melhor: quem faz só a câmera de todos os takes repete o mesmo padrão, e um erro corrigido num take deixa de acontecer nos outros. A correção do Felipe tem um destino claro: o papel que é dono daquela parte.
+- Ressalva 1: subagente nasce do zero a cada chamada. A especialização não fica no agente, fica no arquivo do papel (entradas, saídas, checklist, erros conhecidos). Documentar os papéis é o que faz a especialização existir.
+- Ressalva 2: alertar sobre erros conhecidos evita os erros conhecidos, não os novos. Por isso existe um revisor que não fez o trabalho que revisa, e todo erro novo vira insight no arquivo do papel dono.
+
+**Regra nova:** o trabalho é dividido por papéis especializados, cada um com seu arquivo em `papeis/`. O orquestrador manda a cada subagente o arquivo do papel, a ficha do take e os erros conhecidos. Ninguém revisa o próprio trabalho.
+
+**Verificação:** todo briefing de subagente cita o arquivo do papel; todo take passa pelo revisor antes de ir para a montagem.

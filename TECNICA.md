@@ -15,6 +15,7 @@
 10. **Revisão** [I-03, I-07, I-12]. Está quebrado? Está no nível? Close de todo ponto de contato; recorte em tamanho cheio da área da ação; o movimento faz sentido?
 11. **Entrega** com o comparativo lado a lado [I-01].
 12. **Ritual** [I-08]. Feedback → autoanálise → insight → commit (RITUAL.md).
+13. **Organização** [I-14]. O trabalho é dividido por papéis (ORGANIZACAO.md e `papeis/`); o orquestrador distribui, o revisor confere, ninguém revisa o próprio trabalho.
 
 ## Checklist antes de enviar
 
@@ -48,3 +49,4 @@
 - [I-12] Toda ação escolhe um objeto real e muda o mundo; perguntar sempre: em que a mão está tocando e o que muda depois?
 - [I-12] Revisão da atuação com recorte em tamanho cheio da área da ação, não com pranchas pequenas.
 - [I-13] Parâmetros de take aprovado viram padrão (câmera, legenda, voz, velocidades) e só mudam com motivo registrado.
+- [I-14] Trabalho dividido por papéis especializados; a especialização mora no arquivo do papel; ninguém revisa o próprio trabalho.
