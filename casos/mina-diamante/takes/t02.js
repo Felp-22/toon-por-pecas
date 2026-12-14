@@ -74,7 +74,8 @@ const T2 = 2.28, VS = 1.55, TA = 0.35; const d2 = (t) => { const x = t - T2; if 
 function corpo(t) {
   if (t < 1.0) { const p = S0.clone().lerp(P_C, f1(t / T1)); return { p, th: TH_C * seg(t, 0.45, 0.95), dist: D1 * f1(t / T1) }; }
   if (t < T2) return { p: P_C.clone(), th: TH_C, dist: D1 };
-  const d = d2(t); return { p: P_C.clone().addScaledVector(DIR_S, d), th: lerp(TH_C, TH_S, seg(t, 2.24, 2.55)), dist: d };
+  /* correção do orquestrador: desvia para +x ao sair, para não atravessar o caixote */
+  const d = d2(t); const lado = 0.6 * clamp(d / 0.7); return { p: P_C.clone().addScaledVector(DIR_S, d).add(V(lado, 0, 0)), th: lerp(TH_C, TH_S, seg(t, 2.24, 2.55)) + 0.35 * Math.sin(Math.PI * clamp(d / 0.9)), dist: d };
 }
 const MAO_BAIXO = [0, 0, Math.PI];
 const HROT_PEITO = [0.1, -0.35, 0.12], PULSO_PEITO = [0.27, 1.22, 0.36];
