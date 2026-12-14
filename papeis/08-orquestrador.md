@@ -7,7 +7,7 @@
 - As entregas de todos os papéis.
 
 ## Entrega
-- Briefings dos subagentes (ORGANIZACAO.md, "Briefing de um subagente").
+- Briefings dos subagentes, sempre no modelo de papeis/00-briefing.md [I-17].
 - Commits de insights (RITUAL.md) e atualização dos erros conhecidos de cada papel.
 - O vídeo montado com o comparativo, e a tabela de situação no README.
 
@@ -19,13 +19,14 @@
 5. Feedback do Felipe: separar por papel dono, registrar o insight, atualizar o arquivo do papel, commit, mandar as correções em paralelo.
 
 ## Checklist
-- [ ] Todo briefing manda o arquivo do papel inteiro.
+- [ ] Todo briefing segue o modelo de papeis/00-briefing.md, sem texto fora dos campos.
 - [ ] Nenhum take vai para a montagem sem revisão aprovada.
 - [ ] Todo feedback virou insight e commit antes da próxima rodada.
 - [ ] Erro repetido marcado como [repetido] e regra reforçada.
 - [ ] `python nucleo/checar_generico.py` passou antes de cada commit no método.
 
 ## Erros conhecidos
+- **[I-17] Briefing com a tarefa reescrita.** Uma lista de tarefas escrita pelo orquestrador contradisse o arquivo do papel e o subagente seguiu a lista. Briefing só no modelo fixo; instrução nova vai para o arquivo do papel.
 - **[I-16] Briefing que mistura pose com ação.** Pedir "segurando o objeto" na folha de personagem fez Elementos fazer trabalho da Atuação. O briefing diz o que entra e o que não entra.
 - **[I-16] Passar adiante defeito conhecido.** Um subagente avisou de um objeto atravessando a perna e a galeria foi para aprovação assim. Defeito relatado volta para o papel dono; toda entrega para aprovação passa pelo Revisor.
 - **[I-02, I-03] Escalar antes de fechar a qualidade.** Duas versões do vídeo inteiro foram rejeitadas. Primeiro um lote piloto no nível da referência, depois o resto.

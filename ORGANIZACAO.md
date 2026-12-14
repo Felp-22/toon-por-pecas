@@ -88,15 +88,9 @@ As fichas reais de cada caso ficam em `casos/<caso>/fichas/`.
 | `casos/<caso>/revisao/` | Revisor | um relatório por take |
 | `casos/<caso>/saida/` | Render e montagem | takes renderizados, vídeo montado, comparativos (fora do git) |
 
-## Briefing de um subagente
+## Briefing de um subagente [I-17]
 
-O orquestrador sempre manda:
-
-1. O arquivo do papel (`papeis/<papel>.md`) inteiro, com os erros conhecidos.
-2. A ficha do take ou do lote.
-3. O que já está aprovado e não pode mudar (por exemplo, a biblioteca de peças).
-4. O formato exato da entrega e onde salvar.
-5. A instrução de parar e devolver uma pergunta se algo da ficha não fizer sentido, em vez de inventar.
+O briefing é o modelo fixo de [papeis/00-briefing.md](papeis/00-briefing.md), preenchido só com papel, caso, takes, caminhos, papéis trabalhando em paralelo e, numa rodada de correção, a frase literal do Felipe. O orquestrador não descreve a tarefa com as próprias palavras: o que fazer está no arquivo do papel e nas entradas. Se falta alguma instrução, ela entra no arquivo do papel ou na ficha, num commit.
 
 ## Correções
 

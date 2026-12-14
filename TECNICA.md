@@ -72,3 +72,4 @@ O método serve para qualquer vídeo curto animado em 3D estilizado, de qualquer
 - [I-14] Trabalho dividido por papéis especializados; a especialização mora no arquivo do papel; ninguém revisa o próprio trabalho.
 - [I-15] O método não pode se atrelar a uma referência: núcleo e caso separados, teste da troca, nenhum termo do caso no núcleo, parametrizar pelo teto, promoção para o núcleo só com uma segunda história.
 - [I-16] Folha de personagem tem só personagem, poses e expressões; ação é da Atuação. Toda entrega para aprovação passa pelo Revisor; defeito conhecido volta ao papel dono.
+- [I-17] O briefing de subagente é o modelo fixo; o que fazer está no arquivo do papel e nas entradas, versionado.

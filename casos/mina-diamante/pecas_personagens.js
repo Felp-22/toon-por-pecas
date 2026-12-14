@@ -165,7 +165,8 @@ export function passada(fase, o = {}) {
   const pe = (f) => { f = ((f % 1) + 1) % 1; if (f < 0.5) return [ty, A - 4 * A * f]; const u = (f - 0.5) * 2; const e = u * u * (3 - 2 * u); return [ty + sobe * Math.sin(Math.PI * u), -A + 2 * A * e]; };
   const [yE, zE] = pe(fase), [yD, zD] = pe(fase + 0.5);
   const dy = -0.02 * Math.abs(Math.cos(fase * Math.PI * 2));
-  const bal = (z) => [0, oy - br + Math.abs(z) * 0.15, -z * 1.1];
+  const bk = o.balanco ?? 1.2; /* balanço de braço medido no andar da referência (~35 graus no passo de contato) */
+  const bal = (z) => { const zz = -z * bk; return [0, oy - Math.sqrt(Math.max(0.01, br * br - zz * zz)), zz]; };
   const pE = bal(zE), pD = bal(zD);
   return { pe: [hx, yE, zE], pd: [-hx, yD, zD], dy, pulsoE: [ox + 0.08, pE[1], pE[2] + 0.03], pulsoD: [-(ox + 0.08), pD[1], pD[2] + 0.03] };
 }

@@ -264,3 +264,19 @@ Formato de cada entrada: feedback do Felipe nas palavras dele, o que foi entregu
 - Defeito conhecido, relatado por um subagente, volta para o papel dono antes de ir para aprovação.
 
 **Verificação:** o briefing do orquestrador cita a lista do que entra e do que não entra na folha; nenhuma galeria vai para aprovação sem o relatório do Revisor.
+
+## I-17 — O briefing do orquestrador não pode reescrever o papel
+
+**Pergunta do Felipe:** "porque você pediu pra ele fazer segurando a meia? vc deu um briefing? eu pensei que a tarefa do subagente seria ele proprio que se daria dado a role dele e o material de referencia e vc não teria que rodar uma analise previa pra dar contexto a ele. achei q o subagente seria ''independente''"
+
+**O que aconteceu:** o briefing do subagente de personagens tinha uma lista escrita por mim do que fazer ("cada pose pedida (andando, pé no caixote, braços em T, descalço, segurando a meia, boca aberta, sorriso de canto)"), montada a partir das ações das fichas. O arquivo do papel dizia uma coisa e o briefing dizia outra; o subagente seguiu o briefing.
+
+**Autoanálise**
+- Erro: eu fiz uma análise prévia e passei a minha interpretação como instrução. Isso tira a independência do subagente e põe os meus erros dentro do trabalho dele (aqui, misturar pose com ação).
+- Causa raiz: ORGANIZACAO.md mandava o orquestrador enviar "o formato exato da entrega", o que abriu espaço para eu redigir a tarefa inteira. Não havia um modelo fixo de briefing.
+- O que o subagente precisa de fato: qual papel, qual caso, quais takes, onde estão as entradas e quem mais está trabalhando ao mesmo tempo. O resto já está no arquivo do papel e nas fichas.
+- Efeito colateral: se o conhecimento entra pelo briefing, ele não fica versionado no repositório e se perde na próxima chamada.
+
+**Regra nova:** o briefing é o modelo fixo de `papeis/00-briefing.md`, preenchido só com papel, caso, takes, caminhos, papéis em paralelo e, numa correção, a frase literal do Felipe. Instrução nova sobre como fazer o trabalho vai para o arquivo do papel ou para a ficha, num commit, nunca só no briefing.
+
+**Verificação:** o briefing enviado é comparado com o modelo; qualquer texto fora dos campos é motivo para mover esse texto para o arquivo do papel.
