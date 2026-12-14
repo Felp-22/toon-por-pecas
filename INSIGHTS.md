@@ -297,3 +297,22 @@ Formato de cada entrada: feedback do Felipe nas palavras dele, o que foi entregu
 **Regra nova:** o orquestrador não para para pedir aprovação entre as fases. O Revisor é o portão de cada entrega; o Felipe recebe o vídeo montado com o comparativo e dá o feedback em cima do vídeo. Testes de capacidade nascem com as vistas que os takes vão usar.
 
 **Verificação:** nenhuma pergunta de aprovação ao Felipe antes do vídeo montado, salvo bloqueio que só ele resolve.
+
+## I-19 — Piloto dos takes 1 a 5 aprovado
+
+**Feedback do Felipe:** "Gera o vídeo logo, tá usando meu pc ou sua nuvem? Usa meu pc" e, depois do vídeo: "Gostei, tá aprovado."
+
+**O que foi entregue:** piloto de 12,333 s (takes 1 a 5), 1080x1920 a 60 fps, com narração contínua e o comparativo lado a lado. Montagem dos takes 2 a 5 por papéis (Medidor, Roteiro, Elementos em duas partes, Câmera, Atuação em duas partes); render final na placa de vídeo do PC do Felipe.
+
+**O que funcionou**
+- A divisão por papéis com o briefing fixo: a Câmera fez os quatro takes com o mesmo critério, e cada Atuação respeitou a fronteira com Elementos.
+- O render no PC: cerca de 35 ms por quadro em 1080x1920, menos de meio minuto para os cinco takes. Na nuvem, o mesmo levaria uns 7 minutos.
+- O Revisor como portão na fase A pegou defeitos de contato que eu tinha deixado passar.
+
+**Autoanálise**
+- O que atrasou: subagentes sem permissão para subir o servidor local (e, sem ela, sem como conferir o próprio trabalho), e defeitos de integração que só aparecem quando a câmera real encontra a atuação real (o raio que não achava a mesa, o ladrão atravessando o caixote).
+- Por que o Felipe pediu o vídeo antes do Revisor: o valor está no vídeo montado; conferências intermediárias que demoram mais que o próprio render não compensam para ele.
+
+**Regra nova:** o render e os quadros de conferência rodam no PC do Felipe (placa de vídeo), não na nuvem. O orquestrador gera o vídeo montado assim que os takes abrem sem erro, entrega com a lista de defeitos conhecidos, e as correções vêm na rodada seguinte em cima do vídeo.
+
+**Verificação:** todo render final passa pelo `nucleo/render.mjs` no PC; a entrega lista os defeitos conhecidos e diz como foi revisada.

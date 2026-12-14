@@ -74,3 +74,4 @@ O método serve para qualquer vídeo curto animado em 3D estilizado, de qualquer
 - [I-16] Folha de personagem tem só personagem, poses e expressões; ação é da Atuação. Toda entrega para aprovação passa pelo Revisor; defeito conhecido volta ao papel dono.
 - [I-17] O briefing de subagente é o modelo fixo; o que fazer está no arquivo do papel e nas entradas, versionado.
 - [I-18] Sem parada para aprovação entre fases; o Revisor é o portão e o Felipe dá o feedback no vídeo montado.
+- [I-19] Render e conferência no PC do Felipe; vídeo montado assim que os takes abrem sem erro, com a lista de defeitos conhecidos.

@@ -30,8 +30,12 @@ Em `estilo.js`: paleta, tons do toon (`[150, 205, 255]`), contorno (0,0021, `#15
 | Take | Referência | Duração | Texto | Situação |
 |---|---|---|---|---|
 | 1 | 0 a 2,567 s | 2,567 s | Sua mina achou um diamante enorme. | aprovado [I-13] |
+| 2 | 2,567 a 5,567 s | 3,0 s | Mas alguém esconde na bota e sai. | aprovado no piloto [I-19] |
+| 3 | 5,567 a 8,433 s | 2,867 s | Agora todos são revistados. | aprovado no piloto [I-19] |
+| 4 | 8,433 a 9,717 s | 1,283 s | Até as meias. | aprovado no piloto [I-19] |
+| 5 | 9,717 a 12,333 s | 2,617 s | O próximo engole a pedra. | aprovado no piloto [I-19] |
 
-Próximos cortes medidos: 5,567 s e 8,433 s.
+Todos os 52 cortes estão em `fichas/cortes.json`.
 
 ## Parâmetros aprovados do take 1 [I-13]
 
