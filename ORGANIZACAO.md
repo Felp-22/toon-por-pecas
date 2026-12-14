@@ -14,6 +14,17 @@ O vídeo é feito por uma equipe de subagentes de IA, cada um num papel especial
 9. **Permissão negada não se contorna.** Se o sistema de permissões negar um comando (servidor local, navegador, rede), o subagente para essa parte e relata ao orquestrador, que leva a decisão ao Felipe. Nada de caminhos alternativos para fazer a mesma coisa.
 6. **Um render por vez.** Renders em paralelo já travaram o PC; a GPU tem uma fila única.
 
+## Onde cada coisa roda [I-20]
+
+- **Nuvem:** edição dos arquivos do repositório, leitura e análise da referência (ffmpeg nos quadros da referência).
+- **PC do Felipe (placa de vídeo):** tudo o que desenha: quadros de teste, galerias, tiras de comparação, testes de capacidade e renders.
+- **Como mandar ao PC:**
+  1. `bash nucleo/pc/empacotar.sh` (gera `/mnt/user-data/outputs/pc_sync.tar.gz`);
+  2. enviar o pacote para `C:\Users\felip\Duet\mina_diamante_threejs\pc_sync.tar.gz` pela ponte com o PC;
+  3. no PowerShell do PC: `powershell -ExecutionPolicy Bypass -File C:\Users\felip\Duet\mina_diamante_threejs\rodar.ps1 -Pacote <pacote> -Raiz C:\Users\felip\Duet\mina_diamante_threejs\tecnica-elementos-invariantes-threejs -Comando "node nucleo/quadro.mjs pagina=... saida=casos/<caso>/saida/..."`;
+  4. trazer a imagem de volta pela ponte para conferir.
+- Um comando de render por vez no PC, cada papel esperando a sua vez [princípio 6].
+
 ## Papéis
 
 | # | Papel | Faz | Entrega |

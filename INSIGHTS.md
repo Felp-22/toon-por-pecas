@@ -316,3 +316,18 @@ Formato de cada entrada: feedback do Felipe nas palavras dele, o que foi entregu
 **Regra nova:** o render e os quadros de conferência rodam no PC do Felipe (placa de vídeo), não na nuvem. O orquestrador gera o vídeo montado assim que os takes abrem sem erro, entrega com a lista de defeitos conhecidos, e as correções vêm na rodada seguinte em cima do vídeo.
 
 **Verificação:** todo render final passa pelo `nucleo/render.mjs` no PC; a entrega lista os defeitos conhecidos e diz como foi revisada.
+
+## I-20 — Tudo o que roda, roda no PC
+
+**Feedback do Felipe:** "na real tudo deveria rodar no meu pc se for mais rapido"
+
+**Situação:** os subagentes editavam e conferiam na nuvem, sem placa de vídeo (uma galeria levava 3 a 4 minutos para renderizar, e às vezes o servidor local era bloqueado). Só o render final ia para o PC.
+
+**Autoanálise**
+- O raciocínio dos subagentes sempre roda do lado da Anthropic; o que pode mudar de lugar é a execução: renders, quadros de teste, galerias, tiras de comparação.
+- Medido: a mesma galeria de cenários levou 15 s no PC, contando o envio do pacote, contra 3 a 4 minutos na nuvem.
+- Eu só tinha movido o render final porque tratei o PC como "lugar da entrega", não como "lugar mais rápido".
+
+**Regra nova:** todo comando que desenha (quadros de teste, galerias, tiras, renders) roda no PC: o subagente empacota o repositório com `nucleo/pc/empacotar.sh`, manda o pacote ao PC e roda `rodar.ps1` com o comando; o resultado volta para conferência. Na nuvem ficam só a edição dos arquivos e a análise da referência.
+
+**Verificação:** nenhum `node nucleo/quadro.mjs` ou `render.mjs` rodando na nuvem.
