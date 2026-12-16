@@ -1,0 +1,28 @@
+# MUDANÇA: branch `ainda-vivo/caso-pescador-cenote`
+
+## O que mudou
+
+1. **Caso novo `casos/pescador-cenote`**: primeiro vídeo 2D chapado do método (veja `casos/pescador-cenote/CASO.md`).
+2. **`nucleo/palco.js`**: `criarPalco({ orto: altura })` cria uma câmera ortográfica, sem perspectiva, para corte lateral 2D. Novas funções `enquadrar(camera, x, y, altura)` (zoom pela altura visível) e `paraTela(camera, x, y, W, H)` (posição na tela de um ponto do mundo, para ancorar rótulos). Sem `orto`, nada muda.
+3. **`nucleo/plano2d.js`** (novo): peças 2D genéricas. `forma` (polígono com degradê, furos e contorno), `traco` (linha com espessura fixa na tela), `circulo`, `retangulo` arredondado, `suavizar`, `recortarY` e `caminho` (trajetória suave por tempo, que dá posição e velocidade).
+4. **`nucleo/legenda.js`**: três opções novas no estilo, todas desligadas por padrão:
+   - `contorno {cor, largura}`: contorno escuro em cada palavra, legível em qualquer fundo.
+   - `destaques {palavra: cor}`: pinta as palavras-chave.
+   - `segura` (s): tempo máximo que um bloco fica na tela depois da última palavra. Antes, ele ficava até a próxima fala, mesmo depois de 3 s de silêncio.
+
+## Por quê
+
+- O formato de história real em corte lateral é 2D. Com câmera em perspectiva, as camadas se deslocam e os contornos mudam de espessura com a distância.
+- A legenda sem contorno some em fundos claros (céu, calcário) e ficava parada na tela nos silêncios ("voltou" ficava de 3,9 s a 6,7 s).
+
+## Antes e depois
+
+`casos/pescador-cenote/docs/antes_depois_legenda.mp4` (5 s, menos de 1 MB). Do lado esquerdo, a legenda como o núcleo fazia (sem contorno, sem destaque e parada no silêncio). Do lado direito, com `contorno`, `destaques` e `segura`.
+Vídeos maiores ficam só no PC, fora do git: `casos/pescador-cenote/saida/trecho_t01.mp4` (10 MB) e `saida/lado_a_lado_t01.mp4`.
+
+## Como afeta os próximos vídeos
+
+- Um vídeo 2D chapado agora é só `criarPalco({ orto })` mais as peças de `plano2d.js`, sem Blender e sem modelagem 3D.
+- Qualquer caso ganha legenda com contorno e palavras-chave coloridas ligando três opções no `estilo.js`. Os casos antigos não mudam, porque as opções vêm desligadas.
+- `paraTela` permite pôr rótulos com linha-guia presos a um ponto do cenário, mesmo com a câmera andando.
+- `python nucleo/checar_generico.py` passa: nenhum termo do caso entrou no núcleo.
