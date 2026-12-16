@@ -43,7 +43,7 @@ export function cabeca(tipo,t,blush=0,sorriso=1){
  let cara=homem?'M-89 -28 Q-92 -111 0 -109 Q92 -110 89 -28 L84 44 Q80 88 29 108 Q0 119 -29 108 Q-80 88 -84 44Z':'M-91 -24 Q-92 -110 0 -108 Q92 -110 91 -24 C90 57 41 110 0 110 C-41 110 -90 57 -91 -24Z'
  path(cara,pele(-10,-14,142),ink,2.1)
  clip(cara,()=>{for(let k of [-1,1]){
-  glow(58*k,35,43,'#dd463953');alpha(blush,()=>glow(55*k,34,62,'#ef2514ef'))
+  glow(58*k,35,43,'#dd463953');alpha(blush,()=>glow(55*k,34,62,'#ec3320b8'))
   if(mary)for(let i=1;i<17;i++)oval(k*(22+46*rnd(i+2)),19+22*rnd(i),.75+rnd(i+1),1.1,'#994a358e')
  }})
  if(homem){
