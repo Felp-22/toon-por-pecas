@@ -1,0 +1,12 @@
+# Termos deste caso. Não podem aparecer no método sem a marca [caso: sifao].
+sifão
+fecho hídrico
+sifonagem
+ventilação
+ralo
+vaso
+pia
+ramal
+tubo de queda
+caixa de inspeção
+esgoto

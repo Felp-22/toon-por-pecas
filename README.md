@@ -104,3 +104,4 @@ Assista o que a IA entregar e diga o que está errado nas suas palavras. A IA re
 |---|---|
 | [mina-diamante](casos/mina-diamante/CASO.md) | vídeo completo aprovado (52 takes, 109 s) |
 | [patos](casos/patos/CASO.md) | vídeo completo, revisão r1 corrigida no método [I-23] |
+| [sifao](casos/sifao/CASO.md) | vídeo completo de 91 s, roteiro próprio (sem referência), casa inteira em corte |
