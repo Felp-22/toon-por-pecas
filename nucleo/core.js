@@ -138,7 +138,8 @@ export const lerp = (a, b, u) => a + (b - a) * u;
 export const ease = u => { u = clamp(u); return u * u * (3 - 2 * u); };
 export const easeOut = u => { u = clamp(u); return 1 - Math.pow(1 - u, 3); };
 export const easeIn = u => { u = clamp(u); return u * u * u; };
-export const back = u => { u = clamp(u); const c = 1.7; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+/* back(0) dá -1e-14 pela conta em ponto flutuante; raio negativo derruba o canvas 2D [armadilha I-24] */
+export const back = u => { u = clamp(u); if (u <= 0) return 0; const c = 1.7; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
 export const seg = (t, a, b) => ease((t - a) / (b - a));
 export const bounce = u => { u = clamp(u); if (u < 1 / 2.75) return 7.5625 * u * u; if (u < 2 / 2.75) return 7.5625 * (u -= 1.5 / 2.75) * u + 0.75; if (u < 2.5 / 2.75) return 7.5625 * (u -= 2.25 / 2.75) * u + 0.9375; return 7.5625 * (u -= 2.625 / 2.75) * u + 0.984375; };
 /* keyed value: [[t, v], ...] (v number or array), eased */
