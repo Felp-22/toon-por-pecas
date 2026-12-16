@@ -1,0 +1,11 @@
+# Termos deste caso. Não podem aparecer no método sem a marca [caso: cartucho].
+cartucho
+estojo
+pólvora
+espoleta
+percussor
+raiamento
+ferrolho
+extrator
+ejetor
+pistola
