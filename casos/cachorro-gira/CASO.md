@@ -23,3 +23,17 @@ Em `estilo.js`: paleta própria, legenda (Poppins 800, 7,8% da largura, a 79% da
 ## Render
 
 Servidor próprio na raiz do repositório e `PORTA=<porta>` no `render.mjs`. Prévia em 540x960; final em 1080x1920 só com a trava de render.
+
+## Nível visual (v2 do clipe de 15 s)
+
+- **Volume sem 3D:** corpo, rabo e cabeça usam um sombreador próprio (`matLuz` em `pecas.js`). Ele calcula a normal da seção do corpo (tubo) pela coordenada da fita e acende tudo com uma luz fixa do mundo (`LUZ`, cima-esquerda). A cabeça usa dois elipsoides (crânio e focinho). As sombras caem sempre para baixo-direita.
+- **Sombra de contato:** duas fitas borradas seguem a espinha, uma larga e macia e outra curta e escura.
+- **Curvas fechadas:** a largura da fita fica limitada pelo raio da curva. Sem isso, o anel dobra e faz uma mancha escura.
+- **Capim:** a função `folha` desenha uma folha que afina, com um lado aceso e outro na sombra. São três camadas: longe borrada, meio, perto. Há também plantas na frente da lente (`primeiroPlano`) e vaga-lumes.
+- **O que falta para igualar a referência:**
+  - mechas no pelo (usar `folha` em tufos ao longo da espinha);
+  - névoa clara entre as camadas do mato;
+  - fios do ninho por cima do bicho (segunda camada do ninho);
+  - focinho mais curto.
+
+  Tudo isso cabe no método; não precisa de técnica nova nem de Blender.

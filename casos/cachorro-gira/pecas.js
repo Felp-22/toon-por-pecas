@@ -1,5 +1,7 @@
 /* Peças do caso cachorro-gira: tudo visto de cima, em camadas planas com textura desenhada em código.
-   Mundo no plano XY (metros), câmera olhando reto para baixo. Ordem de desenho controlada por renderOrder (sem teste de profundidade). */
+   Mundo no plano XY (metros), câmera olhando reto para baixo. Ordem de desenho controlada por renderOrder (sem teste de profundidade).
+   Volume: o corpo dos bichos usa um sombreador próprio que calcula a normal da seção (tubo) e acende com uma luz fixa do mundo
+   (vem de cima à esquerda); as sombras caem para baixo à direita, do lado oposto da luz. */
 import { THREE, ctex, rnd, setSeed, clamp, lerp, ease } from '../../nucleo/core.js';
 import { desenharContorno } from '../../nucleo/legenda.js';
 import { PALETA as C, LEGENDA, DESTAQUES } from './estilo.js';
@@ -15,29 +17,70 @@ const TAU = Math.PI * 2;
 function canvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
 function texDe(c) { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
 function mistura(a, b, u) { const A = new THREE.Color(a), B = new THREE.Color(b); return '#' + A.lerp(B, u).getHexString(); }
+function rgb(c) { const k = new THREE.Color(c); return [k.r * 255, k.g * 255, k.b * 255]; }
+function tom(c, k) { const [r, g, b] = rgb(c); return `rgb(${Math.min(255, r * k) | 0},${Math.min(255, g * k) | 0},${Math.min(255, b * k) | 0})`; }
+export const LUZ = new THREE.Vector3(-0.45, 0.55, 0.78).normalize(); // de cima à esquerda
+const MEIO = new THREE.Vector3(LUZ.x, LUZ.y, LUZ.z + 1).normalize();
+const sombreia = (nx, ny, nz) => { const d = Math.max(0, nx * LUZ.x + ny * LUZ.y + nz * LUZ.z), h = Math.max(0, nx * MEIO.x + ny * MEIO.y + nz * MEIO.z); return { d, h }; };
+
+/* ---------- material com luz (tubo ao longo da espinha, ou cabeça como dois elipsoides) ---------- */
+const VS = `attribute vec2 lado; varying vec2 vUv; varying vec2 vLado;
+void main(){ vUv = uv; vLado = lado; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+const FS = `uniform sampler2D map; uniform float opacity; uniform vec3 luz; uniform float modo; uniform float perfil[17]; uniform float forca;
+uniform float rot; uniform vec4 cranio; uniform vec4 focinho; uniform float brilhoPelo; uniform vec3 tinta;
+varying vec2 vUv; varying vec2 vLado;
+void main(){
+  vec4 c = texture2D(map, vUv); if (c.a < 0.004) discard; vec3 N;
+  if (modo < 1.5) {
+    float v = 1.0 - vUv.y; float w;
+    if (modo < 0.5) { float f = clamp(v, 0.0, 1.0) * 16.0; float fi = min(floor(f), 15.0); int i = int(fi); float fr = f - fi; float a0 = 0.0, a1 = 0.0;
+      for (int k = 0; k < 17; k++) { if (k == i) a0 = perfil[k]; if (k == i + 1) a1 = perfil[k]; } w = mix(a0, a1, fr); }
+    else { w = 0.76 * (1.0 - 0.55 * v) * sin(min(1.0, v * 6.0 + 0.25) * 1.5708); }
+    float a = clamp((0.5 - vUv.x) * 2.0 / max(w, 0.05), -1.0, 1.0);
+    N = normalize(vec3(vLado * a, sqrt(max(0.0, 1.0 - a * a)) + 0.06));
+  } else {
+    vec2 d1 = (vUv - cranio.xy) / cranio.zw, d2 = (vUv - focinho.xy) / focinho.zw; float h1 = 1.0 - dot(d1, d1), h2 = 1.0 - dot(d2, d2);
+    vec3 nl = h1 >= h2 ? vec3(d1 * 0.85, sqrt(max(h1, 0.0))) : vec3(d2 * 0.75, sqrt(max(h2, 0.0)) + 0.15);
+    if (max(h1, h2) < 0.0) nl = vec3(0.0, 0.0, 0.55);
+    float cs = cos(rot), sn = sin(rot); N = normalize(vec3(cs * nl.x - sn * nl.y, sn * nl.x + cs * nl.y, nl.z));
+  }
+  float d = max(dot(N, luz), 0.0); float k = 0.52 + 0.16 * N.z + 0.62 * d;
+  vec3 H = normalize(luz + vec3(0.0, 0.0, 1.0)); float sp = pow(max(dot(N, H), 0.0), 16.0) * brilhoPelo;
+  vec3 col = c.rgb * tinta * mix(1.0, k, forca) + vec3(sp);
+  gl_FragColor = vec4(col, c.a * opacity);
+  #include <colorspace_fragment>
+}`;
+let PERFIL;
+function matLuz(map, modo, o = {}) {
+  return new THREE.ShaderMaterial({ uniforms: { map: { value: map }, opacity: { value: 1 }, luz: { value: LUZ }, modo: { value: modo }, perfil: { value: PERFIL },
+    forca: { value: 1 }, rot: { value: 0 }, cranio: { value: o.cranio || new THREE.Vector4(0.5, 0.43, 0.21, 0.23) }, focinho: { value: o.focinho || new THREE.Vector4(0.5, 0.65, 0.11, 0.15) },
+    brilhoPelo: { value: o.brilho ?? 0.1 }, tinta: { value: new THREE.Color(1, 1, 1) } }, vertexShader: VS, fragmentShader: FS, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide });
+}
+function setOpac(m, a) { if (m.uniforms) m.uniforms.opacity.value = a; else m.opacity = a; }
 
 /* ---------- piso de madeira (tábuas) ---------- */
 export function texPiso() {
   setSeed(11);
   return ctex(1024, 1024, (x, w, h) => {
-    const n = 7, ph = h / n;
+    const n = 6, ph = h / n;
     for (let i = 0; i < n; i++) {
       let px = -rnd() * 300;
       while (px < w) {
-        const len = 380 + rnd() * 420; const tom = mistura(C.piso, rnd() < 0.5 ? C.pisoClaro : C.pisoEsc, rnd() * 0.7);
-        x.fillStyle = tom; x.fillRect(px, i * ph, len, ph);
-        for (let k = 0; k < 9; k++) { // veios
-          x.strokeStyle = `rgba(30,18,10,${0.12 + rnd() * 0.16})`; x.lineWidth = 1 + rnd() * 2.5; x.beginPath();
-          const y0 = i * ph + rnd() * ph, amp = 2 + rnd() * 6, fq = 0.004 + rnd() * 0.01, f0 = rnd() * 6;
-          for (let s = 0; s <= len; s += 12) x.lineTo(px + s, y0 + Math.sin(f0 + s * fq) * amp);
+        const len = 420 + rnd() * 460; const cor = mistura(C.piso, rnd() < 0.5 ? C.pisoClaro : C.pisoEsc, rnd() * 0.6);
+        x.fillStyle = cor; x.fillRect(px, i * ph, len, ph);
+        for (let k = 0; k < 14; k++) { // veios
+          x.strokeStyle = `rgba(25,14,8,${0.08 + rnd() * 0.14})`; x.lineWidth = 1 + rnd() * 2.5; x.beginPath();
+          const y0 = i * ph + rnd() * ph, amp = 2 + rnd() * 7, fq = 0.003 + rnd() * 0.01, f0 = rnd() * 6;
+          for (let s = 0; s <= len; s += 10) x.lineTo(px + s, y0 + Math.sin(f0 + s * fq) * amp);
           x.stroke();
         }
-        const g = x.createLinearGradient(0, i * ph, 0, (i + 1) * ph); g.addColorStop(0, 'rgba(255,230,200,0.10)'); g.addColorStop(1, 'rgba(0,0,0,0.18)');
+        const g = x.createLinearGradient(0, i * ph, 0, (i + 1) * ph); g.addColorStop(0, 'rgba(255,225,190,0.13)'); g.addColorStop(0.5, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.25)');
         x.fillStyle = g; x.fillRect(px, i * ph, len, ph);
         x.fillStyle = C.pisoVeio; x.fillRect(px + len - 3, i * ph, 4, ph);
         px += len;
       }
-      x.fillStyle = C.pisoVeio; x.fillRect(0, i * ph - 2, w, 4);
+      x.fillStyle = 'rgba(20,10,5,0.9)'; x.fillRect(0, i * ph - 2, w, 4);
+      x.fillStyle = 'rgba(255,220,180,0.10)'; x.fillRect(0, i * ph + 2, w, 2);
     }
   }, { rep: [1, 1] });
 }
@@ -51,183 +94,233 @@ let _texSombra;
 export function texSombra() {
   if (_texSombra) return _texSombra;
   const c = canvas(256, 256), x = c.getContext('2d'); const g = x.createRadialGradient(128, 128, 0, 128, 128, 128);
-  g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.55, 'rgba(0,0,0,0.6)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.5, 'rgba(0,0,0,0.6)'); g.addColorStop(1, 'rgba(0,0,0,0)');
   x.fillStyle = g; x.fillRect(0, 0, 256, 256); return (_texSombra = texDe(c));
 }
 export function brilho(cor, ordem, parent, tam = 1) {
   const c = canvas(256, 256), x = c.getContext('2d'); const g = x.createRadialGradient(128, 128, 0, 128, 128, 128);
-  const k = new THREE.Color(cor); const rgb = `${k.r * 255 | 0},${k.g * 255 | 0},${k.b * 255 | 0}`;
-  g.addColorStop(0, `rgba(${rgb},0.95)`); g.addColorStop(0.45, `rgba(${rgb},0.45)`); g.addColorStop(1, `rgba(${rgb},0)`);
+  const [r, gg, b] = rgb(cor); const s = `${r | 0},${gg | 0},${b | 0}`;
+  g.addColorStop(0, `rgba(${s},0.95)`); g.addColorStop(0.18, `rgba(${s},0.55)`); g.addColorStop(0.5, `rgba(${s},0.14)`); g.addColorStop(1, `rgba(${s},0)`);
   x.fillStyle = g; x.fillRect(0, 0, 256, 256);
   return quad(tam, tam, mat(texDe(c), { blending: THREE.AdditiveBlending }), ordem, parent);
 }
 
-/* ---------- caminha redonda ---------- */
-export function caminha(ordem, parent) {
+/* ---------- caminha redonda (almofada roliça acesa pela mesma luz; miolo fundo como uma tigela) ---------- */
+export function caminha(ordem, parent, tam = 1.85) {
   setSeed(21);
   const g = new THREE.Group(); if (parent) parent.add(g);
-  const sombra = quad(1.42, 1.42, mat(texSombra(), { opacity: 0.55 }), ordem, g); sombra.position.set(0.035, -0.05, 0);
-  const t = ctex(1024, 1024, (x, w) => {
-    const c = w / 2, R = 470, r = 318;
-    // almofada (borda): degradê radial para parecer roliça
-    const gr = x.createRadialGradient(c, c, r - 10, c, c, R);
-    gr.addColorStop(0, C.feltroEsc); gr.addColorStop(0.25, C.feltro); gr.addColorStop(0.55, C.feltroClaro); gr.addColorStop(0.85, C.feltro); gr.addColorStop(1, C.feltroEsc);
-    x.fillStyle = gr; x.beginPath(); x.arc(c, c, R, 0, TAU); x.fill();
-    for (let i = 0; i < 5000; i++) { const a = rnd() * TAU, rr = r + rnd() * (R - r); x.fillStyle = rnd() < 0.5 ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,40,0.08)'; x.fillRect(c + Math.cos(a) * rr, c + Math.sin(a) * rr, 2, 2); }
-    // costura tracejada no meio da almofada
-    x.strokeStyle = C.costura; x.lineWidth = 5; x.setLineDash([18, 14]); x.globalAlpha = 0.85; x.beginPath(); x.arc(c, c, (R + r) / 2 + 6, 0, TAU); x.stroke();
-    x.setLineDash([]); x.globalAlpha = 1;
-    // miolo de lã
-    x.fillStyle = C.la; x.beginPath(); x.arc(c, c, r, 0, TAU); x.fill();
-    for (let i = 0; i < 2600; i++) { const a = rnd() * TAU, rr = Math.sqrt(rnd()) * (r - 8); const px = c + Math.cos(a) * rr, py = c + Math.sin(a) * rr;
-      x.strokeStyle = rnd() < 0.5 ? C.laClaro : C.laEsc; x.globalAlpha = 0.55; x.lineWidth = 2.2; x.beginPath(); x.arc(px, py, 3 + rnd() * 4, rnd() * 6, rnd() * 6 + 3.5); x.stroke(); }
-    x.globalAlpha = 1;
-    // sombra interna: a almofada faz sombra no miolo, que é mais fundo
-    const gs = x.createRadialGradient(c, c, r * 0.55, c, c, r);
-    gs.addColorStop(0, 'rgba(60,40,20,0.0)'); gs.addColorStop(0.8, 'rgba(60,40,20,0.18)'); gs.addColorStop(1, 'rgba(40,25,10,0.5)');
-    x.fillStyle = gs; x.beginPath(); x.arc(c, c, r, 0, TAU); x.fill();
-  });
-  quad(1.15, 1.15, mat(t), ordem + 1, g);
+  const sombra = quad(tam * 1.22, tam * 1.22, mat(texSombra(), { opacity: 0.7 }), ordem, g); sombra.position.set(0.05 * tam, -0.07 * tam, 0);
+  const S = 1024, cv = canvas(S, S), x = cv.getContext('2d'), c0 = S / 2, R = 500, r = 318;
+  const img = x.createImageData(S, S), d = img.data;
+  const fe = rgb(C.feltro), la = rgb(C.la);
+  for (let py = 0; py < S; py++) for (let px = 0; px < S; px++) {
+    const dx = px - c0 + 0.5, dy = py - c0 + 0.5, rr = Math.hypot(dx, dy), o = (py * S + px) * 4; if (rr > R + 1) { d[o + 3] = 0; continue; }
+    const ux = dx / (rr || 1), uy = -dy / (rr || 1); let col, k, sp = 0; const ruido = (rnd() - 0.5) * 0.07;
+    if (rr >= r - 4) { // almofada: tubo em volta
+      const t = clamp(((rr - r) / (R - r)) * 2 - 1, -1, 1), nz = Math.sqrt(1 - t * t); const s = sombreia(ux * t, uy * t, nz);
+      k = 0.56 + 0.12 * nz + 0.58 * s.d; sp = Math.pow(s.h, 22) * 0.22; col = fe;
+      k *= 1 - 0.35 * Math.pow(Math.max(0, -t), 6); // dobra escura onde encosta no miolo
+    } else { // miolo: tigela rasa, mais funda no meio; sombra da almofada perto da borda
+      const u = rr / r, sl = 0.5 * u * u * u; const n = Math.hypot(sl, 1); const s = sombreia(-ux * sl / n, -uy * sl / n, 1 / n);
+      const ao = 1 - 0.45 * Math.pow(clamp((u - 0.72) / 0.28), 2); k = (0.62 + 0.45 * s.d) * ao; col = la;
+    }
+    k += ruido; d[o] = Math.min(255, col[0] * k + sp * 255); d[o + 1] = Math.min(255, col[1] * k + sp * 255); d[o + 2] = Math.min(255, col[2] * k + sp * 255);
+    d[o + 3] = 255 * clamp(R + 1 - rr);
+  }
+  x.putImageData(img, 0, 0);
+  // fibras de feltro e de lã (fiapos curtos, bem leves)
+  x.save(); x.beginPath(); x.arc(c0, c0, R, 0, TAU); x.clip();
+  for (let i = 0; i < 26000; i++) { const a = rnd() * TAU, rr = Math.sqrt(rnd()) * R; const px = c0 + Math.cos(a) * rr, py = c0 + Math.sin(a) * rr; const miolo = rr < r;
+    x.strokeStyle = rnd() < 0.5 ? (miolo ? 'rgba(255,250,240,0.22)' : 'rgba(220,235,255,0.16)') : (miolo ? 'rgba(90,70,50,0.12)' : 'rgba(20,50,110,0.07)');
+    x.lineWidth = 1.2 + rnd(); x.beginPath(); const L = 3 + rnd() * 6, b = rnd() * TAU; x.moveTo(px, py); x.quadraticCurveTo(px + Math.cos(b + 1) * L, py + Math.sin(b + 1) * L, px + Math.cos(b) * L * 1.6, py + Math.sin(b) * L * 1.6); x.stroke(); }
+  x.restore();
+  // costura tracejada no alto da almofada (acompanha a luz: some um pouco no lado da sombra)
+  const rc = (R + r) / 2 + 10; x.lineWidth = 5; x.setLineDash([18, 14]); x.lineCap = 'round';
+  for (let a = 0; a < TAU; a += 0.02) { const s = sombreia(Math.cos(a) * 0.1, -Math.sin(a) * 0.1, 0.99); x.strokeStyle = `rgba(235,244,255,${0.35 + 0.5 * s.d})`; x.beginPath(); x.arc(c0, c0, rc, a, a + 0.021); x.stroke(); }
+  x.setLineDash([]);
+  quad(tam, tam, mat(texDe(cv)), ordem + 1, g);
   // afundado: sombra extra no miolo que cresce quando o cachorro deita
-  const fundo = quad(0.62, 0.62, mat(texSombra(), { opacity: 0 }), ordem + 2, g);
-  g.userData = { fundo };
+  const fundo = quad(tam * 0.5, tam * 0.5, mat(texSombra(), { opacity: 0 }), ordem + 2, g);
+  g.userData = { fundo, raioMiolo: tam * r / S };
   return g;
 }
 
 /* ---------- cachorro visto de cima ----------
-   Espinha: curva que parte da cabeça para trás, com curvatura k (1/raio). k=0 é reto.
-   pose = { x, y, th (para onde a cabeça aponta), k, anda (0..1, mostra patas), fase (passo), olhos (0 fechado..1 aberto), respira } */
-export const CORPO = 0.62, RABO = 0.26, LARG = 0.3;
+   Espinha: curva que parte do pescoço para trás. pose = { esp | (x, y, th, k), anda (0..1, patas), fase (passo), olhos (0..1), respira, vira, ergue, abana } */
+export const CORPO = 0.56, RABO = 0.3, LARG = 0.28;
 function perfilLargura(v) { // largura relativa do corpo ao longo da espinha (0 pescoço .. 1 traseira)
-  const pts = [[0, 0.5], [0.12, 0.74], [0.3, 0.84], [0.55, 0.76], [0.78, 0.84], [0.92, 0.7], [1, 0.3]];
+  const pts = [[0, 0.56], [0.12, 0.82], [0.32, 0.92], [0.55, 0.84], [0.78, 0.93], [0.92, 0.76], [1, 0.36]];
   for (let i = 0; i < pts.length - 1; i++) if (v <= pts[i + 1][0]) { const u = (v - pts[i][0]) / (pts[i + 1][0] - pts[i][0]); return lerp(pts[i][1], pts[i + 1][1], ease(u)); }
-  return 0.3;
+  return 0.36;
 }
+PERFIL = Array.from({ length: 17 }, (_, i) => perfilLargura(i / 16));
 function texCorpo(p, semente) {
   setSeed(semente);
-  const W = 256, H = 640, c = canvas(W, H), x = c.getContext('2d');
-  const borda = v => perfilLargura(v) * W / 2;
-  // silhueta
+  const W = 320, H = 760, c = canvas(W, H), x = c.getContext('2d');
+  const borda = v => perfilLargura(v) * W / 2 * 0.94;
   x.beginPath(); for (let i = 0; i <= 64; i++) { const v = i / 64; x.lineTo(W / 2 - borda(v), v * H); } for (let i = 64; i >= 0; i--) { const v = i / 64; x.lineTo(W / 2 + borda(v), v * H); } x.closePath();
-  const g = x.createLinearGradient(0, 0, W, 0); g.addColorStop(0, p.escuro); g.addColorStop(0.18, p.base); g.addColorStop(0.5, p.sela); g.addColorStop(0.82, p.base); g.addColorStop(1, p.escuro);
+  const g = x.createLinearGradient(0, 0, W, 0); g.addColorStop(0, p.escuro); g.addColorStop(0.22, p.base); g.addColorStop(0.5, p.sela); g.addColorStop(0.78, p.base); g.addColorStop(1, p.escuro);
   x.fillStyle = g; x.fill();
-  // pelo: fiapos para trás, saindo um pouco da silhueta nas bordas
-  for (let i = 0; i < 4200; i++) {
-    const v = rnd(), b = borda(v), lado = rnd() * 2 - 1, px = W / 2 + lado * b * 1.05, py = v * H;
-    const comp = 10 + rnd() * 16, ang = Math.PI / 2 + lado * 0.55 + (rnd() - 0.5) * 0.3;
-    const cor = [p.claro, p.base, p.escuro, p.sela][(rnd() * 4) | 0];
-    x.strokeStyle = cor; x.globalAlpha = 0.5 + rnd() * 0.4; x.lineWidth = 1.6 + rnd() * 2; x.lineCap = 'round';
+  // tufos: manchas suaves de tom para o pelo não ficar liso
+  x.save(); x.clip(); for (let i = 0; i < 60; i++) { const px = rnd() * W, py = rnd() * H, rr = 20 + rnd() * 40; const gg = x.createRadialGradient(px, py, 0, px, py, rr);
+    gg.addColorStop(0, rnd() < 0.5 ? 'rgba(255,240,220,0.12)' : 'rgba(60,30,10,0.10)'); gg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gg; x.fillRect(px - rr, py - rr, rr * 2, rr * 2); } x.restore();
+  // pelo: fiapos para trás; nas bordas eles saem da silhueta (contorno peludo)
+  x.lineCap = 'round';
+  for (let i = 0; i < 9000; i++) {
+    const v = rnd(), b = borda(v), lado = Math.sign(rnd() - 0.5) * Math.pow(rnd(), 0.6), px = W / 2 + lado * b * 1.02, py = v * H;
+    const borde = Math.abs(lado) > 0.85; const comp = (borde ? 16 : 9) + rnd() * (borde ? 20 : 12), ang = Math.PI / 2 + lado * (borde ? 0.9 : 0.4) + (rnd() - 0.5) * 0.35;
+    const cor = [p.claro, p.base, p.escuro, p.sela, p.claro][(rnd() * 5) | 0];
+    x.strokeStyle = cor; x.globalAlpha = 0.35 + rnd() * 0.45; x.lineWidth = 1.2 + rnd() * 2.2;
     x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + Math.cos(ang) * comp * 0.5 + lado * 3, py + Math.sin(ang) * comp * 0.5, px + Math.cos(ang) * comp, py + Math.sin(ang) * comp); x.stroke();
   }
   x.globalAlpha = 1; return texDe(c);
 }
-function texSilhuetaBorrada() {
-  const W = 256, H = 640, c = canvas(W, H), x = c.getContext('2d'); x.filter = 'blur(14px)';
-  x.beginPath(); for (let i = 0; i <= 64; i++) { const v = i / 64; x.lineTo(W / 2 - perfilLargura(v) * W / 2 * 0.95, 20 + v * (H - 40)); } for (let i = 64; i >= 0; i--) { const v = i / 64; x.lineTo(W / 2 + perfilLargura(v) * W / 2 * 0.95, 20 + v * (H - 40)); } x.closePath();
+function texSilhuetaBorrada(blur = 14) {
+  const W = 256, H = 640, c = canvas(W, H), x = c.getContext('2d'); x.filter = `blur(${blur}px)`;
+  x.beginPath(); for (let i = 0; i <= 64; i++) { const v = i / 64; x.lineTo(W / 2 - perfilLargura(v) * W / 2 * 0.9, 24 + v * (H - 48)); } for (let i = 64; i >= 0; i--) { const v = i / 64; x.lineTo(W / 2 + perfilLargura(v) * W / 2 * 0.9, 24 + v * (H - 48)); } x.closePath();
   x.fillStyle = '#000'; x.fill(); return texDe(c);
 }
 function texRabo(p, semente) {
   setSeed(semente);
-  const W = 128, H = 400, c = canvas(W, H), x = c.getContext('2d');
-  for (let i = 0; i < 1500; i++) {
+  const W = 160, H = 420, c = canvas(W, H), x = c.getContext('2d'); x.lineCap = 'round';
+  for (let i = 0; i < 2600; i++) {
     const v = rnd(), b = (1 - v * 0.55) * W * 0.38 * Math.sin(Math.min(1, v * 6 + 0.25) * Math.PI / 2), lado = rnd() * 2 - 1;
-    const px = W / 2 + lado * b, py = v * H * 0.92, comp = 12 + rnd() * 20, ang = Math.PI / 2 + lado * 0.7;
-    x.strokeStyle = [p.claro, p.base, p.escuro][(rnd() * 3) | 0]; x.globalAlpha = 0.55 + rnd() * 0.4; x.lineWidth = 2 + rnd() * 2; x.lineCap = 'round';
-    x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(ang) * comp, py + Math.sin(ang) * comp); x.stroke();
+    const px = W / 2 + lado * b, py = v * H * 0.9, comp = 12 + rnd() * 22, ang = Math.PI / 2 + lado * 0.8;
+    x.strokeStyle = [p.claro, p.base, p.escuro, p.claro][(rnd() * 4) | 0]; x.globalAlpha = 0.5 + rnd() * 0.45; x.lineWidth = 1.6 + rnd() * 2.2;
+    x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + Math.cos(ang) * comp * 0.5, py + Math.sin(ang) * comp * 0.6, px + Math.cos(ang) * comp, py + Math.sin(ang) * comp); x.stroke();
   }
   x.globalAlpha = 1; return texDe(c);
 }
+const CAB = { S: 512, cy: 300, rx: 112, ry: 118 };
+function focinhoDe(lobo) { return lobo ? { fy: 150, fl: 92, fw: 54 } : { fy: 168, fl: 80, fw: 60 }; }
 function texCabeca(p, lobo, olhos) {
-  const S = 512, c = canvas(S, S), x = c.getContext('2d'); const cx = S / 2;
-  // frente da cabeça = topo do canvas (y pequeno)
-  const fiapos = (fx, fy, rx, ry, cores, n) => { for (let i = 0; i < n; i++) { const a = rnd() * TAU, r = Math.sqrt(rnd()); const px = fx + Math.cos(a) * rx * r, py = fy + Math.sin(a) * ry * r;
-    x.strokeStyle = cores[(rnd() * cores.length) | 0]; x.globalAlpha = 0.45; x.lineWidth = 2; x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(a) * 6, py + 8); x.stroke(); } x.globalAlpha = 1; };
+  const S = CAB.S, c = canvas(S, S), x = c.getContext('2d'); const cx = S / 2;
+  const fiapos = (fx, fy, rx, ry, cores, n, comp = 7, sai = 1) => { x.lineCap = 'round'; for (let i = 0; i < n; i++) { const a = rnd() * TAU, r = Math.pow(rnd(), 0.5) * sai; const px = fx + Math.cos(a) * rx * r, py = fy + Math.sin(a) * ry * r;
+    x.strokeStyle = cores[(rnd() * cores.length) | 0]; x.globalAlpha = 0.4 + rnd() * 0.3; x.lineWidth = 1.5 + rnd() * 1.5; const b = a + (rnd() - 0.5) * 0.6; x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(b) * comp * r, py + Math.sin(b) * comp * r + 3); x.stroke(); } x.globalAlpha = 1; };
   setSeed(lobo ? 77 : 33);
-  if (lobo) { // orelhas em pé, triangulares
-    for (const s of [-1, 1]) { x.fillStyle = p.escuro; x.beginPath(); x.moveTo(cx + s * 50, 250); x.lineTo(cx + s * 150, 300); x.lineTo(cx + s * 70, 330); x.closePath(); x.fill();
-      x.fillStyle = p.claro; x.beginPath(); x.moveTo(cx + s * 62, 262); x.lineTo(cx + s * 125, 296); x.lineTo(cx + s * 76, 314); x.closePath(); x.fill(); }
-  } else { // orelhas caídas, mais escuras, pendendo para os lados
-    for (const s of [-1, 1]) { x.save(); x.translate(cx + s * 92, 300); x.rotate(s * 0.5); x.fillStyle = p.escuro; x.beginPath(); x.ellipse(0, 0, 44, 86, 0, 0, TAU); x.fill();
-      x.fillStyle = p.base; x.globalAlpha = 0.5; x.beginPath(); x.ellipse(-s * 8, -10, 26, 60, 0, 0, TAU); x.fill(); x.globalAlpha = 1; x.restore(); }
-  }
-  // crânio
-  const gr = x.createRadialGradient(cx, 270, 10, cx, 290, 120); gr.addColorStop(0, p.claro); gr.addColorStop(0.6, p.base); gr.addColorStop(1, p.escuro);
-  x.fillStyle = gr; x.beginPath(); x.ellipse(cx, 290, 96, 112, 0, 0, TAU); x.fill();
-  fiapos(cx, 300, 90, 100, [p.claro, p.base, p.escuro], 500);
-  // focinho
-  const fy = lobo ? 150 : 170, fl = lobo ? 90 : 70;
-  x.fillStyle = p.focinho; x.beginPath(); x.ellipse(cx, fy + 20, 52, fl, 0, 0, TAU); x.fill();
-  fiapos(cx, fy + 20, 45, fl * 0.9, [p.focinho, p.claro], 180);
-  x.fillStyle = 'rgba(0,0,0,0.12)'; x.beginPath(); x.ellipse(cx, fy + 70, 50, 18, 0, 0, TAU); x.fill();
-  // nariz
-  x.fillStyle = C.nariz; x.beginPath(); x.ellipse(cx, fy - fl + 30, 26, 20, 0, 0, TAU); x.fill();
-  x.fillStyle = 'rgba(255,255,255,0.35)'; x.beginPath(); x.ellipse(cx - 7, fy - fl + 24, 8, 5, 0, 0, TAU); x.fill();
-  // olhos (abertos: bolinha com brilho; fechados: risquinho curvo)
+  // orelhas (atrás do crânio), com volume: degradê do centro para a borda e pelos na borda
   for (const s of [-1, 1]) {
-    const ex = cx + s * 46, ey = 232;
-    if (olhos) { x.fillStyle = C.olho; x.beginPath(); x.ellipse(ex, ey, 15, 17, 0, 0, TAU); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.arc(ex - 4, ey - 6, 5, 0, TAU); x.fill(); }
-    else { x.strokeStyle = C.olho; x.lineWidth = 6; x.lineCap = 'round'; x.beginPath(); x.arc(ex, ey - 8, 15, 0.25 * Math.PI, 0.75 * Math.PI); x.stroke(); }
+    x.save();
+    if (lobo) { x.translate(cx + s * 92, 262); x.rotate(s * 0.55); }
+    else { x.translate(cx + s * 118, 318); x.rotate(s * 0.42); }
+    const rx = lobo ? 46 : 64, ry = lobo ? 64 : 84;
+    const gr = x.createRadialGradient(-s * 10, -16, 4, 0, 0, ry); gr.addColorStop(0, lobo ? p.claro : p.base); gr.addColorStop(0.7, p.escuro); gr.addColorStop(1, mistura(p.escuro, '#000', 0.35));
+    x.fillStyle = gr; x.beginPath();
+    if (lobo) { x.moveTo(0, -ry); x.quadraticCurveTo(rx, -ry * 0.1, rx * 0.7, ry * 0.7); x.quadraticCurveTo(0, ry, -rx * 0.7, ry * 0.7); x.quadraticCurveTo(-rx, -ry * 0.1, 0, -ry); }
+    else x.ellipse(0, 0, rx, ry, 0, 0, TAU);
+    x.fill();
+    if (lobo) { x.fillStyle = mistura(p.claro, '#e9b8a8', 0.35); x.globalAlpha = 0.8; x.beginPath(); x.ellipse(0, 8, rx * 0.42, ry * 0.55, 0, 0, TAU); x.fill(); x.globalAlpha = 1; }
+    fiapos(0, 0, rx, ry, [p.escuro, p.base, p.claro], 260, 8, 1.04);
+    x.restore();
+  }
+  // sombra que o crânio faz nas orelhas
+  x.fillStyle = 'rgba(0,0,0,0.22)'; x.filter = 'blur(10px)'; x.beginPath(); x.ellipse(cx + 8, CAB.cy + 10, CAB.rx + 6, CAB.ry + 4, 0, 0, TAU); x.fill(); x.filter = 'none';
+  // crânio
+  const gr = x.createRadialGradient(cx - 20, CAB.cy - 30, 10, cx, CAB.cy, CAB.ry); gr.addColorStop(0, p.claro); gr.addColorStop(0.55, p.base); gr.addColorStop(1, p.escuro);
+  x.fillStyle = gr; x.beginPath(); x.ellipse(cx, CAB.cy, CAB.rx, CAB.ry, 0, 0, TAU); x.fill();
+  fiapos(cx, CAB.cy, CAB.rx, CAB.ry, [p.claro, p.base, p.escuro, p.claro], 900, 9, 1.05);
+  // focinho comprido e claro
+  const { fy, fl, fw } = focinhoDe(lobo);
+  x.fillStyle = 'rgba(0,0,0,0.14)'; x.filter = 'blur(8px)'; x.beginPath(); x.ellipse(cx + 6, fy + 26, fw * 0.95, fl * 0.92, 0, 0, TAU); x.fill(); x.filter = 'none';
+  const gf = x.createRadialGradient(cx - 12, fy, 6, cx, fy + 20, fl); gf.addColorStop(0, mistura(p.focinho, '#ffffff', 0.35)); gf.addColorStop(0.5, p.focinho); gf.addColorStop(1, mistura(p.focinho, p.escuro, 0.35));
+  x.fillStyle = gf; x.beginPath(); x.ellipse(cx, fy + 20, fw, fl, 0, 0, TAU); x.fill();
+  fiapos(cx, fy + 20, fw * 0.95, fl * 0.95, [p.focinho, '#ffffff', mistura(p.focinho, p.escuro, 0.3)], 360, 6, 1.02);
+  // nariz brilhante
+  const ny = fy - fl + 34; const gn = x.createRadialGradient(cx - 8, ny - 6, 2, cx, ny, 30); gn.addColorStop(0, '#5a4a44'); gn.addColorStop(0.6, C.nariz); gn.addColorStop(1, '#0d0806');
+  x.fillStyle = gn; x.beginPath(); x.ellipse(cx, ny, 30, 23, 0, 0, TAU); x.fill();
+  x.fillStyle = 'rgba(255,255,255,0.75)'; x.beginPath(); x.ellipse(cx - 10, ny - 8, 9, 5, -0.3, 0, TAU); x.fill();
+  x.fillStyle = 'rgba(255,255,255,0.3)'; x.beginPath(); x.ellipse(cx + 12, ny + 6, 4, 3, 0, 0, TAU); x.fill();
+  // olhos: abertos com dois brilhos; fechados, risquinho curvo
+  for (const s of [-1, 1]) {
+    const ex = cx + s * 52, ey = 236;
+    if (olhos) {
+      x.fillStyle = 'rgba(0,0,0,0.25)'; x.beginPath(); x.ellipse(ex, ey + 3, 21, 22, 0, 0, TAU); x.fill();
+      const ge = x.createRadialGradient(ex - 5, ey - 6, 2, ex, ey, 20); ge.addColorStop(0, '#3b2a22'); ge.addColorStop(1, C.olho);
+      x.fillStyle = ge; x.beginPath(); x.ellipse(ex, ey, 18, 20, 0, 0, TAU); x.fill();
+      x.fillStyle = '#ffffff'; x.beginPath(); x.arc(ex - 6, ey - 7, 6.5, 0, TAU); x.fill();
+      x.fillStyle = 'rgba(255,255,255,0.7)'; x.beginPath(); x.arc(ex + 6, ey + 7, 3, 0, TAU); x.fill();
+    } else { x.strokeStyle = C.olho; x.lineWidth = 6; x.lineCap = 'round'; x.beginPath(); x.arc(ex, ey - 10, 16, 0.22 * Math.PI, 0.78 * Math.PI); x.stroke(); }
   }
   return texDe(c);
 }
-function faixa(n) { // malha em fita com (n+1)*2 vértices
-  const g = new THREE.BufferGeometry(); const pos = new Float32Array((n + 1) * 2 * 3), uv = new Float32Array((n + 1) * 2 * 2), idx = [];
+function faixa(n) { // malha em fita com (n+1)*2 vértices; "lado" guarda a direção da largura no mundo (para a luz)
+  const g = new THREE.BufferGeometry(); const pos = new Float32Array((n + 1) * 2 * 3), uv = new Float32Array((n + 1) * 2 * 2), lado = new Float32Array((n + 1) * 2 * 2), idx = [];
   for (let i = 0; i <= n; i++) { uv.set([0, 1 - i / n, 1, 1 - i / n], i * 4); if (i < n) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }
-  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setIndex(idx); return g;
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('lado', new THREE.BufferAttribute(lado, 2)); g.setIndex(idx); return g;
+}
+function texPerna(p) {
+  const c = canvas(96, 220), x = c.getContext('2d'); const g = x.createLinearGradient(0, 0, 96, 0); g.addColorStop(0, p.escuro); g.addColorStop(0.45, p.base); g.addColorStop(1, p.escuro);
+  x.fillStyle = g; x.beginPath(); x.roundRect(22, 0, 52, 170, 24); x.fill();
+  const gp = x.createRadialGradient(40, 168, 4, 48, 176, 40); gp.addColorStop(0, p.claro); gp.addColorStop(1, p.base); x.fillStyle = gp; x.beginPath(); x.ellipse(48, 178, 34, 38, 0, 0, TAU); x.fill();
+  x.strokeStyle = mistura(p.escuro, '#000', 0.3); x.lineWidth = 3; for (const d of [-12, 0, 12]) { x.beginPath(); x.moveTo(48 + d, 204); x.lineTo(48 + d, 214); x.stroke(); }
+  return texDe(c);
 }
 export function paletaCao(tipo) {
-  return tipo === 'lobo' ? { base: C.cinza, escuro: C.cinzaEsc, claro: C.cinzaClaro, sela: C.cinzaEsc, focinho: C.cinzaCreme }
-    : { base: C.pelo, escuro: C.peloEsc, claro: C.peloClaro, sela: mistura(C.pelo, C.peloEsc, 0.6), focinho: C.creme };
+  return tipo === 'lobo' ? { base: C.cinza, escuro: C.cinzaEsc, claro: C.cinzaClaro, sela: mistura(C.cinza, C.cinzaClaro, 0.35), focinho: C.cinzaCreme }
+    : { base: C.pelo, escuro: C.peloEsc, claro: C.peloClaro, sela: mistura(C.pelo, C.peloClaro, 0.3), focinho: C.creme };
 }
 export class Cao {
   constructor({ tipo = 'cao', ordem = 100, parent, escala = 1, semente = 5, coleira = false } = {}) {
-    this.tipo = tipo; this.escala = escala; const p = paletaCao(tipo); this.g = new THREE.Group(); if (parent) parent.add(this.g);
-    this.N = 48; this.NR = 16;
-    this.sombra = camada(new THREE.Mesh(faixa(this.N), mat(texSilhuetaBorrada(), { opacity: 0.42 })), ordem, this.g);
-    this.patas = [0, 1, 2, 3].map(() => { const m = quad(0.06 * escala, 0.075 * escala, mat(this.texPata(p)), ordem + 1, this.g); return m; });
-    this.rabo = camada(new THREE.Mesh(faixa(this.NR), mat(texRabo(p, semente + 1))), ordem + 2, this.g);
-    this.corpo = camada(new THREE.Mesh(faixa(this.N), mat(texCorpo(p, semente))), ordem + 3, this.g);
-    this.texOlhos = [texCabeca(p, tipo === 'lobo', false), texCabeca(p, tipo === 'lobo', true)];
-    this.cabeca = quad(0.45 * escala, 0.45 * escala, mat(this.texOlhos[1]), ordem + 5, this.g);
-    if (coleira) { this.coleira = quad(0.2 * escala, 0.2 * escala, mat(this.texColeira()), ordem + 4, this.g); }
-    this.ordemRabo = ordem + 2;
+    this.tipo = tipo; this.escala = escala; const p = paletaCao(tipo); this.g = new THREE.Group(); if (parent) parent.add(this.g); const e = escala, lobo = tipo === 'lobo';
+    this.N = 48; this.NR = 18; this.lg = lobo ? 1.14 : 1; // o lobo é um pouco mais encorpado
+    this.sombra = camada(new THREE.Mesh(faixa(this.N), mat(texSilhuetaBorrada(16), { opacity: 0.5 })), ordem, this.g);
+    this.contato = camada(new THREE.Mesh(faixa(this.N), mat(texSilhuetaBorrada(6), { opacity: 0.55 })), ordem + 1, this.g);
+    const tp = texPerna(p); this.patas = [0, 1, 2, 3].map(() => { const geo = new THREE.PlaneGeometry(0.08 * e, 0.16 * e); geo.translate(0, -0.08 * e, 0); return camada(new THREE.Mesh(geo, mat(tp)), ordem + 2, this.g); });
+    this.raboSombra = camada(new THREE.Mesh(faixa(this.NR), mat(texSilhuetaBorrada(12), { opacity: 0.35 })), ordem + 2, this.g);
+    this.rabo = camada(new THREE.Mesh(faixa(this.NR), matLuz(texRabo(p, semente + 1), 1, { brilho: 0.08 })), ordem + 3, this.g);
+    this.corpo = camada(new THREE.Mesh(faixa(this.N), matLuz(texCorpo(p, semente), 0, { brilho: 0.1 })), ordem + 4, this.g);
+    const f = focinhoDe(lobo), S = CAB.S; const opc = { brilho: 0.07, cranio: new THREE.Vector4(0.5, 1 - CAB.cy / S, CAB.rx / S, CAB.ry / S), focinho: new THREE.Vector4(0.5, 1 - (f.fy + 20) / S, f.fw / S, f.fl / S) };
+    this.texOlhos = [texCabeca(p, lobo, false), texCabeca(p, lobo, true)];
+    this.TCAB = 0.62 * e;
+    this.cabSombra = quad(this.TCAB * 0.6, this.TCAB * 0.7, mat(texSombra(), { opacity: 0.35 }), ordem + 5, this.g);
+    this.cabeca = quad(this.TCAB, this.TCAB, matLuz(this.texOlhos[1], 2, opc), ordem + 7, this.g);
+    if (coleira) { this.coleira = quad(0.3 * e, 0.3 * e, mat(this.texColeira()), ordem + 6, this.g); }
   }
-  texPata(p) { const c = canvas(64, 80), x = c.getContext('2d'); x.fillStyle = p.base; x.beginPath(); x.ellipse(32, 40, 26, 34, 0, 0, TAU); x.fill(); x.strokeStyle = p.escuro; x.lineWidth = 2; for (const d of [-10, 0, 10]) { x.beginPath(); x.moveTo(32 + d, 8); x.lineTo(32 + d, 20); x.stroke(); } return texDe(c); }
-  texColeira() { const c = canvas(128, 128), x = c.getContext('2d'); x.strokeStyle = C.coleira; x.lineWidth = 16; x.beginPath(); x.ellipse(64, 64, 46, 22, 0, Math.PI * 0.05, Math.PI * 0.95); x.stroke();
-    x.fillStyle = C.plaquinha; x.beginPath(); x.ellipse(64, 92, 13, 9, 0, 0, TAU); x.fill(); return texDe(c); }
-  /* espinha: pontos e direções de s=-0.02 (pescoço) até CORPO+RABO */
-  espinha(p) {
-    const e = this.escala, n = 90, s0 = -0.02 * e, s1 = (CORPO + RABO) * e, ds = (s1 - s0) / n; const out = [];
-    let x = p.x, y = p.y, th = p.th; // anda para trás a partir do pescoço
-    for (let i = 0; i <= n; i++) { const s = s0 + i * ds; out.push({ s, x, y, th });
-      const k = (p.k || 0) + (s > CORPO * e ? (p.kRabo || 0) : 0) + (p.onda ? p.onda(s / e) : 0);
-      x -= Math.cos(th) * ds; y -= Math.sin(th) * ds; th -= k * ds; }
-    return out;
-  }
-  ponto(esp, s) { const i = clamp(Math.round((s - esp[0].s) / (esp[1].s - esp[0].s)), 0, esp.length - 1); return esp[i]; }
+  texColeira() { const c = canvas(160, 160), x = c.getContext('2d'); x.lineCap = 'round';
+    x.strokeStyle = mistura(C.coleira, '#000', 0.35); x.lineWidth = 20; x.beginPath(); x.ellipse(80, 72, 62, 30, 0, Math.PI * 0.08, Math.PI * 0.92); x.stroke();
+    x.strokeStyle = C.coleira; x.lineWidth = 14; x.beginPath(); x.ellipse(80, 70, 62, 30, 0, Math.PI * 0.08, Math.PI * 0.92); x.stroke();
+    x.strokeStyle = 'rgba(255,255,255,0.35)'; x.lineWidth = 3; x.beginPath(); x.ellipse(80, 66, 60, 28, 0, Math.PI * 0.2, Math.PI * 0.8); x.stroke();
+    const gp = x.createRadialGradient(74, 104, 2, 80, 110, 18); gp.addColorStop(0, '#fff1b8'); gp.addColorStop(0.5, C.plaquinha); gp.addColorStop(1, C.plaquinhaEsc);
+    x.fillStyle = gp; x.beginPath(); x.ellipse(80, 110, 15, 11, 0, 0, TAU); x.fill(); return texDe(c); }
+  ponto(esp, s) { const f = (s - esp[0].s) / (esp[1].s - esp[0].s), i = clamp(Math.floor(f), 0, esp.length - 2), u = clamp(f - i, 0, 1); const a = esp[i], b = esp[i + 1];
+    return { s, x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u), th: a.th + difAng(a.th, b.th) * u }; }
   pose(p) {
-    const e = this.escala, esp = p.esp || this.espinha(p), resp = 1 + 0.025 * Math.sin((p.respira || 0) * TAU);
-    const fita = (mesh, sa, sb, n, largura, dx = 0, dy = 0) => { const a = mesh.geometry.attributes.position.array;
-      for (let i = 0; i <= n; i++) { const q = this.ponto(esp, lerp(sa, sb, i / n)); const nx = -Math.sin(q.th), ny = Math.cos(q.th); const w = largura(i / n) / 2;
-        a.set([q.x + nx * w + dx, q.y + ny * w + dy, 0, q.x - nx * w + dx, q.y - ny * w + dy, 0], i * 6); }
-      mesh.geometry.attributes.position.needsUpdate = true; mesh.geometry.computeBoundingSphere(); };
-    fita(this.corpo, 0, CORPO * e, this.N, () => LARG * e * resp);
-    fita(this.sombra, -0.04 * e, CORPO * e * 1.04, this.N, () => LARG * e * 1.25, 0.03 * e, -0.045 * e);
-    fita(this.rabo, CORPO * e * 0.9, (CORPO + RABO) * e, this.NR, () => 0.15 * e);
-    const pesc = esp[0]; const th = pesc.th; const fx = Math.cos(th), fy = Math.sin(th);
-    this.cabeca.position.set(pesc.x + fx * 0.095 * e, pesc.y + fy * 0.095 * e, 0); this.cabeca.rotation.z = th - Math.PI / 2 + (p.vira || 0);
-    this.cabeca.material.map = this.texOlhos[(p.olhos ?? 1) > 0.5 ? 1 : 0];
-    if (this.coleira) { this.coleira.position.set(pesc.x - fx * 0.0 * e, pesc.y - fy * 0.0 * e, 0); this.coleira.rotation.z = th - Math.PI / 2; }
-    // patas: aparecem nas laterais quando anda
-    const anda = p.anda || 0, fase = p.fase || 0;
-    [[0.05, 1, 0], [0.05, -1, 0.5], [0.5, 1, 0.5], [0.5, -1, 0]].forEach(([sv, lado, off], i) => {
-      const q = this.ponto(esp, sv * CORPO * e); const nx = -Math.sin(q.th), ny = Math.cos(q.th); const sw = Math.sin((fase + off) * TAU) * 0.045 * e;
-      const m = this.patas[i]; m.visible = anda > 0.02; m.material.opacity = anda;
-      m.position.set(q.x + nx * lado * 0.112 * e + Math.cos(q.th) * sw, q.y + ny * lado * 0.112 * e + Math.sin(q.th) * sw, 0); m.rotation.z = q.th - Math.PI / 2;
+    const e = this.escala; let esp = p.esp || espDeCaminho(u => ({ x: p.x + Math.cos(p.th) * u, y: p.y + Math.sin(p.th) * u, th: p.th }), 0, e);
+    // balanço do corpo ao andar e abanar do rabo: deslocamento de lado que cresce para a traseira
+    const bal = p.balanco || 0, ab = p.abana || 0, fase = p.fase || 0;
+    if (bal || ab) esp = esp.map(q => { const v = q.s / e; let off = bal * 0.018 * e * Math.sin(fase * TAU - v * 4.5);
+      if (v > CORPO) { const w = (v - CORPO) / RABO; off += ab * 0.09 * e * w * w; } return { ...q, x: q.x - Math.sin(q.th) * off, y: q.y + Math.cos(q.th) * off }; });
+    const resp = 1 + (p.forcaResp ?? 0.035) * Math.sin((p.respira || 0) * TAU);
+    const fita = (mesh, sa, sb, n, largura, dx = 0, dy = 0) => { const a = mesh.geometry.attributes.position.array, l = mesh.geometry.attributes.lado.array;
+      for (let i = 0; i <= n; i++) { const s = lerp(sa, sb, i / n), q = this.ponto(esp, s); const nx = -Math.sin(q.th), ny = Math.cos(q.th);
+        // na curva fechada a fita não pode passar do centro da curva (senão dobra e escurece)
+        const q1 = this.ponto(esp, s + 0.03), q0 = this.ponto(esp, s - 0.03); const curv = Math.abs(difAng(q0.th, q1.th)) / 0.06; const w = Math.min(largura(i / n) / 2, curv > 0.01 ? 0.97 / curv : 9);
+        a.set([q.x + nx * w + dx, q.y + ny * w + dy, 0, q.x - nx * w + dx, q.y - ny * w + dy, 0], i * 6); l.set([nx, ny, nx, ny], i * 4); }
+      mesh.geometry.attributes.position.needsUpdate = true; mesh.geometry.attributes.lado.needsUpdate = true; mesh.geometry.computeBoundingSphere(); };
+    fita(this.corpo, 0, CORPO * e, this.N, () => LARG * e * this.lg * resp);
+    fita(this.sombra, -0.05 * e, CORPO * e * 1.06, this.N, () => LARG * e * this.lg * 1.3, 0.045 * e, -0.06 * e);
+    fita(this.contato, -0.02 * e, CORPO * e * 1.02, this.N, () => LARG * e * this.lg * 1.08, 0.012 * e, -0.016 * e);
+    fita(this.rabo, CORPO * e * 0.86, (CORPO + RABO) * e, this.NR, () => 0.16 * e);
+    fita(this.raboSombra, CORPO * e * 0.86, (CORPO + RABO) * e, this.NR, () => 0.17 * e, 0.035 * e, -0.045 * e);
+    const pesc = esp[0]; const th = pesc.th + (p.vira || 0) * 0.35; const fx = Math.cos(th), fy = Math.sin(th);
+    const ergue = p.ergue || 0, sob = 1 + 0.1 * ergue;
+    const hx = pesc.x + fx * 0.115 * e, hy = pesc.y + fy * 0.115 * e;
+    this.cabeca.position.set(hx, hy, 0); this.cabeca.scale.setScalar(sob); const rotc = pesc.th - Math.PI / 2 + (p.vira || 0); this.cabeca.rotation.z = rotc;
+    this.cabeca.material.uniforms.rot.value = rotc; this.cabeca.material.uniforms.map.value = this.texOlhos[(p.olhos ?? 1) > 0.5 ? 1 : 0];
+    this.cabSombra.position.set(hx + (0.03 + 0.05 * ergue) * e, hy - (0.04 + 0.06 * ergue) * e, 0); this.cabSombra.rotation.z = rotc; this.cabSombra.material.opacity = 0.2 - 0.05 * ergue;
+    if (this.coleira) { this.coleira.position.set(pesc.x + fx * 0.01 * e, pesc.y + fy * 0.01 * e, 0); this.coleira.rotation.z = pesc.th - Math.PI / 2; }
+    // patas: saem de baixo do corpo e remam para frente e para trás quando anda
+    const anda = p.anda || 0;
+    [[0.12, 1, 0, 1], [0.12, -1, 0.5, 1], [0.8, 1, 0.5, -1], [0.8, -1, 0, -1]].forEach(([sv, lado, off, frente], i) => {
+      const q = this.ponto(esp, sv * CORPO * e); const nx = -Math.sin(q.th), ny = Math.cos(q.th); const ph = (fase + off) * TAU, sw = Math.sin(ph);
+      const m = this.patas[i]; m.visible = anda > 0.02; m.material.opacity = Math.min(1, anda * 1.4);
+      m.position.set(q.x + nx * lado * 0.075 * e, q.y + ny * lado * 0.075 * e, 0);
+      const base = frente > 0 ? q.th : q.th + Math.PI; m.rotation.z = base + Math.PI / 2 + frente * lado * 0.32 + sw * 0.5 * frente * anda;
+      m.scale.set(1, 0.75 + 0.25 * anda + 0.12 * Math.max(0, Math.cos(ph)) * anda, 1);
     });
     this.esp = esp; return esp;
   }
-  set opacidade(a) { for (const m of [this.corpo, this.rabo, this.cabeca, ...this.patas]) m.material.opacity = a; this.sombra.material.opacity = 0.42 * a; if (this.coleira) this.coleira.material.opacity = a; }
+  set opacidade(a) { for (const m of [this.corpo, this.rabo, this.cabeca, ...this.patas]) setOpac(m.material, a); this.sombra.material.opacity = 0.5 * a; this.contato.material.opacity = 0.55 * a; this.raboSombra.material.opacity = 0.35 * a; this.cabSombra.material.opacity = 0.4 * a; if (this.coleira) this.coleira.material.opacity = a; }
 }
 /* espinha de quem segue um caminho: caminho(u) -> {x, y, th}, com u em metros; a cabeça está em uh e o corpo vem atrás pelo mesmo rastro */
 export function espDeCaminho(caminho, uh, escala = 1) {
@@ -235,53 +328,101 @@ export function espDeCaminho(caminho, uh, escala = 1) {
   for (let i = 0; i <= n; i++) { const s = s0 + i * ds; const q = caminho(uh - s); out.push({ s, x: q.x, y: q.y, th: q.th }); }
   return out;
 }
-export function espDeCirculo(cx, cy, R, phi, sentido, escala = 1, extraRabo = 0) {
-  return espDeCaminho(u => { const sR = u > 0 ? 0 : 0; const a = phi + sentido * u / R; return { x: cx + Math.cos(a) * R, y: cy + Math.sin(a) * R, th: a + sentido * Math.PI / 2 }; }, 0, escala);
+export function espDeCirculo(cx, cy, R, phi, sentido, escala = 1) {
+  return espDeCaminho(u => { const a = phi + sentido * u / R; return { x: cx + Math.cos(a) * R, y: cy + Math.sin(a) * R, th: a + sentido * Math.PI / 2 }; }, 0, escala);
+}
+/* caminho de quem chega em linha reta (u < 0) e depois gira no sentido horário em volta de (cx, cy) */
+export function caminhoEntraGira(cx, cy, R, dirAng) {
+  const a0 = dirAng + Math.PI / 2, px = cx + Math.cos(a0) * R, py = cy + Math.sin(a0) * R;
+  return u => { if (u < 0) return { x: px + Math.cos(dirAng) * u, y: py + Math.sin(dirAng) * u, th: dirAng };
+    const a = a0 - u / R; return { x: cx + Math.cos(a) * R, y: cy + Math.sin(a) * R, th: a - Math.PI / 2 }; };
 }
 const difAng = (a, b) => { let d = b - a; while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU; return d; };
 export function misturaEsp(a, b, u) { return a.map((p, i) => ({ s: p.s, x: lerp(p.x, b[i].x, u), y: lerp(p.y, b[i].y, u), th: p.th + difAng(p.th, b[i].th) * u })); }
-/* pose de quem anda em círculo: centro (cx, cy), raio R, ângulo da cabeça phi (anti-horário quando phi cresce) */
-export function poseCirculo(cx, cy, R, phi, extra = {}) {
-  return { x: cx + Math.cos(phi) * R, y: cy + Math.sin(phi) * R, th: phi + Math.PI / 2, k: 1 / R, ...extra };
-}
 
-/* ---------- mato alto visto de cima ---------- */
-export function texMato(semente = 3, tam = 1024) {
+/* ---------- mato alto à noite, visto de cima: três camadas de fios (fundo borrado, meio, perto) ---------- */
+function fio(x, x0, y0, L, a, curva, larg, cor, alfa) {
+  x.strokeStyle = cor; x.globalAlpha = alfa; x.lineWidth = larg; x.lineCap = 'round'; x.beginPath(); x.moveTo(x0, y0);
+  const a1 = a + curva, a2 = a + curva * 2.2; x.bezierCurveTo(x0 + Math.cos(a) * L * 0.35, y0 + Math.sin(a) * L * 0.35, x0 + Math.cos(a1) * L * 0.7, y0 + Math.sin(a1) * L * 0.7, x0 + Math.cos(a2) * L, y0 + Math.sin(a2) * L); x.stroke();
+}
+/* folha de capim: forma afinando até a ponta, com um lado aceso e o outro na sombra (volume) e nervura clara */
+function folha(x, x0, y0, L, a, curva, larg, cor, alfa) {
+  const a1 = a + curva, a2 = a + curva * 2.2; const P = [[x0, y0], [x0 + Math.cos(a) * L * 0.35, y0 + Math.sin(a) * L * 0.35], [x0 + Math.cos(a1) * L * 0.7, y0 + Math.sin(a1) * L * 0.7], [x0 + Math.cos(a2) * L, y0 + Math.sin(a2) * L]];
+  const bz = (t, k) => { const u = 1 - t; return u * u * u * P[0][k] + 3 * u * u * t * P[1][k] + 3 * u * t * t * P[2][k] + t * t * t * P[3][k]; };
+  const n = 12, pts = []; for (let i = 0; i <= n; i++) { const t = i / n; pts.push([bz(t, 0), bz(t, 1), t]); }
+  const esq = [], dir = [], meio = [];
+  for (let i = 0; i <= n; i++) { const [px, py, t] = pts[i]; const q = pts[Math.min(n, i + 1)], p0 = pts[Math.max(0, i - 1)]; const dx = q[0] - p0[0], dy = q[1] - p0[1], m = Math.hypot(dx, dy) || 1;
+    const nx = -dy / m, ny = dx / m, w = larg * 0.5 * Math.pow(1 - t, 0.8) * (0.7 + 0.3 * Math.sin(Math.min(1, t * 5 + 0.3) * Math.PI / 2)); esq.push([px + nx * w, py + ny * w]); dir.push([px - nx * w, py - ny * w]); meio.push([px, py, nx, ny]); }
+  // lado aceso: o que aponta para a luz (no canvas, y cresce para baixo)
+  const nm = meio[n >> 1], aceso = (nm[2] * LUZ.x - nm[3] * LUZ.y) > 0 ? 1 : -1;
+  x.globalAlpha = alfa;
+  const meia = (borda, k) => { x.fillStyle = tom(cor, k); x.beginPath(); x.moveTo(meio[0][0], meio[0][1]); for (const p of borda) x.lineTo(p[0], p[1]); for (let i = n; i >= 0; i--) x.lineTo(meio[i][0], meio[i][1]); x.closePath(); x.fill(); };
+  meia(esq, aceso > 0 ? 1.18 : 0.72); meia(dir, aceso > 0 ? 0.72 : 1.18);
+  x.strokeStyle = tom(cor, 1.45); x.globalAlpha = alfa * 0.45; x.lineWidth = Math.max(1, larg * 0.08); x.beginPath(); for (let i = 0; i <= n - 2; i++) x.lineTo(meio[i][0], meio[i][1]); x.stroke();
+}
+export function texMato(semente = 3, tam = 1536) {
   setSeed(semente);
   return ctex(tam, tam, (x, w, h) => {
     x.fillStyle = C.matoEsc; x.fillRect(0, 0, w, h);
-    const cores = [C.mato, C.matoClaro, C.mato, C.matoAmarelo, mistura(C.mato, C.matoEsc, 0.4)];
-    for (let i = 0; i < 520; i++) { // touceiras
-      const cx = rnd() * w, cy = rnd() * h, n = 10 + (rnd() * 12 | 0);
-      for (let k = 0; k < n; k++) { const a = rnd() * TAU, L = 30 + rnd() * 60, curva = (rnd() - 0.5) * 0.8;
-        for (const [ox, oy] of [[0, 0], [w, 0], [-w, 0], [0, h], [0, -h]]) { // costura da repetição
-          const x0 = cx + ox, y0 = cy + oy; if (x0 < -100 || x0 > w + 100 || y0 < -100 || y0 > h + 100) continue;
-          x.strokeStyle = cores[(rnd() * cores.length) | 0]; x.lineWidth = 3 + rnd() * 3; x.lineCap = 'round'; x.globalAlpha = 0.9;
-          x.beginPath(); x.moveTo(x0, y0); x.quadraticCurveTo(x0 + Math.cos(a + curva) * L * 0.6, y0 + Math.sin(a + curva) * L * 0.6, x0 + Math.cos(a) * L, y0 + Math.sin(a) * L); x.stroke(); }
-      }
-    }
+    const rep = (fn) => { for (const [ox, oy] of [[0, 0], [w, 0], [-w, 0], [0, h], [0, -h], [w, h], [-w, -h], [w, -h], [-w, h]]) fn(ox, oy); };
+    // touceiras: várias folhas saindo de um ponto
+    const camadaFolhas = (n, cores, larg, Lm, alfa, escuro) => { for (let i = 0; i < n; i++) { const cx = rnd() * w, cy = rnd() * h, k = 5 + (rnd() * 7 | 0), cor0 = cores[(rnd() * cores.length) | 0], a0 = rnd() * TAU;
+      for (let j = 0; j < k; j++) { const a = a0 + (rnd() - 0.5) * 3.6, L = Lm * (0.55 + rnd() * 0.8), cv = (rnd() - 0.5) * 0.7, lw = larg * (0.6 + rnd() * 0.8), cor = rnd() < 0.7 ? cor0 : cores[(rnd() * cores.length) | 0];
+        rep((ox, oy) => { const x0 = cx + ox, y0 = cy + oy; if (x0 < -Lm * 1.5 || x0 > w + Lm * 1.5 || y0 < -Lm * 1.5 || y0 > h + Lm * 1.5) return; folha(x, x0, y0, L, a, cv, lw, escuro ? tom(cor, escuro) : cor, alfa); }); } } };
+    // fundo: folhas escuras e borradas (longe, lá embaixo)
+    camadaFolhas(170, [C.matoFundo, C.mato, mistura(C.matoAmarelo, C.matoEsc, 0.5)], 26, 260, 0.9, 0.5);
+    x.globalAlpha = 1; x.filter = 'blur(6px)'; x.drawImage(x.canvas, 0, 0); x.filter = 'none';
+    // sombra entre as camadas (profundidade)
+    x.globalAlpha = 0.35; x.fillStyle = '#02101a'; x.fillRect(0, 0, w, h);
+    // manchas de luz e sombra largas (luar irregular)
+    for (let i = 0; i < 20; i++) { const px = rnd() * w, py = rnd() * h, rr = 160 + rnd() * 300; const claro = rnd() < 0.5;
+      rep((ox, oy) => { const g = x.createRadialGradient(px + ox, py + oy, 0, px + ox, py + oy, rr); g.addColorStop(0, claro ? 'rgba(120,200,190,0.14)' : 'rgba(0,10,20,0.3)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.globalAlpha = 1; x.fillStyle = g; x.fillRect(px + ox - rr, py + oy - rr, rr * 2, rr * 2); }); }
+    // meio
+    camadaFolhas(190, [C.mato, C.matoClaro, C.matoFundo, C.matoAmarelo, C.mato], 20, 230, 0.95, 0.8);
+    x.globalAlpha = 1; x.filter = 'blur(1.5px)'; x.drawImage(x.canvas, 0, 0); x.filter = 'none';
+    // perto: folhas mais claras, nítidas
+    camadaFolhas(150, [C.matoClaro, C.matoAmarelo, mistura(C.matoClaro, '#ffffff', 0.15), C.mato], 15, 200, 1, 0);
     x.globalAlpha = 1;
   });
 }
 export function mato(tamanho, ordem, parent) {
-  const t = texMato(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(tamanho / 1.3, tamanho / 1.3);
+  const t = texMato(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(tamanho / 1.6, tamanho / 1.6);
   return quad(tamanho, tamanho, mat(t, { transparent: false }), ordem, parent);
 }
+/* plantas de primeiro plano, perto da câmera e desfocadas: dão profundidade (desenhadas por cima da cena, na tela) */
+export function primeiroPlano(W, H, semente = 4) {
+  setSeed(semente); const c = canvas(W, H), x = c.getContext('2d'); x.filter = `blur(${Math.round(W * 0.012)}px)`;
+  const cantos = [[0, 0], [W, 0], [0, H], [W, H], [0, H * 0.5], [W, H * 0.4]];
+  for (const [cx, cy] of cantos) for (let i = 0; i < 9; i++) { const a = Math.atan2(H / 2 - cy, W / 2 - cx) + (rnd() - 0.5) * 1.4;
+    fio(x, cx + (rnd() - 0.5) * W * 0.1, cy + (rnd() - 0.5) * H * 0.06, W * (0.25 + rnd() * 0.25), a, (rnd() - 0.5) * 0.6, W * (0.012 + rnd() * 0.014), rnd() < 0.5 ? '#0a2a2e' : '#1d4c4a', 0.85); }
+  x.filter = 'none'; x.globalAlpha = 1; return c;
+}
 
-/* ---------- ninho: capim deitado em espiral, revelado só onde o corpo passou ---------- */
+/* ---------- ninho: capim trançado em volta (anel com volume), revelado só onde o corpo passou ---------- */
 export class Ninho {
-  constructor({ tam = 1.7, ordem = 20, parent, semente = 9 } = {}) {
+  constructor({ tam = 1.6, ordem = 20, parent, semente = 9, rMeio = 0.33, meiaLarg = 0.21 } = {}) {
     this.tam = tam; const S = 1024; this.S = S; setSeed(semente);
-    this.espiral = canvas(S, S); const x = this.espiral.getContext('2d'); const c = S / 2;
-    x.fillStyle = C.capimDeitadoEsc; x.fillRect(0, 0, S, S);
-    for (let i = 0; i < 5200; i++) { const r = Math.sqrt(rnd()) * S * 0.5, a = rnd() * TAU, L = 30 + rnd() * 50; // fios deitados em volta do centro
-      const da = L / Math.max(r, 40); x.strokeStyle = [C.capimDeitado, C.capimDeitadoEsc, C.matoAmarelo, mistura(C.capimDeitado, '#ffffff', 0.25)][(rnd() * 4) | 0];
-      x.lineWidth = 2.5 + rnd() * 2.5; x.lineCap = 'round'; x.globalAlpha = 0.85; x.beginPath(); x.arc(c, c, r, a, a + da); x.stroke(); }
+    this.espiral = canvas(S, S); const x = this.espiral.getContext('2d'); const c = S / 2, m = S / tam; // pixels por metro
+    const rm = rMeio * m, hw = meiaLarg * m;
+    x.fillStyle = tom(C.capimDeitadoEsc, 0.55); x.fillRect(0, 0, S, S);
+    x.lineCap = 'round';
+    const cores = [C.capimDeitado, C.capimDeitadoEsc, C.capimClaro, C.capimDeitado, C.capimPalha, C.mato];
+    for (let i = 0; i < 9000; i++) {
+      const r = clamp(rm + (rnd() * 2 - 1) * hw * 1.35 + (rnd() < 0.25 ? -hw * rnd() * 1.6 : 0), 6, S * 0.5), a = rnd() * TAU, L = 40 + rnd() * 90, da = L / Math.max(r, 30);
+      const t = clamp((r - rm) / hw, -1, 1), nz = Math.sqrt(1 - t * t); const am = a + da / 2;
+      const s = sombreia(Math.cos(am) * t, -Math.sin(am) * t, nz); const dentro = r < rm - hw ? 0.55 + 0.45 * (r / (rm - hw)) : 1;
+      const k = (0.4 + 0.15 * nz + 0.75 * s.d) * dentro;
+      x.strokeStyle = tom(cores[(rnd() * cores.length) | 0], k); x.globalAlpha = 0.9; x.lineWidth = 2.2 + rnd() * 2.8;
+      x.beginPath(); x.arc(c, c, r, a, a + da); x.stroke();
+      if (rnd() < 0.08) { x.strokeStyle = `rgba(255,255,230,${0.25 * s.d})`; x.lineWidth = 1.2; x.beginPath(); x.arc(c, c, r - 1, a, a + da * 0.7); x.stroke(); }
+    }
     x.globalAlpha = 1;
+    // fundo do ninho mais escuro (onde o corpo afunda)
+    const gi = x.createRadialGradient(c, c, 0, c, c, (rm - hw * 0.4)); gi.addColorStop(0, 'rgba(5,20,15,0.55)'); gi.addColorStop(1, 'rgba(5,20,15,0)'); x.fillStyle = gi; x.fillRect(0, 0, S, S);
     this.mascara = canvas(S / 2, S / 2); this.saida = canvas(S, S); this.sombraC = canvas(S, S);
     this.tex = texDe(this.saida); this.texS = texDe(this.sombraC);
     this.g = new THREE.Group(); if (parent) parent.add(this.g);
-    quad(tam * 1.06, tam * 1.06, mat(this.texS, { opacity: 0.55 }), ordem, this.g);
+    const sh = quad(tam * 1.06, tam * 1.06, mat(this.texS, { opacity: 0.75 }), ordem, this.g); sh.position.set(0.03, -0.04, 0);
     quad(tam, tam, mat(this.tex), ordem + 1, this.g);
   }
   /* pegadas: lista de [x, y, raio] em metros, relativos ao centro do ninho */
@@ -289,8 +430,8 @@ export class Ninho {
     const m = this.mascara.getContext('2d'), s = this.S / 2 / this.tam; m.clearRect(0, 0, this.S / 2, this.S / 2); m.fillStyle = '#fff';
     for (const [px, py, r] of pegadas) { m.beginPath(); m.arc(this.S / 4 + px * s, this.S / 4 - py * s, r * s, 0, TAU); m.fill(); }
     const o = this.saida.getContext('2d'); o.clearRect(0, 0, this.S, this.S); o.globalCompositeOperation = 'source-over'; o.drawImage(this.espiral, 0, 0);
-    o.globalCompositeOperation = 'destination-in'; o.filter = 'blur(6px)'; o.drawImage(this.mascara, 0, 0, this.S, this.S); o.filter = 'none'; o.globalCompositeOperation = 'source-over';
-    const sh = this.sombraC.getContext('2d'); sh.clearRect(0, 0, this.S, this.S); sh.filter = 'blur(18px)'; sh.drawImage(this.mascara, 0, 0, this.S, this.S); sh.globalCompositeOperation = 'source-in'; sh.filter = 'none'; sh.fillStyle = '#0b1f1a'; sh.fillRect(0, 0, this.S, this.S); sh.globalCompositeOperation = 'source-over';
+    o.globalCompositeOperation = 'destination-in'; o.filter = 'blur(7px)'; o.drawImage(this.mascara, 0, 0, this.S, this.S); o.filter = 'none'; o.globalCompositeOperation = 'source-over';
+    const sh = this.sombraC.getContext('2d'); sh.clearRect(0, 0, this.S, this.S); sh.filter = 'blur(16px)'; sh.drawImage(this.mascara, 0, 0, this.S, this.S); sh.globalCompositeOperation = 'source-in'; sh.filter = 'none'; sh.fillStyle = '#020c0e'; sh.fillRect(0, 0, this.S, this.S); sh.globalCompositeOperation = 'source-over';
     this.tex.needsUpdate = true; this.texS.needsUpdate = true;
   }
 }
@@ -299,21 +440,22 @@ export class Ninho {
 export function gafanhoto(ordem, parent) {
   const c = canvas(128, 128), x = c.getContext('2d');
   x.strokeStyle = C.insetoEsc; x.lineWidth = 5; x.lineCap = 'round';
-  for (const s of [-1, 1]) { x.beginPath(); x.moveTo(64 + s * 8, 70); x.lineTo(64 + s * 34, 60); x.lineTo(64 + s * 20, 110); x.stroke(); // pernas de trás
+  for (const s of [-1, 1]) { x.beginPath(); x.moveTo(64 + s * 8, 70); x.lineTo(64 + s * 34, 60); x.lineTo(64 + s * 20, 110); x.stroke();
     x.lineWidth = 3; x.beginPath(); x.moveTo(64 + s * 6, 50); x.lineTo(64 + s * 22, 40); x.stroke(); x.beginPath(); x.moveTo(64 + s * 4, 34); x.lineTo(64 + s * 18, 6); x.stroke(); x.lineWidth = 5; }
-  x.fillStyle = C.inseto; x.strokeStyle = '#14240a'; x.lineWidth = 4; x.beginPath(); x.ellipse(64, 66, 13, 40, 0, 0, TAU); x.fill(); x.stroke();
+  const g0 = x.createLinearGradient(50, 0, 78, 0); g0.addColorStop(0, C.insetoEsc); g0.addColorStop(0.4, C.inseto); g0.addColorStop(1, C.insetoEsc);
+  x.fillStyle = g0; x.strokeStyle = '#14240a'; x.lineWidth = 3; x.beginPath(); x.ellipse(64, 66, 13, 40, 0, 0, TAU); x.fill(); x.stroke();
   x.fillStyle = C.insetoEsc; x.beginPath(); x.ellipse(64, 34, 10, 10, 0, 0, TAU); x.fill();
-  x.fillStyle = 'rgba(255,255,255,0.35)'; x.beginPath(); x.ellipse(60, 70, 4, 22, 0, 0, TAU); x.fill();
+  x.fillStyle = 'rgba(255,255,255,0.45)'; x.beginPath(); x.ellipse(60, 64, 3.5, 20, 0, 0, TAU); x.fill();
   const g = new THREE.Group(); if (parent) parent.add(g);
   const sombra = quad(0.1, 0.14, mat(texSombra(), { opacity: 0.4 }), ordem, g);
-  const corpo = quad(0.22, 0.22, mat(texDe(c)), ordem + 1, g); g.userData = { sombra, corpo }; return g;
+  const corpo = quad(0.2, 0.2, mat(texDe(c)), ordem + 1, g); g.userData = { sombra, corpo }; return g;
 }
 
-/* ---------- linha de vento (traço com cauda) ---------- */
-export function texVento() {
-  const c = canvas(512, 64), x = c.getContext('2d'); const g = x.createLinearGradient(0, 0, 512, 0);
-  g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.7, 'rgba(255,255,255,0.85)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-  x.strokeStyle = g; x.lineWidth = 9; x.lineCap = 'round'; x.beginPath(); x.moveTo(10, 40); x.bezierCurveTo(170, 10, 330, 56, 500, 26); x.stroke(); return texDe(c);
+/* ---------- vaga-lumes: pontos de luz que vagam e piscam ---------- */
+export function vagalumes(n, ordem, parent, area = 1.6, semente = 12) {
+  setSeed(semente); const lista = [];
+  for (let i = 0; i < n; i++) { const m = brilho(C.vagalume, ordem, parent, 0.09); lista.push({ m, x: (rnd() - 0.5) * area * 2, y: (rnd() - 0.5) * area * 2.6, f: rnd() * 10, v: 0.3 + rnd() * 0.5 }); }
+  return t => lista.forEach(k => { k.m.position.set(k.x + Math.sin(t * k.v + k.f) * 0.08, k.y + Math.cos(t * k.v * 0.8 + k.f) * 0.06, 0); const pis = 0.5 + 0.5 * Math.sin(t * 2.2 + k.f * 3); k.m.material.opacity = 0.25 + 0.75 * pis * pis; });
 }
 
 /* ---------- transição em leque (abre no sentido horário a partir do meio-dia) ---------- */
@@ -321,10 +463,14 @@ export function leque(ctx, W, H, u, cx = W / 2, cy = H / 2) {
   const R = Math.hypot(W, H); ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + u * TAU); ctx.closePath();
 }
 
-/* ---------- vinheta: escurece as bordas e puxa o olho para o meio ---------- */
+/* ---------- vinheta e luz suave ---------- */
 export function vinheta(ctx, W, H, forca = 0.55, cor = '10,6,4') {
-  const g = ctx.createRadialGradient(W / 2, H * 0.47, W * 0.32, W / 2, H * 0.47, H * 0.62);
+  const g = ctx.createRadialGradient(W / 2, H * 0.47, W * 0.3, W / 2, H * 0.47, H * 0.62);
   g.addColorStop(0, `rgba(${cor},0)`); g.addColorStop(1, `rgba(${cor},${forca})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+export function luzSuave(ctx, W, H, cor = '255,236,200', forca = 0.12, cx = 0.38, cy = 0.36) {
+  ctx.save(); ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(W * cx, H * cy, 0, W * cx, H * cy, H * 0.55);
+  g.addColorStop(0, `rgba(${cor},${forca})`); g.addColorStop(1, `rgba(${cor},0)`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
 }
 /* ---------- legenda karaokê com contorno ---------- */
 export function palavrasParaTexto(palavras) { return palavras.map(p => `${p.palavra}|${p.ini}|${p.fim}`).join(';'); }
