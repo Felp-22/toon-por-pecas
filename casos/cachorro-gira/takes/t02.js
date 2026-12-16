@@ -1,11 +1,12 @@
-// Rosquinha, calor e proteção. Retorno ao capim para a chegada da matilha.
+﻿// Rosquinha, calor e proteção. Retorno ao capim para a chegada da matilha.
 import { THREE, rnd, setSeed, lerp } from '../../../nucleo/core.js';
 import * as A from '../pecas.js';
-import {W,H,x,T,s,pulso,bola,cor,luz,risco,tela,filma,montar,sin,cos,membros} from '../ilustracao.js';
+import { protagonista, voltando, protegendo, familia, repouso } from '../continuidade.js';
+import {renderer,camera,W,H,x,T,s,pulso,bola,cor,luz,risco,tela,filma,montar,sin,cos,membros} from '../ilustracao.js';
 const quarto=new THREE.Scene();
 A.piso(10,0,quarto,.45);
 const cama=A.caminha(10,quarto,1.85);
-const dog=new A.Cao({parent:quarto,coleira:true});
+const ator=protagonista(renderer,x,camera), dog=ator.cao;
 const doce=tela(460,460);
 function rosquinha(c){
  setSeed(46);c.translate(230,230);
@@ -68,12 +69,21 @@ function orgaos(t){
 }
 function aconchego(t){
  const d=s(t,15.12,16.85),r=s(t,17.45,18.23),f=s(t,18.55,19.32);
- const esp=A.espDeCirculo(0,0,.217-.051*d-.013*r-.004*f,1.85-.78*d-.14*r,-1);
- dog.pose({esp,anda:0,olhos:t<16.35?1:0,respira:t/2.15,forcaResp:.051,
-  vira:-.39-.36*d-.39*r+.045*sin(t*4),recolhe:.5*d+.5*r,abana:(.44-.38*r)*sin(8*t)});
+ const abre=s(t,15.07,15.68),fixa=s(t,22.92,23.42);
+ const raio=lerp(voltando.r,.217-.051*d-.013*r-.004*f,abre);
+ const ang=lerp(voltando.a,1.85-.78*d-.14*r,abre);
+ const esp=A.espDeCirculo(0,0,raio,ang,-1);
+ dog.pose({esp,olhos:t>15.23&&t<16.35?1:0,respira:t/2.15,forcaResp:.051*abre*(1-fixa),
+  vira:lerp(lerp(voltando.vira,-.39-.36*d-.39*r+.045*sin(t*4),abre),protegendo.vira,fixa),
+  recolhe:lerp(1,.5*d+.5*r,abre),abana:(.44-.38*r)*sin(8*t)*abre*(1-fixa)});
  cama.userData.fundo.material.opacity=.28+.12*d;
- filma(quarto,0,0,1.32-.35*s(t,15,18.2)-.19*s(t,18.3,21.9)+.04*s(t,22,23.5));
+ const L=lerp(voltando.largura,1.32,s(t,15.07,15.9))-.35*s(t,15,18.2)-.19*s(t,18.3,21.9)+.04*s(t,22,23.5);
+ const largura=lerp(L,protegendo.largura,fixa);
+ filma(quarto,0,0,largura);
  A.luzSuave(x,W,H,'255,229,187',.15);
+ if(t<=15.07)repouso(dog,voltando);
+ if(t>=23.42)repouso(dog,protegendo);
+ ator.desenhar(largura,1-s(t,15.02,15.48));
  const u=pulso(t,16.65,16.97,19.46,19.94);
  if(u){x.save();x.translate(W*.77,H/2-W*(.39+.014*sin(t*5)));x.rotate(.31*sin(t*3));const z=W*(.335*u+.042*pulso(t,16.78,16.95,16.96,17.18));x.drawImage(doce.canvas,-z/2,-z/2,z,z);x.restore()}
  calor(t);orgaos(t)
@@ -84,11 +94,15 @@ A.mato(12,0,mata);
 const ninho=new A.Ninho({tam:2.16,ordem:20,parent:mata,rMeio:.54,meiaLarg:.31});
 ninho.desenhar([[0,0,.836]]);
 const frente=A.primeiroPlano(W*1.2|0,H*1.2|0);
-const centro=new A.Cao({tipo:'lobo',parent:mata,escala:.87,semente:8});
 const bando=membros(mata,.8);
 const vaga=A.vagalumes(13,28,mata,1.9);
 function matilha(t){
- centro.pose({esp:A.espDeCirculo(0,0,.132,2.527,-1,.87),recolhe:1,olhos:0,respira:t/2.1,vira:-1.21+.04*cos(3*t)});
+ const movimento=s(t,23.57,25.85),fim=s(t,28.96,29.42);
+ const r=lerp(protegendo.r,familia.r,movimento),a=lerp(protegendo.a,familia.a,movimento);
+ dog.pose({esp:A.espDeCirculo(0,0,r,a,-1),recolhe:1,olhos:0,respira:t/2.1,
+  forcaResp:.036*movimento*(1-fim),vira:lerp(protegendo.vira,familia.vira+.04*cos(3*t)*(1-fim),movimento)});
+ if(t<=23.57)repouso(dog,protegendo);
+ if(t>=29.42)repouso(dog,familia);
  for(const {cao,a,e,i} of bando){
   const inicio=23.5+[0,.41,.16,.68,.9][i],u=t-inicio;
   const R=.15*e,cx=.38*cos(a),cy=.38*sin(a);
@@ -98,9 +112,10 @@ function matilha(t){
   cao.pose({esp:A.espDeCaminho(caminho,dist,e),anda,balanco:.7*anda,abana:.39*sin(7*u)*anda+.095*cos(t*4+i),fase:dist/.28,
     vira:-1.32*d+.11*sin(t*4+i)*anda,olhos:d<.6?1:0,respira:t/(2.1+i*.1)+i*.36,forcaResp:.047,recolhe:d})
  }
- vaga(t);const L=1.51+.32*s(t,23.5,25.4)-.38*s(t,25.8,29.5);
+ vaga(t);const L=lerp(.87*protegendo.largura,1.83,s(t,23.57,25.4))-.38*s(t,25.8,29.42);
  filma(mata,0,0,L);x.drawImage(frente,-.1*W,-.1*H);A.luzSuave(x,W,H,'145,201,238',.17);
- const quentinho=pulso(t,26.98,27.92,29.04,29.66);x.save();x.globalCompositeOperation='screen';
+ ator.desenhar(L/.87,s(t,23.52,24.07));
+ const quentinho=pulso(t,26.98,27.92,28.96,29.42);x.save();x.globalCompositeOperation='screen';
  for(const {a,i} of bando){
   x.globalAlpha=quentinho*(.37+.12*sin(t*5-i));const X=W/2+W*.226*cos(a)/L,Y=H/2-W*.226*sin(a)/L,r=W*.206;
   bola(x,X,Y,r,r,luz(x,X,Y,r,'#ffb24f','#ff872400'))

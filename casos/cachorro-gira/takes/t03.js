@@ -1,41 +1,43 @@
-// Do ninho no mato ao ninho na cama, em um único movimento de câmera.
+﻿// Do ninho no mato ao ninho na cama, em um único movimento de câmera.
 import { THREE, lerp } from '../../../nucleo/core.js';
 import * as A from '../pecas.js';
-import {W,H,x,T,s,pulso,bola,luz,filma,montar,sin,cos,membros} from '../ilustracao.js';
+import { protagonista,familia as encontro,repouso } from '../continuidade.js';
+import {renderer,camera,W,H,x,T,s,pulso,bola,luz,filma,montar,sin,cos,membros} from '../ilustracao.js';
 import {pintar} from '../quarto.js';
 import {dormir} from '../barriga.js';
 const suite=new THREE.Scene();
 A.piso(16,0,suite,.45);
 const respirar=pintar(suite), e=.689;
-const dog=new A.Cao({escala:e,coleira:true,parent:suite,ordem:128});
+const ator=protagonista(renderer,x,camera),dog=ator.cao;
 const ecos=membros(suite,.565);
 const X=.147,Y=-1.027;
-const pista=A.caminhoEntraGira(X,Y,.157,Math.PI/2);
 function passeio(t){
- const entra=s(t,29.88,31.04),volta=s(t,30.95,32.47),deita=s(t,31.86,32.86);
- const d=-1.7*(1-entra)+.914*volta;
- const anda=1-deita,rola=s(t,37.52,38.27);
- const base=A.espDeCaminho(pista,d,e);
- const esp=deita<.001?base:A.misturaEsp(base,A.espDeCirculo(X,Y,.157-.05*deita,Math.PI-.914/.157-.26*deita,-1,e),deita);
+ const entra=s(t,29.59,30.43),volta=s(t,30.28,32.47),deita=s(t,31.86,32.86);
+ const anda=entra*(1-deita),rola=s(t,37.52,38.27);
+ const d=.914*volta;
+ const raio=lerp(encontro.r,.157/e,entra)-.05*deita/e;
+ const angulo=lerp(encontro.a,Math.PI,entra)-d/.157-.26*deita;
+ const esp=A.espDeCirculo(0,0,raio,angulo,-1);
  // Desenrolar a coluna pela redução progressiva da curvatura, sem cruzar o dorso.
  let pose=esp;
  if(rola){
   const ang=1.773-rola*.203,k=(1-rola)*9.34;
-  pose=A.espDeCaminho(u=>{
+  pose=A.espDeCaminho(v=>{
+     const u=v*e;
    const th=ang-k*u;
-   return {x:X+(-.105*(1-rola))+(k>.001?(sin(ang)-sin(th))/k:u*cos(ang)),
-    y:Y+lerp(-.021,.175,rola)+(k>.001?(cos(th)-cos(ang))/k:u*sin(ang)),th}
-  },0,e)
+   return {x:(-.105*(1-rola)+(k>.001?(sin(ang)-sin(th))/k:u*cos(ang)))/e,
+    y:(lerp(-.021,.175,rola)+(k>.001?(cos(th)-cos(ang))/k:u*sin(ang)))/e,th}
+  },0,1)
  }
- const pulo=pulso(t,30.15,30.44,30.45,30.79);
- dog.pose({esp:pose,anda,balanco:anda*.65,abana:anda*sin(t*11)*.63+.16*sin(t*5),fase:d/.215,
-  olhos:t>32.39?0:1,vira:-1.03*deita*(1-rola)+.07*sin(t*3.5),respira:t/2.16,forcaResp:.05,recolhe:deita*(1-rola)});
+ dog.pose({esp:pose,anda,balanco:anda*.65,abana:anda*sin(t*11)*.63+.16*sin(t*5)*entra,fase:d/.215,
+  olhos:t<29.95||t>32.39?0:1,vira:lerp(encontro.vira,-1.03*deita*(1-rola)+.07*sin(t*3.5),entra),
+  respira:t/2.16,forcaResp:.05*entra,recolhe:1-entra+deita*(1-rola)});
+ if(t<=29.59)repouso(dog,encontro);
  const muda=s(t,38.26,38.33);
  dog.g.visible=muda<.5;
- dog.g.position.set(X,0,0);dog.g.scale.x=1-.43*s(t,38.08,38.3)+.11*pulo;dog.g.position.x-=X*dog.g.scale.x;
- dog.g.scale.y=1+.11*pulo-.25*rola;dog.g.position.y=Y*(1-dog.g.scale.y);
- if(muda)dog.opacidade=1;
- dog.sombra.material.opacity=(1-muda)*(.5-.27*pulo);
+ const apoia=pulso(t,30.28,30.44,30.46,30.71);
+ dog.g.scale.set(1+.035*apoia-.43*s(t,38.08,38.3),1-.048*apoia-.25*rola,1);
+ dog.sombra.material.opacity=(1-muda)*.5;
 }
 function lembranca(t){
  const u=pulso(t,34.89,35.85,36.11,36.73),vai=s(t,36,36.76);
@@ -49,13 +51,14 @@ function lembranca(t){
  }
 }
 function familia(t){
- const pan=s(t,29.5,30.43),perto=pulso(t,30.44,31.72,32.03,33.93);
+ const pan=s(t,29.59,30.43),perto=pulso(t,30.44,31.72,32.03,33.93);
  const barriga=s(t,36.87,39.27),zoom=s(t,42.56,44.47);
- const largura=1.91-.89*perto-1.134*barriga-.485*zoom;
- const cx=X*(perto+barriga);
- const cy=lerp(1.77,-1.044,pan)-.36*pulso(t,29.97,30.43,30.46,31.42)+.018*perto+.022*barriga+.068*zoom;
+ const largura=lerp(e*encontro.largura,1.91,pan)-.89*perto-1.134*barriga-.485*zoom;
+ const cx=X*(1-pan+perto+barriga);
+ const cy=lerp(Y,-1.044,pan)+.018*perto+.022*barriga+.068*zoom;
  respirar(t);passeio(t);lembranca(t);filma(suite,cx,cy,largura);
  A.luzSuave(x,W,H,'255,219,173',.17);
+ if(dog.g.visible)ator.desenhar(largura/e,1-s(t,29.52,30.03),(cx-X)/e,(cy-Y)/e);
  const k=W/largura;
  x.save();x.translate(W/2-k*cx,H/2+k*cy);x.scale(k/1000,k/1000);
  for(const lado of [-1,1]){

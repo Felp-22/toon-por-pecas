@@ -27,7 +27,7 @@ const sombreia = (nx, ny, nz) => { const d = Math.max(0, nx * LUZ.x + ny * LUZ.y
 const VS = `attribute vec2 lado; varying vec2 vUv; varying vec2 vLado;
 void main(){ vUv = uv; vLado = lado; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 const FS = `uniform sampler2D map; uniform float opacity; uniform vec3 luz; uniform float modo; uniform float perfil[17]; uniform float forca;
-uniform float rot; uniform vec4 cranio; uniform vec4 focinho; uniform float brilhoPelo; uniform vec3 tinta;
+uniform float ancestral; uniform float rot; uniform vec4 cranio; uniform vec4 focinho; uniform float brilhoPelo; uniform vec3 tinta;
 varying vec2 vUv; varying vec2 vLado;
 void main(){
   vec4 c = texture2D(map, vUv); if (c.a < 0.004) discard; vec3 N;
@@ -46,14 +46,16 @@ void main(){
   }
   float d = max(dot(N, luz), 0.0); float k = 0.52 + 0.16 * N.z + 0.62 * d;
   vec3 H = normalize(luz + vec3(0.0, 0.0, 1.0)); float sp = pow(max(dot(N, H), 0.0), 16.0) * brilhoPelo;
-  vec3 col = c.rgb * tinta * mix(1.0, k, forca) + vec3(sp);
+  float valor = dot(c.rgb,vec3(.30,.58,.12));
+  vec3 pardo = valor * vec3(.64,.535,.46);
+  vec3 col = mix(c.rgb,pardo,ancestral) * tinta * mix(1.0, k, forca) + vec3(sp);
   gl_FragColor = vec4(col, c.a * opacity);
   #include <colorspace_fragment>
 }`;
 let PERFIL;
 function matLuz(map, modo, o = {}) {
   return new THREE.ShaderMaterial({ uniforms: { map: { value: map }, opacity: { value: 1 }, luz: { value: LUZ }, modo: { value: modo }, perfil: { value: PERFIL },
-    forca: { value: 1 }, rot: { value: 0 }, cranio: { value: o.cranio || new THREE.Vector4(0.5, 0.43, 0.21, 0.23) }, focinho: { value: o.focinho || new THREE.Vector4(0.5, 0.65, 0.11, 0.15) },
+    ancestral: { value: 0 }, forca: { value: 1 }, rot: { value: 0 }, cranio: { value: o.cranio || new THREE.Vector4(0.5, 0.43, 0.21, 0.23) }, focinho: { value: o.focinho || new THREE.Vector4(0.5, 0.65, 0.11, 0.15) },
     brilhoPelo: { value: o.brilho ?? 0.1 }, tinta: { value: new THREE.Color(1, 1, 1) } }, vertexShader: VS, fragmentShader: FS, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide });
 }
 function setOpac(m, a) { if (m.uniforms) m.uniforms.opacity.value = a; else m.opacity = a; }
@@ -491,11 +493,6 @@ export function vagalumes(n, ordem, parent, area = 1.6, semente = 12) {
   setSeed(semente); const lista = [];
   for (let i = 0; i < n; i++) { const m = brilho(C.vagalume, ordem, parent, 0.09); lista.push({ m, x: (rnd() - 0.5) * area * 2, y: (rnd() - 0.5) * area * 2.6, f: rnd() * 10, v: 0.3 + rnd() * 0.5 }); }
   return t => lista.forEach(k => { k.m.position.set(k.x + Math.sin(t * k.v + k.f) * 0.08, k.y + Math.cos(t * k.v * 0.8 + k.f) * 0.06, 0); const pis = 0.5 + 0.5 * Math.sin(t * 2.2 + k.f * 3); k.m.material.opacity = 0.25 + 0.75 * pis * pis; });
-}
-
-/* ---------- transição em leque (abre no sentido horário a partir do meio-dia) ---------- */
-export function leque(ctx, W, H, u, cx = W / 2, cy = H / 2) {
-  const R = Math.hypot(W, H); ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + u * TAU); ctx.closePath();
 }
 
 /* ---------- vinheta e luz suave ---------- */
