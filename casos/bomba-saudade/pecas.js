@@ -106,8 +106,8 @@ export function boneco(o) {
   const triste = torus(0.05, 0.012, corBoca, { parent: boca, rot: [0.1, 0, 0.14], arc: Math.PI * 0.85, seg: 20, out: false }); triste.position.y = -0.04;
   const neutra = box(0.06, 0.014, 0.014, corBoca, { parent: boca, r: 0.006, out: false });
   const aberta = sph(0.05, '#3a1012', { parent: boca, scl: [1.1, 0.8, 0.35], out: false });
-  sph(0.03, '#e46a6a', { parent: aberta, pos: [0, -0.35, 0.3], scl: [1, 0.5, 0.5], out: false });
-  box(0.06, 0.018, 0.02, '#ffffff', { parent: aberta, pos: [0, 0.6, 0.3], r: 0.006, out: false });
+  sph(0.03, '#e46a6a', { parent: aberta, pos: [0, -0.024, 0.02], scl: [1, 0.5, 0.5], out: false }); /* posição em metros dentro da boca (antes ia parar na barriga) */
+  box(0.06, 0.018, 0.02, '#ffffff', { parent: aberta, pos: [0, 0.032, 0.02], r: 0.006, out: false });
   const lagrimas = [];
   for (const s of [1, -1]) { const l = sph(0.022, C.lagrima, { parent: cab, scl: [0.9, 1.25, 0.7], out: false }); l.material = T(C.lagrima, { emissive: '#3a7fc0', emissiveIntensity: 0.25 }); l.visible = false; lagrimas.push({ l, s }); }
   if (o.cabelo) o.cabelo(cab);

@@ -149,7 +149,7 @@ function atuarCaio(t, take) {
       /* volta a sorrir e mostra o celular para o espectador */
       const k = ease((t - 23.85) / 0.45);
       pose.boca = 'sorriso'; pose.sob = lerp(0.6, 0.2, k); pose.cab = [0, 0, 0.1 * k]; pose.olhar = [0, 0];
-      pose.ra = [lerp(0.75, 1.35, k), lerp(0.15, 0.1, k), lerp(0.55, 0.25, k), lerp(0, -1.4, k)]; pose.maoD = 0.75;
+      pose.ra = [lerp(0.75, 1.7, k), lerp(0.15, 0.1, k), lerp(0.55, 0.6, k), lerp(0, -1.4, k)]; pose.maoD = 0.75;
       if (t > 25.2) { const a = ease((t - 25.25) / 0.25); pose.la = [lerp(0.75, 1.2, a), 0.05, lerp(0.55, 0.9, a), 0]; }
     }
   }
@@ -167,10 +167,10 @@ const CAM = {
   t6: ck(11.7, 13.4, [3.2, 1.75, 5.1], [4.15, 1.2, 2.6], [3.35, 1.7, 4.7], [4.15, 1.2, 2.6], 38),
   t7: ck(13.4, 14.9, [2.2, 2.6, 7.4], [1.7, 2.0, 0], [2.4, 2.3, 6.6], [1.9, 1.8, 0], 52),
   t8: ck(14.9, 16.433, [1.0, 1.85, 4.2], [0.6, 1.45, 0], [0.7, 1.75, 2.5], [0.58, 1.5, 0], 40, 38),
-  t11: ck(21.567, 22.533, [-0.55, 1.05, -1.4], [0, 40, 1150], [-0.55, 1.05, -1.35], [0, 60, 1150], 52),
+  t11: ck(21.567, 22.533, [-0.32, 1.36, -1.95], [0, 130, 1150], [-0.32, 1.33, -1.8], [0, 150, 1150], 44),
   t12: ck(22.533, 23.0, [0.55, 0.95, 1.9], [0, 0.85, 0.1], [0.5, 0.95, 1.8], [0, 0.85, 0.1], 36),
   t13: ck(23.0, 23.767, [0.05, 1.12, 1.45], [0, 1.08, 0.1], [0.04, 1.12, 1.3], [0, 1.08, 0.1], 30),
-  t14: ck(23.767, 26.533, [0.15, 0.92, 1.9], [0.0, 0.85, 0.1], [0.1, 0.92, 1.7], [0.0, 0.85, 0.1], 40),
+  t14: ck(23.767, 26.533, [0.0, 0.95, 2.25], [-0.14, 0.88, 0.1], [-0.04, 0.95, 2.1], [-0.14, 0.88, 0.1], 42),
 };
 /* T3: ponto de vista do Caio, celular na mão esquerda, dedo da direita aperta ENVIAR em 7,95 s */
 const povS = parque; const maoPov = grp(parque); const dedoPov = grp(parque);
@@ -211,7 +211,7 @@ function atualizarArsenal(t, tk) {
   /* núcleo pulsa */
   const pul = 0.5 + 0.5 * Math.sin(t * 9); BOMBA.nucleo.material.emissiveIntensity = 0.7 + 0.5 * pul; BOMBA.halo.scale.setScalar(1.1 + 0.35 * pul + (tk === 7 ? 0.3 * ease((t - 15.05) / 0.4) : 0));
   /* trena: estica da cauda até a ponta junto com "8 metros" */
-  TRENA.ext(8 * easeOut((t - 10.45) / 0.75)); TRENA.g.visible = tk === 4;
+  TRENA.ext(8 * easeOut((t - 10.45) / 0.75)); TRENA.g.visible = tk === 4; CONS.g.visible = tk !== 4; /* o painel entra só no plano da potência; no da trena taparia a placa "8 m" */
   placa8.visible = tk === 4 && t > 10.95; placa8.position.set(4.05, 0.75, 1.6); placa8.rotation.y = -0.15; placa8.scale.setScalar(back((t - 10.95) / 0.25) || 0.001);
   /* mostrador: ponteiro vai a 50 MT em "cinquenta" */
   const mt = 50 * back((t - 11.96) / 0.45); CONS.set(t < 11.96 ? 0 : Math.min(55, mt) + (t > 12.5 ? Math.sin(t * 40) * 0.6 : 0));
@@ -240,6 +240,17 @@ function atualizar(t) {
     const aperto = clamp(1 - Math.abs(t - 7.95) / 0.06);
     A.desenharTela(foneP, t < 7.98 ? 'app' : 'enviando', { aperto });
   }
+  /* último plano: o Caio mostra a tela para quem assiste (tela virada para a câmera, um pouco maior para ler) */
+  if (tk === 13) {
+    caio.updateMatrixWorld(true);
+    const pai = foneCaio.g.parent, alvo = new THREE.Object3D();
+    pai.localToWorld(alvo.position.set(0, -0.075, 0.045)); alvo.position.y += 0.05;
+    alvo.lookAt(0, 0.95, 2.1);
+    const qPai = pai.getWorldQuaternion(new THREE.Quaternion()).invert();
+    foneCaio.g.quaternion.copy(qPai.multiply(alvo.quaternion));
+    foneCaio.g.position.copy(pai.worldToLocal(alvo.position.clone()));
+    foneCaio.g.scale.setScalar(1.5);
+  } else { foneCaio.g.position.set(0, -0.075, 0.045); foneCaio.g.rotation.set(0, Math.PI / 2, 0); foneCaio.g.scale.setScalar(1); }
   if (tk === 13) A.desenharTela(foneCaio, 'compartilhar', { aperto: t > 25.3 && t < 25.5 });
   else if (tk < 2) A.desenharTela(foneCaio, 'ligacao', { nome: 'Bia', inicial: 'B', corAvatar: C.biaSueter, tempo: t < 1 ? '02:13' : '02:14' });
   maoPov.visible = dedoPov.visible = tk === 2; caio.visible = tk !== 2;
