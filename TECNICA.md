@@ -47,6 +47,7 @@ O método serve para qualquer vídeo curto animado em 3D estilizado, de qualquer
 - [ ] Som presente (volume médio por volta de -18 dB).
 - [ ] Comparativo lado a lado gerado.
 - [ ] `python nucleo/checar_generico.py` passou (nada do caso vazou para o método).
+- [ ] `node nucleo/checar.mjs` sem acusação no vídeo inteiro: assunto no quadro e grande, rótulos sem sobrepor, cabos sem arco, câmera sem tranco [I-23].
 
 ## Regras (em ordem de chegada)
 

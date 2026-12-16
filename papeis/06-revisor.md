@@ -20,6 +20,7 @@
 - [ ] As seis verificações feitas e registradas.
 - [ ] Toda correção tem papel dono e recorte.
 - [ ] O relatório diz como a revisão foi feita (quadros por segundo da amostragem).
+- [ ] `node nucleo/checar.mjs` rodado no vídeo inteiro (passo de 0,2 s), com o resultado no relatório; cada acusação vira correção ou fica explicada [I-23].
 
 ## Erros conhecidos
 - **[I-03] Só caçar defeito.** A v2 foi revisada só com a pergunta "está quebrado?". A pergunta "está no nível?" exige a referência ao lado.
