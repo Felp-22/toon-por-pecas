@@ -30,10 +30,9 @@ Servidor próprio na raiz do repositório e `PORTA=<porta>` no `render.mjs`. Pr�
 - **Sombra de contato:** duas fitas borradas seguem a espinha, uma larga e macia e outra curta e escura.
 - **Curvas fechadas:** a largura da fita fica limitada pelo raio da curva. Sem isso, o anel dobra e faz uma mancha escura.
 - **Capim:** a função `folha` desenha uma folha que afina, com um lado aceso e outro na sombra. São três camadas: longe borrada, meio, perto. Há também plantas na frente da lente (`primeiroPlano`) e vaga-lumes.
-- **O que falta para igualar a referência:**
-  - mechas no pelo (usar `folha` em tufos ao longo da espinha);
-  - névoa clara entre as camadas do mato;
-  - fios do ninho por cima do bicho (segunda camada do ninho);
-  - focinho mais curto.
-
-  Tudo isso cabe no método; não precisa de técnica nova nem de Blender.
+- **v3:**
+  - **Cabeça vista de cima** (a regra mais importante): na textura da cabeça o topo é o nariz e a base é a nuca. O crânio é alongado, o focinho é comprido e vai para a frente, os olhos ficam nas laterais e as orelhas caem para trás. Nunca desenhe cara de frente num corpo visto de cima.
+  - Mechas: `folha` em tufos no pelo, com fios escuros entre elas.
+  - Névoa azul-clara entre o fundo e o meio do mato.
+  - O ninho ganhou uma segunda camada de fios soltos acima do bicho, mascarada pelos passos.
+  - As plantas de primeiro plano ficam curtas, só nas bordas. Se forem longas, cruzam o centro e viram uma faixa escura sobre o bicho.

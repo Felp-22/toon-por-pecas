@@ -164,9 +164,15 @@ function texCorpo(p, semente) {
   // tufos: manchas suaves de tom para o pelo não ficar liso
   x.save(); x.clip(); for (let i = 0; i < 60; i++) { const px = rnd() * W, py = rnd() * H, rr = 20 + rnd() * 40; const gg = x.createRadialGradient(px, py, 0, px, py, rr);
     gg.addColorStop(0, rnd() < 0.5 ? 'rgba(255,240,220,0.12)' : 'rgba(60,30,10,0.10)'); gg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gg; x.fillRect(px - rr, py - rr, rr * 2, rr * 2); } x.restore();
+  // mechas: tufos largos que afinam, com lado aceso e lado na sombra, e um vão escuro entre elas
+  for (let i = 0; i < 380; i++) { const v = rnd() * 0.97, lado = (rnd() * 2 - 1) * 0.92, px = W / 2 + lado * borda(v), py = v * H - 10;
+    folha(x, px, py, 46 + rnd() * 56, Math.PI / 2 + lado * 0.55 + (rnd() - 0.5) * 0.3, (rnd() - 0.5) * 0.35, 13 + rnd() * 12, [p.base, p.claro, p.sela, p.escuro, p.base][(rnd() * 5) | 0], 0.6); }
+  x.globalAlpha = 1; x.lineCap = 'round';
+  for (let i = 0; i < 260; i++) { const v = rnd(), lado = (rnd() * 2 - 1) * 0.85, px = W / 2 + lado * borda(v), py = v * H, L = 22 + rnd() * 30, a = Math.PI / 2 + lado * 0.5;
+    x.strokeStyle = mistura(p.escuro, '#000', 0.35); x.globalAlpha = 0.3; x.lineWidth = 2; x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + Math.cos(a) * L * 0.5 + 3, py + Math.sin(a) * L * 0.5, px + Math.cos(a) * L, py + Math.sin(a) * L); x.stroke(); }
   // pelo: fiapos para trás; nas bordas eles saem da silhueta (contorno peludo)
   x.lineCap = 'round';
-  for (let i = 0; i < 9000; i++) {
+  for (let i = 0; i < 7000; i++) {
     const v = rnd(), b = borda(v), lado = Math.sign(rnd() - 0.5) * Math.pow(rnd(), 0.6), px = W / 2 + lado * b * 1.02, py = v * H;
     const borde = Math.abs(lado) > 0.85; const comp = (borde ? 16 : 9) + rnd() * (borde ? 20 : 12), ang = Math.PI / 2 + lado * (borde ? 0.9 : 0.4) + (rnd() - 0.5) * 0.35;
     const cor = [p.claro, p.base, p.escuro, p.sela, p.claro][(rnd() * 5) | 0];
@@ -191,55 +197,66 @@ function texRabo(p, semente) {
   }
   x.globalAlpha = 1; return texDe(c);
 }
-const CAB = { S: 512, cy: 300, rx: 112, ry: 118 };
-function focinhoDe(lobo) { return lobo ? { fy: 150, fl: 92, fw: 54 } : { fy: 168, fl: 80, fw: 60 }; }
+const CAB = { S: 512, cy: 308, rx: 100, ry: 116 };
+/* cabeça VISTA DE CIMA: topo do desenho = frente (nariz), base = nuca. my = centro do focinho, fl = meio comprimento, fw = meia largura na base */
+function focinhoDe(lobo) { return lobo ? { my: 142, fl: 94, fw: 58 } : { my: 152, fl: 82, fw: 64 }; }
 function texCabeca(p, lobo, olhos) {
   const S = CAB.S, c = canvas(S, S), x = c.getContext('2d'); const cx = S / 2;
   const fiapos = (fx, fy, rx, ry, cores, n, comp = 7, sai = 1) => { x.lineCap = 'round'; for (let i = 0; i < n; i++) { const a = rnd() * TAU, r = Math.pow(rnd(), 0.5) * sai; const px = fx + Math.cos(a) * rx * r, py = fy + Math.sin(a) * ry * r;
-    x.strokeStyle = cores[(rnd() * cores.length) | 0]; x.globalAlpha = 0.4 + rnd() * 0.3; x.lineWidth = 1.5 + rnd() * 1.5; const b = a + (rnd() - 0.5) * 0.6; x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(b) * comp * r, py + Math.sin(b) * comp * r + 3); x.stroke(); } x.globalAlpha = 1; };
+    x.strokeStyle = cores[(rnd() * cores.length) | 0]; x.globalAlpha = 0.4 + rnd() * 0.3; x.lineWidth = 1.5 + rnd() * 1.5; const b = Math.PI / 2 + (a - Math.PI / 2) * 0.35 + (rnd() - 0.5) * 0.4; x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(b) * comp, py + Math.sin(b) * comp); x.stroke(); } x.globalAlpha = 1; };
   setSeed(lobo ? 77 : 33);
-  // orelhas (atrás do crânio), com volume: degradê do centro para a borda e pelos na borda
+  const { my, fl, fw } = focinhoDe(lobo); const topo = my - fl, base = my + fl;
+  // orelhas: cão = caídas para trás e para os lados; lobo = triângulos deitados para trás
   for (const s of [-1, 1]) {
     x.save();
-    if (lobo) { x.translate(cx + s * 92, 262); x.rotate(s * 0.55); }
-    else { x.translate(cx + s * 118, 318); x.rotate(s * 0.42); }
-    const rx = lobo ? 46 : 64, ry = lobo ? 64 : 84;
-    const gr = x.createRadialGradient(-s * 10, -16, 4, 0, 0, ry); gr.addColorStop(0, lobo ? p.claro : p.base); gr.addColorStop(0.7, p.escuro); gr.addColorStop(1, mistura(p.escuro, '#000', 0.35));
-    x.fillStyle = gr; x.beginPath();
-    if (lobo) { x.moveTo(0, -ry); x.quadraticCurveTo(rx, -ry * 0.1, rx * 0.7, ry * 0.7); x.quadraticCurveTo(0, ry, -rx * 0.7, ry * 0.7); x.quadraticCurveTo(-rx, -ry * 0.1, 0, -ry); }
-    else x.ellipse(0, 0, rx, ry, 0, 0, TAU);
-    x.fill();
-    if (lobo) { x.fillStyle = mistura(p.claro, '#e9b8a8', 0.35); x.globalAlpha = 0.8; x.beginPath(); x.ellipse(0, 8, rx * 0.42, ry * 0.55, 0, 0, TAU); x.fill(); x.globalAlpha = 1; }
-    fiapos(0, 0, rx, ry, [p.escuro, p.base, p.claro], 260, 8, 1.04);
+    if (lobo) {
+      x.translate(cx + s * 80, 300); x.rotate(-s * 0.75);
+      const gr = x.createLinearGradient(-s * 30, 0, s * 30, 0); gr.addColorStop(0, p.claro); gr.addColorStop(1, p.escuro);
+      x.fillStyle = gr; x.beginPath(); x.moveTo(-34, -6); x.quadraticCurveTo(-8, 40, 0, 86); x.quadraticCurveTo(10, 40, 34, -6); x.closePath(); x.fill();
+      x.fillStyle = mistura(p.escuro, '#000', 0.25); x.globalAlpha = 0.7; x.beginPath(); x.moveTo(-18, 4); x.quadraticCurveTo(-4, 36, 0, 66); x.quadraticCurveTo(6, 36, 18, 4); x.closePath(); x.fill(); x.globalAlpha = 1;
+      fiapos(0, 30, 26, 46, [p.escuro, p.base, p.claro], 140, 7, 1);
+    } else {
+      x.translate(cx + s * 96, 352); x.rotate(-s * 0.38);
+      const gr = x.createRadialGradient(-s * 12, -30, 4, 0, 0, 88); gr.addColorStop(0, p.base); gr.addColorStop(0.65, p.escuro); gr.addColorStop(1, mistura(p.escuro, '#000', 0.35));
+      x.fillStyle = gr; x.beginPath(); x.moveTo(-26, -70); x.bezierCurveTo(-52, -20, -48, 60, 0, 84); x.bezierCurveTo(48, 60, 50, -20, 26, -70); x.closePath(); x.fill();
+      fiapos(0, 6, 40, 74, [p.escuro, p.base, mistura(p.escuro, '#000', 0.2)], 320, 10, 1.03);
+    }
     x.restore();
   }
-  // sombra que o crânio faz nas orelhas
-  x.fillStyle = 'rgba(0,0,0,0.22)'; x.filter = 'blur(10px)'; x.beginPath(); x.ellipse(cx + 8, CAB.cy + 10, CAB.rx + 6, CAB.ry + 4, 0, 0, TAU); x.fill(); x.filter = 'none';
-  // crânio
-  const gr = x.createRadialGradient(cx - 20, CAB.cy - 30, 10, cx, CAB.cy, CAB.ry); gr.addColorStop(0, p.claro); gr.addColorStop(0.55, p.base); gr.addColorStop(1, p.escuro);
+  // sombra do crânio sobre as orelhas
+  x.fillStyle = 'rgba(0,0,0,0.25)'; x.filter = 'blur(10px)'; x.beginPath(); x.ellipse(cx + 8, CAB.cy + 12, CAB.rx + 4, CAB.ry, 0, 0, TAU); x.fill(); x.filter = 'none';
+  // crânio alongado (de cima)
+  const gr = x.createRadialGradient(cx - 22, CAB.cy - 24, 10, cx, CAB.cy, CAB.ry * 1.05); gr.addColorStop(0, p.claro); gr.addColorStop(0.55, p.base); gr.addColorStop(1, p.escuro);
   x.fillStyle = gr; x.beginPath(); x.ellipse(cx, CAB.cy, CAB.rx, CAB.ry, 0, 0, TAU); x.fill();
-  fiapos(cx, CAB.cy, CAB.rx, CAB.ry, [p.claro, p.base, p.escuro, p.claro], 900, 9, 1.05);
-  // focinho comprido e claro
-  const { fy, fl, fw } = focinhoDe(lobo);
-  x.fillStyle = 'rgba(0,0,0,0.14)'; x.filter = 'blur(8px)'; x.beginPath(); x.ellipse(cx + 6, fy + 26, fw * 0.95, fl * 0.92, 0, 0, TAU); x.fill(); x.filter = 'none';
-  const gf = x.createRadialGradient(cx - 12, fy, 6, cx, fy + 20, fl); gf.addColorStop(0, mistura(p.focinho, '#ffffff', 0.35)); gf.addColorStop(0.5, p.focinho); gf.addColorStop(1, mistura(p.focinho, p.escuro, 0.35));
-  x.fillStyle = gf; x.beginPath(); x.ellipse(cx, fy + 20, fw, fl, 0, 0, TAU); x.fill();
-  fiapos(cx, fy + 20, fw * 0.95, fl * 0.95, [p.focinho, '#ffffff', mistura(p.focinho, p.escuro, 0.3)], 360, 6, 1.02);
-  // nariz brilhante
-  const ny = fy - fl + 34; const gn = x.createRadialGradient(cx - 8, ny - 6, 2, cx, ny, 30); gn.addColorStop(0, '#5a4a44'); gn.addColorStop(0.6, C.nariz); gn.addColorStop(1, '#0d0806');
-  x.fillStyle = gn; x.beginPath(); x.ellipse(cx, ny, 30, 23, 0, 0, TAU); x.fill();
-  x.fillStyle = 'rgba(255,255,255,0.75)'; x.beginPath(); x.ellipse(cx - 10, ny - 8, 9, 5, -0.3, 0, TAU); x.fill();
-  x.fillStyle = 'rgba(255,255,255,0.3)'; x.beginPath(); x.ellipse(cx + 12, ny + 6, 4, 3, 0, 0, TAU); x.fill();
-  // olhos: abertos com dois brilhos; fechados, risquinho curvo
+  // focinho: afina para a frente; dorso com a cor do corpo, laterais e ponta claras
+  const forma = (k) => { x.beginPath(); x.moveTo(cx - fw * k, base + 10); x.bezierCurveTo(cx - fw * k, my, cx - fw * 0.62 * k, topo + 26, cx - fw * 0.45 * k, topo + 8);
+    x.quadraticCurveTo(cx, topo - 14 * k, cx + fw * 0.45 * k, topo + 8); x.bezierCurveTo(cx + fw * 0.62 * k, topo + 26, cx + fw * k, my, cx + fw * k, base + 10); x.closePath(); };
+  x.fillStyle = 'rgba(0,0,0,0.2)'; x.filter = 'blur(8px)'; x.save(); x.translate(7, 10); forma(1); x.fill(); x.restore(); x.filter = 'none';
+  const fc = mistura(p.focinho, p.base, 0.3); const gl = x.createLinearGradient(cx - fw, 0, cx + fw, 0); gl.addColorStop(0, mistura(fc, p.escuro, 0.3)); gl.addColorStop(0.3, fc); gl.addColorStop(0.7, fc); gl.addColorStop(1, mistura(fc, p.escuro, 0.5));
+  x.fillStyle = gl; forma(1); x.fill();
+  // dorso do focinho na cor do pelo, entrando no crânio (testa)
+  const gd = x.createLinearGradient(0, base + 20, 0, topo + 20); gd.addColorStop(0, p.base); gd.addColorStop(0.55, mistura(p.base, p.focinho, 0.35)); { const [r, g, b] = rgb(p.focinho); gd.addColorStop(1, `rgba(${r | 0},${g | 0},${b | 0},0)`); }
+  x.save(); forma(1); x.clip(); x.fillStyle = gd; x.beginPath(); x.ellipse(cx, my + 30, fw * 0.62, fl * 1.1, 0, 0, TAU); x.fill(); x.restore();
+  // a base do focinho se funde no crânio (sem emenda)
+  const gb = x.createRadialGradient(cx, base + 6, 4, cx, base + 6, fw * 1.15); gb.addColorStop(0, p.base); gb.addColorStop(0.6, mistura(p.base, p.claro, 0.2)); { const [r, g, b] = rgb(p.base); gb.addColorStop(1, `rgba(${r | 0},${g | 0},${b | 0},0)`); } x.fillStyle = gb; x.beginPath(); x.ellipse(cx, base + 6, fw * 1.15, fw * 1.15, 0, 0, TAU); x.fill();
+  fiapos(cx, CAB.cy, CAB.rx, CAB.ry, [p.claro, p.base, p.escuro, p.claro], 900, 10, 1.05);
+  fiapos(cx, my + 10, fw * 0.8, fl * 0.95, [p.focinho, mistura(p.focinho, '#fff', 0.3), mistura(p.focinho, p.escuro, 0.3)], 360, 6, 1);
+  // nariz visto de cima, na ponta, com brilho
+  const ny = topo + 12; const gn = x.createRadialGradient(cx - 6, ny - 4, 2, cx, ny, 24); gn.addColorStop(0, '#5a4a44'); gn.addColorStop(0.6, C.nariz); gn.addColorStop(1, '#0d0806');
+  x.fillStyle = gn; x.beginPath(); x.ellipse(cx, ny, fw * 0.5, 18, 0, 0, TAU); x.fill();
+  x.fillStyle = 'rgba(255,255,255,0.7)'; x.beginPath(); x.ellipse(cx - 8, ny - 6, 8, 4, -0.2, 0, TAU); x.fill();
+  // olhos nos LADOS da cabeça, na junção crânio-focinho: só a lateral aparece de cima
   for (const s of [-1, 1]) {
-    const ex = cx + s * 52, ey = 236;
+    const ey = CAB.cy - 78, ex = cx + s * (CAB.rx * Math.sqrt(1 - Math.pow(78 / CAB.ry, 2)) - 8);
+    x.fillStyle = 'rgba(0,0,0,0.28)'; x.beginPath(); x.ellipse(ex - s * 4, ey + 2, 14, 19, s * 0.35, 0, TAU); x.fill(); // cavidade
     if (olhos) {
-      x.fillStyle = 'rgba(0,0,0,0.25)'; x.beginPath(); x.ellipse(ex, ey + 3, 21, 22, 0, 0, TAU); x.fill();
-      const ge = x.createRadialGradient(ex - 5, ey - 6, 2, ex, ey, 20); ge.addColorStop(0, '#3b2a22'); ge.addColorStop(1, C.olho);
-      x.fillStyle = ge; x.beginPath(); x.ellipse(ex, ey, 18, 20, 0, 0, TAU); x.fill();
-      x.fillStyle = '#ffffff'; x.beginPath(); x.arc(ex - 6, ey - 7, 6.5, 0, TAU); x.fill();
-      x.fillStyle = 'rgba(255,255,255,0.7)'; x.beginPath(); x.arc(ex + 6, ey + 7, 3, 0, TAU); x.fill();
-    } else { x.strokeStyle = C.olho; x.lineWidth = 6; x.lineCap = 'round'; x.beginPath(); x.arc(ex, ey - 10, 16, 0.22 * Math.PI, 0.78 * Math.PI); x.stroke(); }
+      const ge = x.createRadialGradient(ex, ey - 4, 1, ex, ey, 15); ge.addColorStop(0, '#3b2a22'); ge.addColorStop(1, C.olho);
+      x.fillStyle = ge; x.beginPath(); x.ellipse(ex, ey, 10, 15, s * 0.35, 0, TAU); x.fill();
+      x.fillStyle = '#ffffff'; x.beginPath(); x.arc(ex - 3, ey - 6, 4.2, 0, TAU); x.fill();
+      x.fillStyle = 'rgba(255,255,255,0.6)'; x.beginPath(); x.arc(ex + 2, ey + 5, 2, 0, TAU); x.fill();
+    } else { x.strokeStyle = C.olho; x.lineWidth = 5; x.lineCap = 'round'; x.beginPath(); x.ellipse(ex - s * 3, ey, 6, 14, s * 0.35, -Math.PI / 2, Math.PI / 2, s < 0); x.stroke(); }
+    // sobrancelha: pelo claro por cima do olho
+    x.strokeStyle = p.claro; x.globalAlpha = 0.6; x.lineWidth = 5; x.beginPath(); x.ellipse(ex - s * 10, ey - 2, 10, 17, s * 0.35, s > 0 ? Math.PI * 0.6 : -Math.PI * 0.4, s > 0 ? Math.PI * 1.4 : Math.PI * 0.4); x.stroke(); x.globalAlpha = 1;
   }
   return texDe(c);
 }
@@ -251,7 +268,7 @@ function faixa(n) { // malha em fita com (n+1)*2 vértices; "lado" guarda a dire
 function texPerna(p) {
   const c = canvas(96, 220), x = c.getContext('2d'); const g = x.createLinearGradient(0, 0, 96, 0); g.addColorStop(0, p.escuro); g.addColorStop(0.45, p.base); g.addColorStop(1, p.escuro);
   x.fillStyle = g; x.beginPath(); x.roundRect(22, 0, 52, 170, 24); x.fill();
-  const gp = x.createRadialGradient(40, 168, 4, 48, 176, 40); gp.addColorStop(0, p.claro); gp.addColorStop(1, p.base); x.fillStyle = gp; x.beginPath(); x.ellipse(48, 178, 34, 38, 0, 0, TAU); x.fill();
+  const gp = x.createRadialGradient(40, 168, 4, 48, 176, 40); gp.addColorStop(0, p.base); gp.addColorStop(1, p.escuro); x.fillStyle = gp; x.beginPath(); x.ellipse(48, 178, 34, 38, 0, 0, TAU); x.fill();
   x.strokeStyle = mistura(p.escuro, '#000', 0.3); x.lineWidth = 3; for (const d of [-12, 0, 12]) { x.beginPath(); x.moveTo(48 + d, 204); x.lineTo(48 + d, 214); x.stroke(); }
   return texDe(c);
 }
@@ -269,7 +286,7 @@ export class Cao {
     this.raboSombra = camada(new THREE.Mesh(faixa(this.NR), mat(texSilhuetaBorrada(12), { opacity: 0.35 })), ordem + 2, this.g);
     this.rabo = camada(new THREE.Mesh(faixa(this.NR), matLuz(texRabo(p, semente + 1), 1, { brilho: 0.08 })), ordem + 3, this.g);
     this.corpo = camada(new THREE.Mesh(faixa(this.N), matLuz(texCorpo(p, semente), 0, { brilho: 0.1 })), ordem + 4, this.g);
-    const f = focinhoDe(lobo), S = CAB.S; const opc = { brilho: 0.07, cranio: new THREE.Vector4(0.5, 1 - CAB.cy / S, CAB.rx / S, CAB.ry / S), focinho: new THREE.Vector4(0.5, 1 - (f.fy + 20) / S, f.fw / S, f.fl / S) };
+    const f = focinhoDe(lobo), S = CAB.S; const opc = { brilho: 0.07, cranio: new THREE.Vector4(0.5, 1 - CAB.cy / S, CAB.rx / S, CAB.ry / S), focinho: new THREE.Vector4(0.5, 1 - f.my / S, f.fw / S, f.fl / S) };
     this.texOlhos = [texCabeca(p, lobo, false), texCabeca(p, lobo, true)];
     this.TCAB = 0.62 * e;
     this.cabSombra = quad(this.TCAB * 0.6, this.TCAB * 0.7, mat(texSombra(), { opacity: 0.35 }), ordem + 5, this.g);
@@ -315,7 +332,7 @@ export class Cao {
       const q = this.ponto(esp, sv * CORPO * e); const nx = -Math.sin(q.th), ny = Math.cos(q.th); const ph = (fase + off) * TAU, sw = Math.sin(ph);
       const m = this.patas[i]; m.visible = anda > 0.02; m.material.opacity = Math.min(1, anda * 1.4);
       m.position.set(q.x + nx * lado * 0.075 * e, q.y + ny * lado * 0.075 * e, 0);
-      const base = frente > 0 ? q.th : q.th + Math.PI; m.rotation.z = base + Math.PI / 2 + frente * lado * 0.32 + sw * 0.5 * frente * anda;
+      const base = frente > 0 ? q.th : q.th + Math.PI; m.rotation.z = base + Math.PI / 2 + frente * lado * 0.12 + sw * 0.5 * frente * anda;
       m.scale.set(1, 0.75 + 0.25 * anda + 0.12 * Math.max(0, Math.cos(ph)) * anda, 1);
     });
     this.esp = esp; return esp;
@@ -374,6 +391,9 @@ export function texMato(semente = 3, tam = 1536) {
     x.globalAlpha = 1; x.filter = 'blur(6px)'; x.drawImage(x.canvas, 0, 0); x.filter = 'none';
     // sombra entre as camadas (profundidade)
     x.globalAlpha = 0.35; x.fillStyle = '#02101a'; x.fillRect(0, 0, w, h);
+    // névoa azul clara entre o fundo e o meio (dá ar e distância)
+    for (let i = 0; i < 16; i++) { const px = rnd() * w, py = rnd() * h, rr = 170 + rnd() * 260;
+      rep((ox, oy) => { const g = x.createRadialGradient(px + ox, py + oy, 0, px + ox, py + oy, rr); g.addColorStop(0, 'rgba(130,180,225,0.2)'); g.addColorStop(0.6, 'rgba(110,160,210,0.07)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.globalAlpha = 1; x.fillStyle = g; x.fillRect(px + ox - rr, py + oy - rr, rr * 2, rr * 2); }); }
     // manchas de luz e sombra largas (luar irregular)
     for (let i = 0; i < 20; i++) { const px = rnd() * w, py = rnd() * h, rr = 160 + rnd() * 300; const claro = rnd() < 0.5;
       rep((ox, oy) => { const g = x.createRadialGradient(px + ox, py + oy, 0, px + ox, py + oy, rr); g.addColorStop(0, claro ? 'rgba(120,200,190,0.14)' : 'rgba(0,10,20,0.3)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.globalAlpha = 1; x.fillStyle = g; x.fillRect(px + ox - rr, py + oy - rr, rr * 2, rr * 2); }); }
@@ -394,7 +414,7 @@ export function primeiroPlano(W, H, semente = 4) {
   setSeed(semente); const c = canvas(W, H), x = c.getContext('2d'); x.filter = `blur(${Math.round(W * 0.012)}px)`;
   const cantos = [[0, 0], [W, 0], [0, H], [W, H], [0, H * 0.5], [W, H * 0.4]];
   for (const [cx, cy] of cantos) for (let i = 0; i < 9; i++) { const a = Math.atan2(H / 2 - cy, W / 2 - cx) + (rnd() - 0.5) * 1.4;
-    fio(x, cx + (rnd() - 0.5) * W * 0.1, cy + (rnd() - 0.5) * H * 0.06, W * (0.25 + rnd() * 0.25), a, (rnd() - 0.5) * 0.6, W * (0.012 + rnd() * 0.014), rnd() < 0.5 ? '#0a2a2e' : '#1d4c4a', 0.85); }
+    fio(x, cx + (rnd() - 0.5) * W * 0.1, cy + (rnd() - 0.5) * H * 0.06, W * (0.1 + rnd() * 0.14), a, (rnd() - 0.5) * 0.6, W * (0.012 + rnd() * 0.014), rnd() < 0.5 ? '#0a2a2e' : '#1d4c4a', 0.85); }
   x.filter = 'none'; x.globalAlpha = 1; return c;
 }
 
@@ -419,11 +439,18 @@ export class Ninho {
     x.globalAlpha = 1;
     // fundo do ninho mais escuro (onde o corpo afunda)
     const gi = x.createRadialGradient(c, c, 0, c, c, (rm - hw * 0.4)); gi.addColorStop(0, 'rgba(5,20,15,0.55)'); gi.addColorStop(1, 'rgba(5,20,15,0)'); x.fillStyle = gi; x.fillRect(0, 0, S, S);
-    this.mascara = canvas(S / 2, S / 2); this.saida = canvas(S, S); this.sombraC = canvas(S, S);
-    this.tex = texDe(this.saida); this.texS = texDe(this.sombraC);
+    // fios soltos que ficam POR CIMA do bicho (poucos e finos, para não esconder o corpo)
+    this.soltos = canvas(S, S); const xs = this.soltos.getContext('2d'); xs.lineCap = 'round';
+    for (let i = 0; i < 60; i++) { const r = rm + (rnd() * 2 - 1) * hw * 1.1, a = rnd() * TAU, L = 40 + rnd() * 80, da = L / Math.max(r, 30), t = clamp((r - rm) / hw, -1, 1), am = a + da / 2;
+      const sd = sombreia(Math.cos(am) * t, -Math.sin(am) * t, Math.sqrt(1 - t * t)); xs.strokeStyle = tom([C.capimClaro, C.capimPalha, C.capimDeitado][(rnd() * 3) | 0], 0.6 + 0.7 * sd.d); xs.globalAlpha = 0.7; xs.lineWidth = 1.6 + rnd() * 1.4;
+      xs.beginPath(); xs.arc(c, c, r, a, a + da); xs.stroke(); }
+    xs.globalAlpha = 1;
+    this.mascara = canvas(S / 2, S / 2); this.saida = canvas(S, S); this.sombraC = canvas(S, S); this.saidaSoltos = canvas(S, S);
+    this.tex = texDe(this.saida); this.texS = texDe(this.sombraC); this.texSoltos = texDe(this.saidaSoltos);
     this.g = new THREE.Group(); if (parent) parent.add(this.g);
     const sh = quad(tam * 1.06, tam * 1.06, mat(this.texS, { opacity: 0.75 }), ordem, this.g); sh.position.set(0.03, -0.04, 0);
     quad(tam, tam, mat(this.tex), ordem + 1, this.g);
+    quad(tam, tam, mat(this.texSoltos), ordem + 200, this.g);
   }
   /* pegadas: lista de [x, y, raio] em metros, relativos ao centro do ninho */
   desenhar(pegadas) {
@@ -432,7 +459,9 @@ export class Ninho {
     const o = this.saida.getContext('2d'); o.clearRect(0, 0, this.S, this.S); o.globalCompositeOperation = 'source-over'; o.drawImage(this.espiral, 0, 0);
     o.globalCompositeOperation = 'destination-in'; o.filter = 'blur(7px)'; o.drawImage(this.mascara, 0, 0, this.S, this.S); o.filter = 'none'; o.globalCompositeOperation = 'source-over';
     const sh = this.sombraC.getContext('2d'); sh.clearRect(0, 0, this.S, this.S); sh.filter = 'blur(16px)'; sh.drawImage(this.mascara, 0, 0, this.S, this.S); sh.globalCompositeOperation = 'source-in'; sh.filter = 'none'; sh.fillStyle = '#020c0e'; sh.fillRect(0, 0, this.S, this.S); sh.globalCompositeOperation = 'source-over';
-    this.tex.needsUpdate = true; this.texS.needsUpdate = true;
+    const os = this.saidaSoltos.getContext('2d'); os.clearRect(0, 0, this.S, this.S); os.globalCompositeOperation = 'source-over'; os.drawImage(this.soltos, 0, 0);
+    os.globalCompositeOperation = 'destination-in'; os.filter = 'blur(7px)'; os.drawImage(this.mascara, 0, 0, this.S, this.S); os.filter = 'none'; os.globalCompositeOperation = 'source-over';
+    this.tex.needsUpdate = true; this.texS.needsUpdate = true; this.texSoltos.needsUpdate = true;
   }
 }
 
