@@ -1,0 +1,13 @@
+# Termos deste caso. Não podem aparecer no método sem a marca [caso: cachorro-gira].
+cachorro
+matilha
+ninho
+capim
+rosquinha
+coleira
+plaquinha
+ancestral
+caminha
+gafanhoto
+edredom
+lobo
