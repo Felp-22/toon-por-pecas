@@ -52,3 +52,37 @@ Pontos que ficaram e não atrapalham a leitura:
 - Durante o render final, a pasta `referencia` foi renomeada para `referencia__OCULTA_DURANTE_RENDER`, e o render rodou normalmente (579 de 579 quadros, saída 0).
 - A busca por `referencia` ou `Dg51` em todo o código do caso e do núcleo não encontrou nada.
 - O original só é lido no `lado_a_lado_t01.mp4`, que serve apenas para comparar qualidade.
+
+# REVISÃO: vídeo inteiro (0 a 117 s), versão final
+
+Arquivo: `final.mp4` (1080x1920, 30 fps, 117,0 s, 3510 quadros). Folha de quadros a 1 quadro/s: `folha_quadros.jpg`.
+
+## O que mudou desde o trecho aprovado
+
+| Ponto pedido | O que foi feito |
+|---|---|
+| Fenda iluminada | A lanterna acende em 18,1 s e o interior do túnel e dos ramos só clareia onde o cone bate. O peixe aparece lá dentro até 20,6 s |
+| Nado | Pernas em 3 partes com nadadeiras ondulando; o ritmo do chute segue a velocidade (mais forte no pânico, 26,7 a 29 s) |
+| Máscara e rosto | Sem snorkel; máscara grande com olho e boca legíveis mesmo em 540x960 |
+| Mais camadas de som | 12 efeitos novos da ElevenLabs, cada um no instante da cena (raspão na ponta afiada 24,35 s, relógio 36,6 s, grilos ao anoitecer, passos, carimbo "BUSCA ENCERRADA" 57,1 s, lanterna falhando 88,6 s, corrente 91,4 s, respiração ao emergir 95,85 s, gota 102,6 s, ambientes da mata e da gruta) |
+| Voz | Will (sotaque brasileiro, escolhida pelo Felipe), gerada uma vez; mesmas janelas das frases do original |
+
+Correções da minha revisão quadro a quadro: um retângulo cinza antigo vazava sobre a água e os ramos (removido); o plano de "ele estava morto" ficava vazio (agora mostra o pai); a subida na gruta ficava preta demais (clareei); no close de Gust a lâmpada cobria o rosto (brilho menor, corpo menos inclinado, máscara visível).
+
+## Som (medido no final.mp4, detalhes em `MEDICAO_SOM.md`)
+
+- Final: -15,0 LUFS integrado, pico -3,1 dBFS.
+- Todos os 47 usos de efeito ficam 16 dB ou mais abaixo da voz, na média e também no pico momentâneo (regra OK).
+- Trilha própria 21 dB abaixo da voz.
+
+## Prova de que nada do original entrou
+
+- Durante o render final a pasta `referencia` ficou renomeada para `referencia__OCULTA_DURANTE_RENDER` (log em `estudo/render_final_log.txt`): 3510 de 3510 quadros, saída 0.
+- O código do caso não lê `referencia` nem `Dg51` (a única menção é um comentário dizendo isso).
+- O original só entra no `lado_a_lado.mp4`, para comparar qualidade.
+
+## Ainda abaixo do original
+
+- Animação: personagens de peças rígidas (sem deformar o corpo); o original tem movimentos mais orgânicos.
+- Cenas de superfície com poucos personagens e expressões simples (pai, mãe, Gust).
+- A gruta seca no fim é escura e simples; o original tem mais detalhe de ambiente.

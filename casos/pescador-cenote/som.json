@@ -1,6 +1,6 @@
 {
   "trilha_rel": -21,
-  "silencios_trilha": [[4.6, 5.3], [14.95, 15.2], [27.7, 28.0], [56.6, 56.9]],
+  "silencios_trilha": [[4.6, 5.3], [14.95, 15.2], [27.7, 28.0], [57.05, 57.35]],
   "efeitos": [
     {"arq": "mergulho", "t": 0.95, "rel": -16},
     {"arq": "ambiente_subaquatico", "t": 1.0, "dur": 33.4, "rel": -22, "entra": 0.4, "sai": 0.6, "abaixa": [[9.3, 10.6, -10]]},
@@ -31,7 +31,7 @@
     {"arq": "bolhas", "t": 50.3, "rel": -19},
 
     {"arq": "ambiente_mata", "t": 54.5, "dur": 13.8, "rel": -24, "entra": 0.4, "sai": 0.4},
-    {"arq": "carimbo", "t": 56.65, "rel": -16},
+    {"arq": "carimbo", "t": 57.1, "rel": -16},
     {"arq": "passos_terra", "t": 57.95, "dur": 1.2, "rel": -21, "entra": 0.05, "sai": 0.3},
     {"arq": "passos_terra", "t": 59.3, "dur": 1.3, "rel": -21, "entra": 0.05, "sai": 0.3},
     {"arq": "passos_terra", "t": 62.75, "dur": 1.3, "rel": -21, "entra": 0.05, "sai": 0.3},

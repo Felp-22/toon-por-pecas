@@ -52,6 +52,8 @@ for ev in som['efeitos']:
     f_in, f_out = int(ev.get('entra', 0.01) * SR), int(ev.get('sai', 0.08) * SR)
     x = x.copy(); x[:f_in] *= np.linspace(0, 1, f_in); x[-f_out:] *= np.linspace(1, 0, f_out)
     rel = ev.get('rel', -16); g = 10 ** ((L_fala + rel - lufs(x)) / 20); x *= g
+    mm = momentaneo_max(x)   # nem o pico momentâneo pode passar de 16 dB abaixo da voz
+    if mm > L_fala - 16.3: x *= 10 ** ((L_fala - 16.3 - mm) / 20)
     for a_, b_, db in ev.get('abaixa', []):  # abaixa o efeito num intervalo (ex.: câmera fora da água)
         i0, i1 = int((a_ - ev['t']) * SR), int((b_ - ev['t']) * SR); m = np.ones(len(x)); r = int(0.3 * SR)
         for j in range(max(0, i0 - r), min(len(x), i1 + r)): m[j] = 10 ** (db / 20) if i0 <= j < i1 else 1 - (1 - 10 ** (db / 20)) * (1 - min(abs(j - i0), abs(j - i1)) / r)
@@ -69,7 +71,7 @@ linhas = [f'# Medição do som ({ini:.1f} a {fim:.1f} s)', '', f'- Arquivo final
           '| Efeito | Instante (s) | Volume do efeito (LUFS) | Abaixo da voz (dB) | Pico momentâneo (LUFS) | Pico abaixo da voz (dB) |', '|---|---|---|---|---|---|']
 ok = True
 for arq, tt, x in medidas:
-    Le, Lm = lufs(x * ganho), momentaneo_max(x * ganho); ok &= (Lv - Lm) >= 10
+    Le, Lm = lufs(x * ganho), momentaneo_max(x * ganho); ok &= (Lv - Le) >= 16 and (Lv - Lm) >= 16
     linhas.append(f'| {arq} | {tt:.2f} | {Le:.1f} | {Lv-Le:.1f} | {Lm:.1f} | {Lv-Lm:.1f} |')
-linhas.append(''); linhas.append('Regra (efeitos pelo menos 10 dB abaixo da voz, até no pico momentâneo): ' + ('OK' if ok else 'FALHOU'))
+linhas.append(''); linhas.append('Regra (efeitos pelo menos 16 dB abaixo da voz, na média e no pico momentâneo): ' + ('OK' if ok else 'FALHOU'))
 open(saida.rsplit('.', 1)[0] + '_medicao.md', 'w', encoding='utf8').write('\n'.join(linhas) + '\n'); print('\n'.join(linhas))

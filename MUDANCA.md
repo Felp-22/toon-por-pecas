@@ -26,3 +26,11 @@ Vídeos maiores ficam só no PC, fora do git: `casos/pescador-cenote/saida/trech
 - Qualquer caso ganha legenda com contorno e palavras-chave coloridas ligando três opções no `estilo.js`. Os casos antigos não mudam, porque as opções vêm desligadas.
 - `paraTela` permite pôr rótulos com linha-guia presos a um ponto do cenário, mesmo com a câmera andando.
 - `python nucleo/checar_generico.py` passa: nenhum termo do caso entrou no núcleo.
+
+## Vídeo inteiro (dentro do caso, sem mexer no núcleo)
+
+- `montar_voz.py`: quando uma frase não cabe na janela original, primeiro encurta as pausas longas dentro da frase (reticências) para 0,22 s, depois acelera no máximo 1,2 e, se ainda faltar, empurra a frase seguinte até 0,5 s. Motivo: a voz nova (Will) fala mais devagar e acelerar demais deixa a voz robótica. Resultado: aceleração máxima 1,22 (antes 1,31).
+- `mixar.py`: cada efeito fica 16 dB abaixo da voz também no pico momentâneo (antes só a média), e a medição falha se algum passar.
+- `folha.py`: monta a folha de quadros com o tempo de cada quadro para revisão.
+- Antes e depois: o vídeo final fica só no PC (`C:\Trabalho\producao-ainda-vivo\final.mp4`, 66 MB). Comparação de qualidade em `lado_a_lado.mp4`, também fora do git.
+- Próximos vídeos: as três regras acima valem para qualquer caso com voz da ElevenLabs encaixada nos tempos do original.

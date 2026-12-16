@@ -201,7 +201,7 @@ function cena(t) {
       else gust.position.set(p[0], p[1], 6.4);
       gust.userData.pose({ t, chute, angulo: ang, dir, parado, bracoExtra, semBocal, grita, olhar: t > 103.6 ? [0.2, 0.6] : [1, 0] });
       /* olho arregalado quando percebe que Erasto pode estar vivo */
-      gust.userData.olho.scale.setScalar(1 + 0.45 * seg(t, 105.9, 106.3));
+      gust.userData.olho.scale.setScalar(1 + 0.45 * seg(t, 105.6, 106.0));
       /* lanterna de mão: acesa no 1º mergulho e no 2º até apagar (88,6 a 89,03 pisca) */
       const pisca = t >= 88.6 && t < 89.03 ? (Math.sin(t * 60) > 0 ? 1 : 0) : 1; luzG.visible = (t >= 69.4 && t < 85.0) || (t >= 87 && t < 89.03 && pisca);
       /* lâmpada do capacete: acende na gruta (96,35) */
@@ -235,7 +235,7 @@ function cena(t) {
     { const a = P(A.ARPAO_CHAO[0] + 0.5, A.ARPAO_CHAO[1] + 0.2); G.rotulo(c, W, H, '57 M', a, [W * 0.78, H * 0.22], J(t, 48.9, 50.4, 0.25)); }
     G.titulo(c, W, H, [['DEPOIS DISSO:'], ['NADA', '#ff5a4a']], J(t, 50.2, 54.2, 0.25), 0.17, 84);
     G.calendario(c, W, H, 1 + 6 * seg(t, 54.7, 56.5), J(t, 54.5, 57.4, 0.25), 0.17);
-    G.carimbo(c, W, H, ['BUSCA', 'ENCERRADA'], J(t, 56.6, 58.9, 0.12), 0.36);
+    G.carimbo(c, W, H, ['BUSCA', 'ENCERRADA'], J(t, 57.05, 58.9, 0.12), 0.36);
     /* família e Gust */
     G.cracha(c, W, H, 'MERGULHADOR DE CAVERNAS (EUA)', 'HARRY GUST', J(t, 63.3, 65.9, 0.35), 0.15);
     G.titulo(c, W, H, [['ACHAR O'], ['CORPO', C.destaque]], J(t, 66.4, 67.85, 0.2), 0.17, 104);
