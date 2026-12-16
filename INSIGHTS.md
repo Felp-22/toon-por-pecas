@@ -387,3 +387,9 @@ Formato de cada entrada: feedback do Felipe nas palavras dele, o que foi entregu
 **Regra nova:** câmera em `nucleo/curva.js` (`curvaSuave`), assunto de cada frase em `ASSUNTOS`, rótulos por `nucleo/rotulos.js`, cabos e jatos por `nucleo/cabo.js`, página ligada com `ligarChecagem` de `nucleo/checagem.js`. Detalhes em ARMADILHAS.md, seção [I-23].
 
 **Verificação:** antes de entregar, `node nucleo/checar.mjs` sem acusação no vídeo inteiro (ou com cada acusação restante explicada na entrega).
+
+## I-24 — Caso cartucho: o método aguentou um tema novo inteiro
+
+- O tema #6 foi refeito do zero só com o repositório: um mundo, uma página, uma curva de câmera, assuntos declarados por frase, rótulos pelo núcleo, pavio por `pontosDeCabo`.
+- Uma rodada de correção pela folha de quadros e pela checagem: 7 defeitos de enquadramento, todos achados ou confirmados por `checar.mjs` (final: 540 quadros, nada encontrado; aceleração máxima 60,5 com limite 170 em cm).
+- Duas armadilhas novas viraram regra (ARMADILHAS.md, seção do caso cartucho): `back` do núcleo não pode ficar negativa, e a curva da câmera precisa abrir no Node sem three.js.
