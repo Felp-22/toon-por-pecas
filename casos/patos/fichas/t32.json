@@ -1,0 +1,97 @@
+{
+ "take": 32,
+ "nome": "cerca",
+ "video": {
+  "inicio": 96.472,
+  "fim": 98.805
+ },
+ "referencia": {
+  "instante_equivalente": 90,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 2.333,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "alto, vendo a fazenda inteira"
+  },
+  {
+   "t": 0.778,
+   "descricao": "postes sobem um a um"
+  },
+  {
+   "t": 1.555,
+   "descricao": "tela sobe entre os postes"
+  },
+  {
+   "t": 2.333,
+   "descricao": "rótulo \"tela de aço\""
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 2.333,
+   "quem": "cerca",
+   "verbo": "sobe",
+   "objeto": "em volta da fazenda",
+   "muda_no_mundo": "fazenda cercada"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "cerca de tela"
+ ],
+ "texto": "Então você cerca tudo com tela de aço,",
+ "palavras": [
+  {
+   "w": "Então",
+   "a": 0.05,
+   "b": 0.328
+  },
+  {
+   "w": "você",
+   "a": 0.352,
+   "b": 0.549
+  },
+  {
+   "w": "cerca",
+   "a": 0.619,
+   "b": 0.92
+  },
+  {
+   "w": "tudo",
+   "a": 1.002,
+   "b": 1.362
+  },
+  {
+   "w": "com",
+   "a": 1.42,
+   "b": 1.547
+  },
+  {
+   "w": "tela",
+   "a": 1.594,
+   "b": 1.814
+  },
+  {
+   "w": "de",
+   "a": 1.872,
+   "b": 1.954
+  },
+  {
+   "w": "aço,",
+   "a": 2.012,
+   "b": 2.314
+  }
+ ]
+}

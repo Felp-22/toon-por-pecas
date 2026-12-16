@@ -1,0 +1,80 @@
+{
+ "take": 15,
+ "nome": "bombaSolar",
+ "video": {
+  "inicio": 44.265,
+  "fim": 45.658
+ },
+ "referencia": {
+  "instante_equivalente": 41,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 1.393,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "frente baixa, na bomba dentro da água"
+  },
+  {
+   "t": 0.464,
+   "descricao": "aproxima"
+  },
+  {
+   "t": 0.929,
+   "descricao": "bolhas"
+  },
+  {
+   "t": 1.393,
+   "descricao": "rótulo \"bomba solar\""
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 1.393,
+   "quem": "bomba",
+   "verbo": "roda",
+   "objeto": "água",
+   "muda_no_mundo": "cascata continua"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [],
+ "texto": "Essa é a bomba solar.",
+ "palavras": [
+  {
+   "w": "Essa",
+   "a": 0.05,
+   "b": 0.398
+  },
+  {
+   "w": "é",
+   "a": 0.433,
+   "b": 0.456
+  },
+  {
+   "w": "a",
+   "a": 0.514,
+   "b": 0.537
+  },
+  {
+   "w": "bomba",
+   "a": 0.584,
+   "b": 0.827
+  },
+  {
+   "w": "solar.",
+   "a": 0.862,
+   "b": 1.28
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "take": 40,
+ "nome": "proteina",
+ "video": {
+  "inicio": 127.971,
+  "fim": 130.966
+ },
+ "referencia": {
+  "instante_equivalente": 116,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 2.995,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "bacia e pata"
+  },
+  {
+   "t": 0.998,
+   "descricao": "pata chega andando"
+  },
+  {
+   "t": 1.997,
+   "descricao": "come a lentilha"
+  },
+  {
+   "t": 2.995,
+   "descricao": "rótulo \"proteína\""
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 2.995,
+   "quem": "pata",
+   "verbo": "come",
+   "objeto": "lentilha",
+   "muda_no_mundo": "menos lentilha"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [],
+ "texto": "proteína, a mesma coisa que você paga na ração.",
+ "palavras": [
+  {
+   "w": "proteína,",
+   "a": 0.05,
+   "b": 0.642
+  },
+  {
+   "w": "a",
+   "a": 0.804,
+   "b": 0.862
+  },
+  {
+   "w": "mesma",
+   "a": 0.967,
+   "b": 1.362
+  },
+  {
+   "w": "coisa",
+   "a": 1.42,
+   "b": 1.71
+  },
+  {
+   "w": "que",
+   "a": 1.745,
+   "b": 1.814
+  },
+  {
+   "w": "você",
+   "a": 1.849,
+   "b": 2.035
+  },
+  {
+   "w": "paga",
+   "a": 2.105,
+   "b": 2.325
+  },
+  {
+   "w": "na",
+   "a": 2.36,
+   "b": 2.418
+  },
+  {
+   "w": "ração.",
+   "a": 2.441,
+   "b": 2.882
+  }
+ ]
+}

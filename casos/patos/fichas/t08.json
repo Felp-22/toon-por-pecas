@@ -1,0 +1,105 @@
+{
+ "take": 8,
+ "nome": "rampa",
+ "video": {
+  "inicio": 18.089,
+  "fim": 20.156
+ },
+ "referencia": {
+  "instante_equivalente": 16,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 2.067,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "direita do lago, perto da rampa"
+  },
+  {
+   "t": 0.689,
+   "descricao": "a rampa cai e assenta na borda"
+  },
+  {
+   "t": 1.378,
+   "descricao": "uma pata nada até a rampa"
+  },
+  {
+   "t": 2.067,
+   "descricao": "ela sobe a rampa e sai"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 2.067,
+   "quem": "rampa",
+   "verbo": "cai",
+   "objeto": "borda",
+   "muda_no_mundo": "rampa encostada"
+  },
+  {
+   "de": 0,
+   "ate": 2.067,
+   "quem": "pata",
+   "verbo": "sobe",
+   "objeto": "rampa",
+   "muda_no_mundo": "pata fora da água"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "rampa"
+ ],
+ "texto": "rampa de madeira pra eles saírem da água.",
+ "palavras": [
+  {
+   "w": "rampa",
+   "a": 0.05,
+   "b": 0.283
+  },
+  {
+   "w": "de",
+   "a": 0.317,
+   "b": 0.375
+  },
+  {
+   "w": "madeira",
+   "a": 0.422,
+   "b": 0.724
+  },
+  {
+   "w": "pra",
+   "a": 0.759,
+   "b": 0.886
+  },
+  {
+   "w": "eles",
+   "a": 0.921,
+   "b": 1.095
+  },
+  {
+   "w": "saírem",
+   "a": 1.118,
+   "b": 1.443
+  },
+  {
+   "w": "da",
+   "a": 1.478,
+   "b": 1.571
+  },
+  {
+   "w": "água.",
+   "a": 1.606,
+   "b": 1.978
+  }
+ ]
+}

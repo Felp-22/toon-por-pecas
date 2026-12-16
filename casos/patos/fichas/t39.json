@@ -1,0 +1,143 @@
+{
+ "take": 39,
+ "nome": "bacia",
+ "video": {
+  "inicio": 121.829,
+  "fim": 127.971
+ },
+ "referencia": {
+  "instante_equivalente": 112,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 6.142,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "bacia de perto"
+  },
+  {
+   "t": 2.047,
+   "descricao": "bacia cai"
+  },
+  {
+   "t": 4.095,
+   "descricao": "lentilha aparece"
+  },
+  {
+   "t": 6.142,
+   "descricao": "lentilha se espalha"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 6.142,
+   "quem": "lentilha",
+   "verbo": "dobra",
+   "objeto": "água da bacia",
+   "muda_no_mundo": "bacia coberta"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "bacia",
+  "lentilha-d'água"
+ ],
+ "texto": "E numa bacia, você cria lentilha-d'água: folhinhas que boiam, dobram em dois dias e são cheias de",
+ "palavras": [
+  {
+   "w": "E",
+   "a": 0.05,
+   "b": 0.12
+  },
+  {
+   "w": "numa",
+   "a": 0.189,
+   "b": 0.387
+  },
+  {
+   "w": "bacia,",
+   "a": 0.433,
+   "b": 0.932
+  },
+  {
+   "w": "você",
+   "a": 1.13,
+   "b": 1.327
+  },
+  {
+   "w": "cria",
+   "a": 1.385,
+   "b": 1.629
+  },
+  {
+   "w": "lentilha-d'água:",
+   "a": 1.675,
+   "b": 2.569
+  },
+  {
+   "w": "folhinhas",
+   "a": 2.767,
+   "b": 3.15
+  },
+  {
+   "w": "que",
+   "a": 3.196,
+   "b": 3.266
+  },
+  {
+   "w": "boiam,",
+   "a": 3.324,
+   "b": 3.754
+  },
+  {
+   "w": "dobram",
+   "a": 3.893,
+   "b": 4.311
+  },
+  {
+   "w": "em",
+   "a": 4.357,
+   "b": 4.427
+  },
+  {
+   "w": "dois",
+   "a": 4.485,
+   "b": 4.752
+  },
+  {
+   "w": "dias",
+   "a": 4.822,
+   "b": 5.147
+  },
+  {
+   "w": "e",
+   "a": 5.344,
+   "b": 5.483
+  },
+  {
+   "w": "são",
+   "a": 5.541,
+   "b": 5.727
+  },
+  {
+   "w": "cheias",
+   "a": 5.75,
+   "b": 6.052
+  },
+  {
+   "w": "de",
+   "a": 6.087,
+   "b": 6.145
+  }
+ ]
+}

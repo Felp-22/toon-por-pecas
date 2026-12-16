@@ -1,0 +1,75 @@
+{
+ "take": 12,
+ "nome": "biofiltro",
+ "video": {
+  "inicio": 34.071,
+  "fim": 35.371
+ },
+ "referencia": {
+  "instante_equivalente": 32,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 1.3,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "recua mostrando lago e filtro"
+  },
+  {
+   "t": 0.433,
+   "descricao": "continua recuando"
+  },
+  {
+   "t": 0.867,
+   "descricao": "rótulo \"biofiltro\""
+  },
+  {
+   "t": 1.3,
+   "descricao": "visto verde"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 1.3,
+   "quem": "cascata",
+   "verbo": "corre",
+   "objeto": "água",
+   "muda_no_mundo": "água limpa"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [],
+ "texto": "Esse é o biofiltro.",
+ "palavras": [
+  {
+   "w": "Esse",
+   "a": 0.05,
+   "b": 0.363
+  },
+  {
+   "w": "é",
+   "a": 0.387,
+   "b": 0.41
+  },
+  {
+   "w": "o",
+   "a": 0.456,
+   "b": 0.491
+  },
+  {
+   "w": "biofiltro.",
+   "a": 0.537,
+   "b": 1.246
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "take": 23,
+ "nome": "chuva",
+ "video": {
+  "inicio": 65.313,
+  "fim": 69.074
+ },
+ "referencia": {
+  "instante_equivalente": 61,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 3.761,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "casinha na chuva, de frente"
+  },
+  {
+   "t": 1.254,
+   "descricao": "chuva cai no telhado"
+  },
+  {
+   "t": 2.507,
+   "descricao": "água corre na calha"
+  },
+  {
+   "t": 3.761,
+   "descricao": "rótulos \"2,5 cm\" e \"9 m²\""
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 3.761,
+   "quem": "chuva",
+   "verbo": "cai",
+   "objeto": "telhado",
+   "muda_no_mundo": "água na calha"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "chuva"
+ ],
+ "texto": "Dois centímetros e meio de chuva num telhado de nove metros quadrados",
+ "palavras": [
+  {
+   "w": "Dois",
+   "a": 0.05,
+   "b": 0.259
+  },
+  {
+   "w": "centímetros",
+   "a": 0.282,
+   "b": 0.851
+  },
+  {
+   "w": "e",
+   "a": 0.92,
+   "b": 0.944
+  },
+  {
+   "w": "meio",
+   "a": 1.002,
+   "b": 1.211
+  },
+  {
+   "w": "de",
+   "a": 1.257,
+   "b": 1.338
+  },
+  {
+   "w": "chuva",
+   "a": 1.385,
+   "b": 1.722
+  },
+  {
+   "w": "num",
+   "a": 1.768,
+   "b": 1.861
+  },
+  {
+   "w": "telhado",
+   "a": 1.896,
+   "b": 2.256
+  },
+  {
+   "w": "de",
+   "a": 2.302,
+   "b": 2.372
+  },
+  {
+   "w": "nove",
+   "a": 2.441,
+   "b": 2.697
+  },
+  {
+   "w": "metros",
+   "a": 2.743,
+   "b": 2.999
+  },
+  {
+   "w": "quadrados",
+   "a": 3.033,
+   "b": 3.591
+  }
+ ]
+}

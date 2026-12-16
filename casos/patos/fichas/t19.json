@@ -1,0 +1,137 @@
+{
+ "take": 19,
+ "nome": "alga",
+ "video": {
+  "inicio": 53.494,
+  "fim": 57.221
+ },
+ "referencia": {
+  "instante_equivalente": 50,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 3.727,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "frente, perto do fundo do lago"
+  },
+  {
+   "t": 1.242,
+   "descricao": "alga cresce nas paredes"
+  },
+  {
+   "t": 2.485,
+   "descricao": "peixes comem a alga"
+  },
+  {
+   "t": 3.727,
+   "descricao": "rótulo \"alga\""
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 3.727,
+   "quem": "alga",
+   "verbo": "cresce",
+   "objeto": "parede do lago",
+   "muda_no_mundo": "peixes comendo"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "alga"
+ ],
+ "texto": "E o cocô dos patos faz crescer a alga que os peixes comem, e de quebra",
+ "palavras": [
+  {
+   "w": "E",
+   "a": 0.05,
+   "b": 0.12
+  },
+  {
+   "w": "o",
+   "a": 0.178,
+   "b": 0.201
+  },
+  {
+   "w": "cocô",
+   "a": 0.248,
+   "b": 0.445
+  },
+  {
+   "w": "dos",
+   "a": 0.503,
+   "b": 0.619
+  },
+  {
+   "w": "patos",
+   "a": 0.689,
+   "b": 1.049
+  },
+  {
+   "w": "faz",
+   "a": 1.153,
+   "b": 1.327
+  },
+  {
+   "w": "crescer",
+   "a": 1.374,
+   "b": 1.745
+  },
+  {
+   "w": "a",
+   "a": 1.826,
+   "b": 1.85
+  },
+  {
+   "w": "alga",
+   "a": 1.919,
+   "b": 2.163
+  },
+  {
+   "w": "que",
+   "a": 2.198,
+   "b": 2.268
+  },
+  {
+   "w": "os",
+   "a": 2.291,
+   "b": 2.349
+  },
+  {
+   "w": "peixes",
+   "a": 2.419,
+   "b": 2.709
+  },
+  {
+   "w": "comem,",
+   "a": 2.767,
+   "b": 3.115
+  },
+  {
+   "w": "e",
+   "a": 3.196,
+   "b": 3.278
+  },
+  {
+   "w": "de",
+   "a": 3.347,
+   "b": 3.429
+  },
+  {
+   "w": "quebra",
+   "a": 3.475,
+   "b": 3.742
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "take": 26,
+ "nome": "frio",
+ "video": {
+  "inicio": 74.761,
+  "fim": 78.326
+ },
+ "referencia": {
+  "instante_equivalente": 68,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 3.565,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "dentro da casinha, à noite, no ninho"
+  },
+  {
+   "t": 1.188,
+   "descricao": "ovos com frio (azulados)"
+  },
+  {
+   "t": 2.377,
+   "descricao": "aproxima"
+  },
+  {
+   "t": 3.565,
+   "descricao": "X vermelho"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 3.565,
+   "quem": "ovos",
+   "verbo": "esfriam",
+   "objeto": "ninho",
+   "muda_no_mundo": "ovos frios"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "ninho",
+  "ovos"
+ ],
+ "texto": "Mas nas noites frias, os ovos esfriam e nenhum choca.",
+ "palavras": [
+  {
+   "w": "Mas",
+   "a": 0.05,
+   "b": 0.271
+  },
+  {
+   "w": "nas",
+   "a": 0.341,
+   "b": 0.468
+  },
+  {
+   "w": "noites",
+   "a": 0.526,
+   "b": 0.817
+  },
+  {
+   "w": "frias,",
+   "a": 0.886,
+   "b": 1.327
+  },
+  {
+   "w": "os",
+   "a": 1.432,
+   "b": 1.548
+  },
+  {
+   "w": "ovos",
+   "a": 1.629,
+   "b": 1.873
+  },
+  {
+   "w": "esfriam",
+   "a": 1.943,
+   "b": 2.372
+  },
+  {
+   "w": "e",
+   "a": 2.535,
+   "b": 2.639
+  },
+  {
+   "w": "nenhum",
+   "a": 2.686,
+   "b": 3.011
+  },
+  {
+   "w": "choca.",
+   "a": 3.069,
+   "b": 3.51
+  }
+ ]
+}

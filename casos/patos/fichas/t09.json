@@ -1,0 +1,155 @@
+{
+ "take": 9,
+ "nome": "verde",
+ "video": {
+  "inicio": 20.156,
+  "fim": 25.218
+ },
+ "referencia": {
+  "instante_equivalente": 20,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 5.062,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "frente, média"
+  },
+  {
+   "t": 1.687,
+   "descricao": "a água fica verde"
+  },
+  {
+   "t": 3.375,
+   "descricao": "linhas de fedor sobem"
+  },
+  {
+   "t": 5.062,
+   "descricao": "fazendeiro tampa o nariz; X vermelho"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 5.062,
+   "quem": "água",
+   "verbo": "fica verde",
+   "objeto": "lago",
+   "muda_no_mundo": "água verde e suja"
+  },
+  {
+   "de": 0,
+   "ate": 5.062,
+   "quem": "fazendeiro",
+   "verbo": "tampa",
+   "objeto": "nariz",
+   "muda_no_mundo": "reage ao cheiro"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "água verde"
+ ],
+ "texto": "Mas em poucos dias a água fica verde e começa a feder, porque pato faz cocô sem parar.",
+ "palavras": [
+  {
+   "w": "Mas",
+   "a": 0.05,
+   "b": 0.236
+  },
+  {
+   "w": "em",
+   "a": 0.305,
+   "b": 0.363
+  },
+  {
+   "w": "poucos",
+   "a": 0.421,
+   "b": 0.712
+  },
+  {
+   "w": "dias",
+   "a": 0.758,
+   "b": 1.072
+  },
+  {
+   "w": "a",
+   "a": 1.234,
+   "b": 1.304
+  },
+  {
+   "w": "água",
+   "a": 1.373,
+   "b": 1.617
+  },
+  {
+   "w": "fica",
+   "a": 1.664,
+   "b": 1.884
+  },
+  {
+   "w": "verde",
+   "a": 1.954,
+   "b": 2.267
+  },
+  {
+   "w": "e",
+   "a": 2.302,
+   "b": 2.325
+  },
+  {
+   "w": "começa",
+   "a": 2.383,
+   "b": 2.755
+  },
+  {
+   "w": "a",
+   "a": 2.79,
+   "b": 2.825
+  },
+  {
+   "w": "feder,",
+   "a": 2.871,
+   "b": 3.266
+  },
+  {
+   "w": "porque",
+   "a": 3.37,
+   "b": 3.626
+  },
+  {
+   "w": "pato",
+   "a": 3.684,
+   "b": 3.928
+  },
+  {
+   "w": "faz",
+   "a": 3.974,
+   "b": 4.113
+  },
+  {
+   "w": "cocô",
+   "a": 4.183,
+   "b": 4.415
+  },
+  {
+   "w": "sem",
+   "a": 4.462,
+   "b": 4.578
+  },
+  {
+   "w": "parar.",
+   "a": 4.624,
+   "b": 5.007
+  }
+ ]
+}

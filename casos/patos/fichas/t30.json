@@ -1,0 +1,133 @@
+{
+ "take": 30,
+ "nome": "bateria",
+ "video": {
+  "inicio": 88.194,
+  "fim": 92.153
+ },
+ "referencia": {
+  "instante_equivalente": 82,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 3.959,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "dentro, embaixo da mesa"
+  },
+  {
+   "t": 1.32,
+   "descricao": "bateria cai no chão"
+  },
+  {
+   "t": 2.639,
+   "descricao": "cabos ligam"
+  },
+  {
+   "t": 3.959,
+   "descricao": "barra verde enche; visto"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 3.959,
+   "quem": "bateria",
+   "verbo": "guarda",
+   "objeto": "energia",
+   "muda_no_mundo": "visor volta a acender"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "bateria",
+  "controlador"
+ ],
+ "texto": "Então você põe uma bateria, que guarda o sol do dia pra usar de noite.",
+ "palavras": [
+  {
+   "w": "Então",
+   "a": 0.05,
+   "b": 0.317
+  },
+  {
+   "w": "você",
+   "a": 0.34,
+   "b": 0.514
+  },
+  {
+   "w": "põe",
+   "a": 0.572,
+   "b": 0.735
+  },
+  {
+   "w": "uma",
+   "a": 0.758,
+   "b": 0.874
+  },
+  {
+   "w": "bateria,",
+   "a": 0.909,
+   "b": 1.455
+  },
+  {
+   "w": "que",
+   "a": 1.594,
+   "b": 1.699
+  },
+  {
+   "w": "guarda",
+   "a": 1.768,
+   "b": 2.082
+  },
+  {
+   "w": "o",
+   "a": 2.105,
+   "b": 2.128
+  },
+  {
+   "w": "sol",
+   "a": 2.198,
+   "b": 2.395
+  },
+  {
+   "w": "do",
+   "a": 2.442,
+   "b": 2.523
+  },
+  {
+   "w": "dia",
+   "a": 2.581,
+   "b": 2.86
+  },
+  {
+   "w": "pra",
+   "a": 2.941,
+   "b": 3.126
+  },
+  {
+   "w": "usar",
+   "a": 3.161,
+   "b": 3.382
+  },
+  {
+   "w": "de",
+   "a": 3.417,
+   "b": 3.486
+  },
+  {
+   "w": "noite.",
+   "a": 3.544,
+   "b": 3.904
+  }
+ ]
+}

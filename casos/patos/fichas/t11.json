@@ -1,0 +1,137 @@
+{
+ "take": 11,
+ "nome": "bomba",
+ "video": {
+  "inicio": 29.49,
+  "fim": 34.071
+ },
+ "referencia": {
+  "instante_equivalente": 28,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 4.581,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "de cima e da frente, vendo bomba e cascata"
+  },
+  {
+   "t": 1.527,
+   "descricao": "bomba cai no fundo do lago"
+  },
+  {
+   "t": 3.054,
+   "descricao": "cano sobe até a caixa"
+  },
+  {
+   "t": 4.581,
+   "descricao": "água cai da cascata com bolhas"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 4.581,
+   "quem": "bomba",
+   "verbo": "puxa",
+   "objeto": "água do lago",
+   "muda_no_mundo": "água sobe pelo cano"
+  },
+  {
+   "de": 0,
+   "ate": 4.581,
+   "quem": "cascata",
+   "verbo": "devolve",
+   "objeto": "água limpa",
+   "muda_no_mundo": "bolhas de oxigênio no lago"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "bomba",
+  "cano",
+  "cascata"
+ ],
+ "texto": "E uma bomba devolve a água limpa por uma cascata, que joga oxigênio nela.",
+ "palavras": [
+  {
+   "w": "E",
+   "a": 0.05,
+   "b": 0.12
+  },
+  {
+   "w": "uma",
+   "a": 0.19,
+   "b": 0.341
+  },
+  {
+   "w": "bomba",
+   "a": 0.387,
+   "b": 0.735
+  },
+  {
+   "w": "devolve",
+   "a": 0.782,
+   "b": 1.258
+  },
+  {
+   "w": "a",
+   "a": 1.281,
+   "b": 1.304
+  },
+  {
+   "w": "água",
+   "a": 1.351,
+   "b": 1.583
+  },
+  {
+   "w": "limpa",
+   "a": 1.629,
+   "b": 1.896
+  },
+  {
+   "w": "por",
+   "a": 1.931,
+   "b": 2.059
+  },
+  {
+   "w": "uma",
+   "a": 2.094,
+   "b": 2.187
+  },
+  {
+   "w": "cascata,",
+   "a": 2.221,
+   "b": 2.79
+  },
+  {
+   "w": "que",
+   "a": 2.872,
+   "b": 2.976
+  },
+  {
+   "w": "joga",
+   "a": 3.046,
+   "b": 3.313
+  },
+  {
+   "w": "oxigênio",
+   "a": 3.336,
+   "b": 3.87
+  },
+  {
+   "w": "nela.",
+   "a": 3.916,
+   "b": 4.242
+  }
+ ]
+}

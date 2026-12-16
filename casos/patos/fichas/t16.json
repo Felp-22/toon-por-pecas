@@ -1,0 +1,87 @@
+{
+ "take": 16,
+ "nome": "larvas",
+ "video": {
+  "inicio": 45.658,
+  "fim": 47.136
+ },
+ "referencia": {
+  "instante_equivalente": 44,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 1.478,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "frente bem baixa, na superfície da água em corte"
+  },
+  {
+   "t": 0.493,
+   "descricao": "larvas mexendo sob a superfície"
+  },
+  {
+   "t": 0.985,
+   "descricao": "aproxima"
+  },
+  {
+   "t": 1.478,
+   "descricao": "sobe para o rosto do fazendeiro"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 1.478,
+   "quem": "larvas",
+   "verbo": "mexem",
+   "objeto": "água parada",
+   "muda_no_mundo": "larvas na superfície"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "larvas"
+ ],
+ "texto": "Só que água parada ainda cria",
+ "palavras": [
+  {
+   "w": "Só",
+   "a": 0.05,
+   "b": 0.189
+  },
+  {
+   "w": "que",
+   "a": 0.235,
+   "b": 0.317
+  },
+  {
+   "w": "água",
+   "a": 0.375,
+   "b": 0.549
+  },
+  {
+   "w": "parada",
+   "a": 0.595,
+   "b": 0.979
+  },
+  {
+   "w": "ainda",
+   "a": 1.002,
+   "b": 1.211
+  },
+  {
+   "w": "cria",
+   "a": 1.246,
+   "b": 1.431
+  }
+ ]
+}

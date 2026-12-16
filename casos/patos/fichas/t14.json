@@ -1,0 +1,167 @@
+{
+ "take": 14,
+ "nome": "painel",
+ "video": {
+  "inicio": 39.609,
+  "fim": 44.265
+ },
+ "referencia": {
+  "instante_equivalente": 40,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 4.656,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "telhado da casinha"
+  },
+  {
+   "t": 1.552,
+   "descricao": "painel cai e assenta no telhado"
+  },
+  {
+   "t": 3.104,
+   "descricao": "cabo desce até a bomba"
+  },
+  {
+   "t": 4.656,
+   "descricao": "recua; conta R$ 0 com visto"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 4.656,
+   "quem": "painel",
+   "verbo": "cai",
+   "objeto": "telhado",
+   "muda_no_mundo": "painel no telhado"
+  },
+  {
+   "de": 0,
+   "ate": 4.656,
+   "quem": "cabo",
+   "verbo": "liga",
+   "objeto": "bomba",
+   "muda_no_mundo": "bomba roda com sol"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "casinha",
+  "painel solar",
+  "cabo"
+ ],
+ "texto": "Então você liga a bomba num painel solar, e ela passa a rodar de graça, com a luz do sol.",
+ "palavras": [
+  {
+   "w": "Então",
+   "a": 0.05,
+   "b": 0.363
+  },
+  {
+   "w": "você",
+   "a": 0.398,
+   "b": 0.561
+  },
+  {
+   "w": "liga",
+   "a": 0.63,
+   "b": 0.804
+  },
+  {
+   "w": "a",
+   "a": 0.828,
+   "b": 0.851
+  },
+  {
+   "w": "bomba",
+   "a": 0.897,
+   "b": 1.211
+  },
+  {
+   "w": "num",
+   "a": 1.246,
+   "b": 1.339
+  },
+  {
+   "w": "painel",
+   "a": 1.385,
+   "b": 1.664
+  },
+  {
+   "w": "solar,",
+   "a": 1.71,
+   "b": 2.151
+  },
+  {
+   "w": "e",
+   "a": 2.314,
+   "b": 2.395
+  },
+  {
+   "w": "ela",
+   "a": 2.418,
+   "b": 2.581
+  },
+  {
+   "w": "passa",
+   "a": 2.651,
+   "b": 2.906
+  },
+  {
+   "w": "a",
+   "a": 2.929,
+   "b": 2.952
+  },
+  {
+   "w": "rodar",
+   "a": 2.999,
+   "b": 3.254
+  },
+  {
+   "w": "de",
+   "a": 3.289,
+   "b": 3.37
+  },
+  {
+   "w": "graça,",
+   "a": 3.417,
+   "b": 3.777
+  },
+  {
+   "w": "com",
+   "a": 3.8,
+   "b": 3.881
+  },
+  {
+   "w": "a",
+   "a": 3.904,
+   "b": 3.928
+  },
+  {
+   "w": "luz",
+   "a": 3.951,
+   "b": 4.125
+  },
+  {
+   "w": "do",
+   "a": 4.16,
+   "b": 4.241
+  },
+  {
+   "w": "sol.",
+   "a": 4.299,
+   "b": 4.601
+  }
+ ]
+}

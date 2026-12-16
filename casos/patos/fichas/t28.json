@@ -1,0 +1,92 @@
+{
+ "take": 28,
+ "nome": "semSol",
+ "video": {
+  "inicio": 84.711,
+  "fim": 86.592
+ },
+ "referencia": {
+  "instante_equivalente": 76,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 1.881,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "fora, casinha à noite, painel"
+  },
+  {
+   "t": 0.627,
+   "descricao": "aproxima do painel"
+  },
+  {
+   "t": 1.254,
+   "descricao": "painel sem sol"
+  },
+  {
+   "t": 1.881,
+   "descricao": "X vermelho"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 1.881,
+   "quem": "painel",
+   "verbo": "para",
+   "objeto": "sem luz",
+   "muda_no_mundo": "sem energia"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "lua"
+ ],
+ "texto": "Mas de noite não tem sol, e",
+ "palavras": [
+  {
+   "w": "Mas",
+   "a": 0.05,
+   "b": 0.212
+  },
+  {
+   "w": "de",
+   "a": 0.247,
+   "b": 0.294
+  },
+  {
+   "w": "noite",
+   "a": 0.352,
+   "b": 0.723
+  },
+  {
+   "w": "não",
+   "a": 0.863,
+   "b": 1.037
+  },
+  {
+   "w": "tem",
+   "a": 1.083,
+   "b": 1.234
+  },
+  {
+   "w": "sol,",
+   "a": 1.304,
+   "b": 1.617
+  },
+  {
+   "w": "e",
+   "a": 1.757,
+   "b": 1.826
+  }
+ ]
+}

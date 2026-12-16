@@ -1,0 +1,152 @@
+{
+ "take": 38,
+ "nome": "milho",
+ "video": {
+  "inicio": 116.999,
+  "fim": 121.829
+ },
+ "referencia": {
+  "instante_equivalente": 108,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 4.83,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "canteiro de milho, esquerda"
+  },
+  {
+   "t": 1.61,
+   "descricao": "canteiro aparece"
+  },
+  {
+   "t": 3.22,
+   "descricao": "milho cresce"
+  },
+  {
+   "t": 4.83,
+   "descricao": "mangueira rega"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 4.83,
+   "quem": "milho",
+   "verbo": "cresce",
+   "objeto": "canteiro",
+   "muda_no_mundo": "milho alto"
+  },
+  {
+   "de": 0,
+   "ate": 4.83,
+   "quem": "mangueira",
+   "verbo": "rega",
+   "objeto": "milho",
+   "muda_no_mundo": "água com adubo"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "canteiro",
+  "milho",
+  "mangueira"
+ ],
+ "texto": "Então você planta milho bem do lado do lago, e rega com essa água cheia de adubo.",
+ "palavras": [
+  {
+   "w": "Então",
+   "a": 0.05,
+   "b": 0.41
+  },
+  {
+   "w": "você",
+   "a": 0.445,
+   "b": 0.642
+  },
+  {
+   "w": "planta",
+   "a": 0.712,
+   "b": 1.06
+  },
+  {
+   "w": "milho",
+   "a": 1.13,
+   "b": 1.431
+  },
+  {
+   "w": "bem",
+   "a": 1.501,
+   "b": 1.71
+  },
+  {
+   "w": "do",
+   "a": 1.768,
+   "b": 1.849
+  },
+  {
+   "w": "lado",
+   "a": 1.907,
+   "b": 2.14
+  },
+  {
+   "w": "do",
+   "a": 2.186,
+   "b": 2.267
+  },
+  {
+   "w": "lago,",
+   "a": 2.325,
+   "b": 2.697
+  },
+  {
+   "w": "e",
+   "a": 2.767,
+   "b": 2.871
+  },
+  {
+   "w": "rega",
+   "a": 2.917,
+   "b": 3.185
+  },
+  {
+   "w": "com",
+   "a": 3.231,
+   "b": 3.324
+  },
+  {
+   "w": "essa",
+   "a": 3.393,
+   "b": 3.568
+  },
+  {
+   "w": "água",
+   "a": 3.626,
+   "b": 3.858
+  },
+  {
+   "w": "cheia",
+   "a": 3.905,
+   "b": 4.195
+  },
+  {
+   "w": "de",
+   "a": 4.253,
+   "b": 4.311
+  },
+  {
+   "w": "adubo.",
+   "a": 4.358,
+   "b": 4.799
+  }
+ ]
+}

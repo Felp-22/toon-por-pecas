@@ -1,0 +1,11 @@
+# Termos deste caso. Não podem aparecer no método sem a marca [caso: patos].
+pato
+patinho
+lona
+biofiltro
+tilápia
+lentilha
+chocadeira
+raposa
+calha
+fazendeiro

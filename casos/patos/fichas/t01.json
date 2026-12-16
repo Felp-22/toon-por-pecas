@@ -1,0 +1,90 @@
+{
+ "take": 1,
+ "nome": "cavar",
+ "video": {
+  "inicio": 0,
+  "fim": 1.254
+ },
+ "referencia": {
+  "instante_equivalente": 2,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 1.254,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "frente do lago, um pouco acima do chão, olhando o buraco; horizonte a 30% do alto"
+  },
+  {
+   "t": 0.418,
+   "descricao": "chega mais perto do fazendeiro cavando"
+  },
+  {
+   "t": 0.836,
+   "descricao": "terra voa da pá"
+  },
+  {
+   "t": 1.254,
+   "descricao": "segue para a esquerda, para o buraco"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 1.254,
+   "quem": "fazendeiro",
+   "verbo": "cava",
+   "objeto": "chão com a pá",
+   "muda_no_mundo": "o buraco afunda e o monte de terra cresce"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "fazendeiro",
+  "pá",
+  "chão em corte",
+  "monte de terra"
+ ],
+ "texto": "Se você cavar um buraco e",
+ "palavras": [
+  {
+   "w": "Se",
+   "a": 0,
+   "b": 0.151
+  },
+  {
+   "w": "você",
+   "a": 0.197,
+   "b": 0.383
+  },
+  {
+   "w": "cavar",
+   "a": 0.441,
+   "b": 0.65
+  },
+  {
+   "w": "um",
+   "a": 0.673,
+   "b": 0.72
+  },
+  {
+   "w": "buraco",
+   "a": 0.755,
+   "b": 1.173
+  },
+  {
+   "w": "e",
+   "a": 1.196,
+   "b": 1.231
+  }
+ ]
+}

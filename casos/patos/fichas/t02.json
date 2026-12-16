@@ -1,0 +1,113 @@
+{
+ "take": 2,
+ "nome": "encher",
+ "video": {
+  "inicio": 1.254,
+  "fim": 4.275
+ },
+ "referencia": {
+  "instante_equivalente": 3,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 3.021,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "alto à direita, olhando o buraco"
+  },
+  {
+   "t": 1.007,
+   "descricao": "recua e sobe"
+  },
+  {
+   "t": 2.014,
+   "descricao": "mostra o buraco inteiro e o corte da terra"
+  },
+  {
+   "t": 3.021,
+   "descricao": "horizonte a 25%"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 3.021,
+   "quem": "fazendeiro",
+   "verbo": "enche",
+   "objeto": "buraco com a mangueira",
+   "muda_no_mundo": "a água sobe até perto da borda"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "mangueira",
+  "água"
+ ],
+ "texto": "encher de água, já tem uma fazenda de ovos de pato.",
+ "palavras": [
+  {
+   "w": "encher",
+   "a": 0,
+   "b": 0.348
+  },
+  {
+   "w": "de",
+   "a": 0.406,
+   "b": 0.476
+  },
+  {
+   "w": "água,",
+   "a": 0.546,
+   "b": 0.882
+  },
+  {
+   "w": "já",
+   "a": 1.022,
+   "b": 1.114
+  },
+  {
+   "w": "tem",
+   "a": 1.161,
+   "b": 1.289
+  },
+  {
+   "w": "uma",
+   "a": 1.312,
+   "b": 1.405
+  },
+  {
+   "w": "fazenda",
+   "a": 1.451,
+   "b": 1.811
+  },
+  {
+   "w": "de",
+   "a": 1.857,
+   "b": 1.916
+  },
+  {
+   "w": "ovos",
+   "a": 1.962,
+   "b": 2.148
+  },
+  {
+   "w": "de",
+   "a": 2.194,
+   "b": 2.252
+  },
+  {
+   "w": "pato.",
+   "a": 2.31,
+   "b": 2.682
+  }
+ ]
+}

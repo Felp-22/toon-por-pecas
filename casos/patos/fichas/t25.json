@@ -1,0 +1,85 @@
+{
+ "take": 25,
+ "nome": "barril",
+ "video": {
+  "inicio": 73.31,
+  "fim": 74.761
+ },
+ "referencia": {
+  "instante_equivalente": 65,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 1.451,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "tanque de perto"
+  },
+  {
+   "t": 0.484,
+   "descricao": "aproxima"
+  },
+  {
+   "t": 0.967,
+   "descricao": "rótulo \"barril de chuva\""
+  },
+  {
+   "t": 1.451,
+   "descricao": "visto verde"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 1.451,
+   "quem": "água",
+   "verbo": "pinga",
+   "objeto": "tanque",
+   "muda_no_mundo": "tanque cheio"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [],
+ "texto": "Esse é o barril de chuva.",
+ "palavras": [
+  {
+   "w": "Esse",
+   "a": 0.05,
+   "b": 0.329
+  },
+  {
+   "w": "é",
+   "a": 0.352,
+   "b": 0.387
+  },
+  {
+   "w": "o",
+   "a": 0.41,
+   "b": 0.433
+  },
+  {
+   "w": "barril",
+   "a": 0.468,
+   "b": 0.712
+  },
+  {
+   "w": "de",
+   "a": 0.758,
+   "b": 0.828
+  },
+  {
+   "w": "chuva.",
+   "a": 0.874,
+   "b": 1.304
+  }
+ ]
+}

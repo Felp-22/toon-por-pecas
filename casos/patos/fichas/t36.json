@@ -1,0 +1,110 @@
+{
+ "take": 36,
+ "nome": "seguem",
+ "video": {
+  "inicio": 108.614,
+  "fim": 113.237
+ },
+ "referencia": {
+  "instante_equivalente": 100,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 4.623,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "fazendeiro andando para o lago"
+  },
+  {
+   "t": 1.541,
+   "descricao": "patinhos atrás dele"
+  },
+  {
+   "t": 3.082,
+   "descricao": "câmera acompanha de lado"
+  },
+  {
+   "t": 4.623,
+   "descricao": "chegam perto do lago"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 4.623,
+   "quem": "fazendeiro",
+   "verbo": "anda",
+   "objeto": "para o lago",
+   "muda_no_mundo": "patinhos seguem"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [],
+ "texto": "patinhos se apegam à primeira coisa que veem se mexer: você.",
+ "palavras": [
+  {
+   "w": "patinhos",
+   "a": 0.05,
+   "b": 0.514
+  },
+  {
+   "w": "se",
+   "a": 0.537,
+   "b": 0.607
+  },
+  {
+   "w": "apegam",
+   "a": 0.654,
+   "b": 1.118
+  },
+  {
+   "w": "à",
+   "a": 1.222,
+   "b": 1.246
+  },
+  {
+   "w": "primeira",
+   "a": 1.292,
+   "b": 1.942
+  },
+  {
+   "w": "coisa",
+   "a": 2.012,
+   "b": 2.349
+  },
+  {
+   "w": "que",
+   "a": 2.395,
+   "b": 2.488
+  },
+  {
+   "w": "veem",
+   "a": 2.569,
+   "b": 2.778
+  },
+  {
+   "w": "se",
+   "a": 2.848,
+   "b": 2.929
+  },
+  {
+   "w": "mexer:",
+   "a": 2.987,
+   "b": 3.486
+  },
+  {
+   "w": "você.",
+   "a": 3.684,
+   "b": 4.276
+  }
+ ]
+}

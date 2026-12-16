@@ -1,0 +1,173 @@
+{
+ "take": 27,
+ "nome": "chocadeira",
+ "video": {
+  "inicio": 78.326,
+  "fim": 84.711
+ },
+ "referencia": {
+  "instante_equivalente": 72,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 6.385,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "dentro da casinha, mesa e chocadeira"
+  },
+  {
+   "t": 2.128,
+   "descricao": "chocadeira cai na mesa"
+  },
+  {
+   "t": 4.257,
+   "descricao": "ovos pulam do ninho para a chocadeira"
+  },
+  {
+   "t": 6.385,
+   "descricao": "pata sentada aparece; \"37,5 °C\""
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 6.385,
+   "quem": "ovos",
+   "verbo": "passam",
+   "objeto": "para a chocadeira",
+   "muda_no_mundo": "ovos aquecidos"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "mesa",
+  "chocadeira"
+ ],
+ "texto": "Então você leva os ovos pra uma chocadeira, ajustada em trinta e sete graus e meio, igual à mãe sentada em cima deles.",
+ "palavras": [
+  {
+   "w": "Então",
+   "a": 0.05,
+   "b": 0.293
+  },
+  {
+   "w": "você",
+   "a": 0.328,
+   "b": 0.502
+  },
+  {
+   "w": "leva",
+   "a": 0.572,
+   "b": 0.746
+  },
+  {
+   "w": "os",
+   "a": 0.769,
+   "b": 0.839
+  },
+  {
+   "w": "ovos",
+   "a": 0.92,
+   "b": 1.187
+  },
+  {
+   "w": "pra",
+   "a": 1.257,
+   "b": 1.396
+  },
+  {
+   "w": "uma",
+   "a": 1.431,
+   "b": 1.559
+  },
+  {
+   "w": "chocadeira,",
+   "a": 1.594,
+   "b": 2.244
+  },
+  {
+   "w": "ajustada",
+   "a": 2.313,
+   "b": 2.766
+  },
+  {
+   "w": "em",
+   "a": 2.789,
+   "b": 2.836
+  },
+  {
+   "w": "trinta",
+   "a": 2.905,
+   "b": 3.207
+  },
+  {
+   "w": "e",
+   "a": 3.231,
+   "b": 3.254
+  },
+  {
+   "w": "sete",
+   "a": 3.323,
+   "b": 3.579
+  },
+  {
+   "w": "graus",
+   "a": 3.625,
+   "b": 3.869
+  },
+  {
+   "w": "e",
+   "a": 3.939,
+   "b": 3.962
+  },
+  {
+   "w": "meio,",
+   "a": 4.032,
+   "b": 4.357
+  },
+  {
+   "w": "igual",
+   "a": 4.426,
+   "b": 4.74
+  },
+  {
+   "w": "à",
+   "a": 4.775,
+   "b": 4.798
+  },
+  {
+   "w": "mãe",
+   "a": 4.868,
+   "b": 5.053
+  },
+  {
+   "w": "sentada",
+   "a": 5.077,
+   "b": 5.46
+  },
+  {
+   "w": "em",
+   "a": 5.483,
+   "b": 5.541
+  },
+  {
+   "w": "cima",
+   "a": 5.576,
+   "b": 5.773
+  },
+  {
+   "w": "deles.",
+   "a": 5.831,
+   "b": 6.272
+  }
+ ]
+}

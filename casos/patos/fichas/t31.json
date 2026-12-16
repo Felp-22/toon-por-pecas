@@ -1,0 +1,123 @@
+{
+ "take": 31,
+ "nome": "raposa",
+ "video": {
+  "inicio": 92.153,
+  "fim": 96.472
+ },
+ "referencia": {
+  "instante_equivalente": 88,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 4.319,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "fora, cerca da esquerda, noite"
+  },
+  {
+   "t": 1.44,
+   "descricao": "raposa chega andando"
+  },
+  {
+   "t": 2.879,
+   "descricao": "cava junto da cerca"
+  },
+  {
+   "t": 4.319,
+   "descricao": "terra voa; túnel no corte"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 4.319,
+   "quem": "raposa",
+   "verbo": "cava",
+   "objeto": "chão",
+   "muda_no_mundo": "túnel cresce no corte"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "raposa",
+  "túnel"
+ ],
+ "texto": "Aí, numa noite, aparece uma raposa e começa a cavar até os patos.",
+ "palavras": [
+  {
+   "w": "Aí,",
+   "a": 0.05,
+   "b": 0.328
+  },
+  {
+   "w": "numa",
+   "a": 0.352,
+   "b": 0.549
+  },
+  {
+   "w": "noite,",
+   "a": 0.595,
+   "b": 1.002
+  },
+  {
+   "w": "aparece",
+   "a": 1.164,
+   "b": 1.606
+  },
+  {
+   "w": "uma",
+   "a": 1.64,
+   "b": 1.745
+  },
+  {
+   "w": "raposa",
+   "a": 1.768,
+   "b": 2.244
+  },
+  {
+   "w": "e",
+   "a": 2.407,
+   "b": 2.488
+  },
+  {
+   "w": "começa",
+   "a": 2.558,
+   "b": 2.906
+  },
+  {
+   "w": "a",
+   "a": 2.941,
+   "b": 2.964
+  },
+  {
+   "w": "cavar",
+   "a": 3.01,
+   "b": 3.37
+  },
+  {
+   "w": "até",
+   "a": 3.417,
+   "b": 3.579
+  },
+  {
+   "w": "os",
+   "a": 3.649,
+   "b": 3.742
+  },
+  {
+   "w": "patos.",
+   "a": 3.823,
+   "b": 4.311
+  }
+ ]
+}

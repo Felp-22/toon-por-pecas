@@ -1,0 +1,100 @@
+{
+ "take": 41,
+ "nome": "limpa",
+ "video": {
+  "inicio": 130.966,
+  "fim": 134.217
+ },
+ "referencia": {
+  "instante_equivalente": 120,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 3.251,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "bacia de cima"
+  },
+  {
+   "t": 1.084,
+   "descricao": "água fica limpa"
+  },
+  {
+   "t": 2.167,
+   "descricao": "aproxima"
+  },
+  {
+   "t": 3.251,
+   "descricao": "visto verde"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 3.251,
+   "quem": "lentilha",
+   "verbo": "limpa",
+   "objeto": "água da bacia",
+   "muda_no_mundo": "água clara"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [],
+ "texto": "E enquanto cresce, ela ainda limpa a água suja.",
+ "palavras": [
+  {
+   "w": "E",
+   "a": 0.05,
+   "b": 0.12
+  },
+  {
+   "w": "enquanto",
+   "a": 0.166,
+   "b": 0.549
+  },
+  {
+   "w": "cresce,",
+   "a": 0.584,
+   "b": 1.083
+  },
+  {
+   "w": "ela",
+   "a": 1.246,
+   "b": 1.466
+  },
+  {
+   "w": "ainda",
+   "a": 1.49,
+   "b": 1.78
+  },
+  {
+   "w": "limpa",
+   "a": 1.85,
+   "b": 2.244
+  },
+  {
+   "w": "a",
+   "a": 2.291,
+   "b": 2.36
+  },
+  {
+   "w": "água",
+   "a": 2.43,
+   "b": 2.662
+  },
+  {
+   "w": "suja.",
+   "a": 2.72,
+   "b": 3.196
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "take": 29,
+ "nome": "esfria",
+ "video": {
+  "inicio": 86.592,
+  "fim": 88.194
+ },
+ "referencia": {
+  "instante_equivalente": 80,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 1.602,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "dentro, visor da chocadeira"
+  },
+  {
+   "t": 0.534,
+   "descricao": "visor pisca"
+  },
+  {
+   "t": 1.068,
+   "descricao": "aproxima"
+  },
+  {
+   "t": 1.602,
+   "descricao": "X vermelho"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 1.602,
+   "quem": "visor",
+   "verbo": "pisca",
+   "objeto": "chocadeira",
+   "muda_no_mundo": "chocadeira esfriando"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [],
+ "texto": "a chocadeira não pode esfriar.",
+ "palavras": [
+  {
+   "w": "a",
+   "a": -0.008,
+   "b": 0.015
+  },
+  {
+   "w": "chocadeira",
+   "a": 0.05,
+   "b": 0.491
+  },
+  {
+   "w": "não",
+   "a": 0.537,
+   "b": 0.665
+  },
+  {
+   "w": "pode",
+   "a": 0.723,
+   "b": 1.037
+  },
+  {
+   "w": "esfriar.",
+   "a": 1.06,
+   "b": 1.547
+  }
+ ]
+}

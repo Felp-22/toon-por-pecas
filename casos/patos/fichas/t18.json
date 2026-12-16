@@ -1,0 +1,117 @@
+{
+ "take": 18,
+ "nome": "tilapia",
+ "video": {
+  "inicio": 49.048,
+  "fim": 53.494
+ },
+ "referencia": {
+  "instante_equivalente": 48,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 4.446,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "frente, lago em corte"
+  },
+  {
+   "t": 1.482,
+   "descricao": "peixes caem do alto na água"
+  },
+  {
+   "t": 2.964,
+   "descricao": "nadam sob a água"
+  },
+  {
+   "t": 4.446,
+   "descricao": "comem as larvas"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 4.446,
+   "quem": "peixes",
+   "verbo": "caem e comem",
+   "objeto": "larvas",
+   "muda_no_mundo": "larvas somem"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "tilápias"
+ ],
+ "texto": "Então você solta tilápias, peixes que comem as larvas antes delas voarem.",
+ "palavras": [
+  {
+   "w": "Então",
+   "a": 0.05,
+   "b": 0.352
+  },
+  {
+   "w": "você",
+   "a": 0.387,
+   "b": 0.572
+  },
+  {
+   "w": "solta",
+   "a": 0.654,
+   "b": 0.921
+  },
+  {
+   "w": "tilápias,",
+   "a": 0.955,
+   "b": 1.664
+  },
+  {
+   "w": "peixes",
+   "a": 1.768,
+   "b": 2.116
+  },
+  {
+   "w": "que",
+   "a": 2.163,
+   "b": 2.244
+  },
+  {
+   "w": "comem",
+   "a": 2.302,
+   "b": 2.569
+  },
+  {
+   "w": "as",
+   "a": 2.639,
+   "b": 2.72
+  },
+  {
+   "w": "larvas",
+   "a": 2.79,
+   "b": 3.196
+  },
+  {
+   "w": "antes",
+   "a": 3.301,
+   "b": 3.614
+  },
+  {
+   "w": "delas",
+   "a": 3.649,
+   "b": 3.869
+  },
+  {
+   "w": "voarem.",
+   "a": 3.939,
+   "b": 4.357
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+ "take": 42,
+ "nome": "ciclo",
+ "video": {
+  "inicio": 134.217,
+  "fim": 141.032
+ },
+ "referencia": {
+  "instante_equivalente": 124,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 6.815,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "alto, fazenda inteira"
+  },
+  {
+   "t": 2.272,
+   "descricao": "rótulos do ciclo um a um"
+  },
+  {
+   "t": 4.543,
+   "descricao": "setas"
+  },
+  {
+   "t": 6.815,
+   "descricao": "visto"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 6.815,
+   "quem": "sistema",
+   "verbo": "circula",
+   "objeto": "água, milho, lentilha e peixe",
+   "muda_no_mundo": "ciclo fechado"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [],
+ "texto": "Então os patos adubam a água, a água faz crescer o milho, a lentilha e os peixes, e tudo isso alimenta os patos.",
+ "palavras": [
+  {
+   "w": "Então",
+   "a": 0.05,
+   "b": 0.375
+  },
+  {
+   "w": "os",
+   "a": 0.398,
+   "b": 0.456
+  },
+  {
+   "w": "patos",
+   "a": 0.526,
+   "b": 0.874
+  },
+  {
+   "w": "adubam",
+   "a": 0.944,
+   "b": 1.397
+  },
+  {
+   "w": "a",
+   "a": 1.501,
+   "b": 1.536
+  },
+  {
+   "w": "água,",
+   "a": 1.594,
+   "b": 1.989
+  },
+  {
+   "w": "a",
+   "a": 2.151,
+   "b": 2.221
+  },
+  {
+   "w": "água",
+   "a": 2.291,
+   "b": 2.546
+  },
+  {
+   "w": "faz",
+   "a": 2.592,
+   "b": 2.755
+  },
+  {
+   "w": "crescer",
+   "a": 2.801,
+   "b": 3.08
+  },
+  {
+   "w": "o",
+   "a": 3.115,
+   "b": 3.138
+  },
+  {
+   "w": "milho,",
+   "a": 3.185,
+   "b": 3.533
+  },
+  {
+   "w": "a",
+   "a": 3.603,
+   "b": 3.672
+  },
+  {
+   "w": "lentilha",
+   "a": 3.742,
+   "b": 4.264
+  },
+  {
+   "w": "e",
+   "a": 4.311,
+   "b": 4.415
+  },
+  {
+   "w": "os",
+   "a": 4.462,
+   "b": 4.566
+  },
+  {
+   "w": "peixes,",
+   "a": 4.647,
+   "b": 5.123
+  },
+  {
+   "w": "e",
+   "a": 5.17,
+   "b": 5.274
+  },
+  {
+   "w": "tudo",
+   "a": 5.332,
+   "b": 5.541
+  },
+  {
+   "w": "isso",
+   "a": 5.599,
+   "b": 5.82
+  },
+  {
+   "w": "alimenta",
+   "a": 5.866,
+   "b": 6.215
+  },
+  {
+   "w": "os",
+   "a": 6.238,
+   "b": 6.296
+  },
+  {
+   "w": "patos.",
+   "a": 6.366,
+   "b": 6.784
+  }
+ ]
+}

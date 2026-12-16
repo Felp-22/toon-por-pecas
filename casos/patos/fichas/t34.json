@@ -1,0 +1,85 @@
+{
+ "take": 34,
+ "nome": "saiaNome",
+ "video": {
+  "inicio": 103.889,
+  "fim": 105.502
+ },
+ "referencia": {
+  "instante_equivalente": 94,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 1.613,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "recua do corte"
+  },
+  {
+   "t": 0.538,
+   "descricao": "raposa vai embora"
+  },
+  {
+   "t": 1.075,
+   "descricao": "rótulo \"cerca com saia\""
+  },
+  {
+   "t": 1.613,
+   "descricao": "visto verde"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 1.613,
+   "quem": "raposa",
+   "verbo": "desiste",
+   "objeto": "túnel",
+   "muda_no_mundo": "raposa sai"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [],
+ "texto": "Essa é a cerca com saia.",
+ "palavras": [
+  {
+   "w": "Essa",
+   "a": 0.05,
+   "b": 0.386
+  },
+  {
+   "w": "é",
+   "a": 0.433,
+   "b": 0.456
+  },
+  {
+   "w": "a",
+   "a": 0.502,
+   "b": 0.549
+  },
+  {
+   "w": "cerca",
+   "a": 0.619,
+   "b": 0.955
+  },
+  {
+   "w": "com",
+   "a": 1.002,
+   "b": 1.129
+  },
+  {
+   "w": "saia.",
+   "a": 1.199,
+   "b": 1.559
+  }
+ ]
+}

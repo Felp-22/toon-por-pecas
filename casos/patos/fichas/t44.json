@@ -1,0 +1,95 @@
+{
+ "take": 44,
+ "nome": "buraco",
+ "video": {
+  "inicio": 143.006,
+  "fim": 146.26
+ },
+ "referencia": {
+  "instante_equivalente": 132,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 3.254,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "frente do lago"
+  },
+  {
+   "t": 1.085,
+   "descricao": "sobe devagar"
+  },
+  {
+   "t": 2.169,
+   "descricao": "mostra tudo"
+  },
+  {
+   "t": 3.254,
+   "descricao": "fim"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 3.254,
+   "quem": "patos",
+   "verbo": "nadam",
+   "objeto": "lago",
+   "muda_no_mundo": "fazenda viva"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [],
+ "texto": "tudo a partir de um buraco no chão.",
+ "palavras": [
+  {
+   "w": "tudo",
+   "a": 0.05,
+   "b": 0.398
+  },
+  {
+   "w": "a",
+   "a": 0.456,
+   "b": 0.479
+  },
+  {
+   "w": "partir",
+   "a": 0.514,
+   "b": 0.827
+  },
+  {
+   "w": "de",
+   "a": 0.862,
+   "b": 0.909
+  },
+  {
+   "w": "um",
+   "a": 0.944,
+   "b": 0.99
+  },
+  {
+   "w": "buraco",
+   "a": 1.025,
+   "b": 1.327
+  },
+  {
+   "w": "no",
+   "a": 1.362,
+   "b": 1.454
+  },
+  {
+   "w": "chão.",
+   "a": 1.501,
+   "b": 1.954
+  }
+ ]
+}

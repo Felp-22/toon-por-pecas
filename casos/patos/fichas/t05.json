@@ -1,0 +1,126 @@
+{
+ "take": 5,
+ "nome": "lona",
+ "video": {
+  "inicio": 9.475,
+  "fim": 13.1
+ },
+ "referencia": {
+  "instante_equivalente": 8,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 3.625,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "frente, média altura"
+  },
+  {
+   "t": 1.208,
+   "descricao": "a lona cai do alto e assenta no buraco"
+  },
+  {
+   "t": 2.417,
+   "descricao": "pedras caem uma a uma na borda"
+  },
+  {
+   "t": 3.625,
+   "descricao": "rótulo \"lona preta\""
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 3.625,
+   "quem": "lona",
+   "verbo": "cai e assenta",
+   "objeto": "buraco",
+   "muda_no_mundo": "buraco forrado de preto"
+  },
+  {
+   "de": 0,
+   "ate": 3.625,
+   "quem": "pedras",
+   "verbo": "caem",
+   "objeto": "borda do lago",
+   "muda_no_mundo": "borda com pedras"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "lona",
+  "pedras da borda"
+ ],
+ "texto": "Então você forra o buraco com uma lona preta bem grossa, e",
+ "palavras": [
+  {
+   "w": "Então",
+   "a": 0.05,
+   "b": 0.456
+  },
+  {
+   "w": "você",
+   "a": 0.491,
+   "b": 0.676
+  },
+  {
+   "w": "forra",
+   "a": 0.758,
+   "b": 0.99
+  },
+  {
+   "w": "o",
+   "a": 1.013,
+   "b": 1.036
+  },
+  {
+   "w": "buraco",
+   "a": 1.094,
+   "b": 1.489
+  },
+  {
+   "w": "com",
+   "a": 1.547,
+   "b": 1.675
+  },
+  {
+   "w": "uma",
+   "a": 1.698,
+   "b": 1.837
+  },
+  {
+   "w": "lona",
+   "a": 1.884,
+   "b": 2.093
+  },
+  {
+   "w": "preta",
+   "a": 2.151,
+   "b": 2.464
+  },
+  {
+   "w": "bem",
+   "a": 2.546,
+   "b": 2.801
+  },
+  {
+   "w": "grossa,",
+   "a": 2.871,
+   "b": 3.358
+  },
+  {
+   "w": "e",
+   "a": 3.463,
+   "b": 3.567
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "take": 37,
+ "nome": "racao",
+ "video": {
+  "inicio": 113.237,
+  "fim": 116.999
+ },
+ "referencia": {
+  "instante_equivalente": 104,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 3.762,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "grama na frente do lago"
+  },
+  {
+   "t": 1.254,
+   "descricao": "patos comendo ração em volta do saco"
+  },
+  {
+   "t": 2.508,
+   "descricao": "o monte de ração some"
+  },
+  {
+   "t": 3.762,
+   "descricao": "X vermelho"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 3.762,
+   "quem": "patos",
+   "verbo": "comem",
+   "objeto": "ração",
+   "muda_no_mundo": "saco vazio"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "saco de ração",
+  "grãos"
+ ],
+ "texto": "Mas tanto pato come muito, e o saco de ração acaba rapidinho.",
+ "palavras": [
+  {
+   "w": "Mas",
+   "a": 0.05,
+   "b": 0.236
+  },
+  {
+   "w": "tanto",
+   "a": 0.306,
+   "b": 0.538
+  },
+  {
+   "w": "pato",
+   "a": 0.607,
+   "b": 0.874
+  },
+  {
+   "w": "come",
+   "a": 0.921,
+   "b": 1.13
+  },
+  {
+   "w": "muito,",
+   "a": 1.165,
+   "b": 1.606
+  },
+  {
+   "w": "e",
+   "a": 1.687,
+   "b": 1.757
+  },
+  {
+   "w": "o",
+   "a": 1.815,
+   "b": 1.85
+  },
+  {
+   "w": "saco",
+   "a": 1.896,
+   "b": 2.152
+  },
+  {
+   "w": "de",
+   "a": 2.186,
+   "b": 2.244
+  },
+  {
+   "w": "ração",
+   "a": 2.279,
+   "b": 2.616
+  },
+  {
+   "w": "acaba",
+   "a": 2.662,
+   "b": 2.999
+  },
+  {
+   "w": "rapidinho.",
+   "a": 3.046,
+   "b": 3.731
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "take": 33,
+ "nome": "saia",
+ "video": {
+  "inicio": 98.805,
+  "fim": 103.889
+ },
+ "referencia": {
+  "instante_equivalente": 92,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 5.084,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "corte da terra, junto da cerca"
+  },
+  {
+   "t": 1.695,
+   "descricao": "tela desce enterrada"
+  },
+  {
+   "t": 3.389,
+   "descricao": "dobra para fora"
+  },
+  {
+   "t": 5.084,
+   "descricao": "raposa bate na tela; X"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 5.084,
+   "quem": "tela",
+   "verbo": "enterra e dobra",
+   "objeto": "chão",
+   "muda_no_mundo": "saia da cerca"
+  },
+  {
+   "de": 0,
+   "ate": 5.084,
+   "quem": "raposa",
+   "verbo": "bate",
+   "objeto": "tela",
+   "muda_no_mundo": "não passa"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "saia da cerca"
+ ],
+ "texto": "enterrada trinta centímetros e dobrada pra fora, pra nada cavar por baixo.",
+ "palavras": [
+  {
+   "w": "enterrada",
+   "a": 0.05,
+   "b": 0.596
+  },
+  {
+   "w": "trinta",
+   "a": 0.666,
+   "b": 1.049
+  },
+  {
+   "w": "centímetros",
+   "a": 1.084,
+   "b": 1.815
+  },
+  {
+   "w": "e",
+   "a": 1.978,
+   "b": 2.082
+  },
+  {
+   "w": "dobrada",
+   "a": 2.14,
+   "b": 2.605
+  },
+  {
+   "w": "pra",
+   "a": 2.651,
+   "b": 2.79
+  },
+  {
+   "w": "fora,",
+   "a": 2.86,
+   "b": 3.173
+  },
+  {
+   "w": "pra",
+   "a": 3.243,
+   "b": 3.417
+  },
+  {
+   "w": "nada",
+   "a": 3.533,
+   "b": 3.847
+  },
+  {
+   "w": "cavar",
+   "a": 3.893,
+   "b": 4.137
+  },
+  {
+   "w": "por",
+   "a": 4.172,
+   "b": 4.3
+  },
+  {
+   "w": "baixo.",
+   "a": 4.346,
+   "b": 4.718
+  }
+ ]
+}

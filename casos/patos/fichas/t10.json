@@ -1,0 +1,147 @@
+{
+ "take": 10,
+ "nome": "filtro",
+ "video": {
+  "inicio": 25.218,
+  "fim": 29.49
+ },
+ "referencia": {
+  "instante_equivalente": 24,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 4.272,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "esquerda do lago, perto do filtro"
+  },
+  {
+   "t": 1.424,
+   "descricao": "pedras caem dentro da caixa"
+  },
+  {
+   "t": 2.848,
+   "descricao": "plantas brotam entre as pedras"
+  },
+  {
+   "t": 4.272,
+   "descricao": "rótulos \"pedras\" e \"plantas\""
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 4.272,
+   "quem": "pedras",
+   "verbo": "caem",
+   "objeto": "dentro da caixa",
+   "muda_no_mundo": "caixa cheia de pedras"
+  },
+  {
+   "de": 0,
+   "ate": 4.272,
+   "quem": "plantas",
+   "verbo": "crescem",
+   "objeto": "entre as pedras",
+   "muda_no_mundo": "plantas na caixa"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "caixa do filtro",
+  "pedras soltas",
+  "plantas"
+ ],
+ "texto": "Então você passa essa água por um filtro de pedras e plantas, que comem a sujeira.",
+ "palavras": [
+  {
+   "w": "Então",
+   "a": 0.05,
+   "b": 0.317
+  },
+  {
+   "w": "você",
+   "a": 0.34,
+   "b": 0.514
+  },
+  {
+   "w": "passa",
+   "a": 0.584,
+   "b": 0.793
+  },
+  {
+   "w": "essa",
+   "a": 0.816,
+   "b": 0.99
+  },
+  {
+   "w": "água",
+   "a": 1.06,
+   "b": 1.269
+  },
+  {
+   "w": "por",
+   "a": 1.315,
+   "b": 1.408
+  },
+  {
+   "w": "um",
+   "a": 1.455,
+   "b": 1.501
+  },
+  {
+   "w": "filtro",
+   "a": 1.559,
+   "b": 1.861
+  },
+  {
+   "w": "de",
+   "a": 1.907,
+   "b": 2
+  },
+  {
+   "w": "pedras",
+   "a": 2.047,
+   "b": 2.383
+  },
+  {
+   "w": "e",
+   "a": 2.442,
+   "b": 2.465
+  },
+  {
+   "w": "plantas,",
+   "a": 2.5,
+   "b": 3.01
+  },
+  {
+   "w": "que",
+   "a": 3.15,
+   "b": 3.254
+  },
+  {
+   "w": "comem",
+   "a": 3.324,
+   "b": 3.626
+  },
+  {
+   "w": "a",
+   "a": 3.684,
+   "b": 3.707
+  },
+  {
+   "w": "sujeira.",
+   "a": 3.753,
+   "b": 4.218
+  }
+ ]
+}

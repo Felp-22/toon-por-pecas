@@ -1,0 +1,123 @@
+{
+ "take": 7,
+ "nome": "patos",
+ "video": {
+  "inicio": 14.432,
+  "fim": 18.089
+ },
+ "referencia": {
+  "instante_equivalente": 12,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 3.657,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "frente baixa, lago inteiro"
+  },
+  {
+   "t": 1.219,
+   "descricao": "patos chegam voando da esquerda"
+  },
+  {
+   "t": 2.438,
+   "descricao": "pousam na água um por um"
+  },
+  {
+   "t": 3.657,
+   "descricao": "rótulos \"6 patas\" e \"macho\""
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 3.657,
+   "quem": "patos",
+   "verbo": "voam e pousam",
+   "objeto": "água",
+   "muda_no_mundo": "sete patos nadando"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "pata",
+  "pato macho"
+ ],
+ "texto": "Os patos se mudam: seis patas, um macho de cabeça verde, e uma",
+ "palavras": [
+  {
+   "w": "Os",
+   "a": 0.05,
+   "b": 0.189
+  },
+  {
+   "w": "patos",
+   "a": 0.248,
+   "b": 0.491
+  },
+  {
+   "w": "se",
+   "a": 0.515,
+   "b": 0.584
+  },
+  {
+   "w": "mudam:",
+   "a": 0.642,
+   "b": 1.037
+  },
+  {
+   "w": "seis",
+   "a": 1.176,
+   "b": 1.385
+  },
+  {
+   "w": "patas,",
+   "a": 1.455,
+   "b": 1.861
+  },
+  {
+   "w": "um",
+   "a": 1.966,
+   "b": 2.059
+  },
+  {
+   "w": "macho",
+   "a": 2.105,
+   "b": 2.326
+  },
+  {
+   "w": "de",
+   "a": 2.372,
+   "b": 2.419
+  },
+  {
+   "w": "cabeça",
+   "a": 2.453,
+   "b": 2.802
+  },
+  {
+   "w": "verde,",
+   "a": 2.86,
+   "b": 3.255
+  },
+  {
+   "w": "e",
+   "a": 3.371,
+   "b": 3.44
+  },
+  {
+   "w": "uma",
+   "a": 3.498,
+   "b": 3.661
+  }
+ ]
+}

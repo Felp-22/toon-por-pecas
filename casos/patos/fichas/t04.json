@@ -1,0 +1,87 @@
+{
+ "take": 4,
+ "nome": "terra",
+ "video": {
+  "inicio": 7.425,
+  "fim": 9.475
+ },
+ "referencia": {
+  "instante_equivalente": 6,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 2.05,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "frente, baixa, no corte da terra"
+  },
+  {
+   "t": 0.683,
+   "descricao": "desce para dentro do corte"
+  },
+  {
+   "t": 1.367,
+   "descricao": "gotas azuis descem pela terra"
+  },
+  {
+   "t": 2.05,
+   "descricao": "perto do fundo do buraco"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 2.05,
+   "quem": "água",
+   "verbo": "escorre",
+   "objeto": "terra do corte",
+   "muda_no_mundo": "gotas descem e somem"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "gotas na terra"
+ ],
+ "texto": "A terra bebeu a água toda.",
+ "palavras": [
+  {
+   "w": "A",
+   "a": 0,
+   "b": 0.058
+  },
+  {
+   "w": "terra",
+   "a": 0.139,
+   "b": 0.441
+  },
+  {
+   "w": "bebeu",
+   "a": 0.499,
+   "b": 0.813
+  },
+  {
+   "w": "a",
+   "a": 0.882,
+   "b": 0.906
+  },
+  {
+   "w": "água",
+   "a": 0.94,
+   "b": 1.207
+  },
+  {
+   "w": "toda.",
+   "a": 1.277,
+   "b": 1.695
+  }
+ ]
+}

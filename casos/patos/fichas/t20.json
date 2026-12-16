@@ -1,0 +1,87 @@
+{
+ "take": 20,
+ "nome": "jantar",
+ "video": {
+  "inicio": 57.221,
+  "fim": 59.137
+ },
+ "referencia": {
+  "instante_equivalente": 52,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 1.916,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "direita, perto do cesto"
+  },
+  {
+   "t": 0.639,
+   "descricao": "um peixe pula da água"
+  },
+  {
+   "t": 1.277,
+   "descricao": "cai no cesto"
+  },
+  {
+   "t": 1.916,
+   "descricao": "rótulo \"jantar\""
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 1.916,
+   "quem": "peixe",
+   "verbo": "pula",
+   "objeto": "cesto",
+   "muda_no_mundo": "peixe no cesto"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "cesto"
+ ],
+ "texto": "você ganha peixe fresco no jantar.",
+ "palavras": [
+  {
+   "w": "você",
+   "a": 0.05,
+   "b": 0.236
+  },
+  {
+   "w": "ganha",
+   "a": 0.34,
+   "b": 0.596
+  },
+  {
+   "w": "peixe",
+   "a": 0.665,
+   "b": 0.944
+  },
+  {
+   "w": "fresco",
+   "a": 1.014,
+   "b": 1.327
+  },
+  {
+   "w": "no",
+   "a": 1.362,
+   "b": 1.42
+  },
+  {
+   "w": "jantar.",
+   "a": 1.466,
+   "b": 1.861
+  }
+ ]
+}

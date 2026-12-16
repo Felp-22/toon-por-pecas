@@ -1,0 +1,87 @@
+{
+ "take": 17,
+ "nome": "mosquito",
+ "video": {
+  "inicio": 47.136,
+  "fim": 49.048
+ },
+ "referencia": {
+  "instante_equivalente": 45,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 1.912,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "rosto do fazendeiro"
+  },
+  {
+   "t": 0.637,
+   "descricao": "mosquitos em volta"
+  },
+  {
+   "t": 1.275,
+   "descricao": "ele abana os braços"
+  },
+  {
+   "t": 1.912,
+   "descricao": "X vermelho"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 1.912,
+   "quem": "fazendeiro",
+   "verbo": "abana",
+   "objeto": "mosquitos",
+   "muda_no_mundo": "mosquitos continuam"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "mosquitos"
+ ],
+ "texto": "mosquito, e eles te comem vivo.",
+ "palavras": [
+  {
+   "w": "mosquito,",
+   "a": 0,
+   "b": 0.522
+  },
+  {
+   "w": "e",
+   "a": 0.627,
+   "b": 0.708
+  },
+  {
+   "w": "eles",
+   "a": 0.743,
+   "b": 0.905
+  },
+  {
+   "w": "te",
+   "a": 0.929,
+   "b": 0.998
+  },
+  {
+   "w": "comem",
+   "a": 1.056,
+   "b": 1.335
+  },
+  {
+   "w": "vivo.",
+   "a": 1.405,
+   "b": 1.799
+  }
+ ]
+}

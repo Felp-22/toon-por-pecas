@@ -1,0 +1,107 @@
+{
+ "take": 3,
+ "nome": "seco",
+ "video": {
+  "inicio": 4.275,
+  "fim": 7.425
+ },
+ "referencia": {
+  "instante_equivalente": 5,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 3.15,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "frente, alto, olhando para baixo no buraco"
+  },
+  {
+   "t": 1.05,
+   "descricao": "desce devagar"
+  },
+  {
+   "t": 2.1,
+   "descricao": "a água baixa e o fundo racha"
+  },
+  {
+   "t": 3.15,
+   "descricao": "X vermelho em cima"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 3.15,
+   "quem": "sistema",
+   "verbo": "seca",
+   "objeto": "água do buraco",
+   "muda_no_mundo": "fundo rachado"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "fundo rachado"
+ ],
+ "texto": "Mas no outro dia de manhã, o buraco amanhece seco.",
+ "palavras": [
+  {
+   "w": "Mas",
+   "a": 0.05,
+   "b": 0.282
+  },
+  {
+   "w": "no",
+   "a": 0.352,
+   "b": 0.422
+  },
+  {
+   "w": "outro",
+   "a": 0.468,
+   "b": 0.7
+  },
+  {
+   "w": "dia",
+   "a": 0.747,
+   "b": 0.874
+  },
+  {
+   "w": "de",
+   "a": 0.921,
+   "b": 0.979
+  },
+  {
+   "w": "manhã,",
+   "a": 1.037,
+   "b": 1.467
+  },
+  {
+   "w": "o",
+   "a": 1.606,
+   "b": 1.664
+  },
+  {
+   "w": "buraco",
+   "a": 1.722,
+   "b": 2.07
+  },
+  {
+   "w": "amanhece",
+   "a": 2.093,
+   "b": 2.511
+  },
+  {
+   "w": "seco.",
+   "a": 2.569,
+   "b": 2.987
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "take": 43,
+ "nome": "ovos",
+ "video": {
+  "inicio": 141.032,
+  "fim": 143.006
+ },
+ "referencia": {
+  "instante_equivalente": 128,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 1.974,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "dentro, ninho"
+  },
+  {
+   "t": 0.658,
+   "descricao": "ovos aparecem"
+  },
+  {
+   "t": 1.316,
+   "descricao": "aproxima"
+  },
+  {
+   "t": 1.974,
+   "descricao": "rótulo \"ovos frescos\""
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 1.974,
+   "quem": "pata",
+   "verbo": "bota",
+   "objeto": "ovos",
+   "muda_no_mundo": "ninho cheio"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [],
+ "texto": "Que te dão ovos frescos toda manhã,",
+ "palavras": [
+  {
+   "w": "Que",
+   "a": 0.05,
+   "b": 0.154
+  },
+  {
+   "w": "te",
+   "a": 0.201,
+   "b": 0.282
+  },
+  {
+   "w": "dão",
+   "a": 0.329,
+   "b": 0.491
+  },
+  {
+   "w": "ovos",
+   "a": 0.538,
+   "b": 0.793
+  },
+  {
+   "w": "frescos",
+   "a": 0.863,
+   "b": 1.234
+  },
+  {
+   "w": "toda",
+   "a": 1.304,
+   "b": 1.559
+  },
+  {
+   "w": "manhã,",
+   "a": 1.606,
+   "b": 1.954
+  }
+ ]
+}

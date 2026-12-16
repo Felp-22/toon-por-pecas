@@ -1,0 +1,102 @@
+{
+ "take": 22,
+ "nome": "calha",
+ "video": {
+  "inicio": 62.736,
+  "fim": 65.313
+ },
+ "referencia": {
+  "instante_equivalente": 60,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 2.577,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "telhado da casinha, beiral da frente"
+  },
+  {
+   "t": 0.859,
+   "descricao": "calha cai e encaixa"
+  },
+  {
+   "t": 1.718,
+   "descricao": "cano desce até o chão"
+  },
+  {
+   "t": 2.577,
+   "descricao": "rótulo \"calha\""
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 2.577,
+   "quem": "calha",
+   "verbo": "encaixa",
+   "objeto": "beiral",
+   "muda_no_mundo": "calha no telhado"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "calha"
+ ],
+ "texto": "Então você põe uma calha no telhado da casinha.",
+ "palavras": [
+  {
+   "w": "Então",
+   "a": 0.05,
+   "b": 0.34
+  },
+  {
+   "w": "você",
+   "a": 0.363,
+   "b": 0.537
+  },
+  {
+   "w": "põe",
+   "a": 0.595,
+   "b": 0.781
+  },
+  {
+   "w": "uma",
+   "a": 0.804,
+   "b": 0.955
+  },
+  {
+   "w": "calha",
+   "a": 1.002,
+   "b": 1.269
+  },
+  {
+   "w": "no",
+   "a": 1.304,
+   "b": 1.373
+  },
+  {
+   "w": "telhado",
+   "a": 1.42,
+   "b": 1.768
+  },
+  {
+   "w": "da",
+   "a": 1.814,
+   "b": 1.896
+  },
+  {
+   "w": "casinha.",
+   "a": 1.942,
+   "b": 2.465
+  }
+ ]
+}

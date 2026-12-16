@@ -1,0 +1,77 @@
+{
+ "take": 6,
+ "nome": "fica",
+ "video": {
+  "inicio": 13.1,
+  "fim": 14.432
+ },
+ "referencia": {
+  "instante_equivalente": 9,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 1.332,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "frente, um pouco mais perto"
+  },
+  {
+   "t": 0.444,
+   "descricao": "a água enche"
+  },
+  {
+   "t": 0.888,
+   "descricao": "nível para perto da borda"
+  },
+  {
+   "t": 1.332,
+   "descricao": "visto verde"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 1.332,
+   "quem": "água",
+   "verbo": "enche",
+   "objeto": "lago forrado",
+   "muda_no_mundo": "a água fica"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "água"
+ ],
+ "texto": "agora a água fica.",
+ "palavras": [
+  {
+   "w": "agora",
+   "a": 0,
+   "b": 0.337
+  },
+  {
+   "w": "a",
+   "a": 0.372,
+   "b": 0.395
+  },
+  {
+   "w": "água",
+   "a": 0.476,
+   "b": 0.732
+  },
+  {
+   "w": "fica.",
+   "a": 0.79,
+   "b": 1.22
+  }
+ ]
+}

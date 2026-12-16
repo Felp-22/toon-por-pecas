@@ -1,0 +1,113 @@
+{
+ "take": 35,
+ "nome": "choca",
+ "video": {
+  "inicio": 105.502,
+  "fim": 108.614
+ },
+ "referencia": {
+  "instante_equivalente": 96,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 3.112,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "dentro, chocadeira de perto"
+  },
+  {
+   "t": 1.037,
+   "descricao": "ovos tremem"
+  },
+  {
+   "t": 2.075,
+   "descricao": "racham"
+  },
+  {
+   "t": 3.112,
+   "descricao": "patinhos saem"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 3.112,
+   "quem": "ovos",
+   "verbo": "racham",
+   "objeto": "casca",
+   "muda_no_mundo": "patinhos"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "patinhos",
+  "cascas"
+ ],
+ "texto": "Depois de vinte e oito dias, os ovos racham, e os",
+ "palavras": [
+  {
+   "w": "Depois",
+   "a": 0.05,
+   "b": 0.387
+  },
+  {
+   "w": "de",
+   "a": 0.41,
+   "b": 0.48
+  },
+  {
+   "w": "vinte",
+   "a": 0.561,
+   "b": 0.886
+  },
+  {
+   "w": "e",
+   "a": 0.909,
+   "b": 0.933
+  },
+  {
+   "w": "oito",
+   "a": 0.967,
+   "b": 1.211
+  },
+  {
+   "w": "dias,",
+   "a": 1.269,
+   "b": 1.699
+  },
+  {
+   "w": "os",
+   "a": 1.769,
+   "b": 1.908
+  },
+  {
+   "w": "ovos",
+   "a": 1.989,
+   "b": 2.256
+  },
+  {
+   "w": "racham,",
+   "a": 2.326,
+   "b": 2.802
+  },
+  {
+   "w": "e",
+   "a": 2.883,
+   "b": 2.953
+  },
+  {
+   "w": "os",
+   "a": 3.011,
+   "b": 3.092
+  }
+ ]
+}

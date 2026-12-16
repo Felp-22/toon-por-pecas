@@ -1,0 +1,112 @@
+{
+ "take": 21,
+ "nome": "baixa",
+ "video": {
+  "inicio": 59.137,
+  "fim": 62.736
+ },
+ "referencia": {
+  "instante_equivalente": 56,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 3.599,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "alto, olhando o sol"
+  },
+  {
+   "t": 1.2,
+   "descricao": "desce para o lago"
+  },
+  {
+   "t": 2.399,
+   "descricao": "o nível da água baixa"
+  },
+  {
+   "t": 3.599,
+   "descricao": "X vermelho"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 3.599,
+   "quem": "sol",
+   "verbo": "seca",
+   "objeto": "água",
+   "muda_no_mundo": "nível mais baixo"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "sol"
+ ],
+ "texto": "Mas com tanto sol, o lago baixa um pouquinho todo dia.",
+ "palavras": [
+  {
+   "w": "Mas",
+   "a": 0.05,
+   "b": 0.212
+  },
+  {
+   "w": "com",
+   "a": 0.27,
+   "b": 0.398
+  },
+  {
+   "w": "tanto",
+   "a": 0.502,
+   "b": 0.804
+  },
+  {
+   "w": "sol,",
+   "a": 0.874,
+   "b": 1.257
+  },
+  {
+   "w": "o",
+   "a": 1.454,
+   "b": 1.512
+  },
+  {
+   "w": "lago",
+   "a": 1.571,
+   "b": 1.803
+  },
+  {
+   "w": "baixa",
+   "a": 1.849,
+   "b": 2.093
+  },
+  {
+   "w": "um",
+   "a": 2.116,
+   "b": 2.163
+  },
+  {
+   "w": "pouquinho",
+   "a": 2.209,
+   "b": 2.662
+  },
+  {
+   "w": "todo",
+   "a": 2.732,
+   "b": 3.045
+  },
+  {
+   "w": "dia.",
+   "a": 3.115,
+   "b": 3.486
+  }
+ ]
+}

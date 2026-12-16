@@ -1,0 +1,136 @@
+{
+ "take": 24,
+ "nome": "tanque",
+ "video": {
+  "inicio": 69.074,
+  "fim": 73.31
+ },
+ "referencia": {
+  "instante_equivalente": 64,
+  "nota": "tempo do take vem da narração do v3; a referência dá câmera, composição e estilo"
+ },
+ "duracao": 4.236,
+ "camera": [
+  {
+   "t": 0,
+   "descricao": "tanque azul ao lado da casinha"
+  },
+  {
+   "t": 1.412,
+   "descricao": "tanque cai e enche"
+  },
+  {
+   "t": 2.824,
+   "descricao": "cano manda água para o lago"
+  },
+  {
+   "t": 4.236,
+   "descricao": "recua; lago completo"
+  }
+ ],
+ "acoes": [
+  {
+   "de": 0,
+   "ate": 4.236,
+   "quem": "tanque",
+   "verbo": "enche",
+   "objeto": "água da calha",
+   "muda_no_mundo": "tanque cheio"
+  },
+  {
+   "de": 0,
+   "ate": 4.236,
+   "quem": "cano",
+   "verbo": "leva",
+   "objeto": "água",
+   "muda_no_mundo": "lago volta ao nível"
+  }
+ ],
+ "sistemas": [
+  {
+   "nome": "patos nadando",
+   "regra": "cada pato numa elipse própria dentro do lago, mesma velocidade angular base"
+  },
+  {
+   "nome": "água",
+   "regra": "nível único do lago em função do tempo do vídeo"
+  }
+ ],
+ "elementos": [
+  "tanque",
+  "cano do tanque"
+ ],
+ "texto": "mandam mais de duzentos e trinta litros pra um tanque, que completa o lago.",
+ "palavras": [
+  {
+   "w": "mandam",
+   "a": 0.05,
+   "b": 0.387
+  },
+  {
+   "w": "mais",
+   "a": 0.433,
+   "b": 0.654
+  },
+  {
+   "w": "de",
+   "a": 0.7,
+   "b": 0.77
+  },
+  {
+   "w": "duzentos",
+   "a": 0.828,
+   "b": 1.293
+  },
+  {
+   "w": "e",
+   "a": 1.351,
+   "b": 1.374
+  },
+  {
+   "w": "trinta",
+   "a": 1.42,
+   "b": 1.711
+  },
+  {
+   "w": "litros",
+   "a": 1.757,
+   "b": 2.047
+  },
+  {
+   "w": "pra",
+   "a": 2.105,
+   "b": 2.21
+  },
+  {
+   "w": "um",
+   "a": 2.245,
+   "b": 2.291
+  },
+  {
+   "w": "tanque,",
+   "a": 2.361,
+   "b": 2.721
+  },
+  {
+   "w": "que",
+   "a": 2.825,
+   "b": 2.906
+  },
+  {
+   "w": "completa",
+   "a": 2.964,
+   "b": 3.371
+  },
+  {
+   "w": "o",
+   "a": 3.394,
+   "b": 3.417
+  },
+  {
+   "w": "lago.",
+   "a": 3.475,
+   "b": 3.824
+  }
+ ]
+}
