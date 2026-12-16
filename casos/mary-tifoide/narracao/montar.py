@@ -1,4 +1,4 @@
-import json,subprocess,re,pathlib
+﻿import json,subprocess,re,pathlib
 from pathlib import Path
 import numpy as np
 from scipy.io.wavfile import write
@@ -27,7 +27,7 @@ print('Voz média, fundo máximo em 100ms',r,pico(fx))
 y=voz+fx
 y[-4410:]*=np.linspace(1,0,4410)
 print('pico',np.max(np.abs(y)))
-write('saida/som.wav',s,np.clip(y,-.99,.99).astype(np.float32))
+write('saida/som.wav',s,np.where(np.abs(y)<.78,y,np.sign(y)*(.78+.17*np.tanh((np.abs(y)-.78)/.17))).astype(np.float32))
 d=json.load(open('saida/alinhamento.json'))
 words=[]
 for m in re.finditer(r'\S+',''.join(d['characters'])):
