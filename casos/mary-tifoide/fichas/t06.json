@@ -1,0 +1,49 @@
+{
+  "take": 6,
+  "referencia": {
+    "inicio": 5.3,
+    "fim": 7.066667
+  },
+  "duracao": 1.766667,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Conjunto lateral, horizonte na metade superior, abre em Mary à direita, bandeja e campânula"
+    },
+    {
+      "t": 0.588889,
+      "descricao": "Conjunto lateral, horizonte na metade superior, mantém Mary à direita no eixo"
+    },
+    {
+      "t": 1.177778,
+      "descricao": "Conjunto lateral, horizonte na metade superior, sustenta a leitura de Mary à direita"
+    },
+    {
+      "t": 1.766667,
+      "descricao": "Conjunto lateral, horizonte na metade superior, fecha em Mary à direita"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 1.766667,
+      "quem": "Mary à direita",
+      "verbo": "A tampa sobe e revela 1907",
+      "objeto": "Mary à direita, bandeja e campânula",
+      "muda_no_mundo": "A tampa sobe e revela 1907"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "Mary à direita",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: Mary à direita",
+    "novo: bandeja e campânula"
+  ],
+  "texto": "1907 · MARY TIFOIDE",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t06.jpg"
+}

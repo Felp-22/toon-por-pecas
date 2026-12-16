@@ -1,0 +1,51 @@
+{
+  "take": 19,
+  "referencia": {
+    "inicio": 21.183333,
+    "fim": 22.5
+  },
+  "duracao": 1.316667,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Conjunto frontal, horizonte na metade superior, abre em Soper, mapa, retrato, chapéu e fichas"
+    },
+    {
+      "t": 0.438889,
+      "descricao": "Conjunto frontal, horizonte na metade superior, mantém Soper no eixo"
+    },
+    {
+      "t": 0.877778,
+      "descricao": "Conjunto frontal, horizonte na metade superior, sustenta a leitura de Soper"
+    },
+    {
+      "t": 1.316667,
+      "descricao": "Conjunto frontal, horizonte na metade superior, fecha em Soper"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 1.316667,
+      "quem": "Soper",
+      "verbo": "Soper compara endereços",
+      "objeto": "Soper, mapa, retrato, chapéu e fichas",
+      "muda_no_mundo": "Soper compara endereços"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "Soper",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: Soper",
+    "novo: mapa",
+    "novo: retrato",
+    "novo: chapéu e fichas"
+  ],
+  "texto": "George Soper a rastreou.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t19.jpg"
+}

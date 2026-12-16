@@ -1,0 +1,50 @@
+{
+  "take": 13,
+  "referencia": {
+    "inicio": 14.133333,
+    "fim": 15.45
+  },
+  "duracao": 1.316667,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Conjunto frontal, horizonte na metade superior, abre em homem grisalho de óculos, doente de bigode e mulher, duas camas"
+    },
+    {
+      "t": 0.438889,
+      "descricao": "Conjunto frontal, horizonte na metade superior, mantém homem grisalho de óculos no eixo"
+    },
+    {
+      "t": 0.877778,
+      "descricao": "Conjunto frontal, horizonte na metade superior, sustenta a leitura de homem grisalho de óculos"
+    },
+    {
+      "t": 1.316667,
+      "descricao": "Conjunto frontal, horizonte na metade superior, fecha em homem grisalho de óculos"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 1.316667,
+      "quem": "homem grisalho de óculos",
+      "verbo": "Os dois doentes coram sob as cobertas, o homem os observa",
+      "objeto": "homem grisalho de óculos, doente de bigode e mulher, duas camas",
+      "muda_no_mundo": "Os dois doentes coram sob as cobertas, o homem os observa"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "homem grisalho de óculos",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: homem grisalho de óculos",
+    "novo: doente de bigode e mulher",
+    "novo: duas camas"
+  ],
+  "texto": "1906: numa casa, seis adoecem.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t13.jpg"
+}

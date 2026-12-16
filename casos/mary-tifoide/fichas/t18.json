@@ -1,0 +1,48 @@
+{
+  "take": 18,
+  "referencia": {
+    "inicio": 20.3,
+    "fim": 21.183333
+  },
+  "duracao": 0.883333,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Conjunto frontal, horizonte na metade superior, abre em duas camas e homem de preto"
+    },
+    {
+      "t": 0.294444,
+      "descricao": "Conjunto frontal, horizonte na metade superior, mantém duas camas e homem de preto no eixo"
+    },
+    {
+      "t": 0.588889,
+      "descricao": "Conjunto frontal, horizonte na metade superior, sustenta a leitura de duas camas e homem de preto"
+    },
+    {
+      "t": 0.883333,
+      "descricao": "Conjunto frontal, horizonte na metade superior, fecha em duas camas e homem de preto"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 0.883333,
+      "quem": "duas camas e homem de preto",
+      "verbo": "Os doentes continuam prostrados",
+      "objeto": "duas camas e homem de preto",
+      "muda_no_mundo": "Os doentes continuam prostrados"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "duas camas e homem de preto",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: duas camas e homem de preto"
+  ],
+  "texto": "Ninguém sabia por quê.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t18.jpg"
+}

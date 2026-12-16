@@ -1,0 +1,49 @@
+{
+  "take": 37,
+  "referencia": {
+    "inicio": 42.366667,
+    "fim": 43.683333
+  },
+  "duracao": 1.316667,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Conjunto frontal, horizonte na metade superior, abre em Mary entre dois policiais, cavalo e carruagem"
+    },
+    {
+      "t": 0.438889,
+      "descricao": "Conjunto frontal, horizonte na metade superior, mantém Mary entre dois policiais no eixo"
+    },
+    {
+      "t": 0.877778,
+      "descricao": "Conjunto frontal, horizonte na metade superior, sustenta a leitura de Mary entre dois policiais"
+    },
+    {
+      "t": 1.316667,
+      "descricao": "Conjunto frontal, horizonte na metade superior, fecha em Mary entre dois policiais"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 1.316667,
+      "quem": "Eles",
+      "verbo": "Eles conduzem Mary pelos braços",
+      "objeto": "Mary entre dois policiais, cavalo e carruagem",
+      "muda_no_mundo": "Eles conduzem Mary pelos braços"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "Mary entre dois policiais",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: Mary entre dois policiais",
+    "novo: cavalo e carruagem"
+  ],
+  "texto": "Março de 1907: levada à força.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t37.jpg"
+}

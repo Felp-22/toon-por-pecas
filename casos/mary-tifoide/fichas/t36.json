@@ -1,0 +1,48 @@
+{
+  "take": 36,
+  "referencia": {
+    "inicio": 41.483333,
+    "fim": 42.366667
+  },
+  "duracao": 0.883333,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Rosto lateral, horizonte fora do campo, abre em rosto do policial à esquerda e estrela"
+    },
+    {
+      "t": 0.294444,
+      "descricao": "Rosto lateral, horizonte fora do campo, mantém rosto do policial à esquerda e estrela no eixo"
+    },
+    {
+      "t": 0.588889,
+      "descricao": "Rosto lateral, horizonte fora do campo, sustenta a leitura de rosto do policial à esquerda e estrela"
+    },
+    {
+      "t": 0.883333,
+      "descricao": "Rosto lateral, horizonte fora do campo, fecha em rosto do policial à esquerda e estrela"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 0.883333,
+      "quem": "rosto do policial à esquerda e estrela",
+      "verbo": "O policial leva a mão ao peito",
+      "objeto": "rosto do policial à esquerda e estrela",
+      "muda_no_mundo": "O policial leva a mão ao peito"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "rosto do policial à esquerda e estrela",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: rosto do policial à esquerda e estrela"
+  ],
+  "texto": "Então a polícia chegou.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t36.jpg"
+}

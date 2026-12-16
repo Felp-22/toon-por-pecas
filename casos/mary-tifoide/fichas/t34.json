@@ -1,0 +1,48 @@
+{
+  "take": 34,
+  "referencia": {
+    "inicio": 39.266667,
+    "fim": 40.6
+  },
+  "duracao": 1.333333,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Rosto lateral, horizonte fora do campo, abre em Mary e garfo ao lado do rosto"
+    },
+    {
+      "t": 0.444444,
+      "descricao": "Rosto lateral, horizonte fora do campo, mantém Mary e garfo ao lado do rosto no eixo"
+    },
+    {
+      "t": 0.888889,
+      "descricao": "Rosto lateral, horizonte fora do campo, sustenta a leitura de Mary e garfo ao lado do rosto"
+    },
+    {
+      "t": 1.333333,
+      "descricao": "Rosto lateral, horizonte fora do campo, fecha em Mary e garfo ao lado do rosto"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 1.333333,
+      "quem": "Ela",
+      "verbo": "Ela ergue o braço, assustada",
+      "objeto": "Mary e garfo ao lado do rosto",
+      "muda_no_mundo": "Ela ergue o braço, assustada"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "Mary e garfo ao lado do rosto",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: Mary e garfo ao lado do rosto"
+  ],
+  "texto": "Ela perseguiu Soper com um garfo.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t34.jpg"
+}

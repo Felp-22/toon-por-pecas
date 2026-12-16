@@ -1,0 +1,2 @@
+# Mary Tifoide | estudo de abertura
+Fonte fornecida em referencia/ref.mp4, vídeo 7719667328815959318. Duração de imagem 65,300 s. Primeira aprovação só até cerca de 15 s, sem publicação. Tempo e cortes medidos no original. Câmera acompanha os mesmos pontos de atenção. Manter o elenco e a hierarquia da composição com desenhos, cenografia, narração e ruídos novos. Estilo 2D em camadas, 9:16. Prévia em baixa resolução. Texto integral em tradução frase por frase prevalece sobre a regra de encurtar. Não usar material de outro caso. Nenhum parâmetro aprovado ainda.

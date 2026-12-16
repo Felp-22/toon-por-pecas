@@ -1,0 +1,51 @@
+{
+  "take": 9,
+  "referencia": {
+    "inicio": 9.716667,
+    "fim": 11.033333
+  },
+  "duracao": 1.316667,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Detalhe frontal, horizonte fora do campo, abre em mãos, faca, pêssego, taça e tábua"
+    },
+    {
+      "t": 0.438889,
+      "descricao": "Detalhe frontal, horizonte fora do campo, mantém mãos no eixo"
+    },
+    {
+      "t": 0.877778,
+      "descricao": "Detalhe frontal, horizonte fora do campo, sustenta a leitura de mãos"
+    },
+    {
+      "t": 1.316667,
+      "descricao": "Detalhe frontal, horizonte fora do campo, fecha em mãos"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 1.316667,
+      "quem": "Mary",
+      "verbo": "Mary baixa a lâmina e separa fatias de pêssego",
+      "objeto": "mãos, faca, pêssego, taça e tábua",
+      "muda_no_mundo": "Mary baixa a lâmina e separa fatias de pêssego"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "mãos",
+      "regra": "Fruta sobre tábua, fatia solta após o corte"
+    }
+  ],
+  "elementos": [
+    "novo: mãos",
+    "novo: faca",
+    "novo: pêssego",
+    "novo: taça e tábua"
+  ],
+  "texto": "Seu melhor prato: sorvete de pêssego.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t09.jpg"
+}

@@ -1,0 +1,48 @@
+{
+  "take": 28,
+  "referencia": {
+    "inicio": 32.216667,
+    "fim": 33.533333
+  },
+  "duracao": 1.316667,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Detalhe frontal, horizonte fora do campo, abre em bacilos luminosos sobre preto"
+    },
+    {
+      "t": 0.438889,
+      "descricao": "Detalhe frontal, horizonte fora do campo, mantém bacilos luminosos sobre preto no eixo"
+    },
+    {
+      "t": 0.877778,
+      "descricao": "Detalhe frontal, horizonte fora do campo, sustenta a leitura de bacilos luminosos sobre preto"
+    },
+    {
+      "t": 1.316667,
+      "descricao": "Detalhe frontal, horizonte fora do campo, fecha em bacilos luminosos sobre preto"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 1.316667,
+      "quem": "bacilos luminosos sobre preto",
+      "verbo": "Os bacilos se movem no campo de luz",
+      "objeto": "bacilos luminosos sobre preto",
+      "muda_no_mundo": "Os bacilos se movem no campo de luz"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "bacilos luminosos sobre preto",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: bacilos luminosos sobre preto"
+  ],
+  "texto": "Os germes viviam dentro dela.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t28.jpg"
+}

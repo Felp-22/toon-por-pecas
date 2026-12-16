@@ -1,0 +1,52 @@
+{
+  "take": 7,
+  "referencia": {
+    "inicio": 7.066667,
+    "fim": 8.383333
+  },
+  "duracao": 1.316667,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Médio frontal, horizonte na metade superior, abre em Mary, balcão, frutas, faca, tábua e sorveteira"
+    },
+    {
+      "t": 0.438889,
+      "descricao": "Médio frontal, horizonte na metade superior, mantém Mary no eixo"
+    },
+    {
+      "t": 0.877778,
+      "descricao": "Médio frontal, horizonte na metade superior, sustenta a leitura de Mary"
+    },
+    {
+      "t": 1.316667,
+      "descricao": "Médio frontal, horizonte na metade superior, fecha em Mary"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 1.316667,
+      "quem": "Mary",
+      "verbo": "Mary prepara o pêssego enquanto a manivela gira",
+      "objeto": "Mary, balcão, frutas, faca, tábua e sorveteira",
+      "muda_no_mundo": "Mary prepara o pêssego enquanto a manivela gira"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "Mary",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: Mary",
+    "novo: balcão",
+    "novo: frutas",
+    "novo: faca",
+    "novo: tábua e sorveteira"
+  ],
+  "texto": "O nome dela era Mary Mallon.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t07.jpg"
+}

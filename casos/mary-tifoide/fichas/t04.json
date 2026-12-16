@@ -1,0 +1,49 @@
+{
+  "take": 4,
+  "referencia": {
+    "inicio": 2.85,
+    "fim": 3.5
+  },
+  "duracao": 0.65,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Detalhe frontal, horizonte fora do campo, abre em taça sobre preto, bacilos verdes"
+    },
+    {
+      "t": 0.216667,
+      "descricao": "Detalhe frontal, horizonte fora do campo, mantém taça sobre preto no eixo"
+    },
+    {
+      "t": 0.433333,
+      "descricao": "Detalhe frontal, horizonte fora do campo, sustenta a leitura de taça sobre preto"
+    },
+    {
+      "t": 0.65,
+      "descricao": "Detalhe frontal, horizonte fora do campo, fecha em taça sobre preto"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 0.65,
+      "quem": "taça sobre preto",
+      "verbo": "Os germes aparecem sobre o creme",
+      "objeto": "taça sobre preto, bacilos verdes",
+      "muda_no_mundo": "Os germes aparecem sobre o creme"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "taça sobre preto",
+      "regra": "Os bacilos nascem sobre o sorvete"
+    }
+  ],
+  "elementos": [
+    "novo: taça sobre preto",
+    "novo: bacilos verdes"
+  ],
+  "texto": "Sua comida matava gente.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t04.jpg"
+}

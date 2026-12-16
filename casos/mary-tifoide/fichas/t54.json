@@ -1,0 +1,49 @@
+{
+  "take": 54,
+  "referencia": {
+    "inicio": 62.65,
+    "fim": 63.533333
+  },
+  "duracao": 0.883333,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Conjunto frontal, horizonte na metade superior, abre em casa iluminada na ilha, rio e cidade"
+    },
+    {
+      "t": 0.294444,
+      "descricao": "Conjunto frontal, horizonte na metade superior, mantém casa iluminada na ilha no eixo"
+    },
+    {
+      "t": 0.588889,
+      "descricao": "Conjunto frontal, horizonte na metade superior, sustenta a leitura de casa iluminada na ilha"
+    },
+    {
+      "t": 0.883333,
+      "descricao": "Conjunto frontal, horizonte na metade superior, fecha em casa iluminada na ilha"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 0.883333,
+      "quem": "casa iluminada na ilha",
+      "verbo": "A luz isola uma única janela",
+      "objeto": "casa iluminada na ilha, rio e cidade",
+      "muda_no_mundo": "A luz isola uma única janela"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "casa iluminada na ilha",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: casa iluminada na ilha",
+    "novo: rio e cidade"
+  ],
+  "texto": "Presa pelo resto da vida.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t54.jpg"
+}

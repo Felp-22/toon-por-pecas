@@ -1,0 +1,50 @@
+{
+  "take": 56,
+  "referencia": {
+    "inicio": 64.416667,
+    "fim": 65.3
+  },
+  "duracao": 0.883333,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Conjunto em recuo, horizonte na metade superior, janela à esquerda"
+    },
+    {
+      "t": 0.294444,
+      "descricao": "Conjunto em recuo, horizonte na metade superior, recua do rosto"
+    },
+    {
+      "t": 0.588889,
+      "descricao": "Conjunto em recuo, horizonte na metade superior, abre até o avental"
+    },
+    {
+      "t": 0.883333,
+      "descricao": "Conjunto em recuo, horizonte na metade superior, escurece o quarto"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 0.883333,
+      "quem": "Mary",
+      "verbo": "O quadro se abre e escurece",
+      "objeto": "Mary, avental, quarto e janela",
+      "muda_no_mundo": "O quadro se abre e escurece"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "Mary",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: Mary",
+    "novo: avental",
+    "novo: quarto e janela"
+  ],
+  "texto": "Ela nunca se sentiu doente.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t56.jpg"
+}

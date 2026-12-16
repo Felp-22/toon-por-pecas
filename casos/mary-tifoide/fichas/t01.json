@@ -1,0 +1,50 @@
+{
+  "take": 1,
+  "referencia": {
+    "inicio": 0.0,
+    "fim": 1.166667
+  },
+  "duracao": 1.166667,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Detalhe frontal, horizonte fora do campo, abre em taça sobre renda, colher diagonal, duas bolas e pêssegos"
+    },
+    {
+      "t": 0.388889,
+      "descricao": "Detalhe frontal, horizonte fora do campo, mantém taça sobre renda no eixo"
+    },
+    {
+      "t": 0.777778,
+      "descricao": "Detalhe frontal, horizonte fora do campo, sustenta a leitura de taça sobre renda"
+    },
+    {
+      "t": 1.166667,
+      "descricao": "Detalhe frontal, horizonte fora do campo, fecha em taça sobre renda"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 1.166667,
+      "quem": "taça sobre renda",
+      "verbo": "A luz atravessa o vidro e revela a sobremesa",
+      "objeto": "taça sobre renda, colher diagonal, duas bolas e pêssegos",
+      "muda_no_mundo": "A luz atravessa o vidro e revela a sobremesa"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "taça sobre renda",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: taça sobre renda",
+    "novo: colher diagonal",
+    "novo: duas bolas e pêssegos"
+  ],
+  "texto": "Em 1907, uma cozinheira de Nova York espalhou uma febre.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t01.jpg"
+}

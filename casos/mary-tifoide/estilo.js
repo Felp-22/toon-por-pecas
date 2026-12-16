@@ -1,0 +1,1 @@
+export const VOZ='Brian', PALETA={mel:'#e2ae55',azul:'#294e7a',tinta:'#382128',marfim:'#fff3cd',febre:'#ff5944'}, LEGENDA={altura:.717,fonte:'Poppins',peso:800,contorno:'#1b101a'};

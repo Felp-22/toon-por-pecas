@@ -1,0 +1,48 @@
+{
+  "take": 53,
+  "referencia": {
+    "inicio": 61.766667,
+    "fim": 62.65
+  },
+  "duracao": 0.883333,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Detalhe frontal, horizonte fora do campo, abre em chave dourada e fechadura"
+    },
+    {
+      "t": 0.294444,
+      "descricao": "Detalhe frontal, horizonte fora do campo, mantém chave dourada e fechadura no eixo"
+    },
+    {
+      "t": 0.588889,
+      "descricao": "Detalhe frontal, horizonte fora do campo, sustenta a leitura de chave dourada e fechadura"
+    },
+    {
+      "t": 0.883333,
+      "descricao": "Detalhe frontal, horizonte fora do campo, fecha em chave dourada e fechadura"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 0.883333,
+      "quem": "chave dourada e fechadura",
+      "verbo": "A chave gira um quarto de volta",
+      "objeto": "chave dourada e fechadura",
+      "muda_no_mundo": "A chave gira um quarto de volta"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "chave dourada e fechadura",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: chave dourada e fechadura"
+  ],
+  "texto": "Presa pelo resto da vida.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t53.jpg"
+}

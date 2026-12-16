@@ -1,0 +1,49 @@
+{
+  "take": 2,
+  "referencia": {
+    "inicio": 1.166667,
+    "fim": 1.8
+  },
+  "duracao": 0.633333,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Médio lateral, horizonte na metade superior, abre em Mary de touca, vestido azul e avental"
+    },
+    {
+      "t": 0.211111,
+      "descricao": "Médio lateral, horizonte na metade superior, mantém Mary de touca no eixo"
+    },
+    {
+      "t": 0.422222,
+      "descricao": "Médio lateral, horizonte na metade superior, sustenta a leitura de Mary de touca"
+    },
+    {
+      "t": 0.633333,
+      "descricao": "Médio lateral, horizonte na metade superior, fecha em Mary de touca"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 0.633333,
+      "quem": "Mary",
+      "verbo": "Mary apresenta a taça sobre a palma",
+      "objeto": "Mary de touca, vestido azul e avental",
+      "muda_no_mundo": "Mary apresenta a taça sobre a palma"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "Mary de touca",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: Mary de touca",
+    "novo: vestido azul e avental"
+  ],
+  "texto": "Em 1907, uma cozinheira de Nova York espalhou uma febre.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t02.jpg"
+}

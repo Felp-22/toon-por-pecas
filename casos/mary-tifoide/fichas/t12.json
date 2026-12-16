@@ -1,0 +1,48 @@
+{
+  "take": 12,
+  "referencia": {
+    "inicio": 13.25,
+    "fim": 14.133333
+  },
+  "duracao": 0.883333,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Médio frontal, horizonte na metade superior, abre em Mary ao balcão com a taça"
+    },
+    {
+      "t": 0.294444,
+      "descricao": "Médio frontal, horizonte na metade superior, mantém Mary ao balcão com a taça no eixo"
+    },
+    {
+      "t": 0.588889,
+      "descricao": "Médio frontal, horizonte na metade superior, sustenta a leitura de Mary ao balcão com a taça"
+    },
+    {
+      "t": 0.883333,
+      "descricao": "Médio frontal, horizonte na metade superior, fecha em Mary ao balcão com a taça"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 0.883333,
+      "quem": "Mary",
+      "verbo": "Mary sorri com a sobremesa pronta",
+      "objeto": "Mary ao balcão com a taça",
+      "muda_no_mundo": "Mary sorri com a sobremesa pronta"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "Mary ao balcão com a taça",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: Mary ao balcão com a taça"
+  ],
+  "texto": "Servido bem gelado.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t12.jpg"
+}

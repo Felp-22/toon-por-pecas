@@ -1,0 +1,49 @@
+{
+  "take": 14,
+  "referencia": {
+    "inicio": 15.45,
+    "fim": 16.766667
+  },
+  "duracao": 1.316667,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Rosto lateral, horizonte fora do campo, abre em paciente de bigode, travesseiro e manta xadrez"
+    },
+    {
+      "t": 0.438889,
+      "descricao": "Rosto lateral, horizonte fora do campo, mantém paciente de bigode no eixo"
+    },
+    {
+      "t": 0.877778,
+      "descricao": "Rosto lateral, horizonte fora do campo, sustenta a leitura de paciente de bigode"
+    },
+    {
+      "t": 1.316667,
+      "descricao": "Rosto lateral, horizonte fora do campo, fecha em paciente de bigode"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 1.316667,
+      "quem": "Ele",
+      "verbo": "Ele mal abre os olhos",
+      "objeto": "paciente de bigode, travesseiro e manta xadrez",
+      "muda_no_mundo": "Ele mal abre os olhos"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "paciente de bigode",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: paciente de bigode",
+    "novo: travesseiro e manta xadrez"
+  ],
+  "texto": "1906: numa casa, seis adoecem.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t14.jpg"
+}

@@ -1,0 +1,48 @@
+{
+  "take": 45,
+  "referencia": {
+    "inicio": 52.066667,
+    "fim": 53.383333
+  },
+  "duracao": 1.316667,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Detalhe frontal, horizonte fora do campo, abre em ficha de emprego de cozinheira"
+    },
+    {
+      "t": 0.438889,
+      "descricao": "Detalhe frontal, horizonte fora do campo, mantém ficha de emprego de cozinheira no eixo"
+    },
+    {
+      "t": 0.877778,
+      "descricao": "Detalhe frontal, horizonte fora do campo, sustenta a leitura de ficha de emprego de cozinheira"
+    },
+    {
+      "t": 1.316667,
+      "descricao": "Detalhe frontal, horizonte fora do campo, fecha em ficha de emprego de cozinheira"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 1.316667,
+      "quem": "ficha de emprego de cozinheira",
+      "verbo": "O nome Mary Brown surge letra a letra",
+      "objeto": "ficha de emprego de cozinheira",
+      "muda_no_mundo": "O nome Mary Brown surge letra a letra"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "ficha de emprego de cozinheira",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: ficha de emprego de cozinheira"
+  ],
+  "texto": "Novo nome: Mary Brown.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t45.jpg"
+}

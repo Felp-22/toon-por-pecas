@@ -1,0 +1,48 @@
+{
+  "take": 35,
+  "referencia": {
+    "inicio": 40.6,
+    "fim": 41.483333
+  },
+  "duracao": 0.883333,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Conjunto frontal, horizonte na metade superior, abre em dois policiais de azul e prédios"
+    },
+    {
+      "t": 0.294444,
+      "descricao": "Conjunto frontal, horizonte na metade superior, mantém dois policiais de azul e prédios no eixo"
+    },
+    {
+      "t": 0.588889,
+      "descricao": "Conjunto frontal, horizonte na metade superior, sustenta a leitura de dois policiais de azul e prédios"
+    },
+    {
+      "t": 0.883333,
+      "descricao": "Conjunto frontal, horizonte na metade superior, fecha em dois policiais de azul e prédios"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 0.883333,
+      "quem": "dois policiais de azul e prédios",
+      "verbo": "Os dois aparecem na rua",
+      "objeto": "dois policiais de azul e prédios",
+      "muda_no_mundo": "Os dois aparecem na rua"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "dois policiais de azul e prédios",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: dois policiais de azul e prédios"
+  ],
+  "texto": "Então a polícia chegou.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t35.jpg"
+}

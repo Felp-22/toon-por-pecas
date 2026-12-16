@@ -1,0 +1,49 @@
+{
+  "take": 33,
+  "referencia": {
+    "inicio": 37.95,
+    "fim": 39.266667
+  },
+  "duracao": 1.316667,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Conjunto frontal, horizonte na metade superior, abre em Soper de chapéu, Mary e garfo na cozinha"
+    },
+    {
+      "t": 0.438889,
+      "descricao": "Conjunto frontal, horizonte na metade superior, mantém Soper de chapéu no eixo"
+    },
+    {
+      "t": 0.877778,
+      "descricao": "Conjunto frontal, horizonte na metade superior, sustenta a leitura de Soper de chapéu"
+    },
+    {
+      "t": 1.316667,
+      "descricao": "Conjunto frontal, horizonte na metade superior, fecha em Soper de chapéu"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 1.316667,
+      "quem": "Mary",
+      "verbo": "Mary avança e Soper recua",
+      "objeto": "Soper de chapéu, Mary e garfo na cozinha",
+      "muda_no_mundo": "Mary avança e Soper recua"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "Soper de chapéu",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: Soper de chapéu",
+    "novo: Mary e garfo na cozinha"
+  ],
+  "texto": "Ela perseguiu Soper com um garfo.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t33.jpg"
+}

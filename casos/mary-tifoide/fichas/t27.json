@@ -1,0 +1,49 @@
+{
+  "take": 27,
+  "referencia": {
+    "inicio": 30.883333,
+    "fim": 32.216667
+  },
+  "duracao": 1.333333,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Conjunto frontal, horizonte na metade superior, abre em Mary, silhueta azul e abdome iluminado"
+    },
+    {
+      "t": 0.444444,
+      "descricao": "Conjunto frontal, horizonte na metade superior, mantém Mary no eixo"
+    },
+    {
+      "t": 0.888889,
+      "descricao": "Conjunto frontal, horizonte na metade superior, sustenta a leitura de Mary"
+    },
+    {
+      "t": 1.333333,
+      "descricao": "Conjunto frontal, horizonte na metade superior, fecha em Mary"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 1.333333,
+      "quem": "Mary",
+      "verbo": "A luz revela germes no corpo",
+      "objeto": "Mary, silhueta azul e abdome iluminado",
+      "muda_no_mundo": "A luz revela germes no corpo"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "Mary",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: Mary",
+    "novo: silhueta azul e abdome iluminado"
+  ],
+  "texto": "Os germes viviam dentro dela.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t27.jpg"
+}

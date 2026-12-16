@@ -1,0 +1,3 @@
+# A última colherada
+
+Uma taça de sorvete de pêssego liga a cozinheira Mary Mallon às famílias que adoecem. Quem prova a sobremesa tem febre. Mary segue bem. George Soper encontra a ligação entre as casas. O público descobre o que Mary não sente. Ela promete sair da cozinha, muda de nome e volta ao fogão. No fim, a mesma mulher aparece de cabelos brancos, isolada numa ilha. O prazer do primeiro plano dá lugar à inquietação diante das cadeiras vazias e, por fim, à dúvida sobre o destino dela.

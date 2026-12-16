@@ -1,0 +1,51 @@
+{
+  "take": 39,
+  "referencia": {
+    "inicio": 45.0,
+    "fim": 46.333333
+  },
+  "duracao": 1.333333,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Conjunto frontal, horizonte na metade superior, abre em rio, ilha, casas, barco e cidade"
+    },
+    {
+      "t": 0.444444,
+      "descricao": "Conjunto frontal, horizonte na metade superior, mantém rio no eixo"
+    },
+    {
+      "t": 0.888889,
+      "descricao": "Conjunto frontal, horizonte na metade superior, sustenta a leitura de rio"
+    },
+    {
+      "t": 1.333333,
+      "descricao": "Conjunto frontal, horizonte na metade superior, fecha em rio"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 1.333333,
+      "quem": "rio",
+      "verbo": "O barco atravessa diante da ilha",
+      "objeto": "rio, ilha, casas, barco e cidade",
+      "muda_no_mundo": "O barco atravessa diante da ilha"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "rio",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: rio",
+    "novo: ilha",
+    "novo: casas",
+    "novo: barco e cidade"
+  ],
+  "texto": "Trancada sozinha numa ilha no rio.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t39.jpg"
+}

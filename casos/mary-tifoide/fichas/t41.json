@@ -1,0 +1,48 @@
+{
+  "take": 41,
+  "referencia": {
+    "inicio": 47.65,
+    "fim": 48.533333
+  },
+  "duracao": 0.883333,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Detalhe frontal, horizonte fora do campo, abre em calendário de março sobre madeira"
+    },
+    {
+      "t": 0.294444,
+      "descricao": "Detalhe frontal, horizonte fora do campo, mantém calendário de março sobre madeira no eixo"
+    },
+    {
+      "t": 0.588889,
+      "descricao": "Detalhe frontal, horizonte fora do campo, sustenta a leitura de calendário de março sobre madeira"
+    },
+    {
+      "t": 0.883333,
+      "descricao": "Detalhe frontal, horizonte fora do campo, fecha em calendário de março sobre madeira"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 0.883333,
+      "quem": "calendário de março sobre madeira",
+      "verbo": "As folhas viram de 1907 a 1910",
+      "objeto": "calendário de março sobre madeira",
+      "muda_no_mundo": "As folhas viram de 1907 a 1910"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "calendário de março sobre madeira",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: calendário de março sobre madeira"
+  ],
+  "texto": "Por três anos.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t41.jpg"
+}

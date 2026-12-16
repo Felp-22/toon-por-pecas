@@ -1,0 +1,48 @@
+{
+  "take": 17,
+  "referencia": {
+    "inicio": 19.416667,
+    "fim": 20.3
+  },
+  "duracao": 0.883333,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Médio frontal, horizonte na metade superior, abre em homem grisalho entre camas"
+    },
+    {
+      "t": 0.294444,
+      "descricao": "Médio frontal, horizonte na metade superior, mantém homem grisalho entre camas no eixo"
+    },
+    {
+      "t": 0.588889,
+      "descricao": "Médio frontal, horizonte na metade superior, sustenta a leitura de homem grisalho entre camas"
+    },
+    {
+      "t": 0.883333,
+      "descricao": "Médio frontal, horizonte na metade superior, fecha em homem grisalho entre camas"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 0.883333,
+      "quem": "Ele",
+      "verbo": "Ele leva a mão ao peito",
+      "objeto": "homem grisalho entre camas",
+      "muda_no_mundo": "Ele leva a mão ao peito"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "homem grisalho entre camas",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: homem grisalho entre camas"
+  ],
+  "texto": "Ninguém sabia por quê.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t17.jpg"
+}

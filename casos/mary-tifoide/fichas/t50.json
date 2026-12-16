@@ -1,0 +1,48 @@
+{
+  "take": 50,
+  "referencia": {
+    "inicio": 57.8,
+    "fim": 59.133333
+  },
+  "duracao": 1.333333,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Rosto frontal, horizonte fora do campo, abre em enfermeira entre leitos"
+    },
+    {
+      "t": 0.444444,
+      "descricao": "Rosto frontal, horizonte fora do campo, mantém enfermeira entre leitos no eixo"
+    },
+    {
+      "t": 0.888889,
+      "descricao": "Rosto frontal, horizonte fora do campo, sustenta a leitura de enfermeira entre leitos"
+    },
+    {
+      "t": 1.333333,
+      "descricao": "Rosto frontal, horizonte fora do campo, fecha em enfermeira entre leitos"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 1.333333,
+      "quem": "Ela",
+      "verbo": "Ela franze as sobrancelhas",
+      "objeto": "enfermeira entre leitos",
+      "muda_no_mundo": "Ela franze as sobrancelhas"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "enfermeira entre leitos",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: enfermeira entre leitos"
+  ],
+  "texto": "1915: um hospital. 25 adoecem.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t50.jpg"
+}

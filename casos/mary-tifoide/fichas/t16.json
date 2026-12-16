@@ -1,0 +1,50 @@
+{
+  "take": 16,
+  "referencia": {
+    "inicio": 18.1,
+    "fim": 19.416667
+  },
+  "duracao": 1.316667,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Conjunto frontal, horizonte na metade superior, abre em avental, touca, taça e porta aberta"
+    },
+    {
+      "t": 0.438889,
+      "descricao": "Conjunto frontal, horizonte na metade superior, mantém avental no eixo"
+    },
+    {
+      "t": 0.877778,
+      "descricao": "Conjunto frontal, horizonte na metade superior, sustenta a leitura de avental"
+    },
+    {
+      "t": 1.316667,
+      "descricao": "Conjunto frontal, horizonte na metade superior, fecha em avental"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 1.316667,
+      "quem": "avental",
+      "verbo": "A luz atravessa a cozinha vazia",
+      "objeto": "avental, touca, taça e porta aberta",
+      "muda_no_mundo": "A luz atravessa a cozinha vazia"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "avental",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: avental",
+    "novo: touca",
+    "novo: taça e porta aberta"
+  ],
+  "texto": "Febre tifoide. A cozinheira tinha ido embora.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t16.jpg"
+}

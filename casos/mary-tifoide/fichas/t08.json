@@ -1,0 +1,49 @@
+{
+  "take": 8,
+  "referencia": {
+    "inicio": 8.383333,
+    "fim": 9.716667
+  },
+  "duracao": 1.333333,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Rosto frontal, horizonte fora do campo, abre em rosto de Mary, touca e broche"
+    },
+    {
+      "t": 0.444444,
+      "descricao": "Rosto frontal, horizonte fora do campo, mantém rosto de Mary no eixo"
+    },
+    {
+      "t": 0.888889,
+      "descricao": "Rosto frontal, horizonte fora do campo, sustenta a leitura de rosto de Mary"
+    },
+    {
+      "t": 1.333333,
+      "descricao": "Rosto frontal, horizonte fora do campo, fecha em rosto de Mary"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 1.333333,
+      "quem": "Mary",
+      "verbo": "Mary pisca e sorri",
+      "objeto": "rosto de Mary, touca e broche",
+      "muda_no_mundo": "Mary pisca e sorri"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "rosto de Mary",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: rosto de Mary",
+    "novo: touca e broche"
+  ],
+  "texto": "O nome dela era Mary Mallon.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t08.jpg"
+}

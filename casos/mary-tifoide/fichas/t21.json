@@ -1,0 +1,50 @@
+{
+  "take": 21,
+  "referencia": {
+    "inicio": 23.833333,
+    "fim": 25.15
+  },
+  "duracao": 1.316667,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Detalhe frontal, horizonte fora do campo, abre em mapa de Nova York, tachinhas, casas e retrato"
+    },
+    {
+      "t": 0.438889,
+      "descricao": "Detalhe frontal, horizonte fora do campo, mantém mapa de Nova York no eixo"
+    },
+    {
+      "t": 0.877778,
+      "descricao": "Detalhe frontal, horizonte fora do campo, sustenta a leitura de mapa de Nova York"
+    },
+    {
+      "t": 1.316667,
+      "descricao": "Detalhe frontal, horizonte fora do campo, fecha em mapa de Nova York"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 1.316667,
+      "quem": "Uma",
+      "verbo": "Uma linha liga os endereços",
+      "objeto": "mapa de Nova York, tachinhas, casas e retrato",
+      "muda_no_mundo": "Uma linha liga os endereços"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "mapa de Nova York",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: mapa de Nova York",
+    "novo: tachinhas",
+    "novo: casas e retrato"
+  ],
+  "texto": "A febre a seguia por toda parte.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t21.jpg"
+}

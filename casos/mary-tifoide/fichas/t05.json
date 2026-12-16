@@ -1,0 +1,49 @@
+{
+  "take": 5,
+  "referencia": {
+    "inicio": 3.5,
+    "fim": 5.3
+  },
+  "duracao": 1.8,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Conjunto frontal, horizonte na metade superior, abre em quatro cadeiras, velas e mesa posta"
+    },
+    {
+      "t": 0.6,
+      "descricao": "Conjunto frontal, horizonte na metade superior, mantém quatro cadeiras no eixo"
+    },
+    {
+      "t": 1.2,
+      "descricao": "Conjunto frontal, horizonte na metade superior, sustenta a leitura de quatro cadeiras"
+    },
+    {
+      "t": 1.8,
+      "descricao": "Conjunto frontal, horizonte na metade superior, fecha em quatro cadeiras"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 1.8,
+      "quem": "Corte",
+      "verbo": "Corte para lugares vazios, a luz se apaga",
+      "objeto": "quatro cadeiras, velas e mesa posta",
+      "muda_no_mundo": "Corte para lugares vazios, a luz se apaga"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "quatro cadeiras",
+      "regra": "Os lugares da mesa permanecem depois que as pessoas saem"
+    }
+  ],
+  "elementos": [
+    "novo: quatro cadeiras",
+    "novo: velas e mesa posta"
+  ],
+  "texto": "Sua comida matava gente.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t05.jpg"
+}

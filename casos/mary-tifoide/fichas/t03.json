@@ -1,0 +1,53 @@
+{
+  "take": 3,
+  "referencia": {
+    "inicio": 1.8,
+    "fim": 2.85
+  },
+  "duracao": 1.05,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Conjunto frontal, horizonte na metade superior, abre em Mary, homem de gravata, duas mulheres, toalha, quatro taças, velas"
+    },
+    {
+      "t": 0.35,
+      "descricao": "Conjunto frontal, horizonte na metade superior, mantém Mary no eixo"
+    },
+    {
+      "t": 0.7,
+      "descricao": "Conjunto frontal, horizonte na metade superior, sustenta a leitura de Mary"
+    },
+    {
+      "t": 1.05,
+      "descricao": "Conjunto frontal, horizonte na metade superior, fecha em Mary"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 1.05,
+      "quem": "Mary",
+      "verbo": "O rubor toma os rostos dos três convidados",
+      "objeto": "Mary, homem de gravata, duas mulheres, toalha, quatro taças, velas",
+      "muda_no_mundo": "O rubor toma os rostos dos três convidados"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "Mary",
+      "regra": "Cada convidado sentado diante da própria taça"
+    }
+  ],
+  "elementos": [
+    "novo: Mary",
+    "novo: homem de gravata",
+    "novo: duas mulheres",
+    "novo: toalha",
+    "novo: quatro taças",
+    "novo: velas"
+  ],
+  "texto": "Em 1907, uma cozinheira de Nova York espalhou uma febre.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t03.jpg"
+}

@@ -1,0 +1,48 @@
+{
+  "take": 49,
+  "referencia": {
+    "inicio": 56.483333,
+    "fim": 57.8
+  },
+  "duracao": 1.316667,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Conjunto frontal, horizonte na metade superior, abre em enfermeira e cinco pacientes em leitos"
+    },
+    {
+      "t": 0.438889,
+      "descricao": "Conjunto frontal, horizonte na metade superior, mantém enfermeira e cinco pacientes em leitos no eixo"
+    },
+    {
+      "t": 0.877778,
+      "descricao": "Conjunto frontal, horizonte na metade superior, sustenta a leitura de enfermeira e cinco pacientes em leitos"
+    },
+    {
+      "t": 1.316667,
+      "descricao": "Conjunto frontal, horizonte na metade superior, fecha em enfermeira e cinco pacientes em leitos"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 1.316667,
+      "quem": "enfermeira e cinco pacientes em leitos",
+      "verbo": "A enfermeira percorre a enfermaria",
+      "objeto": "enfermeira e cinco pacientes em leitos",
+      "muda_no_mundo": "A enfermeira percorre a enfermaria"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "enfermeira e cinco pacientes em leitos",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: enfermeira e cinco pacientes em leitos"
+  ],
+  "texto": "1915: um hospital. 25 adoecem.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t49.jpg"
+}

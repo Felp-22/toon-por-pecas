@@ -1,0 +1,49 @@
+{
+  "take": 40,
+  "referencia": {
+    "inicio": 46.333333,
+    "fim": 47.65
+  },
+  "duracao": 1.316667,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Médio frontal, horizonte na metade superior, abre em Mary, janela e casas distantes"
+    },
+    {
+      "t": 0.438889,
+      "descricao": "Médio frontal, horizonte na metade superior, mantém Mary no eixo"
+    },
+    {
+      "t": 0.877778,
+      "descricao": "Médio frontal, horizonte na metade superior, sustenta a leitura de Mary"
+    },
+    {
+      "t": 1.316667,
+      "descricao": "Médio frontal, horizonte na metade superior, fecha em Mary"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 1.316667,
+      "quem": "Mary",
+      "verbo": "Mary olha para fora",
+      "objeto": "Mary, janela e casas distantes",
+      "muda_no_mundo": "Mary olha para fora"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "Mary",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: Mary",
+    "novo: janela e casas distantes"
+  ],
+  "texto": "Trancada sozinha numa ilha no rio.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t40.jpg"
+}

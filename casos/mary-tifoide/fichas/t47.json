@@ -1,0 +1,48 @@
+{
+  "take": 47,
+  "referencia": {
+    "inicio": 54.716667,
+    "fim": 55.6
+  },
+  "duracao": 0.883333,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Detalhe lateral, horizonte fora do campo, abre em panela de cobre e colher de pau"
+    },
+    {
+      "t": 0.294444,
+      "descricao": "Detalhe lateral, horizonte fora do campo, mantém panela de cobre e colher de pau no eixo"
+    },
+    {
+      "t": 0.588889,
+      "descricao": "Detalhe lateral, horizonte fora do campo, sustenta a leitura de panela de cobre e colher de pau"
+    },
+    {
+      "t": 0.883333,
+      "descricao": "Detalhe lateral, horizonte fora do campo, fecha em panela de cobre e colher de pau"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 0.883333,
+      "quem": "panela de cobre e colher de pau",
+      "verbo": "A colher mexe e o vapor sobe",
+      "objeto": "panela de cobre e colher de pau",
+      "muda_no_mundo": "A colher mexe e o vapor sobe"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "panela de cobre e colher de pau",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: panela de cobre e colher de pau"
+  ],
+  "texto": "E continuou cozinhando.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t47.jpg"
+}

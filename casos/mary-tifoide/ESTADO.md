@@ -1,0 +1,3 @@
+# Estado da produção
+
+Escolhi Mary Tifoide por ser a referência designada. O arquivo local prevalece sobre a descrição genérica do perfil. Só as duas primeiras frases têm voz. O texto restante entra na tela para manter a dinâmica original. Prévia de 13 planos até 15,450 s para encerrar no corte antes do detalhe do paciente. Estética 2D vetorial, câmera do núcleo e montagem local em resolução reduzida. Trilha instrumental inédita com efeitos da ElevenLabs. Sem publicação. Vídeo completo condicionado à aprovação do Orquestrador.

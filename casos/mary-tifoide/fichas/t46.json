@@ -1,0 +1,50 @@
+{
+  "take": 46,
+  "referencia": {
+    "inicio": 53.383333,
+    "fim": 54.716667
+  },
+  "duracao": 1.333333,
+  "camera": [
+    {
+      "t": 0.0,
+      "descricao": "Rosto lateral, horizonte fora do campo, abre em Mary, panela, vapor e taças"
+    },
+    {
+      "t": 0.444444,
+      "descricao": "Rosto lateral, horizonte fora do campo, mantém Mary no eixo"
+    },
+    {
+      "t": 0.888889,
+      "descricao": "Rosto lateral, horizonte fora do campo, sustenta a leitura de Mary"
+    },
+    {
+      "t": 1.333333,
+      "descricao": "Rosto lateral, horizonte fora do campo, fecha em Mary"
+    }
+  ],
+  "acoes": [
+    {
+      "de": 0,
+      "ate": 1.333333,
+      "quem": "Mary",
+      "verbo": "Mary pisca um olho",
+      "objeto": "Mary, panela, vapor e taças",
+      "muda_no_mundo": "Mary pisca um olho"
+    }
+  ],
+  "sistemas": [
+    {
+      "nome": "Mary",
+      "regra": "Acessórios acompanham o suporte em coordenadas locais"
+    }
+  ],
+  "elementos": [
+    "novo: Mary",
+    "novo: panela",
+    "novo: vapor e taças"
+  ],
+  "texto": "Novo nome: Mary Brown.",
+  "palavras": [],
+  "grade_referencia": "referencia/grades/t46.jpg"
+}
