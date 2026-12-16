@@ -199,7 +199,7 @@ function texRabo(p, semente) {
 }
 const CAB = { S: 512, cy: 308, rx: 100, ry: 116 };
 /* cabeça VISTA DE CIMA: topo do desenho = frente (nariz), base = nuca. my = centro do focinho, fl = meio comprimento, fw = meia largura na base */
-function focinhoDe(lobo) { return lobo ? { my: 142, fl: 94, fw: 58 } : { my: 152, fl: 82, fw: 64 }; }
+function focinhoDe(lobo) { return lobo ? { my: 142, fl: 94, fw: 58 } : { my: 194, fl: 56, fw: 66 }; }
 function texCabeca(p, lobo, olhos) {
   const S = CAB.S, c = canvas(S, S), x = c.getContext('2d'); const cx = S / 2;
   const fiapos = (fx, fy, rx, ry, cores, n, comp = 7, sai = 1) => { x.lineCap = 'round'; for (let i = 0; i < n; i++) { const a = rnd() * TAU, r = Math.pow(rnd(), 0.5) * sai; const px = fx + Math.cos(a) * rx * r, py = fy + Math.sin(a) * ry * r;
@@ -229,7 +229,12 @@ function texCabeca(p, lobo, olhos) {
   const gr = x.createRadialGradient(cx - 22, CAB.cy - 24, 10, cx, CAB.cy, CAB.ry * 1.05); gr.addColorStop(0, p.claro); gr.addColorStop(0.55, p.base); gr.addColorStop(1, p.escuro);
   x.fillStyle = gr; x.beginPath(); x.ellipse(cx, CAB.cy, CAB.rx, CAB.ry, 0, 0, TAU); x.fill();
   // focinho: afina para a frente; dorso com a cor do corpo, laterais e ponta claras
-  const forma = (k) => { x.beginPath(); x.moveTo(cx - fw * k, base + 10); x.bezierCurveTo(cx - fw * k, my, cx - fw * 0.62 * k, topo + 26, cx - fw * 0.45 * k, topo + 8);
+  const forma = (k) => { x.beginPath();
+    if (!lobo) {
+      x.moveTo(cx - fw*k, base);
+      x.bezierCurveTo(cx-fw*1.08*k,topo+32,cx-fw*.86*k,topo,cx,topo);
+      x.bezierCurveTo(cx+fw*.86*k,topo,cx+fw*1.08*k,topo+32,cx+fw*k,base); x.closePath(); return;
+    } x.moveTo(cx - fw * k, base + 10); x.bezierCurveTo(cx - fw * k, my, cx - fw * 0.62 * k, topo + 26, cx - fw * 0.45 * k, topo + 8);
     x.quadraticCurveTo(cx, topo - 14 * k, cx + fw * 0.45 * k, topo + 8); x.bezierCurveTo(cx + fw * 0.62 * k, topo + 26, cx + fw * k, my, cx + fw * k, base + 10); x.closePath(); };
   x.fillStyle = 'rgba(0,0,0,0.2)'; x.filter = 'blur(8px)'; x.save(); x.translate(7, 10); forma(1); x.fill(); x.restore(); x.filter = 'none';
   const fc = mistura(p.focinho, p.base, 0.3); const gl = x.createLinearGradient(cx - fw, 0, cx + fw, 0); gl.addColorStop(0, mistura(fc, p.escuro, 0.3)); gl.addColorStop(0.3, fc); gl.addColorStop(0.7, fc); gl.addColorStop(1, mistura(fc, p.escuro, 0.5));
@@ -243,7 +248,7 @@ function texCabeca(p, lobo, olhos) {
   fiapos(cx, my + 10, fw * 0.8, fl * 0.95, [p.focinho, mistura(p.focinho, '#fff', 0.3), mistura(p.focinho, p.escuro, 0.3)], 360, 6, 1);
   // nariz visto de cima, na ponta, com brilho
   const ny = topo + 12; const gn = x.createRadialGradient(cx - 6, ny - 4, 2, cx, ny, 24); gn.addColorStop(0, '#5a4a44'); gn.addColorStop(0.6, C.nariz); gn.addColorStop(1, '#0d0806');
-  x.fillStyle = gn; x.beginPath(); x.ellipse(cx, ny, fw * 0.5, 18, 0, 0, TAU); x.fill();
+  x.fillStyle = gn; x.beginPath(); x.ellipse(cx, ny, fw * 0.5, lobo ? 18 : 24, 0, 0, TAU); x.fill();
   x.fillStyle = 'rgba(255,255,255,0.7)'; x.beginPath(); x.ellipse(cx - 8, ny - 6, 8, 4, -0.2, 0, TAU); x.fill();
   // olhos nos LADOS da cabeça, na junção crânio-focinho: só a lateral aparece de cima
   for (const s of [-1, 1]) {
@@ -251,7 +256,7 @@ function texCabeca(p, lobo, olhos) {
     x.fillStyle = 'rgba(0,0,0,0.28)'; x.beginPath(); x.ellipse(ex - s * 4, ey + 2, 14, 19, s * 0.35, 0, TAU); x.fill(); // cavidade
     if (olhos) {
       const ge = x.createRadialGradient(ex, ey - 4, 1, ex, ey, 15); ge.addColorStop(0, '#3b2a22'); ge.addColorStop(1, C.olho);
-      x.fillStyle = ge; x.beginPath(); x.ellipse(ex, ey, 10, 15, s * 0.35, 0, TAU); x.fill();
+      x.fillStyle = ge; x.beginPath(); x.ellipse(ex, ey, lobo ? 11 : 14, 16, s * 0.35, 0, TAU); x.fill();
       x.fillStyle = '#ffffff'; x.beginPath(); x.arc(ex - 3, ey - 6, 4.2, 0, TAU); x.fill();
       x.fillStyle = 'rgba(255,255,255,0.6)'; x.beginPath(); x.arc(ex + 2, ey + 5, 2, 0, TAU); x.fill();
     } else { x.strokeStyle = C.olho; x.lineWidth = 5; x.lineCap = 'round'; x.beginPath(); x.ellipse(ex - s * 3, ey, 6, 14, s * 0.35, -Math.PI / 2, Math.PI / 2, s < 0); x.stroke(); }
@@ -279,7 +284,7 @@ export function paletaCao(tipo) {
 export class Cao {
   constructor({ tipo = 'cao', ordem = 100, parent, escala = 1, semente = 5, coleira = false } = {}) {
     this.tipo = tipo; this.escala = escala; const p = paletaCao(tipo); this.g = new THREE.Group(); if (parent) parent.add(this.g); const e = escala, lobo = tipo === 'lobo';
-    this.N = 48; this.NR = 18; this.lg = lobo ? 1.14 : 1; // o lobo é um pouco mais encorpado
+    this.N = 48; this.NR = 18; this.lg = lobo ? 1.15 : 1.13; // o lobo é um pouco mais encorpado
     this.sombra = camada(new THREE.Mesh(faixa(this.N), mat(texSilhuetaBorrada(16), { opacity: 0.5 })), ordem, this.g);
     this.contato = camada(new THREE.Mesh(faixa(this.N), mat(texSilhuetaBorrada(6), { opacity: 0.55 })), ordem + 1, this.g);
     const tp = texPerna(p); this.patas = [0, 1, 2, 3].map(() => { const geo = new THREE.PlaneGeometry(0.08 * e, 0.16 * e); geo.translate(0, -0.08 * e, 0); return camada(new THREE.Mesh(geo, mat(tp)), ordem + 2, this.g); });
@@ -288,7 +293,7 @@ export class Cao {
     this.corpo = camada(new THREE.Mesh(faixa(this.N), matLuz(texCorpo(p, semente), 0, { brilho: 0.1 })), ordem + 4, this.g);
     const f = focinhoDe(lobo), S = CAB.S; const opc = { brilho: 0.07, cranio: new THREE.Vector4(0.5, 1 - CAB.cy / S, CAB.rx / S, CAB.ry / S), focinho: new THREE.Vector4(0.5, 1 - f.my / S, f.fw / S, f.fl / S) };
     this.texOlhos = [texCabeca(p, lobo, false), texCabeca(p, lobo, true)];
-    this.TCAB = 0.62 * e;
+    this.TCAB = (lobo ? 0.55 : 0.66) * e;
     this.cabSombra = quad(this.TCAB * 0.6, this.TCAB * 0.7, mat(texSombra(), { opacity: 0.35 }), ordem + 5, this.g);
     this.cabeca = quad(this.TCAB, this.TCAB, matLuz(this.texOlhos[1], 2, opc), ordem + 7, this.g);
     if (coleira) { this.coleira = quad(0.3 * e, 0.3 * e, mat(this.texColeira()), ordem + 6, this.g); }
@@ -321,8 +326,9 @@ export class Cao {
     fita(this.raboSombra, CORPO * e * 0.86, (CORPO + RABO) * e, this.NR, () => 0.17 * e, 0.035 * e, -0.045 * e);
     const pesc = esp[0]; const th = pesc.th + (p.vira || 0) * 0.35; const fx = Math.cos(th), fy = Math.sin(th);
     const ergue = p.ergue || 0, sob = 1 + 0.1 * ergue;
-    const hx = pesc.x + fx * 0.115 * e, hy = pesc.y + fy * 0.115 * e;
-    this.cabeca.position.set(hx, hy, 0); this.cabeca.scale.setScalar(sob); const rotc = pesc.th - Math.PI / 2 + (p.vira || 0); this.cabeca.rotation.z = rotc;
+    const avanco = (this.tipo === 'lobo' ? 0.106 : 0.099) - 0.035 * (p.recolhe || 0);
+    const hx = pesc.x + fx * avanco * e, hy = pesc.y + fy * avanco * e;
+    this.cabeca.position.set(hx, hy, 0); this.cabeca.scale.setScalar(sob - 0.08 * (p.recolhe || 0)); const rotc = pesc.th - Math.PI / 2 + (p.vira || 0); this.cabeca.rotation.z = rotc;
     this.cabeca.material.uniforms.rot.value = rotc; this.cabeca.material.uniforms.map.value = this.texOlhos[(p.olhos ?? 1) > 0.5 ? 1 : 0];
     this.cabSombra.position.set(hx + (0.03 + 0.05 * ergue) * e, hy - (0.04 + 0.06 * ergue) * e, 0); this.cabSombra.rotation.z = rotc; this.cabSombra.material.opacity = 0.2 - 0.05 * ergue;
     if (this.coleira) { this.coleira.position.set(pesc.x + fx * 0.01 * e, pesc.y + fy * 0.01 * e, 0); this.coleira.rotation.z = pesc.th - Math.PI / 2; }

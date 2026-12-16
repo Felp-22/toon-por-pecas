@@ -4,7 +4,7 @@ export const PALETA = {
   feltro: '#86bde8', feltroEsc: '#2a5c99', feltroClaro: '#8cc0ef', costura: '#dfe8f6',
   la: '#e8dcc4', laEsc: '#c9b898', laClaro: '#f6eedd',
   pelo: '#d98636', peloEsc: '#8f4c1c', peloClaro: '#f4c07a', creme: '#f6e2bf', nariz: '#2a1d18', olho: '#1a1310',
-  cinza: '#8c8479', cinzaEsc: '#4e473f', cinzaClaro: '#bdb3a4', cinzaCreme: '#ddd2bf',
+  cinza: '#72665b', cinzaEsc: '#392f29', cinzaClaro: '#9c9184', cinzaCreme: '#c5b7a2',
   mato: '#2f7d78', matoEsc: '#0b2630', matoClaro: '#58a493', matoAmarelo: '#b3a574', matoFundo: '#1a4a52', capimDeitado: '#4f9a72', capimDeitadoEsc: '#24604e', capimClaro: '#9cc88a', capimPalha: '#c8b46c', vagalume: '#d9ff7a',
   inseto: '#c6f03c', insetoEsc: '#2f5e12',
   coleira: '#d23a32', plaquinha: '#f2c14e', plaquinhaEsc: '#b5862a',
