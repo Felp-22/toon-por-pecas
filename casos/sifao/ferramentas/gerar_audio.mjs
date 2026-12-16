@@ -1,4 +1,4 @@
-﻿/* Voz e efeitos do caso sifão, gerados UMA vez na ElevenLabs. Não regera o que já existe.
+/* Voz e efeitos do caso sifão, gerados UMA vez na ElevenLabs. Não regera o que já existe.
    Uso: node casos/sifao/ferramentas/gerar_audio.mjs chave=<arquivo da chave> saida=E:/Trabalho/video-09-sifao-toon/audio
    Saída: voz.mp3, alinhamento.json (tempo de cada letra) e efeitos/<nome>.mp3. */
 import fs from 'node:fs'; import path from 'node:path';
@@ -9,7 +9,7 @@ const texto = fs.readFileSync(new URL('../narracao/roteiro.txt', import.meta.url
 const post = (url, body) => fetch(url, { method: 'POST', headers: { 'xi-api-key': KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 if (!fs.existsSync(path.join(OUT, 'voz.mp3'))) {
   const r = await post(`https://api.elevenlabs.io/v1/text-to-speech/${VOZ}/with-timestamps?output_format=mp3_44100_128`, {
-    text: texto, model_id: 'eleven_multilingual_v2', voice_settings: { stability: 0.45, similarity_boost: 0.8, style: 0.25, use_speaker_boost: true, speed: 1.08 } });
+    text: texto, model_id: 'eleven_v4', voice_settings: { stability: 0.45, similarity_boost: 0.8, style: 0.25, use_speaker_boost: true, speed: 1.08 } });
   if (!r.ok) { console.log('ERRO voz', r.status, (await r.text()).slice(0, 300)); process.exit(r.status === 401 || r.status === 402 ? 2 : 1); }
   const j = await r.json(); fs.writeFileSync(path.join(OUT, 'voz.mp3'), Buffer.from(j.audio_base64, 'base64'));
   fs.writeFileSync(path.join(OUT, 'alinhamento.json'), JSON.stringify(j.alignment)); console.log('voz ok');

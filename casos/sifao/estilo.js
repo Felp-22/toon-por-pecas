@@ -16,4 +16,4 @@ export const TOON = { rampa: [175, 220, 255], contorno: { largura: 0.0017, cor: 
 /* legenda: uma palavra por vez, branca, minúscula, no meio-baixo */
 export const LEGENDA = { fonte: 'Poppins', peso: 800, tamanho: 0.085, altura: 0.72, cor: '#ffffff', sombra: 'rgba(0,0,0,0.8)', maxChars: 14, maxPalavras: 1, ligacao: [] };
 export const FONTE = { nome: 'Poppins', url: '/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2', peso: 800 };
-export const VOZ = { servico: 'ElevenLabs', voz: 'r3KkFedJ4n8aabIZ0RFQ', modelo: 'eleven_multilingual_v2', nota: 'gerada uma vez (voz e 16 efeitos), mixada com ffmpeg' };
+export const VOZ = { servico: 'ElevenLabs', voz: 'r3KkFedJ4n8aabIZ0RFQ', modelo: 'eleven_v4', nota: 'desde 16/12 noite o modelo é eleven_v4 (o vídeo do sifão aprovado foi gerado com eleven_multilingual_v2); gerada uma vez (voz e 16 efeitos), mixada com ffmpeg' };
