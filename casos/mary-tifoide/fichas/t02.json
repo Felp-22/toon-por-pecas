@@ -44,6 +44,27 @@
     "novo: vestido azul e avental"
   ],
   "texto": "Em 1907, uma cozinheira de Nova York espalhou uma febre.",
-  "palavras": [],
+  "palavras": [
+    {
+      "w": "cozinheira",
+      "a": 0,
+      "b": 0.266
+    },
+    {
+      "w": "de",
+      "a": 0.3,
+      "b": 0.344
+    },
+    {
+      "w": "Nova",
+      "a": 0.377,
+      "b": 0.522
+    },
+    {
+      "w": "York",
+      "a": 0.555,
+      "b": 0.633
+    }
+  ],
   "grade_referencia": "referencia/grades/t02.jpg"
 }

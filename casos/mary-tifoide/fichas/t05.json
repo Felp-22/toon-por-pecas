@@ -44,6 +44,17 @@
     "novo: velas e mesa posta"
   ],
   "texto": "Sua comida matava gente.",
-  "palavras": [],
+  "palavras": [
+    {
+      "w": "matava",
+      "a": 0,
+      "b": 0.112
+    },
+    {
+      "w": "gente.",
+      "a": 0.167,
+      "b": 0.701
+    }
+  ],
   "grade_referencia": "referencia/grades/t05.jpg"
 }

@@ -45,6 +45,27 @@
     "novo: duas bolas e pêssegos"
   ],
   "texto": "Em 1907, uma cozinheira de Nova York espalhou uma febre.",
-  "palavras": [],
+  "palavras": [
+    {
+      "w": "Em",
+      "a": 0.0,
+      "b": 0.122
+    },
+    {
+      "w": "1907,",
+      "a": 0.144,
+      "b": 0.989
+    },
+    {
+      "w": "uma",
+      "a": 1.011,
+      "b": 1.089
+    },
+    {
+      "w": "cozinheira",
+      "a": 1.122,
+      "b": 1.167
+    }
+  ],
   "grade_referencia": "referencia/grades/t01.jpg"
 }

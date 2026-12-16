@@ -44,6 +44,22 @@
     "novo: bacilos verdes"
   ],
   "texto": "Sua comida matava gente.",
-  "palavras": [],
+  "palavras": [
+    {
+      "w": "Sua",
+      "a": 0.017,
+      "b": 0.195
+    },
+    {
+      "w": "comida",
+      "a": 0.217,
+      "b": 0.462
+    },
+    {
+      "w": "matava",
+      "a": 0.484,
+      "b": 0.65
+    }
+  ],
   "grade_referencia": "referencia/grades/t04.jpg"
 }

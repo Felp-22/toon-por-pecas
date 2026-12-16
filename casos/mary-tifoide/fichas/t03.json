@@ -48,6 +48,27 @@
     "novo: velas"
   ],
   "texto": "Em 1907, uma cozinheira de Nova York espalhou uma febre.",
-  "palavras": [],
+  "palavras": [
+    {
+      "w": "York",
+      "a": 0,
+      "b": 0.056
+    },
+    {
+      "w": "espalhou",
+      "a": 0.089,
+      "b": 0.367
+    },
+    {
+      "w": "uma",
+      "a": 0.389,
+      "b": 0.5
+    },
+    {
+      "w": "febre.",
+      "a": 0.544,
+      "b": 0.922
+    }
+  ],
   "grade_referencia": "referencia/grades/t03.jpg"
 }
