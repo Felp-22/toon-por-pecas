@@ -12,7 +12,7 @@ def dono(vid):
 for nome, vid in VOZES:
     saida = f'amostra_{nome}.mp3'
     if os.path.exists(saida): print(nome, 'já existe'); continue
-    corpo = {"text": FRASE, "model_id": "eleven_multilingual_v2", "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": True, "speed": 1.0}}
+    corpo = {"text": FRASE, "model_id": "eleven_v4", "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": True, "speed": 1.0}}
     def tts():
         return urllib.request.urlopen(urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_192', data=json.dumps(corpo).encode(), headers=H), timeout=120).read()
     try: audio = tts()

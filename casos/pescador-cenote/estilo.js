@@ -22,4 +22,4 @@ export const LEGENDA = { fonte: 'Poppins', peso: 800, tamanho: 0.074, altura: 0.
   maxChars: 16, maxPalavras: 3, segura: 0.8, ligacao: ['de', 'do', 'um', 'a', 'o', 'e', 'no', 'na', 'num', 'numa', 'com', 'até', 'uma', 'se'] };
 export const FONTES = [{ nome: 'Poppins', url: '/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2', peso: 800 },
   { nome: 'Poppins', url: '/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2', peso: 600 }];
-export const VOZ = { servico: 'ElevenLabs', nome: 'Will - Serious, Suspenseful and Clear (sotaque brasileiro, escolhida pelo Felipe)', id: 'h96v1HCJtcisNNeagp0R', modelo: 'eleven_multilingual_v2', velocidade: 1.2 };
+export const VOZ = { servico: 'ElevenLabs', nome: 'Will - Serious, Suspenseful and Clear (sotaque brasileiro, escolhida pelo Felipe)', id: 'h96v1HCJtcisNNeagp0R', modelo: 'eleven_v4', velocidade: 1.2 };

@@ -7,7 +7,7 @@ velocidade = float(sys.argv[4]) if len(sys.argv) > 4 else 1.1
 if os.path.exists(saida + '.mp3'): sys.exit('narração já existe; não gerar de novo')
 frases = json.load(open('frases.json', encoding='utf8'))
 texto = '\n'.join(f[2] for f in frases)
-corpo = {"text": texto, "model_id": "eleven_multilingual_v2",
+corpo = {"text": texto, "model_id": "eleven_v4",
          "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": True, "speed": velocidade}}
 req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{voz}/with-timestamps?output_format=mp3_44100_192",
     data=json.dumps(corpo).encode(), headers={"xi-api-key": chave, "Content-Type": "application/json"})
