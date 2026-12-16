@@ -18,11 +18,12 @@ Em `estilo.js`: paleta própria, legenda (Poppins 800, 7,8% da largura, a 79% da
 | Take | Tempo | Conteúdo |
 |---|---|---|
 | t01 | 0–15 s | quarto (gira e deita) → leque → ancestral gira no mato, ninho nasce, gafanhotos fogem |
-| t02–t05 | 15–47,25 s | depois do OK do clipe |
+| t02 | 15–29,50 s | caminha, rosquinha, calor, órgãos e os seis no ninho |
+| t03 | 29,50–47,25 s | cama dos donos, memória da matilha, barriga para cima e placa |
 
 ## Render
 
-Servidor próprio na raiz do repositório e `PORTA=<porta>` no `render.mjs`. Prévia em 540x960; final em 1080x1920 só com a trava de render.
+Servidor próprio na raiz do repositório e `PORTA=<porta>` no `render.mjs`. Prévia de 432 × 768 na rodada final. Render de 1080 × 1920 a 60 quadros/s com trava, em sequência. Durações de 15, 14,5 e 17,75 s. Cada página começa em 0. A narração fica fora do repositório.
 
 ## Nível visual (v2 do clipe de 15 s)
 
@@ -36,3 +37,19 @@ Servidor próprio na raiz do repositório e `PORTA=<porta>` no `render.mjs`. Pr�
   - Névoa azul-clara entre o fundo e o meio do mato.
   - O ninho ganhou uma segunda camada de fios soltos acima do bicho, mascarada pelos passos.
   - As plantas de primeiro plano ficam curtas, só nas bordas. Se forem longas, cruzam o centro e viram uma faixa escura sobre o bicho.
+
+## I-23 • Silhueta e pose no filme completo
+
+Retorno recebido pelo Orquestrador, transcrito literalmente.
+
+> Focinho do cachorro curto e arredondado, de cachorrinho fofo como no original (hoje está comprido e fino, parecendo tamanduá/raposa).
+>
+> Lobo um pouco menor e mais escuro, como no original.
+
+Entrega anterior de 15 s a 30 quadros/s. Entrega completa de 47,25 s a 60 quadros/s, com 2.835 quadros. O focinho do caramelo agora tem 112 unidades de comprimento e 132 de largura na textura. O lobo mantém o focinho comprido. Sua escala caiu de 1,10 para 0,87.
+
+O que falhou foi a leitura da espécie mesmo com a perspectiva corrigida. A curva de afunilamento servia aos dois bichos. Na avaliação anterior, conferi a direção dos olhos e o eixo da cabeça, deixando passar a relação entre largura e projeção do nariz.
+
+Regra deste caso. Conferir o contorno com o cão andando e enrolado, comparando também o tamanho do lobo ao ninho. Na pose de barriga para cima, conferir o instante de menor largura e os dois quadros vizinhos. Uma fusão de poses mostrou dois focinhos na prévia, então a troca ficou seca no meio do giro.
+
+A folha de comparação interna usa apenas quadros produzidos pelo caso, antes e depois das mudanças. A chamada na plaquinha segue a fala aprovada, sem inventar um nome de perfil.
