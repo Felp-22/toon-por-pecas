@@ -23,3 +23,11 @@ A legenda branca sumia em cima de fundo claro ou cheio de detalhe (capim, madeir
 - Nada muda sozinho: sem `contorno` no estilo, a legenda sai igual a antes. Os casos antigos não precisam ser renderizados de novo.
 - Para ligar: `contorno: '#121014', contornoLargura: 0.17` no objeto de legenda do `estilo.js`.
 - `checar_generico.py` continua ok (nada do caso no núcleo).
+
+## Correção da espiral e dos três cortes
+
+A máscara antiga incluía o animal e a linha branca cruzava o corpo. Agora cada cenário é composto atrás da figura. A silhueta continua inteira de 5,60 a 7,60 s, enquanto o pelo muda de cor. Aos 15,00, 23,50 e 29,50 s, a imagem de saída e a de chegada usam a mesma pose, escala e posição. O quarto já entra com o cachorro na cama.
+
+[Ver as quatro trocas antes e depois](casos/cachorro-gira/docs/antes_depois_transicoes.mp4) em 13 s sem som, a meia velocidade, com 390 quadros e 7,60 MB. O lado esquerdo é o filme anterior do caso. O direito é o corrigido. Nenhum dos lados usa imagens externas.
+
+Nos próximos filmes, aplicar I-24 e conferir a cobertura do personagem sem o fundo durante toda a transição. O teste local deste caso está em `casos/cachorro-gira/conferir.mjs`. A aparência dos outros casos não muda.

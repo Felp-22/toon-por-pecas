@@ -29,3 +29,5 @@ Problemas que já custaram tempo, com a correção. Número entre colchetes = in
 - [Vídeo completo, PC] A ponte com o PC recusa arquivos acima de cerca de 25 MB; os recortes da referência são a maior parte do pacote. Levar só os recortes do papel (prefixo).
 - [Vídeo completo, PC] O PowerShell do PC cai por tempo esgotado em chamadas longas (esperando a fila de render). Rodar no PC com `Start-Process` em segundo plano gravando log, e ler o log depois.
 - [Vídeo completo, PC] O shell Linux do PC (device_bash) não abre: a virtualização está desligada. Usar o PowerShell.
+
+- [I-24] Uma máscara aplicada à cena inteira também recorta o protagonista. Se a troca deve preservar a figura, componha os dois fundos, restaure o recorte e só então desenhe uma vez a figura com sua sombra. Compare a cobertura da camada isolada em cada quadro da passagem. Entre planos, confira o último quadro de um e o primeiro do seguinte antes de avaliar o movimento de câmera.

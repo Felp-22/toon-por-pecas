@@ -53,3 +53,15 @@ O que falhou foi a leitura da espécie mesmo com a perspectiva corrigida. A curv
 Regra deste caso. Conferir o contorno com o cão andando e enrolado, comparando também o tamanho do lobo ao ninho. Na pose de barriga para cima, conferir o instante de menor largura e os dois quadros vizinhos. Uma fusão de poses mostrou dois focinhos na prévia, então a troca ficou seca no meio do giro.
 
 A folha de comparação interna usa apenas quadros produzidos pelo caso, antes e depois das mudanças. A chamada na plaquinha segue a fala aprovada, sem inventar um nome de perfil.
+
+## I-24 • Continuidade nas mudanças de fundo
+
+Retorno literal encaminhado pelo Orquestrador.
+
+> Correção do Felipe no vídeo completo: quando o cenário muda, no original a linha em espiral NÃO apaga nem redesenha o cachorro; ele continua inteiro na tela e a espiral troca só o fundo ao redor dele. No nosso, a espiral apaga e refaz o cachorro. Corrija isso em TODAS as trocas de cena (compare quadro a quadro com a referência em cada transição) e renderize de novo. Entregue final.mp4 + lado_a_lado.mp4 + folhas de quadros + um recorte só das transições, antes e depois. Commit só no seu branch.
+
+O filme anterior e o novo têm 2.835 quadros em 47,25 s. Antes, o leque revelava uma segunda cena completa, com outro animal chegando de baixo. O traço passava pelo primeiro corpo. O protagonista sumia na transição mesmo estando inteiro nas duas poses que eu havia conferido. Uma folha por segundo não garantia continuidade no intervalo entre as amostras.
+
+Separei três operações. Primeiro entram os dois fundos, depois a figura inteira com sombra e por fim os grafismos. A mudança de cor usa o material da figura. A máscara do fundo não toca esse material. No primeiro plano a espiral leva dois segundos. Nos demais, um corte mantém a mesma pose e escala entre as duas imagens da emenda. O cão já está na cama quando aparece o quarto do casal.
+
+A regra de composição vale em outros assuntos e está em ARMADILHAS.md. Neste caso, executar conferir.mjs com o servidor de prévia e comparar também os pares numerados do vídeo final a 60 quadros/s. A cobertura mede a silhueta sem confundir mudança de cor com desaparecimento.
