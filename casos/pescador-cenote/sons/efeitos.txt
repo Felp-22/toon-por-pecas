@@ -4,3 +4,15 @@ ambiente_subaquatico	10.0	calm underwater ambience heard by a diver, soft muffle
 nado_rapido	1.5	a diver kicking fins fast underwater, quick water swoosh movement, no music
 impacto_grave	3.0	a single deep cinematic low boom hit with a long dark tail, documentary tension, no melody
 clique_lanterna	0.8	a small waterproof flashlight switch click, slightly muffled, no music
+raspao_rocha	1.5	underwater, diving suit scraping against sharp limestone rock edge, short gritty scrape, muffled
+tique_taque	4.5	old wall clock ticking steadily, close, dry, no music
+grilos_noite	7.0	night ambience by a jungle sinkhole in Mexico, crickets and distant frogs, calm, no wind
+passos_terra	2.5	a few people walking on dry dirt and gravel, footsteps outdoors, boots
+carimbo	1.0	single heavy rubber stamp hitting paper on a wooden desk, one thump
+ambiente_mata	8.0	daytime tropical forest ambience near a water hole, soft birds, light breeze, no voices
+lanterna_falhando	1.0	underwater flashlight flickering and dying, small electric buzz and clicks then silence
+corrente_forte	5.0	strong underwater current rushing through a narrow rock passage, deep turbulent water flow, muffled
+respiracao_emergir	2.5	diver breaking the water surface in a quiet cave, splash, then removes regulator and takes one deep gasping breath, echo
+gota_caverna	1.0	single water drop falling into a still pool inside a large cave, clear plop with soft echo
+ambiente_gruta	10.0	silent dark dry cave air chamber ambience, very faint distant drips and low hollow room tone, echo
+nado_lento	3.0	slow underwater swimming, gentle fin kicks, muffled water movement, regulator bubbles

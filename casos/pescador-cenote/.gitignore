@@ -1,2 +1,4 @@
 *.wav
 saida/
+amostras_voz/*.mp3
+amostras_voz/lista.txt
