@@ -19,6 +19,8 @@ Elementos entrega personagens, poses e expressões, e a interface de animação.
 2. Para cada ação: escolher o objeto real no instante da ação (o mais perto da mão, por exemplo), levar a mão até ele, mudar o mundo (o objeto sai do sistema, vai para a mão ou para outro lugar).
 3. Corpo nunca parado: tronco e cabeça acompanham as mãos.
 4. Conferir os contatos em close.
+5. Cabos, mangueiras e fios com `pontosDeCabo`; jatos e esguichos com `pontosDeJato` de `nucleo/cabo.js`, com `limparCabos()` no início do quadro [I-23].
+6. Rótulos com `desenharRotulos` de `nucleo/rotulos.js`, todos numa lista por quadro; esquema ou ciclo em roda com `rodaNaTela` [I-23].
 
 ## Checklist
 - [ ] Todo objeto de um sistema obedece à mesma regra.
@@ -26,6 +28,7 @@ Elementos entrega personagens, poses e expressões, e a interface de animação.
 - [ ] Toda ação toca um objeto real e muda o mundo.
 - [ ] Nenhuma mão dentro de superfície; nenhum objeto flutuando.
 - [ ] Nenhum material escondido para facilitar o enquadramento.
+- [ ] `node nucleo/checar.mjs` sem "rótulos sobrepostos", "rótulo na faixa da legenda" nem "cabo em arco ou esticado" [I-23].
 
 ## Erros conhecidos
 - **[I-11] Pose no lugar de ação.** Personagem parado numa pose quando devia estar fazendo algo. Exemplo [caso: mina-diamante]: "olhando pra baixo ao invés de estar trabalhando". Cada intervalo tem verbo e objeto.
@@ -33,4 +36,5 @@ Elementos entrega personagens, poses e expressões, e a interface de animação.
 - **[I-12] Material escondido.** Esconder elementos para limpar o enquadramento deixa um vazio onde a ação acontece [caso: mina-diamante: esteira vazia na frente do personagem].
 - **[I-12] Mãos passando no nada.** A mão escolhe um objeto real (`maisPerto`) e o tira do sistema.
 - **[I-11] Mãos afundando.** Inclinar o personagem a partir dos pés leva as mãos para baixo; inclinar pouco ou compensar.
+- **[I-23] Rótulos amontoados e jato em arco comprido.** Ver ARMADILHAS.md, seção [I-23].
 - **[I-07] Objeto fora da mão.** Usar a mão com pegada da biblioteca (`userData.H`, `userData.arms`).

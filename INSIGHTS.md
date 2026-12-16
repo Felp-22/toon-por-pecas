@@ -377,3 +377,13 @@ Formato de cada entrada: feedback do Felipe nas palavras dele, o que foi entregu
 **Regra nova:** para encurtar o caminho crítico: lotes menores na fase B (no máximo 6 a 8 takes por subagente, mais subagentes em paralelo); Câmera começa direto das fichas e dos ambientes, sem esperar a Atuação; no máximo 2 rodadas de quadros de teste por subagente antes de entregar; fase B só começa depois que as correções de ambiente da fase A fecharem.
 
 **Verificação:** o orquestrador registra o horário de início e fim de cada subagente e compara com esta tabela no próximo caso.
+
+## I-23 — Revisão do caso patos: cinco defeitos viram regra do núcleo
+
+**Pergunta do Felipe:** a revisão do vídeo dos patos apontou câmera no lugar errado, rótulos amontoados, personagem pequeno, mangueira em arco e trancos de câmera.
+
+**Causa:** em todos os casos o defeito vinha do método, não só do caso: curva de câmera que passava do ponto, teclas pelo lugar e não pelo assunto, rótulos sem arrumação conjunta, cabos e jatos sem regra física, e nenhuma medição automática.
+
+**Regra nova:** câmera em `nucleo/curva.js` (`curvaSuave`), assunto de cada frase em `ASSUNTOS`, rótulos por `nucleo/rotulos.js`, cabos e jatos por `nucleo/cabo.js`, página ligada com `ligarChecagem` de `nucleo/checagem.js`. Detalhes em ARMADILHAS.md, seção [I-23].
+
+**Verificação:** antes de entregar, `node nucleo/checar.mjs` sem acusação no vídeo inteiro (ou com cada acusação restante explicada na entrega).

@@ -19,6 +19,12 @@ nucleo/                 o que vale para qualquer vídeo
   core.js               material toon, contorno, primitivas, aplicarEstilo()
   palco.js              renderizador, tela de saída e relógio controlado
   camera.js             caminho de câmera por teclas
+  curva.js              curva de câmera suave (não passa do ponto) e medição de trancos [I-23]
+  rotulos.js            rótulos arrumados juntos, sem sobrepor [I-23]
+  cabo.js               cabos, mangueiras e jatos com regra física [I-23]
+  checagem.js           window.checar(T): assunto na tela, rótulos, cabos [I-23]
+  checar.mjs            checagem automática de um trecho do vídeo [I-23]
+  pc/com_trava.ps1      roda um comando com a trava de render do PC
   legenda.js            legenda palavra por palavra
   sistemas.js           regras de mundo (transportador, objeto mais perto)
   quadro.mjs            quadros de teste
@@ -97,3 +103,4 @@ Assista o que a IA entregar e diga o que está errado nas suas palavras. A IA re
 | Caso | Situação |
 |---|---|
 | [mina-diamante](casos/mina-diamante/CASO.md) | vídeo completo aprovado (52 takes, 109 s) |
+| [patos](casos/patos/CASO.md) | vídeo completo, revisão r1 corrigida no método [I-23] |
