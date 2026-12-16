@@ -1,0 +1,12 @@
+# Termos deste caso. Não podem aparecer no método sem a marca [caso: pescador-cenote].
+cenote
+peixe
+arpão
+mergulhador
+erasto
+valdez
+fenda
+caverna
+lanterna
+nadadeira
+cilindro
