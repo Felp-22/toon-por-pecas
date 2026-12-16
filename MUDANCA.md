@@ -1,30 +1,30 @@
-# Mudança: branch maquina-absurda/caso-catapulta
+# Mudança: branch maquina-absurda/caso-bomba
 
 ## O que mudou
 
-1. **Caso novo `casos/catapulta-namorada/`**: vídeo de 24,6 s (16 planos) no formato "conselho + máquina absurda", produção própria a partir de uma referência em espanhol. Inclui CASO.md, estilo.js, vocabulario.txt, fichas/cortes.json, peças (personagens, parque, máquina, mesa, placar), o filme inteiro numa página (`takes/filme.html`), galeria de personagens e os scripts da narração.
-2. **ARMADILHAS.md**: 7 armadilhas novas, genéricas (porta do servidor, ponto de milhar na legenda, disco em casco arredondado, sombra no rosto, nó de giro no braço, câmera por cima do ombro com alvo alto, ação sem causa).
-3. **Nada no `nucleo/`**: o caso usa o núcleo como está. As peças novas (nó de giro no braço, interior por textura) ficam no caso, candidatas a promoção depois de um segundo uso.
+1. **Caso novo `casos/bomba-saudade/`**: vídeo de 26,5 s (14 planos) no formato "conselho + máquina absurda" (bomba nuclear de 27 t lançada de um bombardeiro). Inclui CASO.md, estilo.js, vocabulario.txt, fichas/cortes.json, peças próprias (Caio, Bia, casa, parque, arsenal, bomba em corte, trena, painel de potência, bombardeiro, terreno, cogumelo), o filme inteiro numa página (`takes/filme.html`) e os scripts da narração.
+2. **Fumaça nova**: a fumaça deixou de ser bolhas (esferas lisas) e virou tufos macios desenhados em textura (`texTufo`/`tufo`/`nuvemTufos`), usados no cogumelo, nas nuvens e no rastro do avião.
+3. **Personagens com mais detalhe**: tecido com trama (malha, brim, moletom), tênis com sola, biqueira, cadarço e listra, capuz com cordão e bolso canguru, mãos com quatro dedos e polegar que fecham, olhos com íris, pupila, dois brilhos e pálpebra, cílios, bochecha, brinco, cabelo em mechas e lágrimas.
+4. **Narração**: tradução mais longa que o original encaixada com atraso de até 0,27 s e aceleração de no máximo 5% (frases 4 a 9). Dois efeitos (ElevenLabs), 16 dB abaixo da voz, só onde a cena pede: brilho dos corações (2,60 s) e explosão (21,58 s).
+5. **ARMADILHAS.md**: 5 linhas novas e genéricas (fumaça em bolhas, personagem simples, tradução mais longa, campo de visão em quadro vertical, tela dividida com viewport/scissor) e mais 1 (peça filha de objeto que muda de escala).
+6. **Nada no `nucleo/`**: as peças novas ficam no caso, candidatas a promoção depois de um segundo uso.
 
 ## Por quê
 
-- **Filme numa página só**: com planos de 0,8 a 2,6 s no mesmo lugar, um mundo único impede que objetos mudem de posição entre cortes, e o render inteiro em 1080x1920 levou cerca de 30 s (32 ms por quadro).
-- **Interior por textura**: a escotilha mostra uma segunda cena desenhada numa textura; a câmera nunca entra na cápsula, então não precisa modelar o interior.
-- **Narração cortada de uma gravação única**: a voz é gerada uma vez só; cada frase é recortada nas pausas e colocada no instante da frase original (no máximo 5% de aceleração).
-- **Revisão assistindo sozinho**: a prévia em 360p (12 s de render) mostrou quatro planos sem relação com a fala ou sem causa (trilho, pistões, botão, rampa vazia). Corrigidos antes do render final.
+- O Orquestrador apontou dois pontos abaixo do nível na catapulta: **fumaça em bolhas** e **personagens simples**. Os dois foram refeitos já neste vídeo.
+- A revisão pela prévia em 360p antes do render final corrigiu: celular que não aparecia na orelha nem virado para a câmera, painel que tapava a placa "8 m", plano da explosão que cortava o Caio, e língua da boca aberta que aparecia solta na barriga (posição na escala errada).
 
 ## Antes e depois
 
-`casos/catapulta-namorada/docs/antes_depois.mp4` (1,3 MB, 9,8 a 21,5 s): à esquerda a prévia, à direita o final. Quadros em `docs/antes_depois.jpg`.
+`casos/bomba-saudade/docs/antes_depois.mp4` (0,3 MB, 4,5 s, sem som): à esquerda a catapulta (antes), à direita a bomba (depois). Quadros em `docs/antes_depois.jpg`.
 
-- Trilho magnético: antes só a parte de baixo contra o céu; depois as faixas acendendo rampa acima.
-- Botão: antes a cápsula disparava sem ninguém apertar; depois a mão de Caio bate no botão.
-- Rampa vazia: antes só céu e um rastro; depois Caio de costas, rampa vazia e placar em 420.
+- Personagem: catapulta 0,8 a 3,4 s contra bomba 4,0 a 6,6 s (olhos, tecido, capuz, mãos).
+- Fumaça: chaminés da catapulta (15,4 s, bolhas) contra o cogumelo da bomba (21,6 s, tufos).
 
-O vídeo inteiro fica fora do git: `C:\Trabalho\producao-maquina-absurda\final.mp4`.
+O vídeo inteiro fica fora do git: `C:\Trabalho\producao-maquina-absurda\v02-bomba\final.mp4`.
 
 ## Como afeta os próximos vídeos
 
-- O próximo vídeo do mesmo formato (o perfil já postou outro com "bomba de 27 toneladas") reaproveita personagens, parque, placar, legenda e montagem da narração; muda só a máquina e os números.
-- Antes de cada render final, assistir à prévia de baixa resolução inteira e perguntar em cada plano "quem causa isso?" (armadilha nova).
-- Quem rodar no mesmo PC: usar `PORTA=` se a 8766 estiver ocupada.
+- Os próximos da fila (empilhadeira Kalmar, namoro, judô até a órbita, Teide) reaproveitam o Caio, a Bia, o parque, a casa, os tufos de fumaça e a montagem da narração; mudam a máquina e os números.
+- Toda fumaça, nuvem ou poeira usa tufos em textura, nunca esferas lisas.
+- Peças filhas de um objeto que muda de escala (ex.: boca que abre) precisam de posição nas unidades do pai, não em fração do tamanho.
