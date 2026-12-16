@@ -1,0 +1,13 @@
+# Termos deste caso. Não podem aparecer no método sem a marca [caso: bomba-saudade].
+bomba
+nuclear
+ogiva
+plutônio
+bombardeiro
+megatons
+saudade
+arsenal
+trena
+cogumelo
+Caio
+Bia
