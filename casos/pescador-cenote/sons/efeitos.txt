@@ -1,0 +1,6 @@
+mergulho	2.0	a person jumping feet-first into a calm freshwater pool, one clean splash, then muffled underwater bubbles, no music
+bolhas	2.0	scuba diver exhaling underwater, a short burst of air bubbles rising, close and clear, no music
+ambiente_subaquatico	10.0	calm underwater ambience heard by a diver, soft muffled low rumble, very faint distant bubbles, steady, no music
+nado_rapido	1.5	a diver kicking fins fast underwater, quick water swoosh movement, no music
+impacto_grave	3.0	a single deep cinematic low boom hit with a long dark tail, documentary tension, no melody
+clique_lanterna	0.8	a small waterproof flashlight switch click, slightly muffled, no music

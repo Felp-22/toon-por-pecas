@@ -1,0 +1,15 @@
+{
+  "trilha_rel": -21,
+  "silencios_trilha": [[4.6, 5.3], [14.95, 15.2]],
+  "efeitos": [
+    {"arq": "mergulho", "t": 0.95, "rel": -16},
+    {"arq": "ambiente_subaquatico", "t": 1.0, "dur": 18.3, "rel": -22, "entra": 0.4, "sai": 0.5, "abaixa": [[9.3, 10.6, -10]]},
+    {"arq": "impacto_grave", "t": 3.85, "rel": -16, "sai": 0.6},
+    {"arq": "bolhas", "t": 5.1, "rel": -18},
+    {"arq": "bolhas", "t": 8.2, "rel": -18},
+    {"arq": "nado_rapido", "t": 11.8, "rel": -16},
+    {"arq": "bolhas", "t": 14.4, "rel": -18},
+    {"arq": "bolhas", "t": 17.5, "rel": -18},
+    {"arq": "clique_lanterna", "t": 18.1, "rel": -16}
+  ]
+}
