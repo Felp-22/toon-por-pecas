@@ -1,0 +1,15 @@
+# Termos deste caso. Não podem aparecer no método sem a marca [caso: catapulta-namorada].
+catapulta
+namorada
+cápsula
+pistão
+pistões
+mola
+trilho
+escotilha
+portinhola
+placar
+pneumática
+pressurizada
+Caio
+Bia
