@@ -29,3 +29,10 @@ Problemas que já custaram tempo, com a correção. Número entre colchetes = in
 - [Vídeo completo, PC] A ponte com o PC recusa arquivos acima de cerca de 25 MB; os recortes da referência são a maior parte do pacote. Levar só os recortes do papel (prefixo).
 - [Vídeo completo, PC] O PowerShell do PC cai por tempo esgotado em chamadas longas (esperando a fila de render). Rodar no PC com `Start-Process` em segundo plano gravando log, e ler o log depois.
 - [Vídeo completo, PC] O shell Linux do PC (device_bash) não abre: a virtualização está desligada. Usar o PowerShell.
+- [Segundo caso, Render] A porta 8766 pode já estar ocupada por outro servidor (responde 404 e a página nunca fica `READY`). Subir o próprio servidor em outra porta e passar `PORTA=<porta>` para `quadro.mjs` e `render.mjs`.
+- [Segundo caso, Legenda] `blocosDeLegenda` tira pontos das palavras, então número com ponto de milhar ("7.500") vira "7500". Corrigir o texto dos blocos depois de montá-los, ou escrever o número sem ponto no roteiro da legenda.
+- [Segundo caso, Elementos] Disco (vidro, mostrador) colado num casco arredondado: o casco estufa e cobre a borda do disco. Afastar o disco do centro além do raio do casco (alguns centímetros) e conferir em close.
+- [Segundo caso, Elementos] Personagem recebendo sombra projetada fica com manchas no rosto (sombra que cai nele mesmo). Desligar `receiveShadow` nas malhas do personagem; ele continua projetando sombra no chão.
+- [Segundo caso, Atuação] Mão na cintura (cotovelo para fora) com braço de três ângulos enfia o antebraço no tronco. Um nó de giro entre o ombro e o cotovelo (rotação no eixo do braço) leva o cotovelo para fora.
+- [Segundo caso, Câmera] Plano por cima do ombro com alvo muito acima do personagem (rampa, céu): os dois não cabem no quadro vertical. Pôr a câmera na reta que liga o alvo à cabeça do personagem, recuada, e o personagem fica pequeno embaixo, de costas.
+- [Segundo caso, Revisão] Ação sem causa só aparece assistindo ao vídeo inteiro sozinho: o disparo estava no quadro, mas o gesto que o causa (apertar o botão) ficou fora. Para cada evento, conferir que o plano mostra quem o causa.
