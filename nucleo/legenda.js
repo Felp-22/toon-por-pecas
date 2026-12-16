@@ -17,6 +17,9 @@ export function desenharLegenda(ctx, W, H, blocos, t, e = LEGENDA_PADRAO) {
   const age = t - c.a; const s = age < 0.1 ? 0.85 + 0.15 * age / 0.1 : 1; const fs = Math.round(W * e.tamanho);
   ctx.save(); ctx.translate(W / 2, H * e.altura); ctx.scale(s, s); ctx.font = `${e.peso} ${fs}px ${e.fonte}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const m = ctx.measureText(c.text).width; if (m > W * 0.9) ctx.scale(W * 0.9 / m, W * 0.9 / m);
-  ctx.shadowColor = e.sombra; ctx.shadowBlur = fs * 0.22; ctx.shadowOffsetY = fs * 0.07; ctx.fillStyle = e.cor; ctx.fillText(c.text, 0, 0); ctx.restore();
+  ctx.shadowColor = e.sombra; ctx.shadowBlur = fs * 0.22; ctx.shadowOffsetY = fs * 0.07;
+  /* contorno opcional (fração do tamanho da letra): mantém a legenda legível sobre fundo claro */
+  if (e.contorno) { ctx.lineJoin = 'round'; ctx.miterLimit = 2; ctx.lineWidth = fs * e.contorno; ctx.strokeStyle = e.corContorno || '#000000'; ctx.strokeText(c.text, 0, 0); ctx.shadowColor = 'transparent'; }
+  ctx.fillStyle = e.cor; ctx.fillText(c.text, 0, 0); ctx.restore();
 }
 export async function carregarFonte(nome, url, peso = 800) { const f = new FontFace(nome, `url(${url})`, { weight: String(peso) }); await f.load(); document.fonts.add(f); }

@@ -25,7 +25,7 @@ export const PALETA = {
 /* rampa com 5 tons (a anterior tinha 4): passagem de luz mais macia na pele e na roupa */
 export const TOON = { rampa: [112, 150, 190, 226, 255], contorno: { largura: 0.0016, cor: '#17171d' } };
 /* legenda como no vídeo anterior do canal */
-export const LEGENDA = { fonte: 'Poppins', peso: 600, tamanho: 0.056, altura: 0.62, cor: '#ffffff', sombra: 'rgba(0,0,0,0.75)', maxChars: 24, maxPalavras: 5, ligacao: ['de', 'do', 'um', 'a', 'o', 'e', 'que', 'se', 'te', 'na', 'pro', 'pra', 'é'] };
+export const LEGENDA = { fonte: 'Poppins', peso: 600, tamanho: 0.056, altura: 0.62, cor: '#ffffff', sombra: 'rgba(0,0,0,0.9)', contorno: 0.17, corContorno: '#111111', maxChars: 24, maxPalavras: 5, ligacao: ['de', 'do', 'um', 'a', 'o', 'e', 'que', 'se', 'te', 'na', 'pro', 'pra', 'é'] };
 export const FONTE = { nome: 'Poppins', url: '/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2', peso: 600 };
 export const FONTE_PLACA = { nome: 'Poppins', url: '/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2', peso: 800 };
 export const VOZ = { servico: 'ElevenLabs', nome: 'Will - Dynamic, Curious and Engaging', id: 'r3KkFedJ4n8aabIZ0RFQ', modelo: 'eleven_multilingual_v2' };

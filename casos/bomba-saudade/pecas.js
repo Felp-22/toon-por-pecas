@@ -373,6 +373,40 @@ export function cidade(n, raio, cores = C.telhadoCidade) {
   return g;
 }
 
+/* cidade vista do alto: quadras com ruas, casas alinhadas de frente para a rua, telhados de cores variadas,
+   sombra embaixo de cada casa e árvores no miolo da quadra. nx × nz quadras de `q` m, ruas de `rua` m. */
+export function cidadeQuadras(nx = 8, nz = 8, q = 60, rua = 14, cores = C.telhadoCidade) {
+  const g = grp(); const passo = q + rua, L = nx * passo + rua, P = nz * passo + rua;
+  const asfalto = ctex(512, 512, (x, w, h) => {
+    x.fillStyle = '#7c7f86'; x.fillRect(0, 0, w, h);
+    const sx = w / L, sz = h / P; x.fillStyle = '#e8e2d0';
+    for (let i = 0; i <= nx; i++) for (let k = 0; k < h; k += 10) x.fillRect((i * passo + rua / 2) * sx - 0.6, k, 1.2, 5);
+    for (let j = 0; j <= nz; j++) for (let k = 0; k < w; k += 10) x.fillRect(k, (j * passo + rua / 2) * sz - 0.6, 5, 1.2);
+  });
+  g.add(plane(L, P, new THREE.MeshBasicMaterial({ map: asfalto }), { pos: [0, 0.3, 0], rot: [-Math.PI / 2, 0, 0] }));
+  const parede = new THREE.BoxGeometry(1, 1, 1), teto = new THREE.ConeGeometry(0.72, 0.55, 4), copa = new THREE.SphereGeometry(1, 10, 8);
+  const lote = [new THREE.MeshBasicMaterial({ color: '#9cc46e' }), new THREE.MeshBasicMaterial({ color: '#b5cf84' }), new THREE.MeshBasicMaterial({ color: '#d6cdb4' })];
+  const sombra = new THREE.MeshBasicMaterial({ color: '#000000', transparent: true, opacity: 0.28, depthWrite: false });
+  const paredes = ['#f1e9da', '#e4ecef', '#f3dfc8', '#e9e2f0'];
+  for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
+    const cx = -L / 2 + rua + i * passo + q / 2, cz = -P / 2 + rua + j * passo + q / 2;
+    g.add(plane(q, q, lote[(i * 3 + j * 5) % 3], { pos: [cx, 0.6, cz], rot: [-Math.PI / 2, 0, 0] }));
+    /* casas nas quatro bordas da quadra, de frente para a rua */
+    for (let lado = 0; lado < 4; lado++) for (let k = 0; k < 4; k++) {
+      if (rnd() < 0.12) continue;
+      const w = 9 + rnd() * 4, d = 9 + rnd() * 3, h = 5 + rnd() * 5, u = -q / 2 + 8 + k * (q - 16) / 3, v = q / 2 - d / 2 - 2;
+      const [px, pz, ry] = [[u, v, 0], [v, -u, Math.PI / 2], [-u, -v, Math.PI], [-v, u, -Math.PI / 2]][lado];
+      const casa = grp(g, [cx + px, 0.6, cz + pz], [0, ry, 0]);
+      const s = new THREE.Mesh(parede, sombra); s.scale.set(w + 3, 0.1, d + 3); s.position.set(1.5, 0.05, 1.5); casa.add(s);
+      const p = new THREE.Mesh(parede, T(paredes[(i + j + k + lado) % 4])); p.scale.set(w, h, d); p.position.y = h / 2; casa.add(p);
+      const t = new THREE.Mesh(teto, T(cores[(i * 5 + j * 3 + k + lado) % cores.length])); t.scale.set(w * 1.05, Math.min(w, d) * 0.55, d * 1.05); t.position.y = h + Math.min(w, d) * 0.27; t.rotation.y = Math.PI / 4; casa.add(t);
+    }
+    /* árvores no miolo */
+    for (let a = 0; a < 3; a++) { const r = 4 + rnd() * 3, m = new THREE.Mesh(copa, T(a % 2 ? '#4f8a3a' : '#679f45')); m.scale.setScalar(r); m.position.set(cx + (rnd() - 0.5) * q * 0.35, 0.6 + r, cz + (rnd() - 0.5) * q * 0.35); g.add(m); }
+  }
+  return g;
+}
+
 /* ============================ casa da Bia ============================
    Fachada de ripas verde-água, porta coral com janelinha redonda, luminária, vasos, caixa de correio e janela com cortina. */
 export function casa() {
@@ -595,7 +629,8 @@ export function terreno(tam) {
     const cores = [C.camposA, C.camposB, C.camposC, C.camposD];
     for (let i = 0; i < 16; i++) for (let j = 0; j < 16; j++) { x.fillStyle = cores[(i * 7 + j * 3 + (i * j) % 5) % 4]; x.fillRect(i * 128, j * 128, 128, 128); x.strokeStyle = 'rgba(40,60,20,0.35)'; x.lineWidth = 3; x.strokeRect(i * 128 + 2, j * 128 + 2, 124, 124); }
     x.strokeStyle = C.estrada; x.lineWidth = 14; x.beginPath(); x.moveTo(0, 900); x.bezierCurveTo(700, 1100, 1300, 700, 2048, 1000); x.stroke(); x.beginPath(); x.moveTo(1000, 0); x.bezierCurveTo(1100, 700, 900, 1300, 1050, 2048); x.stroke();
-    for (let i = 0; i < 260; i++) { const a = rnd() * 6.28, r = Math.sqrt(rnd()) * 170; x.fillStyle = C.telhadoCidade[i % 4]; x.fillRect(1024 + Math.cos(a) * r, 1000 + Math.sin(a) * r, 12, 12); }
+    /* chão da cidade (as quadras em 3D ficam por cima; antes eram quadradinhos soltos pintados aqui) */
+    x.fillStyle = '#8d8f94'; x.fillRect(1024 - 100, 1024 - 100, 200, 200);
   });
   return plane(tam, tam, new THREE.MeshBasicMaterial({ map: tex }), { rot: [-Math.PI / 2, 0, 0] });
 }

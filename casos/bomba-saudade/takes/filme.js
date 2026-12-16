@@ -113,7 +113,7 @@ const quedaS = new THREE.Scene(); quedaS.fog = new THREE.Fog('#d8e6f2', 800, 520
 luzes(quedaS, { ceu: '#eef6ff', chao: '#7a8f5a', hemi: 1.5, pos: [-20, 60, 30] });
 const terr = A.terreno(7000); quedaS.add(terr);
 const fundoTerra = plane(60000, 60000, new THREE.MeshBasicMaterial({ color: C.camposA }), { pos: [0, -2, 0], rot: [-Math.PI / 2, 0, 0] }); quedaS.add(fundoTerra);
-const cidadeAlvo = A.cidade(160, 380); cidadeAlvo.position.set(0, 0, -30); quedaS.add(cidadeAlvo);
+const cidadeAlvo = A.cidadeQuadras(8, 8, 60, 14); cidadeAlvo.position.set(0, 0, 0); quedaS.add(cidadeAlvo);
 const bombaQ = A.bomba({ inscricoes: true }); quedaS.add(bombaQ.g); bombaQ.g.rotation.z = -Math.PI / 2; /* ponta para baixo */
 const nuvensQ = []; for (let i = 0; i < 34; i++) { const s = A.tufo(TUF_NUVEM[i % 4], { rot: rnd() * 6, fog: false }); const k = 60 + rnd() * 90; s.scale.set(k * 1.3, k, 1); s.position.set((rnd() - 0.5) * 360, 700 + rnd() * 2600, (rnd() - 0.5) * 360); quedaS.add(s); nuvensQ.push(s); }
 const altBomba = (t) => { const u = (t - 19.333) / (21.567 - 19.333); return 3600 * Math.pow(1 - clamp(u), 1.6) + 12; };
