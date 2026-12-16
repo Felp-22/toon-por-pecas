@@ -1,7 +1,7 @@
 /* Papel Atuação do caso sifão: tudo em função do tempo do vídeo T (um relógio só).
    Níveis de água por chaves (K), gás em bolinhas que andam do esgoto para a casa e param na água (ou passam, se o sifão
    secou), golpe d'água, vácuo, ventilação que se desenha, ar que entra pelo telhado, calendário, pergaminho, jarra. */
-import { THREE, K, clamp, ease, lerp } from '../../../nucleo/core.js';
+import { THREE, K, clamp, ease, lerp, back } from '../../../nucleo/core.js';
 import * as C from './caminhos.js';
 
 const { PIA, VASO, RALO, S1775, CAIXA } = C;
@@ -148,6 +148,8 @@ export function atuar(M, T) {
   M.vent.pedacos.forEach((p, i) => { p.visible = i < uv * nP; });
   M.pia.tampa.visible = M.rede.tampaQ.visible = T < 73.8;
 
+  /* calendário: só existe na cena das semanas (entra e sai com escala; nunca fica cortado na borda de outros planos) */
+  { const s = back(clamp((T - 52.7) / 0.35)) * (1 - ease(clamp((T - 55.3) / 0.3))); M.cal.g.visible = s > 0.01; M.cal.g.scale.setScalar(Math.max(0.01, s)); }
   /* calendário: três semanas arrancadas */
   M.cal.folhas.forEach((f, i) => { if (i > 2) return; const u = ease(clamp((T - (53.3 + i * 0.45)) / 0.4)); f.rotation.x = -2.9 * u; f.visible = u < 0.98; });
   /* pergaminho: desenrola de cima para baixo */
