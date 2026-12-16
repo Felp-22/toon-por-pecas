@@ -17,11 +17,11 @@ export const TECLAS_GLOBAIS = [
   k(13.6, [0.07, 0.62], 1.15),
   k(15.4, [0.07, 0.50], 0.75),
   k(16.4, U, 0.58, 0.08, 0.1),            // 5 fecho hídrico, 5 cm
-  k(21.3, U, 0.52, 0.06, 0.08),
+  k(21.3, [0.09, 0.46], 0.5, 0.1, 0.12),
   k(22.4, [0.35, 0.0], 1.6),              // 6 viagem até o esgoto
   k(24.0, [1.9, -0.7], 3.6),
-  k(25.6, [3.85, -2.12], 2.0),
-  k(29.4, [3.8, -1.98], 2.3),
+  k(25.6, [3.95, -2.15], 1.9),
+  k(29.4, [3.7, -1.98], 2.4),
   k(30.6, [1.6, 0.3], 6.2),               // 7 casa toda; o gás sobe e bate
   k(31.7, [0.12, 0.44], 1.05),
   k(33.7, U, 0.7),
@@ -32,7 +32,7 @@ export const TECLAS_GLOBAIS = [
   k(43.0, [-1.5, 1.4], 2.7),
   k(46.0, [-1.5, 1.35], 2.5),
   k(47.3, [-1.5, 0.66], 1.25),
-  k(49.5, [-1.5, 0.64], 1.1),
+  k(49.5, [-1.46, 0.6], 0.98),
   k(50.6, [-0.1, 0.72], 1.7),             // 10 volta à pia
   k(51.9, [0.25, 0.92], 2.1),
   k(53.2, [0.55, 1.1], 1.9),              // 11 calendário; evapora; seco; cheiro
@@ -56,14 +56,14 @@ export const TECLAS_GLOBAIS = [
   k(79.6, [0.1, 0.5], 0.85),              // 15 ar dos dois lados, pressão igual
   k(82.6, [0.09, 0.48], 0.75),
   k(84.6, [1.3, 0.4], 4.4),               // 16 recua para a casa toda
-  k(87.0, [1.25, 0.25], 7.2),
-  k(91.0, [1.25, 0.25], 7.8),
+  k(87.0, [1.3, 0.3], 6.6),
+  k(91.0, [1.15, 0.15], 8.6),
 ];
 export const SIGMA = 0.3;
 const BASE = curvaSuave(TECLAS_GLOBAIS, { sigma: SIGMA, fovPadrao: FOV_PADRAO });
 /* respiro: a câmera nunca para; balanço lento proporcional à distância */
 export const CAMERA = (T) => { const c = BASE(T); const d = Math.hypot(c.p[0] - c.a[0], c.p[1] - c.a[1], c.p[2] - c.a[2]);
-  return { ...c, d, p: [c.p[0] + 0.07 * d * Math.sin(0.9 * T), c.p[1] + 0.04 * d * Math.sin(0.7 * T + 1), c.p[2] + 0.05 * d * Math.sin(0.5 * T + 2)] }; };
+  return { ...c, d, p: [c.p[0] + 0.09 * d * Math.sin(1.1 * T), c.p[1] + 0.05 * d * Math.sin(0.8 * T + 1), c.p[2] + 0.05 * d * Math.sin(0.5 * T + 2)] }; };
 CAMERA.inicio = BASE.inicio; CAMERA.fim = BASE.fim;
 export function cameraEm(camera, T) {
   const c = CAMERA(T), { p, a, fov } = c;
