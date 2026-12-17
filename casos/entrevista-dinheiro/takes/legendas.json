@@ -1,0 +1,320 @@
+{
+ "duracao": 63.61,
+ "falas": [
+  {
+   "id": "F01",
+   "quem": "R",
+   "texto": "Por que você quer trabalhar aqui?",
+   "inicio": 0.32,
+   "fim": 1.7
+  },
+  {
+   "id": "F02",
+   "quem": "C",
+   "texto": "Mais dinheiro.",
+   "inicio": 1.8,
+   "fim": 2.6
+  },
+  {
+   "id": "F03",
+   "quem": "R",
+   "texto": "Por que saiu do último emprego?",
+   "inicio": 2.7,
+   "fim": 4.026
+  },
+  {
+   "id": "F04",
+   "quem": "C",
+   "texto": "Menos dinheiro.",
+   "inicio": 4.126,
+   "fim": 5.27
+  },
+  {
+   "id": "F05",
+   "quem": "R",
+   "texto": "Mais alguma coisa?",
+   "inicio": 5.37,
+   "fim": 6.52
+  },
+  {
+   "id": "F06",
+   "quem": "C",
+   "texto": "Sim.",
+   "inicio": 6.68,
+   "fim": 7.21
+  },
+  {
+   "id": "F07",
+   "quem": "C",
+   "texto": "Por favor, não perca meu tempo oferecendo o mesmo dinheiro.",
+   "inicio": 7.31,
+   "fim": 9.866
+  },
+  {
+   "id": "F08",
+   "quem": "R",
+   "texto": "Seu plano pra cinco anos?",
+   "inicio": 9.966,
+   "fim": 11.329
+  },
+  {
+   "id": "F09",
+   "quem": "C",
+   "texto": "O mesmo eu, mais dinheiro.",
+   "inicio": 11.429,
+   "fim": 13.125
+  },
+  {
+   "id": "F10",
+   "quem": "R",
+   "texto": "Qual é a sua paixão?",
+   "inicio": 13.225,
+   "fim": 14.136
+  },
+  {
+   "id": "F11",
+   "quem": "C",
+   "texto": "Dinheiro.",
+   "inicio": 14.236,
+   "fim": 14.917
+  },
+  {
+   "id": "F12",
+   "quem": "C",
+   "texto": "Meu senhorio me viciou nisso.",
+   "inicio": 14.977,
+   "fim": 16.51
+  },
+  {
+   "id": "F13",
+   "quem": "R",
+   "texto": "Seu maior defeito?",
+   "inicio": 16.611,
+   "fim": 17.863
+  },
+  {
+   "id": "F14",
+   "quem": "C",
+   "texto": "Pouco dinheiro.",
+   "inicio": 17.963,
+   "fim": 18.748
+  },
+  {
+   "id": "F15",
+   "quem": "R",
+   "texto": "Isso não é um defeito.",
+   "inicio": 18.848,
+   "fim": 19.996
+  },
+  {
+   "id": "F16",
+   "quem": "C",
+   "texto": "Tenta pagar aluguel sem dinheiro.",
+   "inicio": 20.096,
+   "fim": 21.666
+  },
+  {
+   "id": "F17",
+   "quem": "R",
+   "texto": "O que você pode trazer?",
+   "inicio": 21.766,
+   "fim": 22.84
+  },
+  {
+   "id": "F18",
+   "quem": "C",
+   "texto": "Dinheiro.",
+   "inicio": 22.94,
+   "fim": 23.6
+  },
+  {
+   "id": "F19",
+   "quem": "R",
+   "texto": "E o que você espera?",
+   "inicio": 23.7,
+   "fim": 24.86
+  },
+  {
+   "id": "F20",
+   "quem": "C",
+   "texto": "Um pouco desse dinheiro.",
+   "inicio": 25.17,
+   "fim": 26.355
+  },
+  {
+   "id": "F21",
+   "quem": "R",
+   "texto": "Queremos alguém com fome.",
+   "inicio": 26.455,
+   "fim": 27.714
+  },
+  {
+   "id": "F22",
+   "quem": "C",
+   "texto": "Eu tô com fome.",
+   "inicio": 27.814,
+   "fim": 28.74
+  },
+  {
+   "id": "F23",
+   "quem": "C",
+   "texto": "Comida custa dinheiro.",
+   "inicio": 28.8,
+   "fim": 29.881
+  },
+  {
+   "id": "F24",
+   "quem": "R",
+   "texto": "Hora extra.",
+   "inicio": 29.982,
+   "fim": 30.678
+  },
+  {
+   "id": "F25",
+   "quem": "C",
+   "texto": "Hora extra? Dinheiro extra.",
+   "inicio": 30.778,
+   "fim": 32.59
+  },
+  {
+   "id": "F26",
+   "quem": "R",
+   "texto": "Vamos tirar o dinheiro da mesa.",
+   "inicio": 32.69,
+   "fim": 33.95
+  },
+  {
+   "id": "F27",
+   "quem": "C",
+   "texto": "Põe o dinheiro de volta.",
+   "inicio": 34.05,
+   "fim": 35.013
+  },
+  {
+   "id": "F28",
+   "quem": "R",
+   "texto": "Somos como uma família aqui.",
+   "inicio": 35.113,
+   "fim": 36.432
+  },
+  {
+   "id": "F29",
+   "quem": "C",
+   "texto": "Perfeito.",
+   "inicio": 36.531,
+   "fim": 37.198
+  },
+  {
+   "id": "F30",
+   "quem": "C",
+   "texto": "Família ajuda família com dinheiro.",
+   "inicio": 37.258,
+   "fim": 39.028
+  },
+  {
+   "id": "F31",
+   "quem": "R",
+   "texto": "E a nossa missão?",
+   "inicio": 39.129,
+   "fim": 39.966
+  },
+  {
+   "id": "F32",
+   "quem": "R",
+   "texto": "Nossa missão é fazer a empresa crescer.",
+   "inicio": 40.026,
+   "fim": 41.89
+  },
+  {
+   "id": "F33",
+   "quem": "C",
+   "texto": "Ou seja, ganhar mais dinheiro.",
+   "inicio": 41.99,
+   "fim": 44.25
+  },
+  {
+   "id": "F34",
+   "quem": "R",
+   "texto": "Isso é diferente.",
+   "inicio": 45.76,
+   "fim": 46.708
+  },
+  {
+   "id": "F35",
+   "quem": "C",
+   "texto": "Porque o dinheiro fica com você?",
+   "inicio": 46.808,
+   "fim": 48.008
+  },
+  {
+   "id": "F36",
+   "quem": "R",
+   "texto": "Você só liga pra dinheiro?",
+   "inicio": 48.108,
+   "fim": 49.404
+  },
+  {
+   "id": "F37",
+   "quem": "C",
+   "texto": "Você abriu uma empresa.",
+   "inicio": 49.504,
+   "fim": 50.474
+  },
+  {
+   "id": "F38",
+   "quem": "C",
+   "texto": "Foi pelo dinheiro?",
+   "inicio": 50.535,
+   "fim": 51.276
+  },
+  {
+   "id": "F39",
+   "quem": "R",
+   "texto": "Bom, foi.",
+   "inicio": 51.376,
+   "fim": 52.569
+  },
+  {
+   "id": "F40",
+   "quem": "C",
+   "texto": "Então você é ambicioso, mas eu sou ganancioso?",
+   "inicio": 52.668,
+   "fim": 55.112
+  },
+  {
+   "id": "F41",
+   "quem": "C",
+   "texto": "Nós dois queremos dinheiro!",
+   "inicio": 55.173,
+   "fim": 56.566
+  },
+  {
+   "id": "F42",
+   "quem": "R",
+   "texto": "Precisamos de compromisso.",
+   "inicio": 56.665,
+   "fim": 57.902
+  },
+  {
+   "id": "F43",
+   "quem": "C",
+   "texto": "Meu compromisso é ganhar dinheiro.",
+   "inicio": 58.002,
+   "fim": 59.898
+  },
+  {
+   "id": "F44",
+   "quem": "R",
+   "texto": "Mesmos valores, mesmo objetivo.",
+   "inicio": 59.999,
+   "fim": 62.525
+  },
+  {
+   "id": "F45",
+   "quem": "C",
+   "texto": "Dinheiro.",
+   "inicio": 62.624,
+   "fim": 63.305
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+[
+ {
+  "id": "F01",
+  "texto": "[curious] [rushed] Por que você quer trabalhar aqui?"
+ },
+ {
+  "id": "F03",
+  "texto": "[curious] [rushed] Por que saiu do último emprego?"
+ },
+ {
+  "id": "F05",
+  "texto": "[hopeful] Mais alguma coisa?"
+ },
+ {
+  "id": "F08",
+  "texto": "[polite] [rushed] Seu plano pra cinco anos?"
+ },
+ {
+  "id": "F10",
+  "texto": "[hopeful] [rushed] Qual é a sua paixão?"
+ },
+ {
+  "id": "F13",
+  "texto": "[polite] Seu maior defeito?"
+ },
+ {
+  "id": "F15",
+  "texto": "[confused] [rushed] Isso não é um defeito."
+ },
+ {
+  "id": "F17",
+  "texto": "[curious] [rushed] O que você pode trazer?"
+ },
+ {
+  "id": "F19",
+  "texto": "[cautious] [rushed] E o que você espera?"
+ },
+ {
+  "id": "F21",
+  "texto": "[enthusiastic] Queremos alguém com fome."
+ },
+ {
+  "id": "F24",
+  "texto": "[cheerful] [rushed] Hora extra."
+ },
+ {
+  "id": "F26",
+  "texto": "[cheerful] [rushed] Vamos tirar o dinheiro da mesa."
+ },
+ {
+  "id": "F28",
+  "texto": "[warm] [rushed] Somos como uma família aqui."
+ },
+ {
+  "id": "F31",
+  "texto": "[hopeful] E a nossa missão?"
+ },
+ {
+  "id": "F32",
+  "texto": "[proud] [rushed] Nossa missão é fazer a empresa crescer."
+ },
+ {
+  "id": "F34",
+  "texto": "[flustered] [rushed] Isso é diferente."
+ },
+ {
+  "id": "F36",
+  "texto": "[exasperated] [rushed] Você só liga pra dinheiro?"
+ },
+ {
+  "id": "F39",
+  "texto": "[embarrassed] Bom, foi."
+ },
+ {
+  "id": "F42",
+  "texto": "[serious] [rushed] Precisamos de compromisso."
+ },
+ {
+  "id": "F44",
+  "texto": "[sighs, defeated] Mesmos valores, mesmo objetivo."
+ }
+]

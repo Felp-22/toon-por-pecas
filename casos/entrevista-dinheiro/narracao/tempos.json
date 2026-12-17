@@ -1,0 +1,366 @@
+{
+ "aceleracao_max": 1.35,
+ "duracao": 63.61,
+ "falas": [
+  {
+   "id": "F01",
+   "quem": "R",
+   "inicio": 0.32,
+   "fim": 1.7,
+   "fator": 1.174,
+   "deriva": 0.0
+  },
+  {
+   "id": "F02",
+   "quem": "C",
+   "inicio": 1.8,
+   "fim": 2.6,
+   "fator": 1.35,
+   "deriva": 0.0
+  },
+  {
+   "id": "F03",
+   "quem": "R",
+   "inicio": 2.7,
+   "fim": 4.026,
+   "fator": 1.35,
+   "deriva": 0.17
+  },
+  {
+   "id": "F04",
+   "quem": "C",
+   "inicio": 4.126,
+   "fim": 5.27,
+   "fator": 1.093,
+   "deriva": 0.006
+  },
+  {
+   "id": "F05",
+   "quem": "R",
+   "inicio": 5.37,
+   "fim": 6.52,
+   "fator": 1.0,
+   "deriva": 0.0
+  },
+  {
+   "id": "F06",
+   "quem": "C",
+   "inicio": 6.68,
+   "fim": 7.21,
+   "fator": 1.321,
+   "deriva": 0.0
+  },
+  {
+   "id": "F07",
+   "quem": "C",
+   "inicio": 7.31,
+   "fim": 9.866,
+   "fator": 1.35,
+   "deriva": 0.0
+  },
+  {
+   "id": "F08",
+   "quem": "R",
+   "inicio": 9.966,
+   "fim": 11.329,
+   "fator": 1.35,
+   "deriva": 0.466
+  },
+  {
+   "id": "F09",
+   "quem": "C",
+   "inicio": 11.429,
+   "fim": 13.125,
+   "fator": 1.35,
+   "deriva": 0.869
+  },
+  {
+   "id": "F10",
+   "quem": "R",
+   "inicio": 13.225,
+   "fim": 14.136,
+   "fator": 1.35,
+   "deriva": 1.275
+  },
+  {
+   "id": "F11",
+   "quem": "C",
+   "inicio": 14.236,
+   "fim": 14.917,
+   "fator": 1.35,
+   "deriva": 1.266
+  },
+  {
+   "id": "F12",
+   "quem": "C",
+   "inicio": 14.977,
+   "fim": 16.51,
+   "fator": 1.35,
+   "deriva": 0.937
+  },
+  {
+   "id": "F13",
+   "quem": "R",
+   "inicio": 16.611,
+   "fim": 17.863,
+   "fator": 1.35,
+   "deriva": 0.851
+  },
+  {
+   "id": "F14",
+   "quem": "C",
+   "inicio": 17.963,
+   "fim": 18.748,
+   "fator": 1.35,
+   "deriva": 0.883
+  },
+  {
+   "id": "F15",
+   "quem": "R",
+   "inicio": 18.848,
+   "fim": 19.996,
+   "fator": 1.35,
+   "deriva": 0.668
+  },
+  {
+   "id": "F16",
+   "quem": "C",
+   "inicio": 20.096,
+   "fim": 21.666,
+   "fator": 1.35,
+   "deriva": 0.646
+  },
+  {
+   "id": "F17",
+   "quem": "R",
+   "inicio": 21.766,
+   "fim": 22.84,
+   "fator": 1.313,
+   "deriva": 0.266
+  },
+  {
+   "id": "F18",
+   "quem": "C",
+   "inicio": 22.94,
+   "fim": 23.6,
+   "fator": 1.303,
+   "deriva": 0.0
+  },
+  {
+   "id": "F19",
+   "quem": "R",
+   "inicio": 23.7,
+   "fim": 24.86,
+   "fator": 1.0,
+   "deriva": 0.0
+  },
+  {
+   "id": "F20",
+   "quem": "C",
+   "inicio": 25.17,
+   "fim": 26.355,
+   "fator": 1.35,
+   "deriva": 0.0
+  },
+  {
+   "id": "F21",
+   "quem": "R",
+   "inicio": 26.455,
+   "fim": 27.714,
+   "fator": 1.35,
+   "deriva": 0.285
+  },
+  {
+   "id": "F22",
+   "quem": "C",
+   "inicio": 27.814,
+   "fim": 28.74,
+   "fator": 1.35,
+   "deriva": 0.074
+  },
+  {
+   "id": "F23",
+   "quem": "C",
+   "inicio": 28.8,
+   "fim": 29.881,
+   "fator": 1.35,
+   "deriva": 0.04
+  },
+  {
+   "id": "F24",
+   "quem": "R",
+   "inicio": 29.982,
+   "fim": 30.678,
+   "fator": 1.35,
+   "deriva": 0.202
+  },
+  {
+   "id": "F25",
+   "quem": "C",
+   "inicio": 30.778,
+   "fim": 32.59,
+   "fator": 1.275,
+   "deriva": 0.278
+  },
+  {
+   "id": "F26",
+   "quem": "R",
+   "inicio": 32.69,
+   "fim": 33.95,
+   "fator": 1.302,
+   "deriva": 0.0
+  },
+  {
+   "id": "F27",
+   "quem": "C",
+   "inicio": 34.05,
+   "fim": 35.013,
+   "fator": 1.35,
+   "deriva": 0.0
+  },
+  {
+   "id": "F28",
+   "quem": "R",
+   "inicio": 35.113,
+   "fim": 36.432,
+   "fator": 1.35,
+   "deriva": 0.163
+  },
+  {
+   "id": "F29",
+   "quem": "C",
+   "inicio": 36.531,
+   "fim": 37.198,
+   "fator": 1.35,
+   "deriva": 0.381
+  },
+  {
+   "id": "F30",
+   "quem": "C",
+   "inicio": 37.258,
+   "fim": 39.028,
+   "fator": 1.35,
+   "deriva": 0.488
+  },
+  {
+   "id": "F31",
+   "quem": "R",
+   "inicio": 39.129,
+   "fim": 39.966,
+   "fator": 1.35,
+   "deriva": 0.489
+  },
+  {
+   "id": "F32",
+   "quem": "R",
+   "inicio": 40.026,
+   "fim": 41.89,
+   "fator": 1.293,
+   "deriva": 0.106
+  },
+  {
+   "id": "F33",
+   "quem": "C",
+   "inicio": 41.99,
+   "fim": 44.25,
+   "fator": 1.0,
+   "deriva": 0.0
+  },
+  {
+   "id": "F34",
+   "quem": "R",
+   "inicio": 45.76,
+   "fim": 46.708,
+   "fator": 1.35,
+   "deriva": 0.95
+  },
+  {
+   "id": "F35",
+   "quem": "C",
+   "inicio": 46.808,
+   "fim": 48.008,
+   "fator": 1.35,
+   "deriva": 1.438
+  },
+  {
+   "id": "F36",
+   "quem": "R",
+   "inicio": 48.108,
+   "fim": 49.404,
+   "fator": 1.35,
+   "deriva": 1.708
+  },
+  {
+   "id": "F37",
+   "quem": "C",
+   "inicio": 49.504,
+   "fim": 50.474,
+   "fator": 1.35,
+   "deriva": 1.654
+  },
+  {
+   "id": "F38",
+   "quem": "C",
+   "inicio": 50.535,
+   "fim": 51.276,
+   "fator": 1.35,
+   "deriva": 1.935
+  },
+  {
+   "id": "F39",
+   "quem": "R",
+   "inicio": 51.376,
+   "fim": 52.569,
+   "fator": 1.35,
+   "deriva": 1.876
+  },
+  {
+   "id": "F40",
+   "quem": "C",
+   "inicio": 52.668,
+   "fim": 55.112,
+   "fator": 1.35,
+   "deriva": 2.268
+  },
+  {
+   "id": "F41",
+   "quem": "C",
+   "inicio": 55.173,
+   "fim": 56.566,
+   "fator": 1.35,
+   "deriva": 2.723
+  },
+  {
+   "id": "F42",
+   "quem": "R",
+   "inicio": 56.665,
+   "fim": 57.902,
+   "fator": 1.35,
+   "deriva": 3.095
+  },
+  {
+   "id": "F43",
+   "quem": "C",
+   "inicio": 58.002,
+   "fim": 59.898,
+   "fator": 1.35,
+   "deriva": 3.082
+  },
+  {
+   "id": "F44",
+   "quem": "R",
+   "inicio": 59.999,
+   "fim": 62.525,
+   "fator": 1.35,
+   "deriva": 2.199
+  },
+  {
+   "id": "F45",
+   "quem": "C",
+   "inicio": 62.624,
+   "fim": 63.305,
+   "fator": 1.35,
+   "deriva": 2.404
+  }
+ ]
+}
