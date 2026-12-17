@@ -1,7 +1,7 @@
 """Prepara as imagens do caso a partir de imagens/originais segundo imagens/receitas.json.
 Operacoes (na ordem dada): corte [x0,y0,x1,y1 em fracao], recorte (rembg, tira o fundo),
 pessoa [x,y em fracao] (fica so com a mancha que contem o ponto), pb (preto e branco com contraste),
-duotone [cor_escura, cor_clara], meio_tom celula, esfuma [baixo, lados], contorno px, escala fator, largura px, apara (corta transparencia).
+duotone [cor_escura, cor_clara], meio_tom celula, esfuma [baixo, lados], so_pele [x0,y0,x1,y1], contorno px, escala fator, largura px, apara (corta transparencia).
 Uso: python preparar_imagens.py <pasta imagens> [nome1 nome2 ...]"""
 import sys, os, json
 import numpy as np
@@ -64,6 +64,10 @@ for nome, rec in R.items():
             base = Image.fromarray(ba); base.alpha_composite(im); im = base
         elif k == 'apaga':
             arr = np.array(im); arr[int(v[1] * H):int(v[3] * H), int(v[0] * W):int(v[2] * W), 3] = 0; im = Image.fromarray(arr)
+        elif k == 'so_pele':  # [x0,y0,x1,y1]: dentro do retangulo, apaga o que nao tem tom de pele (sobras de fundo entre dedos)
+            arr = np.array(im); y0, y1, x0, x1 = int(v[1] * H), int(v[3] * H), int(v[0] * W), int(v[2] * W)
+            r, g, b = (arr[y0:y1, x0:x1, i].astype(int) for i in range(3)); fora = (r - b < 25) | (r < 90)
+            arr[y0:y1, x0:x1, 3][fora] = 0; im = Image.fromarray(arr)
         elif k == 'esfuma':  # [fração de baixo, fração dos lados]: some suave nas bordas (bom sobre fundo escuro)
             arr = np.array(im).astype(float); yy = np.linspace(0, 1, H)[:, None]; xx = np.linspace(0, 1, W)[None, :]
             fb = np.clip((1 - yy) / max(v[0], 1e-3), 0, 1); fl = np.clip(np.minimum(xx, 1 - xx) / max(v[1], 1e-3), 0, 1)
