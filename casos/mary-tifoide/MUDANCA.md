@@ -18,4 +18,11 @@ Quando houver uma ferramenta manual, definir qual mão está livre antes de anim
 
 O caso também permite refazer apenas um plano com a câmera e o som já fechados. Por exemplo, `python produzir.py 10` redesenha a sorveteira e remonta a prévia com os outros doze arquivos. A voz permanece a mesma.
 
-Não houve alteração no método comum. O retorno do Orquestrador ainda está pendente.
+Não houve alteração no método comum. O Orquestrador aprovou os 13 planos da abertura.
+## Dos 13 planos aos 56
+
+A versão de 65,30 s conserva a geometria do rosto entre a fotografia na parede e a velhice na ilha. O microscópio ganhou uma haste de apoio e a enfermaria passou a ter uma separação vertical maior entre as camas. A mudança permite ver cinco rostos e perceber depois quais dois leitos receberam flores.
+
+Antes, a prévia terminava com uma queda de som em 15,45 s. Agora a batida atravessa o corte, cede espaço ao microscópio e ao calendário e volta na assinatura. A faixa reaproveita as gravações feitas para a abertura. O controle verifica cada janela móvel de 10 ms em vez de depender só da média de 100 ms.
+
+Para as próximas histórias, conferir a cena de conjunto antes de fechar o detalhe. Contar quem precisa estar visível e repetir a contagem no início, no meio e no fim de cada deslocamento. Verificar a voz contra a soma dos efeitos, inclusive durante as sílabas fracas.

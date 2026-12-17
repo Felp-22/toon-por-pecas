@@ -1,11 +1,17 @@
 # Estado da produção
 
-Escolhi Mary Tifoide por ser a referência designada. O arquivo local prevalece sobre a descrição genérica do perfil. Só as duas primeiras frases têm voz. O texto restante entra na tela para manter a dinâmica original. Prévia de 13 planos até 15,450 s para encerrar no corte antes do detalhe do paciente. Estética 2D vetorial, câmera do núcleo e montagem local em resolução reduzida. Trilha instrumental inédita com efeitos da ElevenLabs. Sem publicação. Vídeo completo condicionado à aprovação do Orquestrador.
+Escolhi Mary Tifoide por ser a referência designada. O arquivo local prevalece sobre a descrição genérica do perfil. Só as duas primeiras frases têm voz. O texto restante entra na tela para manter a dinâmica original. Prévia de 13 planos até 15,450 s para encerrar no corte antes do detalhe do paciente. Estética 2D vetorial, câmera do núcleo e montagem local em resolução reduzida. Trilha instrumental inédita com efeitos da ElevenLabs. Sem publicação. A prévia foi aprovada pelo Orquestrador.
 
-## Entrega para avaliação
+## Abertura aprovada
 
 - A prévia e o comparativo têm 927 quadros a 60 por segundo. O comparativo coloca a referência à esquerda. Só há áudio da nova versão.
 - Escolhi Brian para manter o tom masculino grave. Usei uma única gravação e ajustei a duração das duas frases na pausa para respeitar os tempos originais. A música e os efeitos são recriações. Consumo registrado de 355 créditos da ElevenLabs.
 - Durante a revisão, separei o corte da fruta do giro da manivela. Mary precisava de uma das mãos livre para mover o cabo. Atualizei o plano e as fichas 7 e 10 depois da correção, preservando os tempos.
 - A pasta de saída contém a mídia. O ramo `historia-bizarra/mary-tifoide` contém o código, as fichas, os relatórios e a comparação leve das duas versões da manivela.
-- Aguardando avaliação independente do Orquestrador. Os 43 planos restantes, o som da continuação e a versão de 1080 × 1920 aguardam aprovação. Nenhuma publicação.
+
+## Versão integral entregue para conferência
+
+- Acrescentei os 43 planos restantes e preservei os cortes da prévia. Usei as mesmas peças do rosto para ligar o retrato, a detenção e o envelhecimento. A enfermeira passa entre as duas fileiras para permitir a leitura dos cinco rostos.
+- O original tem fala em apenas dois trechos. Para respeitar a tradução integral sem acrescentar voz, mantive as demais entradas na tela. Reaproveitei as cinco gravações musicais da prévia com variações de ritmo, tom e intensidade. Assim não foi preciso gerar áudio pago novamente.
+- O filme de 65,30 s e o comparativo têm 60 quadros por segundo. Escolhi 540 × 960 a 30 quadros por segundo para a cópia leve em entregas, preservando a mesma faixa de som. A folha parte de zero e avança de dois em dois segundos. As cópias integrais ficam na raiz da produção. A comparação da abertura foi preservada como lado_a_lado_previa.mp4.
+- O trabalho em alta resolução ocorreu em prioridade baixa com a trava da fila. A entrega não foi publicada. O aceite recebido foi da abertura, não do filme integral.
