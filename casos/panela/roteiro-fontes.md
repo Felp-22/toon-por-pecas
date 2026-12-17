@@ -1,0 +1,22 @@
+# Fontes do roteiro: "Por que a panela de pressão não explode"
+
+Roteiro escrito do zero pela linha Peça por Peça. Nada copiado nem traduzido de outro vídeo.
+Conferido em 17/12/2026. A panela do vídeo segue o modelo de um fabricante brasileiro certificado pelo Inmetro
+(Tramontina Vancouver, manual fabricado no Brasil, certificado pelas portarias Inmetro 398/2012 e 419/2012).
+
+| Fato do roteiro | Fonte |
+|---|---|
+| "Quase o dobro da pressão do ar": a panela trabalha com 80 kPa acima da pressão do ar; o ar ao nível do mar tem cerca de 101 kPa, então dentro fica cerca de 181 kPa, 1,8 vez a pressão do ar | Tramontina, *Manual de instruções Vancouver / Vancouver Spot*, p. 5 ("Esta panela trabalha sob pressão de 80 kPa") e p. 8 ("Válvula de Trabalho ... pressão de trabalho (80 kPa)") ([PDF](https://assets.tramontina.com.br/upload/tramon/imagens/CUT/20586620MNP001.pdf)); atmosfera padrão = 101,325 kPa |
+| A água ferve perto de 117 °C nessa pressão, e não a 100 °C; temperatura maior cozinha mais rápido | Tabela de vapor saturado: 175 kPa = 116,0 °C, 200 kPa = 120,2 °C, logo 181 kPa ≈ 117 °C ([Engineering ToolBox, *Water – Boiling Points at Higher Pressure*](https://www.engineeringtoolbox.com/boiling-point-water-d_926.html)); University of Florida IFAS, *Pressure cookers* (FS446) ([página](https://ask.ifas.ufl.edu/publication/FS446)) |
+| Válvula de trabalho: peso sobre o pino de saída de vapor no meio da tampa; abre quando a panela atinge a pressão de trabalho e alivia o vapor; o peso define a pressão (pressão = peso ÷ área do furo) | Tramontina, manual citado, p. 8 e p. 10 ("Pino de Saída de Vapor"); física: pressão é força por área |
+| O furo pode entupir: comida que faz espuma, ou panela cheia acima do limite, pode obstruir a saída de vapor | Tramontina, manual citado, p. 6 ("O enchimento superior pode causar entupimento da válvula de trabalho"; alimentos que "podem fazer espuma ... podendo obstruir a liberação da pressão") |
+| Válvula de segurança: um pino que sobe e alivia a pressão quando a válvula de trabalho está bloqueada; ela tem uma pressão de funcionamento própria, ensaiada pelo Inmetro | Tramontina, manual citado, p. 8 ("o pino da Válvula desloca-se para cima, diminuindo a pressão interna"); Inmetro, RAC de panelas metálicas, ensaio "Pressão de funcionamento das válvulas de segurança" ([PDF](https://fiepr.org.br/sindicatos/sindimetalso/aplaluminiosudoeste/uploadAddress/RAC_-_PANELAS_METALICAS_DE_USO_DOMESTICO__COM_CAPACIDADE_VOLUMETRICA_DE_ATE_30_LITROS[51120].pdf)) |
+| Borracha da tampa como último recurso: com as duas válvulas entupidas, a pressão sai pela janela lateral da tampa, com o anel de vedação parcialmente deslocado | Tramontina, manual citado, p. 9 ("Sistema de Segurança lateral ... a pressão será liberada pela janela lateral da tampa, que terá o Anel de Vedação parcialmente deslocado") |
+| Trava: com a tampa bem fechada, uma válvula interna impede a abertura com pressão dentro; se a tampa não estiver bem fechada, a pressão não sobe | Tramontina, manual citado, p. 7 e p. 9 ("Válvula interna de fechamento ... evitará a abertura da tampa com pressão interna") |
+| Nunca forçar a tampa; sem pressão ela abre fácil | Tramontina, manual citado, p. 6 ("Sua panela abrirá facilmente quando a pressão interna estiver reduzida. Jamais force a abertura"); Inmetro, *Segurança na cozinha: Inmetro orienta como usar corretamente a panela de pressão* ([Agência Gov](https://agenciagov.ebc.com.br/noticias/202601/seguranca-na-cozinha-inmetro-orienta-como-usar-corretamente-a-panela-de-pressao)) |
+| Regra brasileira: panela de pressão doméstica tem certificação obrigatória do Inmetro (hoje Portaria Inmetro 499/2021) e norma ABNT NBR 11823 | Inmetro, perguntas frequentes sobre panelas metálicas ([página](https://www.gov.br/inmetro/pt-br/acesso-a-informacao/perguntas-frequentes/avaliacao-da-conformidade/panelas-metalicas)); ABNT NBR 11823 ([catálogo](https://normas.com.br/visualizar/abnt-nbr-nm/1734/abnt-nbr11823-utensilios-domesticos-metalicos-panela-de-pressao-e-de-baixa-pressao)) |
+
+Observações:
+- O gancho pedido falava em "muito mais pressão que o ar normal". Trocado por um fato exato: "quase o dobro" (1,8 vez, com os 80 kPa do manual).
+- A pressão exata muda de marca para marca. Por isso o roteiro diz "essa panela" e usa o valor do manual de uma panela brasileira certificada.
+- O manual diz que o peso não precisa estar em movimento para funcionar; o roteiro diz "levanta e balança", que é o que se vê na maioria das panelas de peso.
