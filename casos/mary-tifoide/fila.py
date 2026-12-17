@@ -39,7 +39,12 @@ if __name__=='__main__':
  print('Trava obtida',nome,flush=True)
  try:
   modo=sys.argv[1]
-  if modo=='teste':desenhar('teste')
+  if modo=='abertura':
+   permitidos=['../../package.json','../../node_modules','../../nucleo/core.js','../../nucleo/camera.js','../../nucleo/legenda.js','takes','estilo.js','narracao/tempos.js','pecas.js','abertura.mjs','saida/retomada/voz.json','saida/retomada/previa.tmp.mp4']
+   ler=['--allow-fs-read='+str(Path(p).resolve()) for p in permitidos]
+   rodar('node','--permission','--allow-addons','--allow-child-process',*ler,'--allow-fs-write='+str(Path('saida/retomada').resolve()),'abertura.mjs',*sys.argv[2:])
+  elif modo=='dupla':rodar(sys.executable,'dupla.py')
+  elif modo=='teste':desenhar('teste')
   elif modo=='final':desenhar('final',*sys.argv[2:])
   elif modo=='montar':rodar(sys.executable,'montagem.py')
   elif modo=='revisar':rodar(sys.executable,'controle.py')

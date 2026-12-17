@@ -193,3 +193,4 @@ export function quadro(ctx,n,u,cam){
  if(n===6||n===13)alpha(.7*(1-ease(u*7)),()=>box(0,0,540,960,'#fff6d9'))
  texto(n,t,u,DURACAO)
 }
+export {banca,cartaz,servir}
