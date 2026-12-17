@@ -1,0 +1,8 @@
+# Mídia do caso fica fora do git (fotos de terceiros, áudio gerado, vídeos)
+imagens/originais/
+imagens/prontas/
+*.wav
+*.mp3
+*.png
+!docs/*.png
+imagens/_*
