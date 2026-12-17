@@ -1,0 +1,8 @@
+{
+ "janelas_com_fala": 152,
+ "margem_min_db": 13.1,
+ "margem_p10_db": 14.1,
+ "margem_mediana_db": 17.2,
+ "janelas_abaixo_de_10db": [],
+ "fundo_sem_fala_max_db_abaixo_da_voz": 10.0
+}
