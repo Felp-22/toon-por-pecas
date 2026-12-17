@@ -1,0 +1,326 @@
+[
+ {
+  "id": "F01",
+  "inicio": 0.0,
+  "teto": 4.24,
+  "en": "This is the creator every video editor on the internet is afraid of.",
+  "pt": "Esse é o criador de quem todo editor de vídeo da internet tem medo.",
+  "ca": 0,
+  "cb": 67
+ },
+ {
+  "id": "F02",
+  "inicio": 4.24,
+  "teto": 6.34,
+  "en": "And he's not even an editor.",
+  "pt": "E ele nem é editor.",
+  "ca": 68,
+  "cb": 87
+ },
+ {
+  "id": "F03",
+  "inicio": 6.34,
+  "teto": 8.6,
+  "en": "So the real question is this.",
+  "pt": "Então a pergunta de verdade é essa.",
+  "ca": 88,
+  "cb": 123
+ },
+ {
+  "id": "F04",
+  "inicio": 8.6,
+  "teto": 10.78,
+  "en": "Who's editing his videos?",
+  "pt": "Quem edita os vídeos dele?",
+  "ca": 124,
+  "cb": 150
+ },
+ {
+  "id": "F05",
+  "inicio": 10.78,
+  "teto": 12.74,
+  "en": "His name's Johannes Forseth.",
+  "pt": "O nome dele é Johannes Forseth.",
+  "ca": 151,
+  "cb": 182
+ },
+ {
+  "id": "F06",
+  "inicio": 12.74,
+  "teto": 17.58,
+  "en": "And the thing that made him the most feared creator in the world is a folder on his computer.",
+  "pt": "E o que fez dele o criador mais temido do mundo é uma pasta no computador dele.",
+  "ca": 183,
+  "cb": 262
+ },
+ {
+  "id": "F07",
+  "inicio": 17.58,
+  "teto": 20.42,
+  "en": "It's called the Pocket Creative Director.",
+  "pt": "Ela se chama Pocket Creative Director.",
+  "ca": 263,
+  "cb": 301
+ },
+ {
+  "id": "F08",
+  "inicio": 20.42,
+  "teto": 22.82,
+  "en": "A year ago, he looked at video editing.",
+  "pt": "Um ano atrás, ele olhou pra edição de vídeo.",
+  "ca": 302,
+  "cb": 346
+ },
+ {
+  "id": "F09",
+  "inicio": 22.82,
+  "teto": 31.32,
+  "en": "Hours of cutting, color, graphics, sound and captions for every single video, and a whole industry of agencies and editors built around it.",
+  "pt": "Horas de corte, cor, gráficos, som e legenda pra cada vídeo, e uma indústria inteira de agências e editores em volta disso.",
+  "ca": 347,
+  "cb": 470
+ },
+ {
+  "id": "F10",
+  "inicio": 31.32,
+  "teto": 34.1,
+  "en": "And he decided Claude Code [would] do all of it.",
+  "pt": "E ele decidiu que o Claude Code ia fazer tudo isso.",
+  "ca": 471,
+  "cb": 522
+ },
+ {
+  "id": "F11",
+  "inicio": 34.1,
+  "teto": 35.8,
+  "en": "Everyone told him the same thing.",
+  "pt": "Todo mundo disse a mesma coisa pra ele.",
+  "ca": 523,
+  "cb": 562
+ },
+ {
+  "id": "F12",
+  "inicio": 35.8,
+  "teto": 37.76,
+  "en": "You get quantity or quality.",
+  "pt": "Ou você tem quantidade, ou qualidade.",
+  "ca": 563,
+  "cb": 600
+ },
+ {
+  "id": "F13",
+  "inicio": 37.76,
+  "teto": 38.7,
+  "en": "Never both.",
+  "pt": "Nunca os dois.",
+  "ca": 601,
+  "cb": 615
+ },
+ {
+  "id": "F14",
+  "inicio": 38.7,
+  "teto": 39.8,
+  "en": "So he taught it.",
+  "pt": "Então ele ensinou a ferramenta.",
+  "ca": 616,
+  "cb": 647
+ },
+ {
+  "id": "F15",
+  "inicio": 39.8,
+  "teto": 40.64,
+  "en": "Every cut.",
+  "pt": "Cada corte.",
+  "ca": 648,
+  "cb": 659
+ },
+ {
+  "id": "F16",
+  "inicio": 40.64,
+  "teto": 41.66,
+  "en": "Every style.",
+  "pt": "Cada estilo.",
+  "ca": 660,
+  "cb": 672
+ },
+ {
+  "id": "F17",
+  "inicio": 41.66,
+  "teto": 43.88,
+  "en": "Every note he'd ever give an editor.",
+  "pt": "Cada observação que ele daria a um editor.",
+  "ca": 673,
+  "cb": 715
+ },
+ {
+  "id": "F18",
+  "inicio": 43.88,
+  "teto": 45.76,
+  "en": "And it remembered all of it.",
+  "pt": "E ela lembrou de tudo.",
+  "ca": 716,
+  "cb": 738
+ },
+ {
+  "id": "F19",
+  "inicio": 45.76,
+  "teto": 47.62,
+  "en": "Then, he pressed record.",
+  "pt": "Aí, ele apertou o gravar.",
+  "ca": 739,
+  "cb": 764
+ },
+ {
+  "id": "F20",
+  "inicio": 47.62,
+  "teto": 50.74,
+  "en": "One video brought in 6,400 followers.",
+  "pt": "Um vídeo trouxe seis mil e quatrocentos seguidores.",
+  "ca": 765,
+  "cb": 816
+ },
+ {
+  "id": "F21",
+  "inicio": 50.74,
+  "teto": 53.12,
+  "en": "In under a month, he had 10,000.",
+  "pt": "Em menos de um mês, ele tinha dez mil.",
+  "ca": 817,
+  "cb": 855
+ },
+ {
+  "id": "F22",
+  "inicio": 53.12,
+  "teto": 55.1,
+  "en": "And he never touched the timeline once.",
+  "pt": "E ele não tocou na linha do tempo nem uma vez.",
+  "ca": 856,
+  "cb": 902
+ },
+ {
+  "id": "F23",
+  "inicio": 55.1,
+  "teto": 57.72,
+  "en": "And the editors who were supposed to be afraid of him?",
+  "pt": "E os editores que deviam ter medo dele?",
+  "ca": 903,
+  "cb": 942
+ },
+ {
+  "id": "F24",
+  "inicio": 57.72,
+  "teto": 59.08,
+  "en": "They started messaging him.",
+  "pt": "Começaram a mandar mensagem pra ele.",
+  "ca": 943,
+  "cb": 979
+ },
+ {
+  "id": "F25",
+  "inicio": 59.08,
+  "teto": 60.54,
+  "en": "Asking to work with him.",
+  "pt": "Pedindo pra trabalhar com ele.",
+  "ca": 980,
+  "cb": 1010
+ },
+ {
+  "id": "F26",
+  "inicio": 60.54,
+  "teto": 65.38,
+  "en": "Because now, it edits right inside DaVinci Resolve, After Effects and Premiere.",
+  "pt": "Porque agora, ela edita direto dentro do DaVinci Resolve, do After Effects e do Premiere.",
+  "ca": 1011,
+  "cb": 1100
+ },
+ {
+  "id": "F27",
+  "inicio": 65.38,
+  "teto": 70.66,
+  "en": "Show it any edit you love and it takes it apart, frame by frame, and builds it again.",
+  "pt": "Mostra qualquer edição que você ama, e ela desmonta, quadro a quadro, e monta de novo.",
+  "ca": 1101,
+  "cb": 1187
+ },
+ {
+  "id": "F28",
+  "inicio": 70.66,
+  "teto": 71.92,
+  "en": "It doesn't have taste.",
+  "pt": "Ela não tem bom gosto.",
+  "ca": 1188,
+  "cb": 1210
+ },
+ {
+  "id": "F29",
+  "inicio": 71.92,
+  "teto": 72.78,
+  "en": "He does.",
+  "pt": "Ele tem.",
+  "ca": 1211,
+  "cb": 1219
+ },
+ {
+  "id": "F30",
+  "inicio": 72.78,
+  "teto": 77.26,
+  "en": "It's a whole creative department that's only as creative as the person running it.",
+  "pt": "É um departamento criativo inteiro, que só é tão criativo quanto quem comanda.",
+  "ca": 1220,
+  "cb": 1298
+ },
+ {
+  "id": "F31",
+  "inicio": 77.26,
+  "teto": 79.08,
+  "en": "And right now, it's in beta.",
+  "pt": "E agora mesmo, ela tá em beta.",
+  "ca": 1299,
+  "cb": 1329
+ },
+ {
+  "id": "F32",
+  "inicio": 79.08,
+  "teto": 82.12,
+  "en": "Somewhere, an editor just found out their client installed it.",
+  "pt": "Em algum lugar, um editor descobriu agora que o cliente instalou.",
+  "ca": 1330,
+  "cb": 1395
+ },
+ {
+  "id": "F33",
+  "inicio": 82.12,
+  "teto": 85.58,
+  "en": "They have no idea what's about to happen to their weekend.",
+  "pt": "Ele não faz ideia do que vai acontecer com o fim de semana dele.",
+  "ca": 1396,
+  "cb": 1460
+ },
+ {
+  "id": "F34",
+  "inicio": 85.58,
+  "teto": 87.5,
+  "en": "They're getting it back.",
+  "pt": "Ele vai ter de volta.",
+  "ca": 1461,
+  "cb": 1482
+ },
+ {
+  "id": "F35",
+  "inicio": 87.5,
+  "teto": 88.02,
+  "en": "All right, Carl.",
+  "pt": "Beleza, Carl.",
+  "ca": 1483,
+  "cb": 1496
+ },
+ {
+  "id": "F36",
+  "inicio": 88.02,
+  "teto": 90.88,
+  "en": "We are cutting the video in three, two, one.",
+  "pt": "Vamos cortar o vídeo em três, dois, um.",
+  "ca": 1497,
+  "cb": 1536
+ }
+]
