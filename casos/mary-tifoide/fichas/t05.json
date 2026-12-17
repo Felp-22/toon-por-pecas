@@ -48,12 +48,12 @@
     {
       "w": "matava",
       "a": 0,
-      "b": 0.112
+      "b": 0.05
     },
     {
       "w": "gente.",
-      "a": 0.167,
-      "b": 0.701
+      "a": 0.108,
+      "b": 0.66
     }
   ],
   "grade_referencia": "referencia/grades/t05.jpg"

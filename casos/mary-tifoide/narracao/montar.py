@@ -11,9 +11,11 @@ def somar(a,b,t):
  i=round(t*s);n=min(len(a)-i,len(b))
  a[i:i+n]+=b[:n]
 voz=np.zeros(round(15.45*s))
-x=ler('voz',-15.7,'atempo=1.045')
-somar(voz,x[:round(2.70*s)],0)
-somar(voz,x[round(2.82*s):],2.71)
+# Ajustes independentes na pausa da única gravação.
+v1=2.844/2.48
+v2=(4.505-3.111)/1.38
+somar(voz,ler('voz',-15.7,f'atrim=end=2.97,atempo={v1}'),0)
+somar(voz,ler('voz',-15.7,f'atrim=start=2.97,atempo={v2}'),2.78-(3.111-2.97)/v2)
 fx=voz*0
 somar(fx,ler('teclas',-34),0)
 somar(fx,ler('subida',-34),4.22)
@@ -31,7 +33,7 @@ write('saida/som.wav',s,np.where(np.abs(y)<.78,y,np.sign(y)*(.78+.17*np.tanh((np
 d=json.load(open('saida/alinhamento.json'))
 words=[]
 for m in re.finditer(r'\S+',''.join(d['characters'])):
- def t(k):return round(k/1.045-(.11 if k>3 else 0),3)
+ def t(k):return round(k/v1 if k<2.97 else 2.78+(k-3.111)/v2,3)
  words.append(dict(w=m.group(),a=t(d['character_start_times_seconds'][m.start()]),b=t(d['character_end_times_seconds'][m.end()-1])))
 for p in Path('fichas').glob('t*.json'):
  j=json.loads(p.read_text(encoding='utf8'));a,b=j['referencia'].values()

@@ -50,24 +50,24 @@
   "texto": "Em 1907, uma cozinheira de Nova York espalhou uma febre.",
   "palavras": [
     {
-      "w": "York",
-      "a": 0,
-      "b": 0.056
-    },
-    {
       "w": "espalhou",
-      "a": 0.089,
-      "b": 0.367
+      "a": 0,
+      "b": 0.174
     },
     {
       "w": "uma",
-      "a": 0.389,
-      "b": 0.5
+      "a": 0.194,
+      "b": 0.295
     },
     {
       "w": "febre.",
-      "a": 0.544,
-      "b": 0.922
+      "a": 0.336,
+      "b": 0.68
+    },
+    {
+      "w": "Sua",
+      "a": 0.98,
+      "b": 1.05
     }
   ],
   "grade_referencia": "referencia/grades/t03.jpg"

@@ -22,3 +22,4 @@ for nome,seg,desc in [
  ('pulso',11,'A continuous 136 BPM instrumental electronic drum machine groove with bouncing octave bass and sparkling plucked keys playing an original minor key mystery motif. Strong beat from first instant, steady four on the floor, dry, crisp, no voices'),
  ('virada',.88,'Short accelerating electronic snare drum roll, tight retro drum machine fill with rapid stutter ending on a low tom, isolated')]:
  gerar(nome,'sound-generation',dict(text=desc,duration_seconds=seg,prompt_influence=.45,model_id='eleven_text_to_sound_v2'))
+gerar('motivo','sound-generation',dict(text='Bright playful mysterious 1980s electronic synthesizer lead melody only, short plucked electric piano notes running up and down a minor scale, crisp staccato 8th note arpeggios at 136 BPM. No percussion, no voice.',duration_seconds=10.5,prompt_influence=.48))
