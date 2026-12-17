@@ -16,6 +16,7 @@ async function pausa(){
 }
 let tela=createCanvas(540,960),ctx=tela.getContext('2d')
 for(let i=1;i<=13;i++){
+ if(process.argv[3] && +process.argv[3]!==i)continue
  await pausa()
  let id='t'+String(i).padStart(2,'0')
  let {frame,duracao}=await import('./takes/'+id+'.js')

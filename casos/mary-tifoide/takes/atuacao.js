@@ -12,7 +12,7 @@ function texto(n,t,u,d){
  if(n<6){
   const vis=blocos.flatMap(b=>b.words).filter((_,i)=>palavras[i].a<=t+.02).length
   if(n<=3){
-   let ll=[vis>1?'Em 1907,':'Em',vis>2&&n>1?'uma cozinheira':'',vis>4?'de Nova York':'',vis>7?'espalhou uma':'',vis>9?'FEBRE':''].filter(Boolean)
+   let ll=[vis>1?'Em 1907,':'Em',vis>2?'uma cozinheira':'',vis>4?'de Nova York':'',vis>7?'espalhou uma':'',vis>9?'FEBRE':''].filter(Boolean)
    let yy=n<3?692:530
    for(let [i,s] of ll.entries())label(s,270,yy+i*48+(i===4?18:0),i===4?76:43,i===4?coral:i===0?ouro:marfim,476,6)
   }else{
@@ -34,11 +34,13 @@ function corte(t){
  box(-186,251,367,37,V(250,297,'#e3a059','#95522c'),'#452124',3,11)
  oval(0,251,180,20,'#dc9c54','#61311e')
  let fatias=Math.min(5,Math.floor((t-7.06)*1.22+.55))
- for(let i=0;i<fatias;i++)grupo(x+40+i*13+(i===0?10*ease((q-.4)*6):10),232-i*2,.57,()=>oval(0,0,21,36,'#ffcc75','#c65421',6),.45+i*.27)
- pessego(x,211,.89)
+ for(let i=0;i<fatias;i++)grupo(x+22+i*13+(i===0?10*ease((q-.4)*6):10),232-i*2,.57,()=>oval(0,0,21,36,'#ffcc75','#c65421',6),.45+i*.27)
+ // O fruto encolhe pela direita. A mão esquerda segura a borda intacta.
+ let restos=1-.135*fatias
+ grupo(x-40*(1-restos),211,restos,()=>pessego(0,0,.89),0,1)
  braco(-105,173,-57,222,-168,258)
- braco(107,172,99,153+59*r,184,206)
- mao(99,153+59*r,()=>{
+ braco(107,172,90-5*fatias,153+59*r,184,206)
+ mao(90-5*fatias,153+59*r,()=>{
  path('M-107 1L-35 -10H-8V8L-35 12L-39 38Q-100 36 -107 1Z',V(-7,36,'#9497ad','#fcfded','#b2c4d2'))
  box(-45,-12,100,22,H(-45,55,'#4b251b','#ad6235','#592a20'),tinta,2,7)
  oval(42,0,4,4,ouro)
@@ -48,12 +50,22 @@ function corte(t){
 function banca(t){
  grupo(270,296,1,()=>corpo('mary',t))
  tabua(509)
- grupo(270,296,1,()=>corte(Math.min(t,10.785)))
+ if (t<662/60)grupo(270,296,1,()=>corte(t))
+ else if(t>=795/60)grupo(270,296,1,()=>{
+   braco(-105,173,-78,215,-167,238);braco(105,173,90,216,166,242)
+   oval(0,283,187,17,'#26120f75')
+   box(-170,239,340,33,V(239,273,'#f3b567','#a44829'),tinta,2,10)
+   mao(-78,216);mao(90,216)
+ })
+
  grupo(47,527,.68,()=>{
  for(let i=0;i<4;i++)pessego(-71+i*45,-28-i%2*34,.85)
  path('M-113 -7Q-100 70 0 64Q100 70 111 -7Q0 14 -113 -7',H(-114,110,'#485570','#ecd7ba','#8191a1'))
  })
- grupo(492,548,.85,()=>balde(t))
+ // A mesma posição governa o cabo e os dedos ao longo da volta.
+ let fase=11+Math.max(0,Math.min(4/3,t-662/60))*6
+ let gira=t>=662/60 && t<742/60
+ grupo(492,548,.85,()=>balde(t,fase,gira))
  grupo(405,561,.30,()=>taca(t,false,false))
 }
 function cartaz(t,u){
@@ -92,6 +104,12 @@ function servir(t){
 function salao(n,t,u){
  let q=ease((u-.29)*1.5)
  jantar(t)
+ if(n===3)glow(270,98,355,'#fff3c68c')
+ else {
+  box(-100,-150,780,1380,'#08061a80')
+  glow(108,316,114,'#ff9e3769')
+  glow(412,311,129,'#ff9e3769')
+ }
  if(n===3){
   grupo(147,257,.62,()=>{corpo('mary',t);braco(101,184,79,247,146,228);mao(79,247);grupo(79,131,.38,()=>taca(t,false,false))})
   grupo(343,252,.74,()=>corpo('pai',t,q,1-q))
@@ -99,7 +117,7 @@ function salao(n,t,u){
  }
  mesa(t,n===3)
  if(n===3)alpha(q,()=>{glow(276,365,570,'#ff802c40');box(-120,-120,790,1250,'#ff400f1f')})
- else box(-120,-120,790,1250,V(0,850,'#11092766','#0b0824d4'))
+ else box(-120,-120,790,1250,V(0,850,'#11092744','#0b0824d4'))
 }
 function doce(n,t,u){
  if(n===1){

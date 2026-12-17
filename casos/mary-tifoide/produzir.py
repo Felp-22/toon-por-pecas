@@ -11,7 +11,7 @@ lista=['../../package.json','../../node_modules','../../nucleo/core.js','../../n
 leitura=['--allow-fs-read='+str(Path(p).resolve()) for p in lista]
 cmd=['node','--permission','--allow-addons','--allow-child-process',*leitura,'--allow-fs-write='+str(base/'saida'),'previa.mjs']
 if 'teste' in sys.argv:rodar(cmd);quit()
-rodar(cmd+['video'])
+rodar(cmd+['video']+sys.argv[1:2])
 os.chdir('saida')
 Path('lista.txt').write_text(''.join(f"file t{i:02}.mp4\n" for i in range(1,14)))
 rodar(['ffmpeg','-v','error','-y','-f','concat','-i','lista.txt','-i','som.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','160k','-movflags','+faststart','previa.mp4'])

@@ -28,9 +28,9 @@
       "de": 0,
       "ate": 1.333333,
       "quem": "sorveteira de madeira",
-      "verbo": "A manivela gira sobre o balde",
+      "verbo": "Mary gira a manivela sobre o balde",
       "objeto": "sorveteira de madeira, gelo e manivela",
-      "muda_no_mundo": "A manivela gira sobre o balde"
+      "muda_no_mundo": "Mary gira a manivela sobre o balde"
     }
   ],
   "sistemas": [

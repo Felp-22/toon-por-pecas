@@ -67,6 +67,7 @@ export function cabeca(tipo,t,blush=0,sorriso=1){
   }
  }
  let blink=1-ease(1-Math.abs((t+({mary:.15,senhor:.85,fita:.28}[tipo]||0))%2.41-1.18)/.095)
+ if(!mary && !idoso)blink*=1-ease((blush-.26)*1.5)
  for(let k of [-1,1])grupo(k*41,-1,k,()=>{
   line('M-26 -25 Q-3 -43 27 -27',a,homem?6:4)
   glow(2,1,32,'#81382a55')
@@ -162,7 +163,9 @@ export function germe(x,y,s,a,t){grupo(x,y,s,()=>{
  box(-12,-25,24,50,H(-12,12,'#75bc46','#e1ff91','#78d140'),'#27442a',2,12)
  line('M-6 -14v16','#f9ffe6',3)
 },a)}
-export function balde(t){
+export function balde(t,fase=11,gira=false){
+ let x=62*cos(fase),y=-222+12*sin(fase)
+ if(gira)braco(-143,-91,x-10,y-16,-131,y+8)
  oval(0,3,96,13,'#24151577')
  path('M-84 -161H84L72 0Q0 15 -72 0Z',H(-85,85,'#6c351d','#c47b3a','#eead62','#995126','#532b22'))
  for(let i=-5;i<=5;i++)line('M'+i*15+' -152L'+i*13+' 0','#673422',1.7)
@@ -170,9 +173,9 @@ export function balde(t){
  for(let i=0;i<14;i++)grupo(rnd(i+5)*138-69,-166-rnd(i+2)*9,1,()=>box(-9,-10,19,20,'#d4efff','#a2bcd6',1.4,2),rnd(i)*2)
  for(let i of [0,1,2]){let w=84-i*5;grupo(0,-156+i*67,w/84,()=>path('M-85 0Q0 14 85 0V15Q0 31 -85 15Z',aco(-85,85)))}
  box(-31,-204,62,48,aco(-32,32),ink,2,5);oval(0,-202,32,6,'#f0f7ff',ink)
- let x=62*cos(6*t),y=-222+12*sin(6*t)
  line('M0 -203V-222L'+x+' '+y,ink,10);line('M0 -203V-222L'+x+' '+y,'#c0c8d1',7)
- box(x-9,y-29,18,34,ouro(x-9,x+9),ink,1.6,6)
+ if(gira)mao(x,y-22,()=>box(-8,-16,16,37,ouro(-8,8),ink,1.5,5))
+ else box(x-9,y-29,18,34,ouro(x-9,x+9),ink,1.6,6)
  for(let i=0;i<3;i++)oval(sin(t*2+i)*33,-240-19*i,36,10,'#e2f6ff39')
 }
 export function metal(){return aco(-160,160)}
@@ -255,7 +258,7 @@ export function cama(x,t,homem){
  box(-141,-216,282,556,V(-220,-42,'#c08344','#753d27','#4c201c'),ink,3,61)
  box(-136,-164,272,513,'#fff0cc',ink,3,18)
  box(-115,-136,230,248,R(0,-20,156,'#fffefa','#eee8d2','#cfb999'),'#c1ab89',3,26)
- grupo(0,2+4*sin(5*t),.87,()=>cabeca(homem?'filho':'mulher',t,.96,0))
+ grupo(0,2+4*sin(5*t),.87,()=>cabeca(homem?'filho':'mulher',t,.25+.74*ease((t-14.13)*2.2),0))
  grupo(0,4*sin(5*t),1,()=>{
  box(-138,107,276,270,H(-138,138,'#652632','#af4843','#bc5448','#8d2a32','#5f1e29'),ink,2,15)
  for(let k=0;k<8;k++){box(-135+k*38,114,5,254,'#ffceb56b');box(-136,110+k*36,272,5,'#efc6a885')}

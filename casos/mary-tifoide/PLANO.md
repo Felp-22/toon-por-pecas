@@ -26,10 +26,10 @@ Tempos absolutos em segundos, fim exclusivo. As falas 1 e 2 seguem as duas prime
 |4|2,850 a 3,500|Detalhe frontal|taça sobre preto, bacilos verdes|Os germes aparecem sobre o creme|2|Sua comida matava gente.|Voz 2 e teclas|
 |5|3,500 a 5,300|Conjunto frontal|quatro cadeiras, velas e mesa posta|Corte para lugares vazios, a luz se apaga|2|Sua comida matava gente.|Fim da voz, subida de ruído|
 |6|5,300 a 7,067|Conjunto lateral|Mary à direita, bandeja e campânula|A tampa sobe e revela 1907|Sem fala|1907 · MARY TIFOIDE|Entrada do pulso|
-|7|7,067 a 8,383|Médio frontal|Mary, balcão, frutas, faca, tábua e sorveteira|Mary prepara o pêssego enquanto a manivela gira|Sem fala|O nome dela era Mary Mallon.|Pulso eletrônico|
+|7|7,067 a 8,383|Médio frontal|Mary, balcão, frutas, faca, tábua e sorveteira|Mary prepara o pêssego com a sorveteira ao lado|Sem fala|O nome dela era Mary Mallon.|Pulso eletrônico|
 |8|8,383 a 9,717|Rosto frontal|rosto de Mary, touca e broche|Mary pisca e sorri|Sem fala|O nome dela era Mary Mallon.|Pulso eletrônico|
 |9|9,717 a 11,033|Detalhe frontal|mãos, faca, pêssego, taça e tábua|Mary baixa a lâmina e separa fatias de pêssego|Sem fala|Seu melhor prato: sorvete de pêssego.|Pulso eletrônico|
-|10|11,033 a 12,367|Detalhe lateral|sorveteira de madeira, gelo e manivela|A manivela gira sobre o balde|Sem fala|Seu melhor prato: sorvete de pêssego.|Pulso eletrônico|
+|10|11,033 a 12,367|Detalhe lateral|sorveteira de madeira, gelo e manivela|Mary gira a manivela sobre o balde|Sem fala|Seu melhor prato: sorvete de pêssego.|Pulso eletrônico|
 |11|12,367 a 13,250|Detalhe frontal|taça e névoa fria sobre preto|A névoa sobe atrás das bolas|Sem fala|Servido bem gelado.|Pulso eletrônico|
 |12|13,250 a 14,133|Médio frontal|Mary ao balcão com a taça|Mary sorri com a sobremesa pronta|Sem fala|Servido bem gelado.|Virada de bateria|
 |13|14,133 a 15,450|Conjunto frontal|homem grisalho de óculos, doente de bigode e mulher, duas camas|Os dois doentes coram sob as cobertas, o homem os observa|Sem fala|1906: numa casa, seis adoecem.|Pulso eletrônico|
