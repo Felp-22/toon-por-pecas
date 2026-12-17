@@ -32,3 +32,7 @@ Problemas que já custaram tempo, com a correção. Número entre colchetes = in
 - [I-23] Palavra repetida na tela: quando uma palavra entra em letra grande, a legenda do mesmo trecho precisa sair, senão o espectador lê a mesma coisa duas vezes.
 - [I-23] Fala que lista coisas ("corte, cor, som...") pede coreografia: cada item é um objeto que voa e pousa no instante da palavra, com som. Janelas só subindo parecem fundo.
 - [I-23] Desenho 2D com escala de mola (`back`) passa por valores negativos perto do zero; um retângulo de cantos redondos com raio negativo derruba o render. Limitar o raio a metade do lado e não desenhar com tamanho menor que meio pixel.
+- [I-24] "Copiar o estilo de edição" de um vídeo com uma pessoa real: a base é a filmagem real, e o trabalho é só a camada de edição por cima. Recriar a pessoa ou o cenário não foi pedido.
+- [I-24] Tirar texto queimado no vídeo: a máscara do retângulo inteiro borra rostos. Usar só os traços das letras, somando alguns quadros antes e depois (texto que entra em fade), e ter uma lista de ajustes por trecho para proteger rosto, ícones e números que fazem parte da imagem.
+- [I-24] Ao trocar texto de tela por tradução, procurar a caixa com um limite de semelhança alto quando o texto é curto ou parecido com a legenda; senão a tradução cai em cima da legenda.
+- [I-24] Texto escuro sobre fundo que muda de claro para escuro some em parte: dar um brilho claro atrás.

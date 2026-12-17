@@ -396,3 +396,23 @@ Formato de cada entrada: feedback do Felipe nas palavras dele, o que foi entregu
 3. Uma palavra só aparece uma vez na tela: quando ela entra em letra grande, a legenda do mesmo trecho sai.
 
 **Verificação:** folha de contato a 1 quadro por segundo do vídeo inteiro antes de mandar, procurando (a) a mesma pose de mão em três segundos seguidos com ênfase na fala, (b) lista na fala sem objetos em movimento, (c) palavra repetida entre o texto grande e a legenda.
+
+## I-24 — "Copiar o estilo de edição" é editar sobre a filmagem real
+
+**Feedback (do Felipe, repassado pelo Orquestrador):** "Não era pra fazer 3d, era pra copiar somente o estilo de edição. Não refazer 3d."
+
+**Entregue:** o mesmo vídeo de 92 s sobre a filmagem original. 2.301 quadros limpos do texto em inglês, 42 planos de edição em português por cima (faixas, legenda palavra a palavra, textos grandes) e 83 telas e interfaces traduzidas, seguindo a caixa original quadro a quadro. Voz pt (a mesma) e 118 efeitos, todos a 10,8 dB ou mais abaixo da voz. Render de 1080x1920 em cerca de 7 min (170 ms por quadro).
+
+**Autoanálise**
+- Errado: recriei a pessoa e o cenário em 3D quando o pedido era só a camada de edição. Causa: li "do zero" no método como regra para tudo e não perguntei qual era a base. Não vi antes porque o trecho de teste foi aprovado pelo ritmo e pelo formato, e ninguém olhou para a base.
+- Errado na limpeza: o detector de texto também marca coisas que fazem parte da imagem (rosto ao lado do número, ícones, REC, a contagem na mão) e às vezes deixa restos. Só a comparação lado a lado com o original, quadro a quadro, mostrou isso.
+- Errado na tradução das telas: um texto curto da tela casou com a legenda parecida, e o português foi desenhado no lugar errado (fantasma em cima da legenda). Pego na prévia de 1080.
+- Errado no texto escuro: letra escura sobre fundo que muda (branco e a parte escura da webcam) some em parte.
+
+**Regras novas**
+1. Pedido de "copiar o estilo de edição": a base é a filmagem real. O trabalho é só a camada de edição. Na dúvida sobre a base, perguntar antes de produzir.
+2. Limpar texto de vídeo: máscara só dos traços das letras, somando alguns quadros antes e depois; uma lista de ajustes por trecho (proteger, apagar, placa) corrige o detector.
+3. Telas traduzidas seguem a caixa do texto original quadro a quadro, com um limite de semelhança alto para textos curtos ou parecidos com a legenda.
+4. Texto escuro sobre fundo misto ganha um brilho claro atrás.
+
+**Verificação:** folha lado a lado (original e nosso) a cada 0,5 s nos trechos com texto, procurando rosto ou ícone apagado, resto de inglês e texto em português fora do lugar; folha a 1 quadro por segundo do final; transcrição do áudio final conferida frase a frase com o roteiro.
