@@ -1,0 +1,77 @@
+{
+ "deslize": {
+  "descricao": "fast clean whoosh swish transition for a video edit, short and crisp",
+  "duracao": 0.8,
+  "laco": false
+ },
+ "deslize_leve": {
+  "descricao": "soft subtle air whoosh, very short, gentle",
+  "duracao": 0.6,
+  "laco": false
+ },
+ "estalo": {
+  "descricao": "soft clean user interface pop, a small bubble pop when a window appears",
+  "duracao": 0.5,
+  "laco": false
+ },
+ "golpe": {
+  "descricao": "deep cinematic boom impact hit, short and punchy, low end",
+  "duracao": 1.2,
+  "laco": false
+ },
+ "grunhido": {
+  "descricao": "short evil demonic growl with a low distorted rumble, horror sting",
+  "duracao": 1.3,
+  "laco": false
+ },
+ "neon": {
+  "descricao": "neon sign flickering on with an electric buzz and zap",
+  "duracao": 1.2,
+  "laco": false
+ },
+ "subida": {
+  "descricao": "short rising riser swell with shimmering harmonics, ending abruptly",
+  "duracao": 1.0,
+  "laco": false
+ },
+ "brilho": {
+  "descricao": "magical shimmer sparkle chime, bright and short",
+  "duracao": 1.0,
+  "laco": false
+ },
+ "clique": {
+  "descricao": "single computer mouse click, close and dry",
+  "duracao": 0.5,
+  "laco": false
+ },
+ "digitacao": {
+  "descricao": "fast typing on a laptop keyboard, close",
+  "duracao": 2.0,
+  "laco": false
+ },
+ "mensagem": {
+  "descricao": "phone text message received chime, short and pleasant",
+  "duracao": 0.6,
+  "laco": false
+ },
+ "tique": {
+  "descricao": "rapid digital counter ticking up quickly, small clicks",
+  "duracao": 2.5,
+  "laco": false
+ },
+ "bip_rec": {
+  "descricao": "single short high-pitched electronic beep, a video camera starting to record",
+  "duracao": 0.7,
+  "laco": false
+ },
+ "notificacao": {
+  "descricao": "soft desktop notification chime, two notes",
+  "duracao": 0.8,
+  "laco": false
+ },
+ "trilha": {
+  "descricao": "calm warm lo-fi piano chord progression, mellow background music, no drums, no vocals, seamless loop",
+  "duracao": 22.0,
+  "laco": true
+ }
+}

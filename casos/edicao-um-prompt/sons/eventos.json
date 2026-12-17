@@ -1,0 +1,32 @@
+{
+ "nota": "Cada efeito nasce de uma ação na tela (docs/PLANO.md). t em segundos; ajuste em dB é relativo ao alvo (voz - 16 dB) e só pode baixar.",
+ "trilha": { "tipo": "trilha", "abaixo_da_voz": 22, "entra": 0.0, "fade": 0.6 },
+ "eventos": [
+  { "t": 0.00, "tipo": "deslize", "por": "painel branco sai da tela (P01)" },
+  { "t": 1.36, "tipo": "estalo", "por": "retrato 1 entra (P02)" },
+  { "t": 1.56, "tipo": "estalo", "por": "retrato 2 entra", "ajuste": -2 },
+  { "t": 1.76, "tipo": "estalo", "por": "retrato 3 entra" },
+  { "t": 1.96, "tipo": "estalo", "por": "retrato 4 entra", "ajuste": -2 },
+  { "t": 2.16, "tipo": "estalo", "por": "retrato 5 entra" },
+  { "t": 2.36, "tipo": "estalo", "por": "retrato 6 entra", "ajuste": -2 },
+  { "t": 2.58, "tipo": "deslize", "por": "corte para o recorte sobre a cidade (P03)" },
+  { "t": 2.96, "tipo": "grunhido", "por": "chifres crescem", "ajuste": -3 },
+  { "t": 3.25, "tipo": "golpe", "por": "olhos vermelhos e 'medo' grande" },
+  { "t": 4.15, "tipo": "deslize_leve", "por": "volta para a webcam desfocada (P04)" },
+  { "t": 4.54, "tipo": "neon", "por": "neon 'NEM É' acende" },
+  { "t": 5.01, "tipo": "golpe", "por": "neon 'EDITOR.' acende", "ajuste": -2 },
+  { "t": 6.24, "tipo": "subida", "por": "webcam volta nítida e mais perto (P05)" },
+  { "t": 8.55, "tipo": "deslize_leve", "por": "aproximação da pergunta (P06)" },
+  { "t": 10.72, "tipo": "deslize", "por": "fundo branco e moldura de celular (P07)" },
+  { "t": 11.39, "tipo": "estalo", "por": "texto 'O nome dele é' (P08)", "ajuste": -2 },
+  { "t": 11.51, "tipo": "estalo", "por": "texto 'Johannes'" },
+  { "t": 12.06, "tipo": "estalo", "por": "texto 'Forseth.'" },
+  { "t": 12.66, "tipo": "deslize", "por": "janela com a webcam (P09)", "ajuste": -2 },
+  { "t": 13.93, "tipo": "clique", "por": "barra preta nos olhos (P10)" },
+  { "t": 14.24, "tipo": "golpe", "por": "texto 'temido'" },
+  { "t": 15.04, "tipo": "golpe", "por": "fundo fica vermelho (P11)", "ajuste": -1 },
+  { "t": 15.42, "tipo": "deslize", "por": "tela azul da pasta (P12)" },
+  { "t": 15.45, "tipo": "brilho", "por": "pasta acende" },
+  { "t": 15.93, "tipo": "notificacao", "por": "etiqueta 'Pocket Creative Director' aparece", "ajuste": -2 }
+ ]
+}
