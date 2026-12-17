@@ -18,14 +18,14 @@ const IMAGENS = {
   megaspeed: 'imagens/originais/megaspeed_logo.png',
   depoimento: 'imagens/originais/jensen_terno_senado_depoimento.jpg',
   juramento2: 'imagens/originais/jensen_terno_senado_juramento_2.jpg',
-  juramento_foto: 'imagens/originais/jensen_terno_senado_juramento_foto.jpg',
+  juramento_foto: 'imagens/originais/jensen_terno_senado_juramento_1.jpg',
   senado1: 'imagens/originais/jensen_terno_senado_1.jpg',
   /* opcionais: se a foto pública não existir, o plano usa silhueta ou texto */
-  vance: 'imagens/originais/vance_retrato_oficial.jpg',
+  vance: 'imagens/originais/vance_retrato.jpg',
   musk: 'imagens/originais/musk_retrato.jpg',
   altman: 'imagens/originais/altman_retrato.jpg',
-  amodei: 'imagens/originais/amodei_retrato.jpg',
-  plenario: 'imagens/originais/plenario_senado.jpg',
+  amodei: 'imagens/originais/amodei_retrato_2.jpg',
+  plenario: 'imagens/originais/capitolio_plenario_sessao_conjunta_1.jpg',
 };
 const MAPA = 'imagens/originais/paises_110m.geojson';
 const FONTES = [
@@ -326,10 +326,10 @@ function tomadas(I, frase) {
       ctx.fillStyle = COR.creme; ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 40; ctx.fillRect(-470, -420, 940, 840); ctx.shadowBlur = 0;
       ctx.fillStyle = '#111'; ctx.fillRect(-430, -370, 860, 6);
       texto(ctx, 'MUNDO  ·  TECNOLOGIA', -430, -320, { fam: F.mono, tam: 26, peso: 500, alin: 'left', cor: '#555', espaco: 4 });
-      const linhas = ['Quem é Alice Huang,', 'a executiva chinesa', 'acusada de espionar', 'o CEO da Nvidia?'];
+      const linhas = ['Quem é Alice Huang?', 'Suposta espiã chinesa,', 'empresária ligada ao', 'CEO da Nvidia'];
       const hl = clamp((t - 15.2) / 0.5);
       ctx.fillStyle = 'rgba(242,140,40,0.75)'; ctx.fillRect(-440, -235, 760 * sai(hl), 92);
-      linhas.forEach((s, i) => texto(ctx, s, -430, -160 + i * 108, { fam: F.serifa, tam: 96, peso: 400, alin: 'left', cor: '#111', espaco: -1 }));
+      linhas.forEach((s, i) => texto(ctx, s, -430, -160 + i * 108, { fam: F.serifa, tam: 88, peso: 400, alin: 'left', cor: '#111', espaco: -1 }));
       texto(ctx, 'Recriação em português de manchete publicada na imprensa', -430, 330, { fam: F.mono, tam: 22, peso: 500, alin: 'left', cor: '#777' });
       ctx.restore();
     });
@@ -388,7 +388,7 @@ function tomadas(I, frase) {
       if (t >= p[6].a - 0.04) { ctx.save(); const k = B.pop(t, p[6].a - 0.04, 0.16); ctx.globalAlpha = k.a; ctx.translate(W / 2 - 330, 1010); ctx.scale(k.s, k.s);
         ctx.fillStyle = '#ddd'; ctx.fillRect(-46, -20, 92, 76); ctx.strokeStyle = '#ddd'; ctx.lineWidth = 16; ctx.beginPath(); ctx.arc(0, -20, 32, Math.PI, 0); ctx.stroke(); ctx.fillStyle = '#111'; ctx.fillRect(-7, 4, 14, 30); ctx.restore(); }
       etiqueta(ctx, 'TRAVARAM', W / 2 + 70, 1010, t, p[6].a - 0.04, { tam: 120, fundo: COR.vermelho, cor: '#fff', giro: -0.03 });
-      manchete(ctx, t, 25.15, ['Trump proíbe os chips de IA', 'mais potentes da Nvidia', 'para a China'], { y: 1430, giro: 0.02, tam: 78, lh: 92, destaque: [0, 860] });
+      manchete(ctx, t, 25.15, ['EUA agem para bloquear acesso', 'remoto da China a chips de IA', 'em meio a escândalo da Nvidia'], { y: 1430, giro: 0.02, tam: 66, lh: 84, destaque: [0, 820] });
     });
   } },
   /* T15 — 26,45 a 28,00: mapa escuro, China em vermelho com estrelas; "Mas, de repente," */
@@ -579,7 +579,7 @@ function tomadas(I, frase) {
     const p = frase(25);
     camada(ctx, cam, 0.6, () => { ctx.fillStyle = '#07120a'; ctx.fillRect(-200, -200, W + 400, H + 400); grade(ctx, 'rgba(118,185,0,0.10)', 120);
       grafico(ctx, [0.1, 0.14, 0.12, 0.2, 0.18, 0.3, 0.28, 0.42, 0.5, 0.46, 0.62, 0.7, 0.68, 0.82, 0.9], sai(prog(t, 60.6, 61.7)), 60, 1000, W - 120, 560, { cor: COR.verde, preenche: 'rgba(118,185,0,0.45)', linha: 12 }); });
-    camada(ctx, cam, 1, () => { manchete(ctx, t, 59.95, ['Ação da Nvidia dispara quase', '30% com a volta de Jensen', 'Huang ao cargo de CEO'], { y: 560, giro: -0.02, tam: 76, lh: 90, destaque: [1, 300, 'rgba(118,185,0,0.75)'], secao: 'MERCADO  ·  TECNOLOGIA' }); });
+    camada(ctx, cam, 1, () => { manchete(ctx, t, 59.95, ['Nvidia reintegra Jensen', 'Huang como CEO e ação', 'dispara 30%'], { y: 560, giro: -0.02, tam: 80, lh: 94, destaque: [2, 420, 'rgba(118,185,0,0.75)'], secao: 'MERCADO  ·  TECNOLOGIA' }); });
     camada(ctx, cam, 1.2, () => {
       if (t >= p[8].a - 0.04) texto(ctx, 'QUASE', W / 2, 1430, { fam: F.mono, tam: 56, peso: 500, cor: '#fff', espaco: 8, alpha: clamp((t - p[8].a + 0.04) * 6) });
       etiqueta(ctx, '+30%', W / 2, 1590, t, p[9].a - 0.04, { tam: 190, fam: F.cond, peso: 400, espaco: 2, fundo: COR.verde, cor: '#000', giro: -0.03 });
