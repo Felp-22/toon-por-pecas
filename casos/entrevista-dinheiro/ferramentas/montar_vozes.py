@@ -39,14 +39,15 @@ def encaixar(cap):
         gap = 0.06 if f['quem'] == quem_ant else 0.10
         ini = max(f['inicio'], fim_ant + (1.51 if f['id'] == 'F34' else gap))
         prox = F[i + 1]['inicio'] if i + 1 < len(F) else LIMITE_FIM + 0.1
-        d = len(dados[f['id']]) / SR; vaga = max(0.2, prox - 0.10 - ini)
+        folga = 1.51 if i + 1 < len(F) and F[i + 1]['id'] == 'F34' else 0.10  # a fala antes da pausa constrangida precisa caber antes dela
+        d = len(dados[f['id']]) / SR; vaga = max(0.2, prox - folga - ini)
         fator = min(cap, max(1.0, d / vaga)); fim = ini + d / fator
         res.append({'id': f['id'], 'quem': f['quem'], 'inicio': round(ini, 3), 'fim': round(fim, 3), 'fator': round(fator, 3), 'deriva': round(ini - f['inicio'], 3)})
         fim_ant = fim; quem_ant = f['quem']
     return res
 
 cap = float(sys.argv[2]) if len(sys.argv) > 2 else 1.35
-R = encaixar(cap); FIM = round(max(60.80, R[-1]['fim'] + 0.30), 2)
+R = encaixar(cap); FIM = round(max(60.80, R[-1]['fim'] + 0.20), 2)  # o original termina 0,17 s depois da última fala
 print(f'aceleração máxima: {cap:.3f}  duração do vídeo: {FIM:.2f} s')
 out = caso / 'narracao/montadas'; out.mkdir(exist_ok=True)
 for r in R:
