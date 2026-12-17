@@ -1,0 +1,16 @@
+[
+  {"modo": "placa", "t0": 5.04, "t1": 6.28, "t_placa": 5.0, "hsv": [[15, 70, 150], [42, 255, 255]], "nota": "neon NOT EVEN / AN EDITOR. cobre o rosto: a área do neon vem do quadro 5,0 (limpo, mesmo plano)"},
+  {"modo": "painel", "t0": 11.08, "t1": 11.48, "x": 360, "y": 225, "w": 100, "h": 150, "nota": "o fim de 'name's' e de 'Johannes' passa da borda do painel branco para a parede"},
+  {"modo": "proteger", "t0": 45.6, "t1": 47.72, "x": 80, "y": 50, "w": 240, "h": 62, "nota": "timecode do visor: números, fica do original"},
+  {"modo": "proteger", "t0": 45.6, "t1": 47.72, "x": 860, "y": 48, "w": 125, "h": 55, "nota": "REC do visor: termo universal de câmera, fica"},
+  {"modo": "proteger", "t0": 63.4, "t1": 65.4, "x": 450, "y": 212, "w": 182, "h": 168, "nota": "ícone do After Effects (Ae)"},
+  {"modo": "proteger", "t0": 64.2, "t1": 65.4, "x": 823, "y": 212, "w": 182, "h": 168, "nota": "ícone do Premiere (Pr)"},
+  {"modo": "proteger", "t0": 77.3, "t1": 79.08, "x": 180, "y": 222, "w": 205, "h": 44, "nota": "data e versão do registro de mudanças (só números)"},
+  {"modo": "proteger", "t0": 88.9, "t1": 90.92, "x": 440, "y": 190, "w": 200, "h": 200, "nota": "contagem 3, 2 em números: fica do original"},
+  {"modo": "apagar", "t0": 26.5, "t1": 27.8, "x": 370, "y": 476, "w": 295, "h": 48, "nota": "resto de I'm Johannes's no cartão (o OCR pega só parte)"},
+  {"modo": "proteger", "t0": 31.36, "t1": 32.2, "x": 560, "y": 190, "w": 340, "h": 240, "nota": "ícone do Claude: não é texto"},
+  {"modo": "proteger", "t0": 32.2, "t1": 32.92, "x": 80, "y": 80, "w": 880, "h": 460, "nota": "ícone e nome Claude (nome próprio, igual em pt)"},
+  {"modo": "apagar", "t0": 33.0, "t1": 34.12, "x": 330, "y": 285, "w": 390, "h": 45, "nota": "legenda could do all of que o OCR não pegou inteira"},
+  {"modo": "proteger", "t0": 48.6, "t1": 50.92, "x": 380, "y": 150, "w": 320, "h": 250, "nota": "rosto acima do contador: a máscara do número não pode comer o rosto"},
+  {"modo": "apagar", "t0": 81.5, "t1": 82.44, "x": 385, "y": 283, "w": 310, "h": 44, "nota": "fantasma de their client installed it. no fim do plano escuro (o OCR perde o texto quando ele some)"}
+]
