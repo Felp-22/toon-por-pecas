@@ -36,4 +36,3 @@ Os tempos estão em segundos. Só as duas primeiras frases são faladas. O títu
 |30|59,133 a 61,767|Tela|A cozinheira: Mary Brown.|
 |31|61,767 a 63,533|Tela|Presa pelo resto da vida.|
 |32|63,533 a 65,300|Tela|Ela nunca se sentiu doente.|
-

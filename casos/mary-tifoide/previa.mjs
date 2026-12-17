@@ -40,4 +40,3 @@ for(let i=1;i<=13;i++){
  fs.renameSync('saida/'+id+'.tmp.mp4','saida/'+id+'.mp4')
  console.log(id)
 }
-

@@ -7,9 +7,9 @@ O vídeo entregue tem 3.918 quadros de 1080 × 1920 a 60 quadros por segundo. A 
 - 0 a 5,300 s. A colher e a fruta parecem convidativas. A voz masculina grave e seca situa o ano e a profissão. Em menos de três segundos a febre invade o jantar. No lugar de mostrar uma morte, o filme esvazia a mesa. Quatro planos curtos desembocam numa espera de 1,8 s.
 - 5,300 a 14,133 s. O título sai de uma bandeja coberta. Nome, receita e temperatura são pistas entregues em pares de enquadramentos. O contraste entre o brilho do creme e o preto anuncia o perigo.
 - 14,133 a 26,483 s. A história recua a 1906. Duas camas representam seis doentes. A cozinheira já partiu. O investigador encontra o nome repetido. O mapa liga casas enquanto as fichas recebem a mesma marca.
-- 26,483 a 36,633 s. Virada. A imagem corta da rota para o rosto saudável. O segundo termômetro responde ao primeiro. Um exame ilustrado atravessa o vestido, passa pela lente e chega ao mapa do continente.
-- 36,633 a 54,717 s. O conflito passa da investigação ao isolamento. Garfo, polícia, ilha, calendário e assinatura transformam anos em objetos. A piscada após o nome falso prepara o retorno da sobremesa.
-- 54,717 a 65,300 s. Cinco pacientes visíveis representam 25. As flores marcam as mortes. A chave, a ilha e os cabelos brancos resolvem o destino de Mary. A última frase volta ao paradoxo inicial.
+- 26,483 a 37,950 s. Virada. A imagem corta da rota para o rosto saudável. O segundo termômetro responde ao primeiro. Um exame ilustrado atravessa o vestido, passa pela lente e chega ao mapa do continente.
+- 37,950 a 54,717 s. O conflito passa da investigação ao isolamento. Garfo, polícia, ilha, calendário e assinatura transformam anos em objetos. A piscada após o nome falso prepara o retorno da sobremesa.
+- 54,717 a 65,300 s. A colher volta à panela. Cinco pacientes visíveis representam 25. As flores marcam as mortes. A chave, a ilha e os cabelos brancos resolvem o destino de Mary. A última frase volta ao paradoxo inicial.
 
 ## Como é feito
 
