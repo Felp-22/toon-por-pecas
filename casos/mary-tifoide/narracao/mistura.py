@@ -1,5 +1,6 @@
 """Voz sem alteração de andamento, trilha contínua e duas pontuações."""
-import subprocess, json, re
+import subprocess, json, re, sys
+integral = "--integral" in sys.argv
 from pathlib import Path
 import numpy as np
 from scipy.io.wavfile import write
@@ -45,9 +46,12 @@ for inicio,fim in [(0,4.33),(4.765,6.93)]:
  controlar(fx[i:j],limite)
  fx[i:j]*=np.minimum(1,limite/(env(fx[i:j])+1e-8))
  for borda in [fx[max(0,i-880):i],fx[j:j+880][::-1]]:borda*=np.linspace(1,0,len(borda))
-fundo[-6615:]*=np.linspace(1,0,6615)[:,None]
-for x in [fx]:
- x[-6615:]*=np.linspace(1,0,6615)
+if integral:
+ from arranjo import estender
+ fundo,fx,voz=estender(fundo,fx,voz,base,s,ler,normalizar,controlar)
+else:
+ fundo[-6615:]*=np.linspace(1,0,6615)[:,None]
+ fx[-6615:]*=np.linspace(1,0,6615)
 print('Voz até 6,93, música durante e depois, efeitos máximos 10 ms',base,db(fundo[:7*s]),db(fundo[7*s:]),20*np.log10(env(fx).max()))
 for i,j in [(0,round(4.33*s)),(round(4.765*s),round(6.93*s))]:
  vv=env(voz[i:j]);ff=env(fx[i:j])
@@ -58,4 +62,9 @@ for i,j in [(0,round(4.33*s)),(round(4.765*s),round(6.93*s))]:
 mix=(voz+fx)[:,None]+fundo
 mix*=min(1,.9/np.max(abs(mix)))
 print('Pico, média',np.max(abs(mix)),db(mix))
-write(p/'som.wav',s,mix.astype(np.float32))
+destino=Path('saida/integral') if integral else p
+if integral:
+ margem=base-20*np.log10(env(fx).max())
+ print("Menor margem dos efeitos em relação à voz média, filme inteiro",margem)
+ assert margem>=16
+write(destino/'som.wav',s,mix.astype(np.float32))
