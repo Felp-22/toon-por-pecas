@@ -42,40 +42,54 @@ Tempos da narração em português já colocada (`narracao/palavras.json`). Câm
 | P09 | 12,66–13,89 | fundo branco, janela com o criador no centro | criador | fala dentro da janela | E o que fez dele | legenda dentro da janela | deslize (12,66) |
 | P10 | 13,89–15,04 | recorte sobre branco, janelinhas subindo devagar | criador | barra preta cobre os olhos (13,93) | o criador mais temido do mundo | "o criador mais" pequeno / "temido" grande à direita (14,24) | clique (13,93) + golpe (14,24) |
 | P11 | 15,04–15,42 | o mesmo, fundo vira vermelho e as janelas escurecem | criador | — | é uma | "temido" fica | golpe (15,04) |
-| P12 | 15,42–17,55 | tela azul-escura com brilho no centro, pasta ciano cresce e pulsa | pasta | o nome do produto aparece embaixo da pasta (15,93) | pasta no computador dele. | legenda; etiqueta "Pocket Creative Director" | deslize (15,42) + brilho (15,45) + notificação (15,93) |
-| P13 | 17,55–18,25 | segunda câmera, lateral | criador | vira para a câmera | Ela se chama | legenda | deslize |
-| P14 | 18,25–20,40 | webcam desfocada | criador | — | Pocket Creative Director. | "Pocket Creative" / "Director." grande embaixo à esquerda | estalo |
-| P15 | 20,40–22,80 | mesa de trabalho, lado, luz fria | criador sentado no notebook | olha a tela | Um ano atrás, ele olhou pra edição de vídeo. | "Um ano atrás" grande; legenda | deslize |
-| P16 | 22,80–26,80 | grade de janelas de edição escuras | criador numa janelinha | cada palavra acende uma janela | Horas de corte, cor, gráficos, som e legenda pra cada vídeo, | rótulos nas janelas; "pra cada vídeo" grande | cliques |
-| P17 | 26,80–29,60 | janela da sala de agência sobre branco, rostos flutuando em volta | editores | os rostos entram um a um | e uma indústria inteira de agências | "indústria" grande | estalos |
-| P18 | 29,60–31,00 | o mesmo, fundo vermelho com rostos escuros | editores | — | e editores em volta disso. | "de agências e editores" pequeno | golpe |
+| P12 | 15,41–17,52 | tela azul-escura com brilho no centro, pasta ciano cresce e pulsa | pasta | o nome do produto aparece embaixo da pasta (15,93) | pasta no computador dele. | legenda; etiqueta "Pocket Creative Director" | deslize (15,42) + brilho (15,45) + notificação (15,93) |
+| P13 | 17,52–18,25 | segunda câmera, lateral | criador | vira para a câmera | Ela se chama | legenda | deslize |
+| P14 | 18,25–20,41 | webcam desfocada | criador | — | Pocket Creative Director. | "Pocket Creative" / "Director." grande embaixo à esquerda | estalo |
+| P15 | 20,41–22,80 | mesa de trabalho, lado, luz fria | criador sentado no notebook | olha a tela | Um ano atrás, ele olhou pra edição de vídeo. | "Um ano atrás" grande; legenda | deslize |
+| P16 | 22,80–26,82 | grade de janelas de edição escuras | criador numa janelinha | cada palavra acende uma janela | Horas de corte, cor, gráficos, som e legenda pra cada vídeo, | rótulos nas janelas; "pra cada vídeo" grande | cliques |
+| P17 | 26,82–28,70 | janela da sala de agência sobre branco, rostos flutuando em volta | editores | os rostos entram um a um | e uma indústria inteira de agências | "indústria" grande | estalos |
+| P18 | 28,70–31,00 | o mesmo, fundo vermelho com rostos escuros | editores | — | e editores em volta disso. | "de agências e editores" pequeno | golpe |
 | P19 | 31,00–32,50 | fundo branco, ícone genérico laranja; aproxima | ícone | ícone pula e cresce, nome ao lado | E ele decidiu que o Claude Code | "Claude Code" | estalo + deslize |
-| P20 | 32,50–33,80 | biblioteca de miniaturas | — | rola devagar | ia fazer tudo isso. | legenda | deslize leve |
-| P21 | 33,80–35,55 | webcam desfocada, rostos aparecem em volta | criador + 6 rostos | um rosto por palavra | Todo mundo disse a mesma coisa pra ele. | legenda | estalos |
-| P22 | 35,55–37,65 | fundo preto, grade de miniaturas à esquerda, painel azul à direita | — | "quantidade" e depois "qualidade" | Ou você tem quantidade, ou qualidade. | "quantidade," / "qualidade." | golpe duplo |
-| P23 | 37,65–38,45 | recorte sobre preto, depois vermelho (38,0) | criador | — | Nunca os dois. | "nunca" pequeno; "os dois." ciano | golpe |
-| P24 | 38,45–39,85 | mãos no teclado, de cima | mãos do criador | digitam | Então ele ensinou a ferramenta. | legenda | digitação |
-| P25 | 39,85–43,85 | interface escura; janelinha do criador com moldura ciano; janela branca; balões de anotação | criador | janelas de anotação surgem uma a uma | Cada corte. Cada estilo. Cada observação que ele daria a um editor. | "cada corte," "cada estilo," "cada observação" embaixo | estalos em série |
-| P26 | 43,85–45,75 | grade de miniaturas cinza | — | — | E ela lembrou de tudo. | "lembrou" grande brilhante | brilho |
-| P27 | 45,75–47,60 | webcam com visor de câmera (cantos e REC) | criador | aproxima o rosto da câmera | Aí, ele apertou o gravar. | legenda; REC vermelho | bip de gravação |
-| P28 | 47,60–50,70 | recorte sobre branco, miniaturas flutuando | criador | contador sobe 0 → 6.400 | Um vídeo trouxe seis mil e quatrocentos seguidores. | contador grande "6.400" + "seguidores" | tique de contador |
-| P29 | 50,70–52,90 | quarto escuro desfocado; vermelho em 52,2 | — | — | Em menos de um mês, ele tinha dez mil. | "Em menos de um mês," / "10.000" | golpe |
-| P30 | 52,90–55,20 | fundo branco, janela do programa com linha do tempo | — | o cursor não toca | E ele não tocou na linha do tempo nem uma vez. | legenda embaixo; "nem uma vez." grande | clique + golpe |
-| P31 | 55,20–57,40 | recorte sobre escritório escuro de editores | criador + editores | chifres voltam, olhos vermelhos | E os editores que deviam ter medo dele? | "medo" grande | deslize + grunhido |
-| P32 | 57,40–60,55 | webcam desfocada | criador | balões azuis chegam um a um | Começaram a mandar mensagem pra ele. Pedindo pra trabalhar com ele. | 6 balões de mensagem; legenda | som de mensagem |
-| P33 | 60,55–65,35 | interface desfocada | — | três ícones genéricos entram com o nome | Porque agora, ela edita direto dentro do DaVinci Resolve, do After Effects e do Premiere. | legenda no alto; nomes | estalo por ícone |
-| P34 | 65,35–70,65 | painel com a cena da mesa de jogo; ela se desmonta (inverte, silhueta vermelha, quadros brancos) e monta; volta ao criador numa janela (69,3) | homem de terno; criador | — | Mostra qualquer edição que você ama, e ela desmonta, quadro a quadro, e monta de novo. | legenda; "quadro a quadro"; "de novo." | cliques e deslizes |
-| P35 | 70,65–72,75 | webcam | criador | aponta para si em "Ele tem." | Ela não tem bom gosto. Ele tem. | legenda | — |
-| P36 | 72,75–77,20 | fundo branco com papéis; janela do criador | criador | — | É um departamento criativo inteiro, que só é tão criativo quanto quem comanda. | "departamento criativo" grande; legenda | digitação |
-| P37 | 77,20–78,90 | changelog cinza | — | — | E agora mesmo, ela tá em beta. | "tá em beta." grande | estalo |
-| P38 | 78,90–82,30 | quarto escuro, editor de costas no monitor | editor | notificação chega no monitor (81,3) | Em algum lugar, um editor descobriu agora que o cliente instalou. | legenda; notificação | notificação |
-| P39 | 82,30–85,55 | colagem de editores; vermelho em 84,5 | editores | — | Ele não faz ideia do que vai acontecer com o fim de semana dele. | "fim de semana." grande | golpe |
-| P40 | 85,55–87,20 | trilha na floresta, depois lago ao pôr do sol | trilheiro | caminha | Ele vai ter de volta. | legenda | deslize suave |
-| P41 | 87,20–88,00 | webcam, olha para baixo | criador | — | Beleza, Carl. | legenda | — |
-| P42 | 88,00–91,40 | webcam mais perto | criador | mão conta 3, 2, 1 | Vamos cortar o vídeo em três, dois, um. | "3", "2", "1" grandes | estalo por número |
+| P20 | 32,50–33,77 | biblioteca de miniaturas | — | rola devagar | ia fazer tudo isso. | legenda | deslize leve |
+| P21 | 33,77–35,54 | webcam desfocada, rostos aparecem em volta | criador + 6 rostos | um rosto por palavra | Todo mundo disse a mesma coisa pra ele. | legenda | estalos |
+| P22 | 35,54–37,63 | fundo preto, grade de miniaturas à esquerda, painel azul à direita | — | "quantidade" e depois "qualidade" | Ou você tem quantidade, ou qualidade. | "quantidade," / "qualidade." | golpe duplo |
+| P23 | 37,63–38,47 | recorte sobre preto, depois vermelho (38,0) | criador | — | Nunca os dois. | "nunca" pequeno; "os dois." ciano | golpe |
+| P24 | 38,47–39,84 | mãos no teclado, de cima | mãos do criador | digitam | Então ele ensinou a ferramenta. | legenda | digitação |
+| P25 | 39,84–43,87 | interface escura; janelinha do criador com moldura ciano; janela branca; balões de anotação | criador | janelas de anotação surgem uma a uma | Cada corte. Cada estilo. Cada observação que ele daria a um editor. | "cada corte," "cada estilo," "cada observação" embaixo | estalos em série |
+| P26 | 43,87–45,77 | grade de miniaturas cinza | — | — | E ela lembrou de tudo. | "lembrou" grande brilhante | brilho |
+| P27 | 45,77–47,62 | webcam com visor de câmera (cantos e REC) | criador | aproxima o rosto da câmera | Aí, ele apertou o gravar. | legenda; REC vermelho | bip de gravação |
+| P28 | 47,62–50,70 | recorte sobre branco, miniaturas flutuando | criador | contador sobe 0 → 6.400 | Um vídeo trouxe seis mil e quatrocentos seguidores. | contador grande "6.400" + "seguidores" | tique de contador |
+| P29 | 50,70–52,91 | quarto escuro desfocado; vermelho em 52,2 | — | — | Em menos de um mês, ele tinha dez mil. | "Em menos de um mês," / "10.000" | golpe |
+| P30 | 52,91–55,27 | fundo branco, janela do programa com linha do tempo | — | o cursor não toca | E ele não tocou na linha do tempo nem uma vez. | legenda embaixo; "nem uma vez." grande | clique + golpe |
+| P31 | 55,27–57,41 | recorte sobre escritório escuro de editores | criador + editores | chifres voltam, olhos vermelhos | E os editores que deviam ter medo dele? | "medo" grande | deslize + grunhido |
+| P32 | 57,41–60,58 | webcam desfocada | criador | balões azuis chegam um a um | Começaram a mandar mensagem pra ele. Pedindo pra trabalhar com ele. | 6 balões de mensagem; legenda | som de mensagem |
+| P33 | 60,58–65,36 | interface desfocada | — | três ícones genéricos entram com o nome | Porque agora, ela edita direto dentro do DaVinci Resolve, do After Effects e do Premiere. | legenda no alto; nomes | estalo por ícone |
+| P34 | 65,36–70,66 | painel com a cena da mesa de jogo; ela se desmonta (inverte, silhueta vermelha, quadros brancos) e monta; volta ao criador numa janela (69,3) | homem de terno; criador | — | Mostra qualquer edição que você ama, e ela desmonta, quadro a quadro, e monta de novo. | legenda; "quadro a quadro"; "de novo." | cliques e deslizes |
+| P35 | 70,66–72,78 | webcam | criador | aponta para si em "Ele tem." | Ela não tem bom gosto. Ele tem. | legenda | — |
+| P36 | 72,78–77,22 | fundo branco com papéis; janela do criador | criador | — | É um departamento criativo inteiro, que só é tão criativo quanto quem comanda. | "departamento criativo" grande; legenda | digitação |
+| P37 | 77,22–78,90 | changelog cinza | — | — | E agora mesmo, ela tá em beta. | "tá em beta." grande | estalo |
+| P38 | 78,90–82,36 | quarto escuro, editor de costas no monitor | editor | notificação chega no monitor (81,3) | Em algum lugar, um editor descobriu agora que o cliente instalou. | legenda; notificação | notificação |
+| P39 | 82,36–85,61 | colagem de editores; vermelho em 84,5 | editores | — | Ele não faz ideia do que vai acontecer com o fim de semana dele. | "fim de semana." grande | golpe |
+| P40 | 85,61–87,22 | trilha na floresta, depois lago ao pôr do sol | trilheiro | caminha | Ele vai ter de volta. | legenda | deslize suave |
+| P41 | 87,22–88,02 | webcam, olha para baixo | criador | — | Beleza, Carl. | legenda | — |
+| P42 | 88,02–91,40 | webcam mais perto | criador | mão conta 3, 2, 1 | Vamos cortar o vídeo em três, dois, um. | "3", "2", "1" grandes | estalo por número |
 | P43 | 91,40–92,00 | preto na faixa (as faixas fixas continuam) | — | corte seco | — | — | corte seco |
 
 Trilha de fundo contínua (acordes suaves), do início até 91,4 s, 16 dB ou mais abaixo da voz.
+
+## Mudanças feitas na produção (depois do trecho aprovado)
+
+Os tempos da tabela acima são os reais, lidos de `window.PLANOS` no vídeo final. O que mudou em relação ao plano e por quê:
+
+- **Gestos** (pedido do Orquestrador): o boneco ganhou 14 poses de mão (apontar, contar, punho, corte no ar, "não", palma, apontar para si) e inclinação de corpo e de cabeça nas frases de ênfase. Nas falas de "não" (P23, P35) ele balança a cabeça; no P24 e no P25 as mãos vão ao teclado.
+- **Telas voando** (pedido do Orquestrador): no P16, cada palavra ("corte", "cor", "gráficos", "som", "legenda") é uma janela que voa em arco e pousa em volta dele; no P20 as miniaturas voam e formam a grade; no P25 as anotações voam para dentro da janela da ferramenta; no P33 os ícones voam e se ligam à pasta; no P36 os ofícios voam e se ligam a ele.
+- **P15**: "Um ano atrás" foi para o canto de baixo, porque no alto cobria a cabeça dele; a legenda só entra depois, para o texto não aparecer duas vezes.
+- **P27**: o REC acende em 47,1 s, no mesmo instante do bip de gravação.
+- **P31**: a legenda some quando "medo" aparece grande, para a palavra não aparecer duas vezes.
+- **P34**: em vez de inverter a imagem, a cena da mesa de jogo se desmonta em três camadas (fundo, homem em silhueta vermelha, grade de quadros), vira uma tira de quadros e se monta de novo. Mostra melhor o que "desmontar quadro a quadro" quer dizer.
+- **P36**: "departamento criativo" é digitado letra a letra (72,85 a 74,0), com o som de digitação no mesmo instante.
+- **P39**: três notificações "o cliente instalou" chegam em 83,0, 83,5 e 84,0 s, antes do vermelho em "fim de semana".
+- **Fim**: a trilha é cortada seco em 91,4 s (fade de 20 ms), junto do golpe; a tela fica preta até 92 s.
 
 ## Trecho de teste
 

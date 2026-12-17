@@ -27,10 +27,10 @@ Reel vertical de 92 s em inglês, com um criador falando para a câmera, de fone
 
 1. `python -m http.server 8791` na raiz do repositório.
 2. Quadros de teste: `PORTA=8791 node nucleo/quadro.mjs pagina=casos/edicao-um-prompt/takes/video.html w=540 h=960 t=1,5,12 saida=casos/edicao-um-prompt/revisao/q`.
-3. Vídeo mudo: `PORTA=8791 node nucleo/render.mjs pagina=casos/edicao-um-prompt/takes/video.html duracao=17.6 saida=casos/edicao-um-prompt/saida/trecho_mudo.mp4 w=540 h=960 fps=25`.
-4. Áudio: `python casos/edicao-um-prompt/ferramentas/mixar.py 17.6 casos/edicao-um-prompt/saida/audio_trecho.wav`.
-5. Juntar os dois com ffmpeg.
+3. Vídeo mudo: `PORTA=8791 node nucleo/render.mjs pagina=casos/edicao-um-prompt/takes/video.html duracao=92 saida=casos/edicao-um-prompt/saida/final_mudo.mp4 w=1080 h=1920 fps=25` (prévia: `w=540 h=960`). O vídeo inteiro leva cerca de 1 min em 1080x1920 (25 a 31 ms por quadro).
+4. Áudio: `python casos/edicao-um-prompt/ferramentas/mixar.py 92 casos/edicao-um-prompt/saida/audio.wav`.
+5. Juntar os dois com ffmpeg (`-map 0:v -map 1:a -c:v libx264 -crf 18 -c:a aac -shortest`).
 
 ## Documentos
 
-Em `docs/`: ANALISE, CONCEITO, PLANO e REVISAO.
+Em `docs/`: ANALISE, CONCEITO, PLANO, REVISAO, PROXIMOS e `antes_depois.mp4` (trecho aprovado contra o mesmo trecho no vídeo final). O que mudou depois do trecho está em `MUDANCA.md`.
