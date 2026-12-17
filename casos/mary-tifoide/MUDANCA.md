@@ -1,5 +1,15 @@
 # Mary Tifoide | a mão que move a máquina
 
+## Filme integral com a abertura corrigida
+
+A montagem de 17/12 mantém a fala natural até 6,93 s. Aos 15,45 s entra o plano 14, com os mesmos tempos da continuação. O pulso atravessa a emenda sem a queda de volume da prévia. A trilha vem da composição da ElevenLabs e as viradas ficam em um canal de efeitos separado antes da mistura.
+
+O punho da primeira montagem ficava fechado mesmo em repouso. Agora os dedos se estendem e o polegar contorna o cabo da ferramenta. A janela dá direção à luz do quarto e da cozinha. A primeira montagem aparece à esquerda e a atual à direita.
+
+![Mãos e luz](docs/gesto.jpg)
+
+Para a próxima história, conferir o encaixe da mão no objeto e o gesto sem ele. Ouvir a emenda da prévia sem olhar a imagem, porque a queda de volume pode sugerir um fim antes da hora.
+
 ## Modelo das próximas locuções
 
 O gerador anterior em `narracao/gerar.py` também passou de `eleven_multilingual_v2` para `eleven_v4`. A voz Brian mantém o mesmo identificador nos dois scripts. Para a abertura com velocidade natural, continua valendo `narracao/correcao.py`. Os arquivos já gerados permanecem como estavam.

@@ -1,5 +1,15 @@
 # Estado da produção
 
+## 17/12 | Mary Tifoide, montagem integral com Eleven v4
+
+Por solicitação do Orquestrador, concluí somente este filme. A linha de produção geral permanece pausada. Nenhuma publicação ou retomada de rotinas. A aprovação recebida se refere à prévia. O filme integral segue para avaliação.
+
+A resposta mencionava a primeira prévia e pedia explicitamente eleven_v4. Usei a abertura corrigida, que mantém Brian sem acelerar. A continuação usa a composição já gravada para evitar nova cobrança. Escolhi a pasta integral_v4 na raiz da produção para preservar a primeira entrega e distinguir os arquivos. O áudio em português é o padrão da comparação.
+
+## PAUSADO 16/12 por ordem do Felipe
+
+Os perfis passam para a linha 'Quem manda na sua vida?'. Produção, correções, narração, renderização e publicação de História Bizarra ficam suspensas. Preservar os arquivos e retomar somente por ordem do Orquestrador. A retirada dos itens da fila fica com o Postador.
+
 ## Correção de 17/12
 
 O aceite da primeira abertura foi revogado. O trabalho no filme integral está suspenso. Para avaliação, usar somente previa_mary_v4.mp4, lado_a_lado_v4.mp4 e folha_v4.jpg. Nenhuma publicação.

@@ -4,25 +4,25 @@ O mesmo sorvete aparece antes das duas ondas de doença. Quando Mary volta ao ba
 
 ## Leitura da versão em português
 
-Ouvi a faixa inteira e examinei a sequência em 262 imagens da versão final, uma a cada 0,25 s. O programa decodificou os 3.918 quadros. As observações são da produção. A avaliação independente recebida cobre os primeiros 15,45 s. O registro dessa etapa está em revisao/PREVIA.md.
+Ouvi a faixa inteira e examinei a sequência em 262 imagens da versão final, uma a cada 0,25 s. O programa decodificou os 3.918 quadros. As observações são da produção. O aceite recebido é da prévia. A versão completa com a gravação v4 ainda requer avaliação. O registro da correção da abertura está em revisao/CORRECAO.md.
 
 |Segundo|O que dá para entender|
 |---|---|
-|0 a 1|Uma taça de sorvete chama atenção. A voz situa a história em 1907.|
-|1 a 2|Uma cozinheira de Nova York apresenta a sobremesa. Há três convidados à mesa.|
-|2 a 3|Os rostos esquentam, os olhos se fecham e a palavra “febre” explica a mudança. A cozinheira continua de pé.|
-|3 a 4|Aparecem germes verdes no sorvete. Quando a voz fala das mortes, as cadeiras já estão vazias.|
-|4 a 5|As velas estão apagadas. A narração termina e o som crescente prepara a mudança de cena.|
-|5 a 6|Volta a luz da cozinha. A tampa sobe e a bandeja revela o ano. É a abertura do título.|
-|6 a 7|“Mary Tifoide” liga a cozinheira à doença. A batida substitui a fala.|
-|7 a 8|Ela corta uma fruta. O texto diz que seu nome era Mary Mallon.|
-|8 a 9|A câmera se aproxima. Ela parece tranquila e saudável.|
-|9 a 10|O foco desce do rosto para as mãos. O texto passa do nome à receita.|
-|10 a 11|A lâmina baixa e separam-se fatias de pêssego. É a fruta do sorvete.|
-|11 a 12|A mão gira a manivela de um balde com gelo. Fica claro como a sobremesa é preparada.|
-|12 a 13|A taça volta sozinha. A névoa e “bem gelado” destacam a temperatura.|
-|13 a 14|A cozinheira sorri atrás da bancada com a sobremesa pronta. Uma virada anuncia outro lugar.|
-|14 a 15|A data muda para 1906. Duas pessoas ficam vermelhas e fecham os olhos sob as cobertas.|
+|0 a 1|O brilho da colher chama atenção para o sorvete.|
+|1 a 2|A data fixa a época e Mary aparece com a taça.|
+|2 a 3|É a cozinheira que vai servir o jantar.|
+|3 a 4|A mesma sobremesa está diante de três pessoas.|
+|4 a 5|Os rostos vermelhos explicam a febre. A taça ganha uma nuvem verde.|
+|5 a 6|A comida é perigosa. Os lugares começam a ficar vazios.|
+|6 a 7|O salão escurece e a voz fala das mortes.|
+|7 a 8|Mary abre a bandeja e revela o ano.|
+|8 a 9|A cozinheira recebe o apelido de Mary Tifoide.|
+|9 a 10|A legenda dá seu nome e a câmera aproxima o rosto.|
+|10 a 11|O corte do pêssego apresenta o ingrediente.|
+|11 a 12|A manivela liga a fruta à produção de sorvete.|
+|12 a 13|A taça aparece isolada e gelada.|
+|13 a 14|O vapor frio dá lugar a Mary na bancada.|
+|14 a 15|Voltamos a 1906 para ver os doentes de uma casa.|
 |15 a 16|A câmera deixa o homem de óculos e chega ao rosto febril de um paciente.|
 |16 a 17|O homem de bigode está deitado, com os olhos fechados e as bochechas vermelhas. Entra um termômetro.|
 |17 a 18|A coluna vermelha sobe até 104°. A legenda identifica a febre tifoide.|
@@ -80,40 +80,28 @@ Ouvi a faixa inteira e examinei a sequência em 262 imagens da versão final, um
 - **Leitura e apoio.** Afastei a legenda do centro da taça, subi a palma e alinhei o pé da taça com os dedos. Completei a silhueta sob a saia e subi a bancada do título.
 - **Jantar.** Os convidados agora fecham os olhos quando o rubor aumenta. A sala escurece e as cadeiras ficam nos mesmos lugares.
 - **Receita.** A fruta diminui a cada corte. A sorveteira fica parada enquanto Mary usa a faca. No detalhe seguinte o pulso acompanha a manivela e o eixo permanece visível sobre a tampa. A volta à bancada já mostra as mãos livres.
-- **Tempo.** Separei as duas frases na pausa da gravação e ajustei a velocidade de cada uma. O alinhamento calculado ficou em 0 a 2,48 s e 2,78 a 4,16 s. A primeira frase em português é rápida. A legenda atravessa os cortes para que haja tempo de terminar a leitura.
+- **Tempo.** A voz de Brian em eleven_v4 termina em 6,93 s. A diferença de 2,77 s para o original se concentra na abertura. A bandeja aparece aos 7,07 s e os tempos voltam a coincidir no detalhe da manivela. A transição para o rosto do paciente ocorre aos 15,45 s.
+- **Mãos e luz.** No plano fechado do garfo, os dedos se curvam sobre o cabo com comprimentos diferentes. Quando o braço baixa, a mão relaxa. A luz do quarto é fria. Na cozinha, a luz vem da direita e o fogo ilumina o lado oposto.
 - **Microscópio e garfo.** O tubo parecia flutuar. Acrescentei a ligação com a armação. Abri espaço ao lado da cabeça de Mary para ler as pontas do garfo mesmo no enquadramento fechado.
 - **Hospital.** A enfermeira encobria a paciente central. Subi a fileira de trás e desloquei a enfermeira para baixo. Agora dá para contar as cinco pacientes e acompanhar quais dois leitos recebem flores.
 
-## Comparação de acabamento
-
-Após a leitura isolada, verifiquei os dois vídeos em paralelo. A mudança de cozinha âmbar para quarto azul e a cor verde dos germes guiam a leitura mesmo em tamanho reduzido. A touca continua reconhecível na foto do mapa, na rua e na velhice. A legenda em português é mais larga e tem contorno escuro. A primeira frase é rápida.
-
-A referência tem mais gradação na luz das velas, articulação nas mãos e variação na música. Na versão nova os passos são curtos e os dedos formam um bloco quando seguram uma ferramenta. O garfo e a manivela ficam presos ao punho, mas o movimento ainda é regular. O mapa é esquemático. O comparativo mantém o original à esquerda e a versão brasileira à direita. Os rótulos foram conferidos na imagem.
 
 ## Som
 
-Na única gravação com a voz Brian, as frases ocupam 0 a 2,48 s e 2,78 a 4,16 s. O restante da história é lido na tela, como na fonte. As 32 entradas de roteiro coincidem nos tempos e nos meios. Mantive a escala dos termômetros e as afirmações da fonte, sem apuração histórica adicional.
+A primeira frase termina em 4,33 s e a segunda começa em 4,80 s. A fala segue sem aceleração. O pulso entra aos 5,30 s, recua durante a frase e volta com a revelação do ano. Montei a continuação por compassos da mesma composição de 136 batidas por minuto. As teclas reaparecem no microscópio, no calendário e no olhar final.
 
-Usei as cinco gravações da ElevenLabs feitas para a prévia. As teclas entram em 0, a subida em 4,22 s, a batida e a melodia em 5,30 s. As viradas entram em 13,28, 26,49, 44,99 e 57,80 s. Os graves acentuam 19,417, 32,217, 41,483, 57,800 e 64,417 s. A música baixa de tom em 33,533 e 47,650 s e retoma a batida em 35,300 e 49,417 s. No fim voltam as teclas. Usei cortes, repetições, mudanças de tom e volume. Não gerei sons localmente. Não há como confirmar cada detalhe sobreposto da trilha original sem as faixas separadas. O custo registrado da prévia foi de 355 créditos, sem novas gerações na continuação.
-
-Medi a energia do fundo somado antes de misturá-lo à fala. Dentro dos dois intervalos falados, em janelas móveis de 10 milissegundos com voz acima de −60 dBFS, as menores margens foram 16,37 e 19,16 dB. Nos intervalos sem voz, a referência é a média da abertura de 4,16 s, −15,74 dBFS. O maior nível do fundo nos 65,30 s foi −31,89 dBFS em 10 ms e −32,54 dBFS em 100 ms. A margem mínima em relação a essa média foi 16,15 dB. A medição é feita nas faixas separadas, antes do limitador e da compressão AAC.
+A soma dos efeitos da ElevenLabs ficou pelo menos 17,12 dB abaixo da voz em janelas móveis de 10 ms com fala ativa. O maior nível de efeitos em qualquer janela de 10 ms do filme ficou 16,40 dB abaixo da média da narração. A música foi medida separadamente. Não houve nova geração de voz ou de música.
 
 ## Origem e testes
 
-1. O plano e as fichas antecedem a modelagem, no registro c7ca3b0. As peças desenhadas em pecas.js são movidas por takes/atuacao.js e takes/historia.js. As câmeras usam o núcleo do repositório.
-2. A lista de leitura de fila.py exclui as duas pastas de referência. Antes de desenhar, filme.mjs encerra se encontrar permissão de leitura dos dois vídeos. A execução final registrou as duas linhas abaixo no arquivo local saida/filme.log.
+O desenho usou as peças, as câmeras, as legendas e os tempos da voz. O processo de desenho registrou leitura vedada para os dois caminhos da referência. O codificador recebeu os quadros pela entrada padrão. A montagem usou somente os 56 planos e a nova mistura. A referência entra separadamente em dupla.py, na etapa de conferência.
 
-~~~text
-leitura vedada referencia/ref.mp4
-leitura vedada ../../../referencia/7719667328815959318.mp4
-~~~
+O vídeo tem 1080 × 1920 pixels, 65,30 segundos e 3.918 quadros a 60 por segundo. As 55 maiores mudanças coincidem com os 55 cortes previstos. A conferência não encontrou miniaturas consecutivas iguais. A folha registra 33 instantes de 0 a 64 s.
 
-3. A permissão acima vale para o Node. A extensão de desenho e os subprocessos também foram conferidos pelo caminho de entrada. O codificador recebe apenas os quadros RGBA pela entrada padrão. montagem.py usa os 56 planos locais e o áudio feito das seis gravações. A cópia leve e a folha vêm do filme pronto. Só comparar.py abre o vídeo de consulta na etapa de comparação e escolhe exclusivamente a segunda entrada para o áudio.
-4. As 56 durações individuais batem com as fichas. As 55 maiores diferenças entre miniaturas consecutivas estão nos 55 cortes previstos. Não houve miniaturas consecutivas idênticas. A folha mostra 33 imagens entre 0 e 64 segundos. A trava foi liberada após cada etapa.
-5. validar.py verificou a duração de som e imagem, a posição temporal de cada quadro e a identidade do áudio nas três cópias. Todas duram 65,300 s. A assinatura SHA-256 da faixa AAC é 075700f22840e9628e23f37c74a0fa48171824b8cfe1c8267beaea5b3a1887e6.
+O comparativo mede 1080 × 1016 e tem os mesmos 3.918 quadros do filme. A cópia leve tem 540 × 960 e 1.959 quadros. As três faixas em português têm a mesma soma SHA-256. A segunda faixa do comparativo permite ouvir o inglês em separado. Os dois rótulos foram conferidos na imagem.
 
-|Arquivo|Resolução|Quadros|Quadros por segundo|
-|---|---|---|---|
-|final.mp4|1080 × 1920|3.918|60|
-|historia-bizarra-mary-tifoide.mp4|540 × 960|1.959|30|
-|lado_a_lado.mp4|1080 × 1016|3.918|60|
+## Comparação de acabamento
+
+Conferi nove pares depois da revisão isolada. Aos 3,9 s os convidados ainda estão à mesa na versão brasileira. Aos 7,9 s a bandeja ainda está em cena. A voz natural leva mais tempo e os cortes convergem na manivela. A partir do quarto, a sequência acompanha os mesmos acontecimentos.
+
+Na versão brasileira, os olhos são maiores e os rostos mais arredondados. A luz fria separa a enfermaria da cozinha. O polegar acompanha o garfo, mas os passos da perseguição ainda são regulares. A repetição do motivo de teclas é mais perceptível que na referência.
