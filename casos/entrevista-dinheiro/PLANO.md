@@ -1,6 +1,6 @@
 # Plano do vídeo (antes de modelar)
 
-Vídeo vertical 1080x1920, 30 quadros por segundo, 63,61 s, 36 planos. Tudo modelado do zero em three.js com o método toon-por-pecas (peças em `pecas.js`, cena em `takes/entrevista.js`). Nenhum quadro nem som do original.
+Vídeo vertical 1080x1920, 30 quadros por segundo, 60,99 s, 36 planos. Tudo modelado do zero em three.js com o método toon-por-pecas (peças em `pecas.js`, cena em `takes/entrevista.js`). Nenhum quadro nem som do original.
 
 ## Cenário: uma sala de RH pequena
 
@@ -43,11 +43,11 @@ Luz: céu suave (hemisférica), um "sol" com sombra vindo da janela (-1,2; 3,4; 
 
 | Tipo | Posição | Olha para | Lente | Uso |
 |---|---|---|---|---|
-| A aberto | (1,75; 1,6; 1,25) | (-0,25; 0,8; -0,25) | 50° | os dois e a mesa; ela de costas em primeiro plano |
+| A aberto | (2,3; 1,6; 0,95) | (-0,3; 0,95; -0,25) | 41° | os dois e a mesa; ela de costas à direita, com as orelhas inteiras; o gato grande o bastante para ler a cara |
 | B close dele | (0,5; 1,06; 0,56) | (-0,66; 0,97; -0,12) | 56° | rosto dele, janela e estante atrás |
 | C close dela | (-0,5; 1,08; 0,52) | (0,64; 1,04; -0,06) | 58° | rosto dela, mural, mapa e porta atrás |
 
-Todas têm um balanço de câmera na mão de 4 mm, quase invisível. Só o P27 se mexe de verdade: aproxima devagar durante o silêncio, porque o silêncio é o momento mais tenso.
+Todas têm um balanço de câmera na mão de 4 mm, quase invisível. Só dois planos abertos se mexem de verdade: o P27 aproxima devagar durante o silêncio, porque é o momento mais tenso, e o P35 aproxima até a mesa para o carimbo aparecer grande. A lente fecha de 41° para 35°.
 
 ## Causa e efeito de cada ação
 
@@ -59,8 +59,8 @@ Todas têm um balanço de câmera na mão de 4 mm, quase invisível. Só o P27 s
 | F12, 15,94 s | ele quer ler o currículo de novo | E3: o currículo desliza para o lado dele, a pata dele estica |
 | F13, 16,62 s | ele está nervoso | E4: clica a caneta que agora está na pata dele |
 | F27, 34,19 s | ele falou em "tirar o dinheiro da mesa" | E5: ela bate a pata na mesa, o corpo vai para a frente |
-| depois de F33, 44,47 s | ele não tem resposta | E6: digita rápido, as teclas afundam |
-| F44, 61,74 s | ele se rende | E7: levanta o carimbo e carimba; aparece "APROVADA" no currículo |
+| depois de F33, 43,88 s | ele não tem resposta | E6: digita rápido, as teclas afundam |
+| F44, 59,58 s | ele se rende | E7: levanta o carimbo e carimba; aparece "APROVADA" no currículo |
 | F45 | ela foi aprovada | ela sorri feliz: "Dinheiro." |
 
 ## Plano por plano
@@ -94,14 +94,14 @@ Tempos já com o ritmo final (veja "Ritmo" em `ROTEIRO_PT.md`). A legenda é a f
 | P23 A | 34,00 a 36,51 | aberto, alto, 3/4 por trás da candidata | os dois e a mesa | C bate a pata na mesa (E5) e manda pôr de volta; R responde sorrindo "família" | F27 Candidata<br>F28 Recrutador | Põe o dinheiro de volta.<br>Somos como uma família aqui. | E5 pata bate na mesa; vozes; E8 som da sala |
 | P24 C | 36,51 a 39,02 | close da candidata, altura dos olhos | candidata (e a mesa) | C, feliz, responde | F29 Candidata<br>F30 Candidata | Perfeito.<br>Família ajuda família com dinheiro. | vozes; E8 som da sala |
 | P25 B | 39,02 a 41,83 | close do recrutador, altura dos olhos | recrutador (e a mesa) | R fala da missão, sorrindo no fim | F31 Recrutador<br>F32 Recrutador | E a nossa missão?<br>Nossa missão é fazer a empresa crescer. | vozes; E8 som da sala |
-| P26 C | 41,83 a 44,35 | close da candidata, altura dos olhos | candidata (e a mesa) | C conclui; R fica sem resposta | F33 Candidata | Ou seja, ganhar mais dinheiro. | vozes; E8 som da sala |
-| P27 A | 44,35 a 48,11 | aberto, alto, 3/4 por trás da candidata + aproximação lenta | os dois e a mesa | Silêncio constrangido: R digita rápido (E6), a câmera se aproxima devagar; R diz "Isso é diferente" e C responde | F34 Recrutador<br>F35 Candidata | Isso é diferente.<br>Porque o dinheiro fica com você? | E6 recrutador digita; vozes; E8 som da sala |
-| P28 B | 48,11 a 49,48 | close do recrutador, altura dos olhos | recrutador (e a mesa) | R, muito preocupado, pergunta | F36 Recrutador | Você só liga pra dinheiro? | vozes; E8 som da sala |
-| P29 C | 49,48 a 51,35 | close da candidata, altura dos olhos | candidata (e a mesa) | C vira o jogo com duas perguntas | F37 Candidata<br>F38 Candidata | Você abriu uma empresa.<br>Foi pelo dinheiro? | vozes; E8 som da sala |
-| P30 B | 51,35 a 52,60 | close do recrutador, altura dos olhos | recrutador (e a mesa) | R admite, sem graça, olhos semicerrados | F39 Recrutador | Bom, foi. | vozes; E8 som da sala |
-| P31 C | 52,60 a 55,09 | close da candidata, altura dos olhos | candidata (e a mesa) | C, preocupada, acusa | F40 Candidata | Então você é ambicioso, mas eu sou ganancioso? | vozes; E8 som da sala |
-| P32 A | 55,09 a 56,56 | aberto, alto, 3/4 por trás da candidata | os dois e a mesa | C, feliz, fecha o argumento; R derrotado | F41 Candidata | Nós dois queremos dinheiro! | vozes; E8 som da sala |
-| P33 B | 56,56 a 57,88 | close do recrutador, altura dos olhos | recrutador (e a mesa) | R, triste, insiste | F42 Recrutador | Precisamos de compromisso. | vozes; E8 som da sala |
-| P34 C | 57,88 a 59,77 | close da candidata, altura dos olhos | candidata (e a mesa) | C responde | F43 Candidata | Meu compromisso é ganhar dinheiro. | vozes; E8 som da sala |
-| P35 A | 59,77 a 62,30 | aberto, alto, 3/4 por trás da candidata | os dois e a mesa | R, vencido, levanta o carimbo e carimba o currículo (E7): aparece "APROVADA" | F44 Recrutador | Mesmos valores, mesmo objetivo. | E7 carimbo na ficha; vozes; E8 som da sala |
-| P36 C | 62,30 a 63,61 | close da candidata, altura dos olhos | candidata (e a mesa) | C, feliz: "Dinheiro." | F45 Candidata | Dinheiro. | E7 carimbo na ficha; vozes; E8 som da sala |
+| P26 C | 41,83 a 43,76 | close da candidata, altura dos olhos | candidata (e a mesa) | C conclui; R fica sem resposta | F33 Candidata | Ou seja, ganhar mais dinheiro. | vozes; E8 som da sala |
+| P27 A | 43,76 a 47,26 | aberto, alto, 3/4 por trás da candidata + aproximação lenta | os dois e a mesa | Silêncio constrangido: R digita rápido (E6), a câmera se aproxima devagar; R diz "Isso é diferente" e C responde | F34 Recrutador<br>F35 Candidata | Isso é diferente.<br>Porque o dinheiro fica com você? | E6 recrutador digita; vozes; E8 som da sala |
+| P28 B | 47,26 a 48,48 | close do recrutador, altura dos olhos | recrutador (e a mesa) | R, muito preocupado, pergunta | F36 Recrutador | Você só liga pra dinheiro? | vozes; E8 som da sala |
+| P29 C | 48,48 a 50,17 | close da candidata, altura dos olhos | candidata (e a mesa) | C vira o jogo com duas perguntas | F37 Candidata<br>F38 Candidata | Você abriu uma empresa.<br>Foi pelo dinheiro? | vozes; E8 som da sala |
+| P30 B | 50,17 a 51,01 | close do recrutador, altura dos olhos | recrutador (e a mesa) | R admite, sem graça, olhos semicerrados | F39 Recrutador | Bom, foi. | vozes; E8 som da sala |
+| P31 C | 51,01 a 53,36 | close da candidata, altura dos olhos | candidata (e a mesa) | C, preocupada, acusa | F40 Candidata | Então você é ambicioso, mas eu sou ganancioso? | vozes; E8 som da sala |
+| P32 A | 53,36 a 54,66 | aberto, alto, 3/4 por trás da candidata | os dois e a mesa | C, feliz, fecha o argumento; R derrotado | F41 Candidata | Nós dois queremos dinheiro! | vozes; E8 som da sala |
+| P33 B | 54,66 a 56,04 | close do recrutador, altura dos olhos | recrutador (e a mesa) | R, triste, insiste | F42 Recrutador | Precisamos de compromisso. | vozes; E8 som da sala |
+| P34 C | 56,04 a 57,61 | close da candidata, altura dos olhos | candidata (e a mesa) | C responde | F43 Candidata | Meu compromisso é ganhar dinheiro. | vozes; E8 som da sala |
+| P35 A | 57,61 a 59,90 | aberto, alto, 3/4 por trás da candidata + aproximação lenta | os dois e a mesa | R, vencido, levanta o carimbo e carimba o currículo (E7): aparece "APROVADA" | F44 Recrutador | Mesmos valores, mesmo objetivo. | E7 carimbo na ficha; vozes; E8 som da sala |
+| P36 C | 59,90 a 60,99 | close da candidata, altura dos olhos | candidata (e a mesa) | C, feliz: "Dinheiro." | F45 Candidata | Dinheiro. | E7 carimbo na ficha; vozes; E8 som da sala |

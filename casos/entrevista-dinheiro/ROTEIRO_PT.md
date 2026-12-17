@@ -76,10 +76,21 @@ O português é mais longo que o inglês. O plano era: entrega rápida na geraç
 1. silêncio de antes e depois cortado; pausas internas acima de 0,14 s viram 0,10 s;
 2. cada fala começa no instante do original; se não cabe até a próxima, acelera só o que falta, **no máximo 1,35 vez** (rubberband, mantém o tom);
 3. se ainda passar, a fala seguinte começa depois (no máximo 3,1 s de atraso, perto do fim) e o corte de plano anda junto com ela;
-4. a pausa constrangida depois de F33 mantém a duração do original (1,51 s);
-5. **o vídeo fica com 63,6 s** (4,6% mais longo). Nenhuma frase foi cortada, juntada ou reescrita.
+4. a pausa constrangida depois de F33 mantém a duração do original (1,51 s); F33 também pode acelerar;
+5. F34 a F45 foram geradas de novo em blocos rápidos (autorizado pelo Orquestrador; meta de até 61,5 s);
+6. **o vídeo fica com 60,99 s** (0,3% mais longo que os 60,8 s do original). Nenhuma frase foi cortada, juntada ou reescrita.
 
-Teto escolhido por simulação (`ferramentas/montar_vozes.py`): 1,25 vez dá 64,5 s; 1,35 vez dá 63,6 s; 1,4 vez dá 61,8 s; 1,84 vez dá 60,8 s. O 1,35 é o maior que ainda soa como fala, não como fita acelerada. Se o Orquestrador preferir 60,8 s exatos, o caminho é gerar de novo com vozes desenhadas para falar rápido (pedido de permissão, cerca de 1.100 caracteres).
+Teto escolhido por simulação (`ferramentas/montar_vozes.py`): 1,25 vez dá 64,5 s; 1,35 vez dá 63,6 s; 1,4 vez dá 61,8 s; 1,84 vez dá 60,8 s. O 1,35 é o maior que ainda soa como fala, não como fita acelerada. Esses números são da primeira geração.
+
+**Segunda geração (autorizada):** F34 a F45 em quatro blocos, um por trecho de cada personagem, com `[speaking very quickly]`. Testes de fala limpa, em segundos:
+
+| Fala | Primeira geração | Com `[fast-paced]` | Com `[speaking very quickly]` |
+|---|---|---|---|
+| F34 | 1,28 | 1,35 | 1,20 |
+| F39 | 1,61 | 1,51 | 1,26 |
+| F40 | 3,30 | 3,43 | 3,17 |
+
+Em bloco, a fala sai mais rápida ainda. Resultado com teto de 1,35 vez: **60,99 s**. Cerca de 700 caracteres gastos entre testes e blocos. A transcrição automática conferiu todas as frases novas.
 
 Tempos finais: `narracao/tempos.json` (falas) e `narracao/cortes.json` (cortes de plano).
 

@@ -61,6 +61,6 @@ for i, tp in enumerate(TIPOS):
     texto = '<br>'.join(f['texto'] for f in fs) or '—'
     sons = [e['id'] + ' ' + e['causa'] for e in som['efeitos'] if e['id'] != 'E8' and e['inicio'] < b and e['fim'] > a]
     s = '; '.join(sons + ['vozes', 'E8 som da sala'] if fs else sons + ['E8 som da sala'])
-    linhas.append(f'| P{i+1:02d} {tp} | {fmt(a)} a {fmt(b)} | {CAM[tp]}{" + aproximação lenta" if i == 26 else ""} | {QUEM[tp]} | {ACOES[i]} | {fala} | {texto} | {s} |')
+    linhas.append(f'| P{i+1:02d} {tp} | {fmt(a)} a {fmt(b)} | {CAM[tp]}{" + aproximação lenta" if i in (26, 34) else ""} | {QUEM[tp]} | {ACOES[i]} | {fala} | {texto} | {s} |')
 sys.stdout.reconfigure(encoding='utf-8', newline='\n')
 print('\n'.join(linhas))
