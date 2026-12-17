@@ -1,0 +1,13 @@
+# Termos deste caso. Não podem aparecer no método sem a marca [caso: entrevista-dinheiro].
+usagi
+hachiware
+chiikawa
+coelha
+recrutador
+candidata
+entrevista
+dinheiro
+carimbo
+currículo
+senhorio
+peter.merino95
