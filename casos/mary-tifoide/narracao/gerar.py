@@ -15,7 +15,7 @@ def gerar(nome,rota,dados):
  else: arq.write_bytes(r.content)
 texto=' '.join(s.split('|')[-2] for s in Path('ROTEIRO_PT.md').read_text(encoding='utf8').splitlines() if '|Voz e texto|' in s)
 assert texto=='Em 1907, uma cozinheira de Nova York espalhou uma febre. Sua comida matava gente.'
-gerar('voz','text-to-speech/nPczCjzI2devNBz1zQrb/with-timestamps',dict(text=texto,model_id='eleven_multilingual_v2',language_code='pt',voice_settings=dict(stability=.58,similarity_boost=.77,speed=1.2)))
+gerar('voz','text-to-speech/nPczCjzI2devNBz1zQrb/with-timestamps',dict(text=texto,model_id='eleven_v4',language_code='pt',voice_settings=dict(stability=.58,similarity_boost=.77,speed=1.2)))
 for nome,seg,desc in [
  ('teclas',5.5,'Sparse haunting bright music box synth chimes over a dark soft sustained analog pad, small ascending minor arpeggio, eerie historical mystery TV sting, no voices or drums'),
  ('subida',1.1,'A single reverse cymbal soft air swoosh rising from silence into a clean short bright tick at its end'),

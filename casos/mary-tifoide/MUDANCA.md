@@ -1,5 +1,9 @@
 # Mary Tifoide | a mão que move a máquina
 
+## Modelo das próximas locuções
+
+O gerador anterior em `narracao/gerar.py` também passou de `eleven_multilingual_v2` para `eleven_v4`. A voz Brian mantém o mesmo identificador nos dois scripts. Para a abertura com velocidade natural, continua valendo `narracao/correcao.py`. Os arquivos já gerados permanecem como estavam.
+
 ## Correção de 17/12
 
 Na primeira versão, a fala acelerada seguia os cortes em inglês e a base repetia efeitos curtos. Agora a fala de Brian em eleven_v4 determina quando o salão esvazia. O último acento de “matava” fica com a mesa escura. Uma composição de music_v2_5 liga as teclas iniciais à entrada do baixo.
