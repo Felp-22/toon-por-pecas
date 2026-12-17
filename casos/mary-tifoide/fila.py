@@ -43,6 +43,7 @@ if __name__=='__main__':
   elif modo=='final':desenhar('final',*sys.argv[2:])
   elif modo=='montar':rodar(sys.executable,'montagem.py')
   elif modo=='revisar':rodar(sys.executable,'controle.py')
+  elif modo=='comparar':rodar(sys.executable,'comparar.py')
   else:raise ValueError(modo)
  finally:
   if trava.read_text(encoding='utf8')==nome:trava.unlink()
