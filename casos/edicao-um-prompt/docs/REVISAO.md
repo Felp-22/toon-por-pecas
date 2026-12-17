@@ -1,4 +1,15 @@
-# REVISÃO: o nosso vídeo inteiro (0 a 92 s)
+# REVISÃO: a edição em português sobre a filmagem real (0 a 92 s)
+
+Vi o `saida/final/final.mp4` (1080x1920, 25 fps, 92 s) pela folha a 1 quadro por segundo (`saida/final/folha_1fps.jpg`), pelo lado a lado com o original (`saida/final/lado_a_lado.mp4`) e por quadros de teste nos pontos difíceis. Também ouvi a transcrição automática do áudio final (`saida/final/transcricao_pt.txt`).
+
+- **Fala:** as 36 frases batem 1 para 1 com `narracao/ROTEIRO_PT.md`. Nada em inglês, fora os nomes próprios (Johannes Forseth, Pocket Creative Director, Claude Code, DaVinci Resolve, After Effects, Premiere). As diferenças da transcrição são do reconhecimento ("Cloud Code", "nenhuma vez").
+- **Imagem:** nenhum texto em inglês na faixa do meio. Rosto, ícones, REC, timecode e os números da contagem continuam da filmagem.
+- **Corrigido nesta revisão:** a tradução da notificação (82 s) caía em cima da legenda e virava um fantasma. Foi para o lugar certo, com "agora" no canto. "departamento criativo inteiro," (75 s) perdia letras sobre a parte escura da webcam: ganhou um brilho claro atrás.
+- **Aceito:** manchas leves de preenchimento em 29,6 e 44,6 s, cobertas pelo texto em português.
+
+---
+
+# (Histórico) REVISÃO do vídeo 3D inteiro (0 a 92 s)
 
 Assisti só ao nosso vídeo (prévia `saida/previa_inteira.mp4`, 540x960, e depois o `final.mp4`, 1080x1920, 25 fps), sem olhar a referência. Usei:
 - folhas de contato com um quadro por segundo (`revisao/v3/f_01..f_04.jpg`), mais 42 quadros de teste nos pontos difíceis (`revisao/v2/`);

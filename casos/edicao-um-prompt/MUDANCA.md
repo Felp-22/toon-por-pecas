@@ -19,6 +19,23 @@ Branch: `edicao-um-prompt/caso-edicao-um-prompt`. Nada foi mudado no `main`.
 
 O vídeo 3D (`takes/video.js`) fica no branch como histórico, mas não é mais a entrega.
 
+## Vídeo inteiro sobre a filmagem real (17/12, noite)
+
+| O quê | Onde | Por quê |
+|---|---|---|
+| Limpeza de 17,5 a 92 s, em pedaços e em prioridade baixa | `ferramentas/limpar.py` | pedido do Orquestrador: o vídeo inteiro sobre a filmagem original |
+| Ajustes por trecho: `proteger` (rosto em 49 s, ícone do Claude, Ae, Pr, REC, timecode, data, números 3, 2 e 1), `apagar` (restos de "Johannes's", "all of", "their client installed it"), `placa` (neon) e `painel` | `ferramentas/limpar_ajustes.json` | o detector de texto apagava partes da imagem e deixava restos; só o lado a lado mostrou |
+| 83 telas e interfaces em português, no lugar e na cor do inglês (abas, notas, balões, cartão do After Effects, registro de mudanças, notificação) | `ferramentas/interface.py`, `ferramentas/interface_pt.json`, `takes/interface.json` | regra do pedido: refazer em português as telas e interfaces |
+| Planos P13 a P42: legenda palavra a palavra, textos grandes, contadores 6.400 e 10.000 | `takes/real.js` | mesmos lugares e instantes do original |
+| Efeitos revistos: 17 saíram (relógio, coração, calendário, digitação e outros que eram do 3D), os demais foram para o corte ou a palavra da filmagem; trilha sai no corte para preto (90,88 s) | `sons/eventos.json` | cada som nasce de algo que acontece na filmagem. Margem mínima de 10,8 dB abaixo da voz |
+
+**Defeitos do trecho corrigidos:**
+- Resto de "es" no rosto (11,2 a 11,5 s): ajuste `painel` no lugar do texto.
+- Borrão sob o neon (5,0 a 6,3 s): ajuste `placa`, que mistura a máscara do neon com um quadro sem texto.
+- Preenchimento na camiseta (14,8 s): não é defeito da limpeza. Os cartões claros sobre a camiseta já estão no original nesse instante (são as janelas que voam). Nada foi mudado ali.
+
+**Ainda visível, de propósito:** manchas leves de preenchimento em 29,6 e 44,6 s, onde o texto em português fica por cima.
+
 ## (Antes da correção) O que mudou e por quê
 
 | O quê | Onde | Por quê |
@@ -39,11 +56,12 @@ O vídeo 3D (`takes/video.js`) fica no branch como histórico, mas não é mais 
 
 ## Antes e depois
 
-`docs/antes_depois.mp4` (0,5 MB, 17,5 s): à esquerda, o trecho aprovado; à direita, os mesmos 17,5 s no vídeo final. No trecho, a diferença é pequena de propósito, porque ele já estava aprovado. As mudanças grandes estão de 17,5 s em diante, que antes não existiam.
+`docs/antes_depois.mp4` (0,7 MB, 20 s): à esquerda, o original em inglês; à direita, a nossa edição em português sobre a mesma filmagem, com a voz pt e os efeitos.
 
 ## Efeito nos próximos vídeos
 
 - **Fala para a câmera:** os gestos passam a ser escritos por frase. A lista de poses (`REP`, `ABERTA`, `APONTA`, `CONTA(n)`, `PUNHO`, `CORTA`, `NAO`, `PALMA`, `SI`...) e o `CORPO` com inclinação servem de ponto de partida.
 - **Listas na fala:** viram objetos que voam e pousam na palavra (`G.voar`), cada um com o seu som.
 - **Revisão:** folha de contato a 1 quadro por segundo do vídeo inteiro, procurando pose repetida, lista sem movimento e palavra repetida na tela (I-23).
-- **Tempo:** o render do vídeo inteiro em 1080x1920 levou cerca de 1 min, então dá para renderizar o final sem esperar a madrugada.
+- **Tempo:** o render do vídeo inteiro sobre a filmagem real em 1080x1920 levou cerca de 7 min (170 ms por quadro). A limpeza do texto, cerca de 1 h, é a parte mais longa.
+- **Base:** quando o pedido é copiar o estilo de edição, editar sobre a filmagem real (I-24).
