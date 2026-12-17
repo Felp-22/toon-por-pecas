@@ -1,0 +1,13 @@
+# Termos deste caso. Não podem aparecer no método sem a marca [caso: panela].
+panela de pressão
+válvula de trabalho
+peso
+válvula de segurança
+pino
+borracha de vedação
+janela da tampa
+trava
+válvula interna
+baioneta
+feijão
+manômetro
