@@ -1,5 +1,15 @@
 # Plano (antes de produzir)
 
+## Plano atual: edição em português sobre a filmagem real
+
+Depois da correção do Felipe ("copiar somente o estilo de edição, não refazer 3d"), o plano é este. O plano 3D mais abaixo fica só como histórico.
+
+- **Base:** a filmagem original, faixa do meio (1080x608, y = 558), quadro a quadro, sem nenhum texto em inglês (`ferramentas/limpar.py` e `ferramentas/limpar_ajustes.json`).
+- **Por cima, nos mesmos lugares e instantes do original:** faixa do topo e "Comente POCKET" (`estilo.js`); legenda palavra a palavra seguindo a voz pt (`narracao/palavras.json`); textos grandes (neon, ciano, vermelho, preto) no lugar dos ingleses; telas e interfaces traduzidas (`ferramentas/interface_pt.json`), seguindo a caixa original quadro a quadro.
+- **O que fica da filmagem:** rosto, mãos, cortes, zooms, telas voando, ícones dos programas (Claude, DaVinci, Ae, Pr), REC e timecode do visor, os números 3, 2 e 1 da contagem.
+- **Planos P1 a P42:** um bloco por corte do original em `takes/real.js`, cada um com as legendas e os textos daquele trecho.
+- **Som:** voz pt eleven_v4 (a mesma de antes), sem nada do áudio original. Efeitos da ElevenLabs só onde algo acontece na filmagem (corte, palavra grande, balão, ícone), pelo menos 10 dB abaixo da voz, alvo de 16 dB (`sons/eventos.json`, `ferramentas/mixar.py`).
+
 ## O mundo
 
 - **Tela vertical 1080x1920 em três andares**, fixos o vídeo inteiro: topo "POV: essa edição inteira foi UM comando" / "até os efeitos sonoros"; meio, faixa 16:9 de 1080x608 (y = 558 a 1166); baixo "Comente **POCKET**" (POCKET em vermelho) / "para ver o passo a passo". Fundo preto.
