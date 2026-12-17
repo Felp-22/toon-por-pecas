@@ -23,4 +23,3 @@ for i in range(14,57):
  assert s.replace('|',' ')==d['rows'][i-1][-1],s
  leg[i]=s.split('|')
 Path('takes/legendas.js').write_text('export const linhas='+json.dumps(leg,ensure_ascii=False,indent=1)+'\n',encoding='utf8')
-
