@@ -12,8 +12,8 @@ function texto(n,t,u,d){
  if(n<6){
   const vis=blocos.flatMap(b=>b.words).filter((_,i)=>palavras[i].a<=t+.02).length
   if(n<=3){
-   let ll=[vis>1?'Em 1907,':'Em',vis>2?'uma cozinheira':'',vis>4?'de Nova York':'',vis>7?'espalhou uma':'',vis>9?'FEBRE':''].filter(Boolean)
-   let yy=n===1?540:n===2?750:482
+   let ll=[vis>1?'Em 1907,':'Em',vis>2&&n>1?'uma cozinheira':'',vis>4?'de Nova York':'',vis>7?'espalhou uma':'',vis>9?'FEBRE':''].filter(Boolean)
+   let yy=n<3?692:530
    for(let [i,s] of ll.entries())label(s,270,yy+i*48+(i===4?18:0),i===4?76:43,i===4?coral:i===0?ouro:marfim,476,6)
   }else{
    label(vis>11?'Sua comida':'Sua',270,533,46,marfim)
@@ -63,7 +63,7 @@ function cartaz(t,u){
  braco(99,178,80,280,195,244);mao(80,280)
  braco(-110,171,-260,169,-171,213);mao(-260,169,()=>{},.15)
  })
- tabua(803)
+ tabua(686)
  grupo(192,420,.95,()=>{
  oval(0,15,166,19,metal(),tinta,3)
  oval(0,0,166,15,metal(),tinta,3)
@@ -79,9 +79,10 @@ function cartaz(t,u){
 }
 function servir(t){
  grupo(270,303,1.1,()=>{
+ for(let i of [-1,1])box(i*54-18,480,36,240,'#f2d0a5',tinta,2)
  corpo('mary',t);braco(-102,180,-187,354,-152,269);mao(-187,354)
- braco(104,180,18,340,190,306)
- grupo(18,340,1,()=>{
+ braco(104,180,18,307,190,293)
+ grupo(18,307,1,()=>{
   oval(0,0,44,25,'#e8af8b',tinta)
   grupo(0,-118,.40,()=>taca(t,false,false))
   for(let i=-2;i<3;i++)oval(i*13,8,9,13,'#f8c89e','#985d4b')
