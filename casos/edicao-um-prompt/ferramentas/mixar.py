@@ -36,6 +36,8 @@ for e in cfg['eventos']:
 tr = cfg['trilha']; xt = carregar(tr['tipo']); xt = np.tile(xt, int(np.ceil(n / len(xt))) + 1)[:n]
 gt = 10 ** ((REF - tr['abaixo_da_voz'] - float(np.median(janelas(xt)))) / 20); trilha = xt * gt
 fd = int(tr.get('fade', 0.6) * sr); trilha[:fd] *= np.linspace(0, 1, fd); trilha[-fd:] *= np.linspace(1, 0, fd)
+if 'sai' in tr:  # corte seco: a trilha para junto do corte para preto (20 ms de rampa para não estalar)
+    i0 = int(tr['sai'] * sr); r = int(0.02 * sr); trilha[i0:i0 + r] *= np.linspace(1, 0, len(trilha[i0:i0 + r])); trilha[i0 + r:] = 0
 
 # abaixamento: onde há fala, a soma dos efeitos fica 12 dB abaixo da voz daquele momento (envelope de ±150 ms);
 # fora da fala, 13 dB abaixo da referência. O ganho é suavizado para não "bombear".
