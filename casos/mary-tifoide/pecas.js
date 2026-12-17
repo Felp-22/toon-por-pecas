@@ -125,7 +125,30 @@ export function braco(x,y,mx,my,ex,ey){
  for(let i=0;i<6;i++){let u=i/6,v=1-u;oval(x*v*v+2*u*v*ex+mx*u*u,y*v*v+2*u*v*ey+my*u*u,5,5,'#eee6c391')}
  oval(mx,my,30,25,'#fff1db',ink)
 }
-export function mao(x,y,f=()=>{},rot=0){
+export function mao(x,y,f=()=>{},rot=0,flexao=null,lado=1){
+ if(flexao!==null){
+  // A peça segura permanece no eixo do punho. O indicador fecha antes do mínimo.
+  grupo(x,y,1,()=>{
+   oval(0,0,31,27,pele(-8,-15,53),ink,2)
+   f()
+   c.save();c.scale(lado,1)
+   for(let j=3;j>=0;j--){
+    const dobra=sat(flexao+.045*(j-1))
+    const h=[37,40,37,30][j]-dobra*13
+    grupo(-20+j*13,-5+Math.abs(1-j)*2,1,()=>{
+     box(-7,0,14,h,pele(-3,6,36),'#9b5646',1.3,7)
+     line('M-4 11Q0 13 4 11','#bb775b8c',1)
+     oval(0,h-7,3.7,4.5,'#ffe7cb81')
+    },(1-dobra)*(.18-j*.12)+dobra*.09)
+   }
+   grupo(-27,-5,1,()=>{
+    oval(0,0,11,22,pele(-5,-7,33),'#8b473a',1.6)
+    oval(0,12,5,6,'#ffe8cf9e')
+   },-1.03*flexao-.12)
+   c.restore()
+  },rot)
+  return
+ }
  grupo(x,y,1,()=>{
   oval(0,0,33,30,pele(-9,-14,52),ink,2)
   f()

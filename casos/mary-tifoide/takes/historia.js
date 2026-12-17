@@ -1,6 +1,13 @@
-import {grupo as g,alpha,path as p,line as l,box as b,oval as o,glow as luz,clip,label as txt,R,V,H,sat,ease as e,rnd as r,c,corpo,cabeca,braco,mao,metal,tabua,taca,germe,quarto,cama} from '../pecas.js'
+import {grupo as g,alpha,path as p,line as l,box as b,oval as o,glow as luz,clip,label as txt,R,V,H,sat,ease as e,rnd as r,c,corpo,cabeca,braco,mao as desenharMao,metal,tabua,taca,germe,quarto,cama} from '../pecas.js'
 const {sin,cos,PI}=Math, ink='#382128',az='#1c2840',ouro='#ffd17a',claro='#fff6df',alarme='#ff634c',papel='#fff2c9'
 const sinal=(s,x,y,z=30,cor=ink,w=430)=>txt(s,x,y,z,cor,w,0)
+let tempo=0
+function mao(x,y,objeto,rot=0){
+ const lado=x<0?-1:1
+ const fase=tempo*(objeto?6:3.5)+lado
+ const curva=objeto?.89+.09*sin(fase):.32+.15*sin(fase)
+ desenharMao(x,y,objeto,rot+(objeto?0:lado*(.105+.079*sin(fase))),curva,lado)
+}
 function estrela(x,y,tam){
  let a=[];for(let i=0;i<10;i++)a.push([x+sin(i*PI/5)*tam*(i%2?.44:1),y-cos(i*PI/5)*tam*(i%2?.44:1)])
  p('M'+a.join('L')+'Z',V(y-tam,y+tam,'#fffac0','#da9034'),ink,1)
@@ -436,6 +443,7 @@ function enfermaria(n,t,q){
  if(n===51)b(-150,-120,895,1230,'#12233752')
 }
 export function historia(n,t,q){
+ tempo=t
  if([14,17,18].includes(n))camas(n,t,q)
  if(n===15){quarto();tabua(620);termometro(true,q)}
  if(n===16)vazia(t)

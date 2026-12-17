@@ -182,6 +182,22 @@ export function quadro(ctx,n,u,cam){
  })
  }
  })
+ if(n>=14){
+  const frio=[14,15,17,18,49,50,51].includes(n)
+  const janela=[16,24,25,26,27,33,34,46,47,48,52].includes(n)
+  const noite=[19,20,21,22,23,40,44,55,56].includes(n)
+  if(frio||janela||noite){
+   const lado=noite?1:-1
+   box(0,0,540,960,V(0,950,frio?'#16355628':'#331a1112','#080e1804','#1d102750'))
+   c.save();c.globalCompositeOperation='screen'
+   glow(270-190*lado,142,janela?342:285,frio?'#cef3ff67':noite?'#929eda47':'#ffdfa25c')
+   for(let k=0;k<3;k++)grupo(270-lado*(83+76*k),-12,1,()=>{
+    box(-54,-180,108,945,H(-54,54,'#ffffff00',janela?'#ffe8b622':'#c4eaff13','#ffffff00'))
+   },-.42*lado)
+   c.restore()
+   if(janela)glow(27,525,210+7*sin(t*8),'#ff8c1928')
+  }
+ }
  // Luz, partículas e vinheta aplicadas depois do movimento da câmera.
  for(let j=1;j<=61;j++){
  let x=(rnd(j)*555+8*sin(t+j))%555,y=(1120+rnd(j+65)*1040-t*(6+rnd(j)*9))%1040
