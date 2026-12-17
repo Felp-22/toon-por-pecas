@@ -12,14 +12,24 @@ for(const f of ['referencia/ref.mp4','../../../referencia/7719667328815959318.mp
 globalThis.Path2D=Path2D
 GlobalFonts.registerFromPath('../../node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff','Poppins')
 prepararFundo(createCanvas)
-const teste=process.argv[2]==='teste',w=teste?360:1080,h=w*16/9
+const integral=['integral','amostra'].includes(process.argv[2])
+const abertura=integral?await import('./takes/abertura.js'):null
+if(integral){
+ const voz=JSON.parse(fs.readFileSync('saida/retomada/voz.json','utf8'))
+ if(voz.modelo!=='eleven_v4'||abertura.cortes.at(-1)!==927)throw Error('Voz ou cortes')
+ abertura.preparar(createCanvas,voz.alinhamento)
+}
+const teste=['teste','amostra'].includes(process.argv[2]),w=teste?360:1080,h=w*16/9
 const tela=createCanvas(w,h),ctx=tela.getContext('2d')
 ctx.scale(w/540,h/960)
 for(let i=1;i<=56;i++){
  const id='t'+String(i).padStart(2,'0')
- const {frame,duracao}=await import('./takes/'+id+'.js')
- const total=Math.round(duracao*60)
- const out='saida/filme/'+id
+ const take=await import('./takes/'+id+'.js')
+ const inicio=integral&&i<=13?abertura.cortes[i-1]:null
+ const total=inicio===null?Math.round(take.duracao*60):abertura.cortes[i]-inicio
+ const duracao=total/60
+ const frame=inicio===null?take.frame:(ctx,t)=>abertura.frame(ctx,inicio+Math.floor(t*60+.00001))
+ const out=(integral?'saida/integral/':'saida/filme/')+id
  if(teste){
   for(let j=0;j<4;j++){
    frame(ctx,(j+.48)*duracao/4)

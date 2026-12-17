@@ -4,20 +4,23 @@ import subprocess
 import cv2
 import numpy as np
 cv2.setNumThreads(1)
-p=Path('saida/retomada')
-novo=p/'previa_mary_v4.mp4'
-dupla=p/'lado_a_lado_v4.mp4'
+from edicao import integral,pasta
+p=pasta if integral else Path('saida/retomada')
+titulo='VERSÃO EM PORTUGUÊS' if integral else 'PRÉVIA V4'
+novo=p/'final.mp4' if integral else p/'previa_mary_v4.mp4'
+dupla=p/'lado_a_lado.mp4' if integral else p/'lado_a_lado_v4.mp4'
 fonte='../../node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff'
 filtro=("[0:v]scale=540:960,setsar=1[a];[1:v]scale=540:960,setsar=1[b];"
  "[a][b]hstack=shortest=1,pad=1080:1016:0:56:color=0x201a20,"
  f"drawtext=fontfile='{fonte}':text='REFERÊNCIA':fontsize=22:x=270-tw/2:y=13:fontcolor=white,"
- f"drawtext=fontfile='{fonte}':text='PRÉVIA V4':fontsize=22:x=810-tw/2:y=13:fontcolor=0xffd48a[v]")
+ f"drawtext=fontfile='{fonte}':text='{titulo}':fontsize=22:x=810-tw/2:y=13:fontcolor=0xffd48a[v]")
 subprocess.run(['ffmpeg','-v','error','-y','-threads','2','-i','referencia/ref.mp4',
  '-threads','2','-i',novo,'-filter_complex_threads','2','-filter_complex',filtro,
- '-map','[v]','-map','1:a','-map','0:a','-t','15.45','-threads','2','-vcodec','libx264',
+ '-map','[v]','-map','1:a','-map','0:a','-t','65.30' if integral else '15.45','-threads','2','-vcodec','libx264',
  '-pix_fmt','yuv420p','-preset','veryfast','-crf','21','-c:a:0','copy','-c:a:1','aac','-b:a:1','128k',
  '-metadata:s:a:0','language=por','-metadata:s:a:1','language=eng','-disposition:a:0','default',
  '-disposition:a:1','0','-movflags','+faststart',dupla],check=True)
+if integral:raise SystemExit(0)
 def ler(nome,quadros,w,h):
  v=cv2.VideoCapture(str(nome),cv2.CAP_FFMPEG,[cv2.CAP_PROP_N_THREADS,1])
  assert v.get(cv2.CAP_PROP_FRAME_COUNT)==927 and v.get(cv2.CAP_PROP_FPS)==60

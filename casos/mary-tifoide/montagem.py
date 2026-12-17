@@ -1,8 +1,7 @@
 """Junta apenas os planos novos. Não usa o material de consulta."""
 import json,subprocess
 from pathlib import Path
-raiz=Path('saida/filme')
-cortes=json.loads(Path('dados.json').read_text(encoding='utf8'))['cuts']
+from edicao import pasta as raiz, cortes
 def rodar(*args):
  subprocess.run(['ffmpeg','-v','error','-y','-filter_threads','2','-threads','2',*args],cwd=raiz,check=True)
 lista=[]

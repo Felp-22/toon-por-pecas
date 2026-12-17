@@ -2,8 +2,7 @@
 import cv2,json,numpy as np,subprocess
 from pathlib import Path
 cv2.setNumThreads(1)
-p=Path('saida/filme')
-cortes=json.loads(Path('dados.json').read_text(encoding='utf8'))['cuts']
+from edicao import pasta as p, cortes
 for i,(a,b) in enumerate(zip(cortes,cortes[1:]),1):
  c=cv2.VideoCapture(str(p/f't{i:02}.mp4'),cv2.CAP_FFMPEG,[cv2.CAP_PROP_N_THREADS,1])
  assert c.isOpened() and c.get(7)==b-a and c.get(5)==60,i

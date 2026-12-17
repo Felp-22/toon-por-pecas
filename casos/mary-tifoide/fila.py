@@ -26,8 +26,13 @@ def rodar(*cmd):
   if proc.returncode:raise RuntimeError((cmd[0],proc.returncode))
 def desenhar(*args):
  lista=['../../package.json','../../node_modules','../../nucleo/core.js','../../nucleo/camera.js','../../nucleo/legenda.js','takes','estilo.js','narracao/tempos.js','pecas.js','filme.mjs','saida/filme']
+ pasta='saida/filme'
+ if args[0] in ('integral','amostra'):
+  pasta='saida/integral'
+  lista.remove('saida/filme')
+  lista.extend(['saida/integral','saida/retomada/voz.json'])
  leitura=['--allow-fs-read='+str(Path(x).resolve()) for x in lista]
- rodar('node','--permission','--allow-addons','--allow-child-process',*leitura,'--allow-fs-write='+str(Path('saida/filme').resolve()),'filme.mjs',*args)
+ rodar('node','--permission','--allow-addons','--allow-child-process',*leitura,'--allow-fs-write='+str(Path(pasta).resolve()),'filme.mjs',*args)
 if __name__=='__main__':
  Path('saida/filme').mkdir(exist_ok=True)
  while True:
@@ -44,6 +49,15 @@ if __name__=='__main__':
    ler=['--allow-fs-read='+str(Path(p).resolve()) for p in permitidos]
    rodar('node','--permission','--allow-addons','--allow-child-process',*ler,'--allow-fs-write='+str(Path('saida/retomada').resolve()),'abertura.mjs',*sys.argv[2:])
   elif modo=='dupla':rodar(sys.executable,'dupla.py')
+  elif modo in ('integral','amostra'):
+   Path('saida/integral').mkdir(exist_ok=True)
+   desenhar(modo,*sys.argv[2:])
+  elif modo=='fechar':
+   for script in ('narracao/mistura.py','montagem.py','controle.py'):
+    rodar(sys.executable,'-B',script,'--integral')
+  elif modo=='conferir':
+   rodar(sys.executable,'-B','dupla.py','--integral')
+   rodar(sys.executable,'-B','validar.py','--integral')
   elif modo=='teste':desenhar('teste')
   elif modo=='final':desenhar('final',*sys.argv[2:])
   elif modo=='montar':rodar(sys.executable,'montagem.py')

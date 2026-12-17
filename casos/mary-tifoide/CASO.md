@@ -1,6 +1,17 @@
 # Mary Tifoide | filme de 65,30 s
 Fonte fornecida em referencia/ref.mp4, vídeo 7719667328815959318. Duração de imagem 65,300 s. Primeira aprovação só até cerca de 15 s, sem publicação. Tempo e cortes medidos no original. Câmera acompanha os mesmos pontos de atenção. Manter o elenco e a hierarquia da composição com desenhos, cenografia, narração e ruídos novos. Estilo 2D em camadas, 9:16. Prévia em baixa resolução. Texto integral em tradução frase por frase prevalece sobre a regra de encurtar. Não usar material de outro caso. O Orquestrador aprovou a continuidade de personagem e de cenas nos 13 planos iniciais. O relato está em revisao/ACEITE.md.
 
+## Versão integral com a abertura corrigida
+
+Usar os arquivos já gravados em saida/retomada (voz.mp3, voz.json e musica.mp3) e os efeitos subida.mp3 e virada.mp3 em saida. Não há chamada de geração nos passos a seguir.
+
+1. `python fila.py amostra` produz quatro testes de cada plano.
+2. `python fila.py integral` desenha a 60 quadros por segundo em saida/integral. Para refazer um plano existente, passar o número depois de integral.
+3. `python fila.py fechar` monta o som, junta as cenas, confere o filme isolado e produz a folha.
+4. Após a revisão, `python fila.py conferir` abre a referência para comparar e valida as três versões.
+
+Conferir o indicador e o polegar com o garfo na posição mais alta. Ver se os dedos relaxam ao lado do corpo e se a luz da janela mantém a mesma direção nos planos seguidos. A edição anterior abaixo fica como histórico.
+
 ## Reprodução da prévia local
 
 Na raiz do repositório, instalar as dependências de package.json e depois usar `npm.cmd install --no-save --no-package-lock @napi-rs/canvas@1.2.1`. O caso usa Node com permissões de leitura, FFmpeg, FFprobe e Python com psutil, NumPy, SciPy e OpenCV. A geração original também usou requests.
