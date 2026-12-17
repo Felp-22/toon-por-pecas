@@ -176,3 +176,101 @@ export const ELENCO = [
   { pele: '#6e4630', cabelo: '#1a1412', estilo: 'longo', roupa: '#c78a3a', fundo: '#a06a4c', semente: 9 },
   { pele: '#f2c9a8', cabelo: '#b5562e', estilo: 'ondulado', roupa: '#2c4c7a', fundo: '#556f93', semente: 10 },
 ];
+
+/* ---------- mesa de trabalho com notebook (vai junto do criador; a tela do notebook brilha) ---------- */
+export function mesa() {
+  const g = grp(); g.visible = false;
+  box(1.7, 0.05, 0.8, '#8a6a4f', { parent: g, pos: [0, 0.7, 0.5], r: 0.01 });
+  for (const [lx, lz] of [[-0.8, 0.15], [0.8, 0.15], [-0.8, 0.85], [0.8, 0.85]]) cyl(0.025, 0.025, 0.68, '#6e533d', { parent: g, pos: [lx, 0.34, lz] });
+  const nb = grp(g, [0, 0.725, 0.5]);
+  const tecl = ctex(512, 340, (x, w, h) => { x.fillStyle = '#2b2f36'; x.fillRect(0, 0, w, h); x.fillStyle = '#41464f';
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 13; c++) x.fillRect(18 + c * 37, 20 + r * 38, 32, 32); x.fillRect(120, 20 + 5 * 38, 270, 30); x.fillStyle = '#383c44'; x.fillRect(176, 255, 160, 70); });
+  box(0.56, 0.022, 0.38, '#3a3e46', { parent: nb, pos: [0, 0.011, 0], r: 0.008 });
+  plane(0.52, 0.34, new THREE.MeshBasicMaterial({ map: tecl, color: '#aaaaaa' }), { parent: nb, pos: [0, 0.023, 0.005], rot: [-Math.PI / 2, 0, 0] });
+  const dob = grp(nb, [0, 0.02, -0.19], [-0.32, 0, 0]);
+  box(0.56, 0.36, 0.016, '#3a3e46', { parent: dob, pos: [0, 0.18, -0.008], r: 0.008 });
+  const brilho = ctex(512, 320, (x, w, h) => { x.fillStyle = '#10141c'; x.fillRect(0, 0, w, h); x.fillStyle = '#1d2533'; x.fillRect(16, 16, w * 0.62, h * 0.55);
+    x.fillStyle = '#4ff0ff'; x.fillRect(16, h * 0.7, w * 0.3, 14); x.fillStyle = '#ff9a3c'; x.fillRect(w * 0.36, h * 0.7, w * 0.22, 14); x.fillStyle = '#7d6cff'; x.fillRect(16, h * 0.8, w * 0.5, 14); x.fillStyle = '#3ddc84'; x.fillRect(w * 0.2, h * 0.9, w * 0.6, 12); });
+  plane(0.52, 0.32, B('#ffffff', { map: brilho }), { parent: dob, pos: [0, 0.18, 0.001] });
+  g.teclado = [0, 0.75, 0.5];
+  return g;
+}
+
+/* ---------- sala de agência: fileiras de editores, cada um no seu monitor ---------- */
+export function agencia() {
+  const g = grp(); plane(40, 40, T('#9aa1ab'), { parent: g, rot: [-Math.PI / 2, 0, 0] });
+  plane(24, 8, T('#c9ccd1'), { parent: g, pos: [0, 4, -6] });
+  for (let i = 0; i < 6; i++) plane(1.6, 2.2, B('#eef4ff'), { parent: g, pos: [-8 + i * 3.2, 3.2, -5.98] });
+  const pessoas = []; let n = 0;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
+    const x = (c - 1.5) * 2.2 + (r % 2) * 0.5, z = -r * 2.4; const o = ELENCO[(n++) % ELENCO.length];
+    const p = pessoa({ ...o, semente: o.semente + 20 * r }); p.position.set(x, 0, z); g.add(p);
+    p.pose({ maoE: { p: [0.2, 0.74, 0.45], r: [1.5, 0, 0], d: [0.3, 0.3, 0.3, 0.3, 0.3] }, maoD: { p: [-0.2, 0.74, 0.45], r: [1.5, 0, 0], d: [0.3, 0.3, 0.3, 0.3, 0.3] }, cab: [0.12, 0, 0] });
+    pessoas.push(p);
+    box(1.6, 0.05, 0.7, '#e7e2da', { parent: g, pos: [x, 0.7, z + 0.55], r: 0.01 });
+    const m = grp(g, [x, 0.73, z + 0.75]); cyl(0.03, 0.03, 0.22, '#30343b', { parent: m, pos: [0, 0.11, 0] });
+    box(0.7, 0.42, 0.04, '#23262c', { parent: m, pos: [0, 0.42, 0], r: 0.01 });
+  }
+  g.pessoas = pessoas; return g;
+}
+
+/* ---------- quarto escuro: um editor de costas, iluminado pelo monitor ---------- */
+export function quartoEscuro() {
+  const g = grp(); plane(12, 12, T('#1a1d26'), { parent: g, rot: [-Math.PI / 2, 0, 0] });
+  plane(12, 6, T('#20242f'), { parent: g, pos: [0, 3, -1.6] });
+  plane(0.9, 1.3, B('#2c3e66'), { parent: g, pos: [1.7, 1.9, -1.58] });
+  box(2.0, 0.06, 0.9, '#3b3530', { parent: g, pos: [0, 0.7, -0.75], r: 0.01 });
+  const mon = grp(g, [0, 0.73, -1.05]); cyl(0.04, 0.05, 0.3, '#22252b', { parent: mon, pos: [0, 0.15, 0] });
+  box(1.2, 0.7, 0.05, '#15171b', { parent: mon, pos: [0, 0.68, 0], r: 0.015 });
+  const ui = ctex(640, 360, (x, w, h) => { x.fillStyle = '#0e1118'; x.fillRect(0, 0, w, h); x.fillStyle = '#26324a'; x.fillRect(20, 20, w * 0.6, h * 0.55); x.fillStyle = '#1a2130'; x.fillRect(w * 0.66, 20, w * 0.3, h * 0.55);
+    const cs = ['#4ff0ff', '#ff9a3c', '#7d6cff', '#3ddc84']; for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) { x.fillStyle = cs[(r + c) % 4]; x.fillRect(20 + c * 98 + (r % 2) * 30, h * 0.66 + r * 26, 80, 18); } });
+  const tela = plane(1.14, 0.64, B('#ffffff', { map: ui }), { parent: mon, pos: [0, 0.68, 0.027] });
+  const editor = pessoa({ pele: '#e8b48f', cabelo: '#2b2420', estilo: 'curto', roupa: '#3a3f4a', fone: true, semente: 33 });
+  editor.rotation.y = Math.PI; editor.position.set(0, 0, 0.1); g.add(editor);
+  editor.pose({ maoE: { p: [0.22, 0.75, 0.45], r: [1.5, 0, 0], d: [0.3, 0.3, 0.3, 0.3, 0.3] }, maoD: { p: [-0.22, 0.75, 0.45], r: [1.5, 0, 0], d: [0.3, 0.3, 0.3, 0.3, 0.3] } });
+  g.tela = tela; g.editor = editor; return g;
+}
+
+/* ---------- natureza: trilha na floresta e lago ao pôr do sol ---------- */
+function arvore(parent, x, z, s, cor) { const a = grp(parent, [x, 0, z]); cyl(0.12 * s, 0.16 * s, 1.2 * s, '#5a3d2b', { parent: a, pos: [0, 0.6 * s, 0], out: false });
+  for (let i = 0; i < 3; i++) cone((1.1 - i * 0.25) * s, 1.5 * s, cor, { parent: a, pos: [0, (1.5 + i * 0.85) * s, 0], out: false }); return a; }
+export function trilheiro() {
+  const g = grp(); const p = pessoa({ pele: '#e8b48f', cabelo: '#4a3222', estilo: 'curto', roupa: '#3f6a52', semente: 44 }); p.position.y = 0.78; g.add(p);
+  box(0.55, 0.62, 0.3, '#b8562e', { parent: p, pos: [0, 0.68, -0.38], r: 0.08 });
+  const pernas = [-1, 1].map(s => { const q = grp(g, [s * 0.17, 0.86, 0]); capsule(0.1, 0.62, '#3b3f4a', { parent: q, pos: [0, -0.42, 0] }); box(0.17, 0.09, 0.28, '#2a2320', { parent: q, pos: [0, -0.82, 0.05], r: 0.03 }); return q; });
+  g.andar = (t, v = 1) => { const f = Math.sin(t * 7) * v; pernas[0].rotation.x = 0.45 * f; pernas[1].rotation.x = -0.45 * f; p.position.y = 0.78 + 0.025 * Math.abs(Math.cos(t * 7)) * v;
+    p.pose({ maoE: { p: [0.42, 0.3, 0.08 - 0.15 * f], r: [0, 0, 0.2], d: [0.3, 0.3, 0.3, 0.3, 0.3] }, maoD: { p: [-0.42, 0.3, 0.08 + 0.15 * f], r: [0, 0, -0.2], d: [0.3, 0.3, 0.3, 0.3, 0.3] } }); };
+  g.andar(0, 0); return g;
+}
+export function trilha() {
+  const g = grp(); setSeed(77);
+  plane(200, 200, T('#5f8f4a'), { parent: g, rot: [-Math.PI / 2, 0, 0] });
+  for (let i = 0; i < 40; i++) { const z = -i * 1.5; plane(1.5, 1.7, T('#b08a5c'), { parent: g, pos: [Math.sin(i * 0.18) * 1.2, 0.01, z], rot: [-Math.PI / 2, 0, Math.cos(i * 0.18) * 0.2] }); }
+  const cores = ['#2f6b3c', '#3b7d45', '#285c35'];
+  for (let i = 0; i < 140; i++) { const z = -rnd() * 70 + 6, lado = rnd() < 0.5 ? -1 : 1; const x = Math.sin(-z / 1.5 * 0.18) * 1.2 + lado * (2.2 + rnd() * 14); arvore(g, x, z, 0.8 + rnd() * 1.2, cores[i % 3]); }
+  const p = trilheiro(); p.rotation.y = Math.PI; g.add(p); g.pessoa = p; return g;
+}
+export function lago() {
+  const g = grp(); setSeed(91);
+  const agua = ctex(64, 512, (x, w, h) => { const gr = x.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#ffb064'); gr.addColorStop(0.3, '#c8708a'); gr.addColorStop(1, '#2f3f6e'); x.fillStyle = gr; x.fillRect(0, 0, w, h); });
+  plane(400, 300, B('#ffffff', { map: agua }), { parent: g, pos: [0, 0, -140], rot: [-Math.PI / 2, 0, 0] });
+  plane(60, 14, T('#3c5a34'), { parent: g, pos: [0, 0.02, 4], rot: [-Math.PI / 2, 0, 0] });
+  const sol = new THREE.Mesh(new THREE.CircleGeometry(9, 40), B('#ffe2a8')); sol.position.set(-14, 8, -200); g.add(sol);
+  for (let i = 0; i < 9; i++) cone(18 + rnd() * 14, 14 + rnd() * 12, i % 2 ? '#4b3a5c' : '#3a2f4c', { parent: g, pos: [-110 + i * 28, 6, -230 - rnd() * 20], out: false });
+  for (let i = 0; i < 16; i++) arvore(g, (i < 8 ? -1 : 1) * (6 + rnd() * 12), -2 - rnd() * 10, 1 + rnd(), '#22402a');
+  const p = trilheiro(); p.rotation.y = Math.PI; p.position.set(0.8, 0, 1.5); g.add(p); g.pessoa = p; return g;
+}
+
+/* ---------- "cena de filme": homem de terno numa mesa de jogo, sob uma luminária ---------- */
+export function mesaJogo() {
+  const g = grp(); const fundo = grp(g);
+  plane(14, 8, T('#2a1a1a'), { parent: fundo, pos: [0, 3, -3] }); plane(20, 20, T('#1d1414'), { parent: fundo, rot: [-Math.PI / 2, 0, 0] });
+  cyl(1.4, 1.4, 0.08, '#1f6b45', { parent: fundo, pos: [0, 0.74, 1.75], seg: 48 }); cyl(1.45, 1.45, 0.06, '#5a3524', { parent: fundo, pos: [0, 0.69, 1.75], seg: 48 });
+  for (let i = 0; i < 5; i++) box(0.12, 0.004, 0.17, '#f4f1ea', { parent: fundo, pos: [-0.3 + i * 0.15, 0.785, 0.75], rot: [0, (i - 2) * 0.12, 0], r: 0.004, out: false });
+  for (let i = 0; i < 4; i++) for (let k = 0; k < 3 + i; k++) cyl(0.06, 0.06, 0.02, ['#c9302c', '#e8e2d0', '#2a5bff', '#1d1d1d'][i], { parent: fundo, pos: [0.45 + i * 0.15, 0.79 + k * 0.022, 0.62], out: false });
+  const lum = grp(g, [0, 2.35, 1.1]); cyl(0.01, 0.01, 0.8, '#111', { parent: lum, pos: [0, 0.4, 0] }); cone(0.45, 0.3, '#2b3b2b', { parent: lum, pos: [0, 0, 0], out: false });
+  const luz = new THREE.Mesh(new THREE.CircleGeometry(0.4, 32), B('#fff2c4')); luz.rotation.x = Math.PI / 2; luz.position.y = -0.151; lum.add(luz);
+  const homem = pessoa({ pele: '#e3b08f', cabelo: '#1c1715', estilo: 'curto', roupa: '#1b1d22', terno: true, barba: '#1c1715', semente: 55 }); g.add(homem);
+  homem.pose({ maoE: { p: [0.3, 0.83, 0.5], r: [1.5, 0, 0.3], d: [0.4, 0.4, 0.4, 0.4, 0.4] }, maoD: { p: [-0.32, 0.83, 0.45], r: [1.5, 0, -0.3], d: [0.6, 0.6, 0.6, 0.6, 0.6] }, cab: [0.08, 0, 0] });
+  g.fundo = fundo; g.homem = homem; g.lum = lum; return g;
+}
