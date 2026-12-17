@@ -87,7 +87,7 @@ const tri = (t, a, b) => (t < a || t > b) ? 0 : Math.sin(Math.PI * (t - a) / (b 
 const TIPOS = 'ABCACBCACBCBCACBCBCACBACBCABCBCABCAC';
 const CUTS = CORTES.novo; const planoEm = t => { let i = 0; while (i + 1 < CUTS.length && t >= CUTS[i + 1]) i++; return i; };
 const CAM = {
-  A: { pos: [1.75, 1.6, 1.25], alvo: [-0.25, 0.8, -0.25], fov: 50 },
+  A: { pos: [2.3, 1.6, 0.95], alvo: [-0.3, 0.95, -0.25], fov: 41 },
   B: { pos: [0.5, 1.06, 0.56], alvo: [-0.66, 0.97, -0.12], fov: 56 },
   C: { pos: [-0.5, 1.08, 0.52], alvo: [0.64, 1.04, -0.06], fov: 58 },
 };
@@ -96,7 +96,7 @@ function poeCamera(t) {
   const i = planoEm(t); const tipo = FIXO || TIPOS[i]; const c = CAM[tipo]; const t0 = CUTS[i], t1 = CUTS[i + 1] ?? DUR; const u = (t - t0) / Math.max(0.1, t1 - t0);
   let p = v3(c.pos), a = v3(c.alvo), fov = c.fov;
   if (Q.get('cam')) { const k = Q.get('cam').split(',').map(Number); p = v3(k.slice(0, 3)); a = v3(k.slice(3, 6)); fov = k[6]; }
-  if (!FIXO && i === 26) { p.lerp(v3([1.3, 1.35, 0.6]), ease(u) * 0.8); fov = lerp(50, 42, ease(u)); } /* P27: aproximação lenta no silêncio */
+  if (!FIXO && (i === 26 || i === 34)) { p.lerp(v3([1.55, 1.5, 1.1]), ease(u) * 0.8); fov = lerp(41, 35, ease(u)); } /* P27: aproximação lenta no silêncio; P35: aproximação para o carimbo ficar visível */
   const d = 0.004; p.x += Math.sin(t * 0.7 + i) * d; p.y += Math.sin(t * 0.53 + i * 2) * d; /* câmera na mão, bem leve */
   camera.position.copy(p); camera.lookAt(a); camera.fov = fov; camera.updateProjectionMatrix();
   return { i, tipo };
@@ -129,7 +129,7 @@ function gestos(t) {
   const ux = seg(t, 15.94, 16.54); cv.position.set(lerp(0.06, -0.3, ux), TAMPO + 0.019, lerp(0.22, 0.06, ux)); cv.rotation.z = lerp(Math.PI / 2 + 0.1, Math.PI / 2 - 0.05, ux);
   if (t > 15.6 && t < 16.7) { const br = R.bracos[0]; const k = tri(t, 15.6, 16.7); br.ombro.rotation.x = -1.3 * k; br.mao.scale.y = 1 + 0.6 * k; R.corpo.rotation.x = 0.18 * k; }
   /* E4: caneta na pata a partir do corte para o close (16,52) até largar antes de digitar; clique em F13 */
-  const temCaneta = t >= 16.2 && t < 43.9; canetaMao.g.visible = temCaneta; canetaMesa.g.visible = !temCaneta;
+  const temCaneta = t >= 16.2 && t < CUTS[26]; /* larga a caneta no corte para o P27, antes de digitar */ canetaMao.g.visible = temCaneta; canetaMesa.g.visible = !temCaneta;
   if (temCaneta) { const br = R.bracos[0]; br.ombro.rotation.x = Math.min(br.ombro.rotation.x, -0.75); }
   const tc = D('F13').inicio + 0.01; canetaMao.botao.position.x = -0.07 + (t >= tc && t < tc + 0.12 ? 0.006 : 0);
   if (t >= tc - 0.25 && t < tc + 0.2) R.bracos[0].ombro.rotation.x -= 0.12 * tri(t, tc - 0.25, tc + 0.2);
@@ -141,10 +141,10 @@ function gestos(t) {
   const td = D('F33').fim + 0.22; const dig = seg(t, td - 0.3, td) * (1 - seg(t, td + 1.19, td + 1.45));
   if (dig > 0) { R.corpo.rotation.x = 0.2 * dig; R.bracos.forEach((br, k) => { br.ombro.rotation.x = -1.15 * dig - 0.08 * Math.max(0, Math.sin(t * 31 + k * 1.7)) * dig; br.mao.scale.y = 1 + 0.4 * dig; }); }
   tec.teclas.forEach((k, j) => { k.position.y = 0.021 - (dig > 0.5 && Math.sin(t * 31 + j * 2.3) > 0.85 ? 0.004 : 0); });
-  /* E7: carimbo. Pega o carimbo fora de quadro (durante o close dela, antes de 59,2), levanta e carimba o currículo (F44 + 1,74 s) */
-  const tk = D('F44').inicio + 1.74; const temCarimbo = t >= 59.2; carimboMao.visible = temCarimbo; carimboMesa.visible = !temCarimbo;
+  /* E7: carimbo. Pega o carimbo fora de quadro (no fim do close dela, P34, antes do corte para o aberto), levanta e carimba o currículo (F44 + 1,74 s) */
+  const tk = D('F44').inicio + 1.74; const temCarimbo = t >= CUTS[34] - 0.25; carimboMao.visible = temCarimbo; carimboMesa.visible = !temCarimbo;
   if (temCarimbo) { const br = R.bracos[0]; const sobe = seg(t, tk - 0.6, tk - 0.15), desce = seg(t, tk - 0.12, tk), volta = seg(t, tk + 0.35, tk + 0.8);
-    br.ombro.rotation.x = lerp(lerp(-0.9, -2.3, sobe), -1.2, desce) * (1 - volta) + -0.9 * volta; br.mao.scale.y = 1.35; R.corpo.rotation.x = 0.12 + 0.1 * desce * (1 - volta); }
+    br.ombro.rotation.x = lerp(lerp(-0.9, -1.85, sobe), -1.2, desce) * (1 - volta) + -0.9 * volta; br.mao.scale.y = 1.35; R.corpo.rotation.x = 0.12 + 0.1 * desce * (1 - volta); }
   marca.visible = t >= tk; marca.position.set(cv.position.x, TAMPO + 0.021, cv.position.z); marca.rotation.set(-Math.PI / 2, 0, Math.PI / 2);
 }
 const D = id => F[id];
