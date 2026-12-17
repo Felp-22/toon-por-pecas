@@ -35,3 +35,48 @@ Antes de desenhar, ouvir as duas frases sem música. Usar o fim de “febre” p
 |13|848|Luz fria no quarto. Os dois doentes fecham os olhos. Saída no quadro 927.|
 
 A correção só vale para esta abertura. Comparar a folha em tamanho pequeno e ouvir o corte dos 7 segundos sem olhar a imagem antes de entregar.
+
+## Conferência da segunda prévia
+
+A lista da conta em /v1/models trouxe eleven_v4 com leitura de texto em português. Mantive o mesmo identificador de Brian. As 14 palavras da gravação coincidem com as duas frases de ROTEIRO_PT.md. O áudio entra no primeiro quadro, sem parâmetro de velocidade, sem cortar as pausas e sem acelerar depois. A voz foi gravada uma vez nesta revisão. A conta informou 36 créditos para a voz e não informou o custo da música na resposta.
+
+A versão em português fala até 6,93 s. Na referência, a fala acaba perto de 4,16 s. A diferença de 2,77 s é audível. Aos 5,30 s a batida começa ainda sob a segunda frase. Ela ganha volume na abertura da bandeja, sem interromper “gente”. O ritmo de cortes volta a coincidir com o original na manivela, aos 11,03 s.
+
+A trilha é uma composição estéreo pelo gerador de música da ElevenLabs, modelo music_v2_5. As notas agudas da introdução reaparecem quando entra o baixo. O intervalo de 0,441 s entre batidas equivale a aproximadamente 136 por minuto. Os dois efeitos da ElevenLabs entram em 4,22 s e 13,28 s. A subida fica atrás da palavra “febre” e a virada prepara o quarto.
+
+|Medição antes de codificar|Resultado|
+|---|---|
+|Menor distância entre a voz ativa e a soma dos efeitos, em janelas móveis de 10 ms|31,05 dB na primeira frase e 17,12 dB na segunda|
+|Efeito mais alto, inclusive nas pausas, em relação à média da voz|16,40 dB abaixo|
+|Média da música até 7 s e depois|−26,55 e −19,08 dB em relação ao máximo digital|
+
+O cálculo considera voz ativa acima de −60 dB em relação ao máximo digital. Sem fala, a referência é o volume médio da locução. A música é medida em separado. As margens são das faixas separadas antes de gerar o arquivo de vídeo.
+
+### Leitura da prévia sozinha
+
+|Segundo|O que se entende|
+|---|---|
+|0|O brilho da colher chama atenção para o sorvete.|
+|1|A data fixa a época e Mary aparece com a taça.|
+|2|É a cozinheira que vai servir o jantar.|
+|3|A mesma sobremesa está diante de três pessoas.|
+|4|Os rostos vermelhos explicam a febre. A taça ganha uma nuvem verde.|
+|5|A comida é perigosa. Os lugares começam a ficar vazios.|
+|6|O salão escurece e a voz fala das mortes.|
+|7|Mary abre a bandeja e revela o ano.|
+|8|A cozinheira recebe o apelido de Mary Tifoide.|
+|9|A legenda dá seu nome e a câmera aproxima o rosto.|
+|10|O corte do pêssego apresenta o ingrediente.|
+|11|A manivela liga a fruta à produção de sorvete.|
+|12|A taça aparece isolada e gelada.|
+|13|O vapor frio dá lugar a Mary na bancada.|
+|14|Voltamos a 1906 para ver os doentes de uma casa.|
+|15|O homem de terno fica entre duas camas. O texto dá a contagem de seis casos.|
+
+Ouvi a prévia codificada e conferi a folha com um quadro por segundo. Em seguida comparei doze pares. A luz quente na cozinha e a sala fria após o jantar aproximam o clima do original. Aqui os olhos são maiores, os rostos mais redondos e a mudança de cor da febre mais intensa. A passagem entre o salão e a bandeja chega depois da referência.
+
+### Arquivos e isolamento
+
+O programa abertura.mjs roda com uma lista restrita de leitura. As consultas de permissão para referencia/ref.mp4 e para o vídeo na pasta externa retornaram leitura vedada. A animação usa as peças do caso e as marcas de voz. O codificador recebe os desenhos pelo canal de entrada e o som novo de saida/retomada/som.wav. A permissão para o arquivo temporário é necessária para renomeá-lo ao terminar.
+
+Somente dupla.py abre o vídeo de referência. A comparação tem duas faixas selecionáveis. O português toca por padrão e o inglês fica na segunda faixa. A soma SHA-256 do áudio em português coincide nos dois arquivos. Foram decodificados 927 quadros de cada vídeo, a 60 por segundo. A prévia mede 540 × 960, a comparação 1080 × 1016 e a folha contém 16 imagens de 0 a 15 s. A versão integral continua suspensa.

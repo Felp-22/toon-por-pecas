@@ -1,5 +1,13 @@
 # Estado da produção
 
+## Correção de 17/12
+
+O aceite da primeira abertura foi revogado. O trabalho no filme integral está suspenso. Para avaliação, usar somente previa_mary_v4.mp4, lado_a_lado_v4.mp4 e folha_v4.jpg. Nenhuma publicação.
+
+Mantive Brian com eleven_v4 conforme o recado. Para preservar a fala natural, movi os cortes do começo sem alterar a duração de 15,45 s. Escolhi separar o áudio da referência na segunda faixa do comparativo para facilitar a escuta sem sobrepor vozes. A folha mostra um quadro por segundo para incluir a taça, a febre e a mudança de luz. O diagnóstico, o plano atualizado e as medições ficam em revisao/CORRECAO.md.
+
+## Histórico anterior à correção
+
 Escolhi Mary Tifoide por ser a referência designada. O arquivo local prevalece sobre a descrição genérica do perfil. Só as duas primeiras frases têm voz. O texto restante entra na tela para manter a dinâmica original. Prévia de 13 planos até 15,450 s para encerrar no corte antes do detalhe do paciente. Estética 2D vetorial, câmera do núcleo e montagem local em resolução reduzida. Trilha instrumental inédita com efeitos da ElevenLabs. Sem publicação. A prévia foi aprovada pelo Orquestrador.
 
 ## Abertura aprovada

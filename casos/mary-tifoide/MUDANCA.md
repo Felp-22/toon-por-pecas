@@ -1,5 +1,15 @@
 # Mary Tifoide | a mão que move a máquina
 
+## Correção de 17/12
+
+Na primeira versão, a fala acelerada seguia os cortes em inglês e a base repetia efeitos curtos. Agora a fala de Brian em eleven_v4 determina quando o salão esvazia. O último acento de “matava” fica com a mesa escura. Uma composição de music_v2_5 liga as teclas iniciais à entrada do baixo.
+
+![Antes acima e segunda prévia abaixo, nos mesmos quatro instantes](docs/luz.jpg)
+
+Nos próximos vídeos, escutar a tradução na velocidade natural antes de fixar os cortes. Reservar a ferramenta de efeitos para acentos isolados e medir a soma deles durante a fala. A comparação tem áudio alternável. Com os áudios locais já gravados, executar em ordem `python narracao/mistura.py`, `python fila.py abertura` e `python fila.py dupla`. Não repetir a geração paga para rever os desenhos.
+
+## Histórico anterior à correção
+
 A abertura de 15,45 s usa peças vetoriais desenhadas para este caso. A câmera e as legendas usam o núcleo existente. Toda a alteração fica em `casos/mary-tifoide`.
 
 ## Antes e depois
