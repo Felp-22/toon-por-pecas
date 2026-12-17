@@ -11,7 +11,7 @@ Vídeo vertical de 47,25 s, narrado em português, sobre por que o cachorro gira
 
 ## Estilo
 
-Em `estilo.js`: paleta própria, legenda (Poppins 800, 7,8% da largura, a 79% da altura, contorno `#121014`) e voz (ElevenLabs "Will", eleven_multilingual_v2).
+Em `estilo.js`: paleta própria, legenda (Poppins 800, 7,8% da largura, a 79% da altura, contorno `#121014`) e voz Will da ElevenLabs. Desde a orienta??o de 16/12, as pr?ximas narra??es usam `eleven_v4` com o mesmo identificador. O ?udio j? produzido permanece como foi gravado.
 
 ## Takes
 

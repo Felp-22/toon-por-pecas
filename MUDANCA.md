@@ -31,3 +31,7 @@ A máscara antiga incluía o animal e a linha branca cruzava o corpo. Agora cada
 [Ver as quatro trocas antes e depois](casos/cachorro-gira/docs/antes_depois_transicoes.mp4) em 13 s sem som, a meia velocidade, com 390 quadros e 7,60 MB. O lado esquerdo é o filme anterior do caso. O direito é o corrigido. Nenhum dos lados usa imagens externas.
 
 Nos próximos filmes, aplicar I-24 e conferir a cobertura do personagem sem o fundo durante toda a transição. O teste local deste caso está em `casos/cachorro-gira/conferir.mjs`. A aparência dos outros casos não muda.
+
+## Modelo das pr?ximas narra??es
+
+A configura??o de Will em `estilo.js` e os dois geradores locais de voz passam a usar `eleven_v4` por orienta??o de Felipe. O identificador e os par?metros foram mantidos. N?o h? trecho novo de compara??o porque a mudan?a s? vale para a pr?xima grava??o. O filme, a narra??o e os efeitos existentes ficam preservados.

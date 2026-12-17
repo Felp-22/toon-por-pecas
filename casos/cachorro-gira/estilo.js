@@ -15,6 +15,6 @@ export const PALETA = {
 export const LEGENDA = { fonte: 'Poppins', peso: 800, tamanho: 0.078, altura: 0.79, cor: '#ffffff', apagada: 'rgba(255,255,255,0.62)', sombra: 'rgba(0,0,0,0.55)',
   contorno: '#121014', contornoLargura: 0.17, maxChars: 18, maxPalavras: 3, ligacao: ['de', 'do', 'um', 'a', 'o', 'e', 'no', 'em', 'pra', 'que', 'se', 'da', 'à', 'os', 'nem', 'uma'] };
 export const FONTE = { nome: 'Poppins', url: '/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2', peso: 800 };
-export const VOZ = { servico: 'ElevenLabs', nome: 'Will - Deep, Smooth and Affectionate', id: 'CstacWqMhJQlnfLPxRG4', modelo: 'eleven_multilingual_v2' };
+export const VOZ = { servico: 'ElevenLabs', nome: 'Will - Deep, Smooth and Affectionate', id: 'CstacWqMhJQlnfLPxRG4', modelo: 'eleven_v4' };
 /* palavras-chave que ganham caixa de destaque na legenda (sem pontuação, minúsculas) */
 export const DESTAQUES = ['gira', 'enroladinho', 'ritual', 'você', 'capim', 'bicho', 'rosquinha', 'órgãos', 'matilha', 'encostado', 'ninho', 'barriga', 'parceirinho', 'calor'];
