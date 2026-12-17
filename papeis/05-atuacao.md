@@ -34,3 +34,4 @@ Elementos entrega personagens, poses e expressões, e a interface de animação.
 - **[I-12] Mãos passando no nada.** A mão escolhe um objeto real (`maisPerto`) e o tira do sistema.
 - **[I-11] Mãos afundando.** Inclinar o personagem a partir dos pés leva as mãos para baixo; inclinar pouco ou compensar.
 - **[I-07] Objeto fora da mão.** Usar a mão com pegada da biblioteca (`userData.H`, `userData.arms`).
+- **[I-23] Gesto por plano.** Numa fala para a câmera, uma pose por plano deixa o boneco parado nas frases de ênfase. Cada frase de ênfase tem a sua pose de mão e uma inclinação de corpo ou de cabeça; "não" balança a cabeça; números contam nos dedos.

@@ -377,3 +377,22 @@ Formato de cada entrada: feedback do Felipe nas palavras dele, o que foi entregu
 **Regra nova:** para encurtar o caminho crítico: lotes menores na fase B (no máximo 6 a 8 takes por subagente, mais subagentes em paralelo); Câmera começa direto das fichas e dos ambientes, sem esperar a Atuação; no máximo 2 rodadas de quadros de teste por subagente antes de entregar; fase B só começa depois que as correções de ambiente da fase A fecharem.
 
 **Verificação:** o orquestrador registra o horário de início e fim de cada subagente e compara com esta tabela no próximo caso.
+
+## I-23 — Trecho de fala para a câmera aprovado, com três correções
+
+**Feedback (do Orquestrador, repassando o teste):** "Trecho aprovado: conferi a folha, e o formato de 3 andares e o ritmo estão bons. Pode fazer o vídeo inteiro. Correções: 1. Em 00:03 ainda aparecem 'medo' em letra grande e a legenda 'tem medo.'. Troque pelos dois 'temido'. 2. Dê mais gestos ao boneco (mãos e inclinação do corpo) nas frases de ênfase. 3. Faça a coreografia de 'telas voando' quando o roteiro falar delas."
+
+**Entregue:** vídeo de 92 s, 43 planos, 1080x1920 a 25 fps, 135 efeitos sonoros; render de 2.300 quadros em cerca de 1 min (25 a 31 ms por quadro). A correção 1 não foi feita: em 00:03 a voz diz "tem medo" (tradução 1 para 1), e "temido" já aparece onde a voz diz "temido". O Orquestrador foi avisado.
+
+**Autoanálise**
+- Certo: os 3 andares fixos, a legenda palavra por palavra e um efeito por palavra forte. É isso que dá o ritmo.
+- Errado 1: o boneco tinha só três poses de mão (aceno, mão aberta, contar). Causa: os gestos foram escritos por plano, não por frase. Como a fala muda de ênfase várias vezes dentro do mesmo plano, a pose não acompanhava.
+- Errado 2: quando a fala listava coisas, as janelas só subiam. Causa: tratei a lista como fundo, não como ação. Na referência, cada item da lista é um objeto que entra em movimento.
+- Errado 3 (pego só na revisão): a mesma palavra aparecia duas vezes ao mesmo tempo, grande e na legenda. Não vi antes porque conferia o texto grande e a legenda em separado.
+
+**Regras novas**
+1. Gesto por frase, não por plano: cada frase de ênfase tem uma pose de mão própria e uma inclinação de corpo ou de cabeça; "não" balança a cabeça; números contam nos dedos.
+2. Fala que lista coisas vira coreografia: cada item é um objeto que voa em arco e pousa no instante da palavra, com o seu som.
+3. Uma palavra só aparece uma vez na tela: quando ela entra em letra grande, a legenda do mesmo trecho sai.
+
+**Verificação:** folha de contato a 1 quadro por segundo do vídeo inteiro antes de mandar, procurando (a) a mesma pose de mão em três segundos seguidos com ênfase na fala, (b) lista na fala sem objetos em movimento, (c) palavra repetida entre o texto grande e a legenda.

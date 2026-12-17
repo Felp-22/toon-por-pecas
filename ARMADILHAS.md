@@ -29,3 +29,6 @@ Problemas que já custaram tempo, com a correção. Número entre colchetes = in
 - [Vídeo completo, PC] A ponte com o PC recusa arquivos acima de cerca de 25 MB; os recortes da referência são a maior parte do pacote. Levar só os recortes do papel (prefixo).
 - [Vídeo completo, PC] O PowerShell do PC cai por tempo esgotado em chamadas longas (esperando a fila de render). Rodar no PC com `Start-Process` em segundo plano gravando log, e ler o log depois.
 - [Vídeo completo, PC] O shell Linux do PC (device_bash) não abre: a virtualização está desligada. Usar o PowerShell.
+- [I-23] Palavra repetida na tela: quando uma palavra entra em letra grande, a legenda do mesmo trecho precisa sair, senão o espectador lê a mesma coisa duas vezes.
+- [I-23] Fala que lista coisas ("corte, cor, som...") pede coreografia: cada item é um objeto que voa e pousa no instante da palavra, com som. Janelas só subindo parecem fundo.
+- [I-23] Desenho 2D com escala de mola (`back`) passa por valores negativos perto do zero; um retângulo de cantos redondos com raio negativo derruba o render. Limitar o raio a metade do lado e não desenhar com tamanho menor que meio pixel.
