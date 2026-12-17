@@ -31,8 +31,8 @@ function flores(d){clip(d,()=>{for(let j=0;j<12;j++)for(let i=-3;i<=3;i++)grupo(
  for(let l=0;l<5;l++)oval(4*cos(l*1.257),4*sin(l*1.257),2.6,2.6,'#e6dccbb0')
  oval(0,0,2.4,2.4,'#d99643');line('M4 3q8 2 7 8','#a2bdac',2)
 })})}
-export function cabeca(tipo,t,blush=0,sorriso=1){
- const mary=tipo==='mary',homem=['pai','filho','senhor'].includes(tipo),loira=mary||tipo==='fita',idoso=tipo==='senhor',hair=idoso?['#453e43','#c4b9ae','#f3e3cc']:loira?['#663415','#bb7632','#f8cc6f']:['#24131a','#593028','#ae6540']
+export function cabeca(tipo,t,blush=0,sorriso=1,gesto=""){
+ const mary=tipo==='mary',homem=['pai','filho','senhor'].includes(tipo),loira=mary||tipo==='fita',idoso=tipo==='senhor',hair=gesto==='idosa'?['#5d5457','#cac0b7','#faf8ef']:idoso?['#453e43','#c4b9ae','#f3e3cc']:loira?['#663415','#bb7632','#f8cc6f']:['#24131a','#593028','#ae6540']
  const [a,b,d]=hair
  if(!homem){
   oval(3,-119,52,46,R(-12,-149,77,d,b,a),ink,2)
@@ -69,28 +69,35 @@ export function cabeca(tipo,t,blush=0,sorriso=1){
  let blink=1-ease(1-Math.abs((t+({mary:.15,senhor:.85,fita:.28}[tipo]||0))%2.41-1.18)/.095)
  if(!mary && !idoso)blink*=1-ease((blush-.26)*1.5)
  for(let k of [-1,1])grupo(k*41,-1,k,()=>{
-  line('M-26 -25 Q-3 -43 27 -27',a,homem?6:4)
+  if(gesto==="susto")glow(18,-30,38,"#d3464755")
+  let sobr=gesto==="susto"?-12:gesto==='enfermeira'?10*ease((t-57.8)*2):0
+  line('M-26 '+(-25+sobr)+' Q-3 -43 27 -27',a,homem?6:4)
+  let abertura=blink
+  if(gesto==='pisca' && k===1)abertura*=ease((Math.abs(t-54.06)-.11)*9)
+  if(gesto==='presa')abertura*=ease((t-43.68)*3)+1-ease((t-43.39)*5)
+  if(gesto==='febre')abertura=.37*sin(PI*sat((t-15.45)/1.31))
   glow(2,1,32,'#81382a55')
-  if(blink>.1)grupo(0,0,1,()=>{
+  if(abertura>.1)grupo(0,0,1,()=>{
    path('M-27 4 Q-7 -24 28 -1 Q9 22 -27 4',V(-14,12,'#c5b1a2','#fffef5','#f4ede1'),'#703f32',1.4)
    oval(-1,1,12.5,12,mary?V(-11,12,'#0d1c30','#315982','#87c5e8'):V(-12,12,'#211317','#75472b','#c28b50'),ink)
    oval(-1,1,7.4,8.3,'#140f1a');oval(-5,-4,3.5,3.5,'white');oval(4,5,1.7,1.7,'#fff')
    line('M-26 4 Q-6 -24 28 0 L33 -4','#2e171d',3.3)
    if(!homem)for(let i=0;i<5;i++)line('M'+(7+i*5)+' '+(-10+i*2)+'q'+(4+i)+' -2 '+(5+i)+' -10','#351c20',1.9)
-  },0,blink)
+  },0,abertura)
   else line('M-25 2q26 14 56 -4',ink,3)
   if(idoso){oval(0,0,38,32,'#ffedbc1a','#795127',4);line('M-26 -12Q-15 -27 2 -25','#ffffffaa',3)}
  },0,1-blush*.50)
  if(idoso)line('M-6 -5q6 -5 12 0','#774e21',4)
  path('M-4 9Q-6 22 -12 28Q-15 38 1 38Q17 38 12 29',V(17,37,'#fff2d810','#c26b55a6'),'#a4624c',1.8)
  oval(-6,35,3,1.8,'#793e34');oval(7,35,3,1.8,'#793e34')
- grupo(0,59,.87,()=>{
+ if(gesto==="susto")oval(0,62,12,17,"#842d32",ink,2)
+ else grupo(0,59,.87,()=>{
  path('M-26 0Q-8 -6 0 -3Q7 -6 26 0Q0 '+(7+sorriso*34)+' -26 0',V(0,17,'#70202a','#cb473f','#773030'),'#76272a')
  if(sorriso>.5)path('M-20 1Q0 4 20 1Q0 12 -20 1','#fff4de',null)
  },-0.025)
  if(homem)path('M0 46Q-17 35 -30 49Q-40 59 -51 53Q-37 72 0 53Q39 72 51 53Q40 59 30 49Q17 35 0 46',V(40,61,a,b,a))
 }
-export function corpo(tipo,t,blush=0,sorriso=1){
+export function corpo(tipo,t,blush=0,sorriso=1,gesto=""){
  let mary=tipo==='mary',homem=['pai','senhor'].includes(tipo),cor=homem?'#212336':tipo==='fita'?'#b65765':'#6e4069'
  path('M-108 435L-91 292 Q-130 214 -135 170Q-127 134 -28 125H28Q127 134 135 170Q130 214 91 292L108 435Z',mary?vestido():H(-134,134,'#231c29',cor,cor,'#211b27'))
  if(mary){
@@ -110,7 +117,7 @@ export function corpo(tipo,t,blush=0,sorriso=1){
  path('M-15 150H15L9 171L19 225L0 272L-19 225L-9 171Z',tipo==='pai'?'#b13635':'#232330')
  for(let k of [-1,1])grupo(0,0,k,()=>path('M40 126L97 146L68 182L90 187L0 290Z','#39374a'),0,1)
  }
- grupo(0,2.1*sin(t*4),1,()=>cabeca(tipo,t,blush,sorriso),.026*sin(t*3))
+ grupo(0,2.1*sin(t*4),1,()=>cabeca(tipo,t,blush,sorriso,gesto),.026*sin(t*3))
 }
 export function braco(x,y,mx,my,ex,ey){
  let l='M'+x+' '+y+' Q'+ex+' '+ey+' '+mx+' '+my
@@ -251,14 +258,14 @@ export function quarto(){
  box(-90,403,800,330,'#b0a289');tabua(717)
  glow(326,96,479,'#fffcd99f')
 }
-export function cama(x,t,homem){
+export function cama(x,t,homem,tipo="mulher",vazio=false){
  grupo(x,464,.88,()=>{
  oval(0,407,163,28,'#3b20236a')
  for(let a of [-1,1])box(a*115-11,285,22,132,'#4d2922',ink)
  box(-141,-216,282,556,V(-220,-42,'#c08344','#753d27','#4c201c'),ink,3,61)
  box(-136,-164,272,513,'#fff0cc',ink,3,18)
  box(-115,-136,230,248,R(0,-20,156,'#fffefa','#eee8d2','#cfb999'),'#c1ab89',3,26)
- grupo(0,2+4*sin(5*t),.87,()=>cabeca(homem?'filho':'mulher',t,.25+.74*ease((t-14.13)*2.2),0))
+ if(!vazio)grupo(0,2+4*sin(5*t),.87,()=>cabeca(homem?'filho':tipo,t,.25+.74*ease((t-14.13)*2.2),0,homem&&t>=15.45?'febre':''))
  grupo(0,4*sin(5*t),1,()=>{
  box(-138,107,276,270,H(-138,138,'#652632','#af4843','#bc5448','#8d2a32','#5f1e29'),ink,2,15)
  for(let k=0;k<8;k++){box(-135+k*38,114,5,254,'#ffceb56b');box(-136,110+k*36,272,5,'#efc6a885')}

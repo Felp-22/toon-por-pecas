@@ -1,3 +1,5 @@
+import {historia} from './historia.js'
+import {linhas} from './legendas.js'
 import {usar,grupo,alpha,path,line,box,oval,glow,clip,label,R,V,H,sat,ease,rnd,c,corpo,cabeca,braco,mao,metal,tabua,pessego,taca,balde,germe,cozinha,jantar,mesa,cama,quarto} from '../pecas.js'
 import {palavras} from '../narracao/tempos.js'
 import {blocosDeLegenda} from '../../../nucleo/legenda.js'
@@ -9,6 +11,17 @@ const marfim='#fff9e5',ouro='#ffcf75',coral='#ff5842',tinta='#3c1c20'
 const blocos=blocosDeLegenda(palavras.map(({w,a,b})=>w+'|'+a+'|'+b).join(';'),5.3,{maxWords:3,maxChars:16,maxPalavras:3,ligacao:['de','uma']})
 function texto(n,t,u,d){
  let y=960*LEGENDA.altura
+ if(n>=14){
+  let [a,b]=linhas[n]
+  const v=n%2?ease(u*10):1
+  alpha(v,()=>{
+   box(-25,530,590,382,V(530,912,'#100b1400','#130d1bd9','#10091200'))
+   label(a,270,b?y-21:y,37,[15,16,51,52].includes(n)?coral:marfim,484,5.7)
+   if(b)label(b,270,y+23,38,[23,24,27,28,33,34,47,48].includes(n)?coral:([14,15,16,17,18,37,38,49,50,55,56].includes(n)?marfim:ouro),484,5.7)
+  })
+  if(n===56)alpha(ease((u/d-.64)/.36),()=>box(0,0,540,960,'#070511'))
+  return
+ }
  if(n<6){
   const vis=blocos.flatMap(b=>b.words).filter((_,i)=>palavras[i].a<=t+.02).length
   if(n<=3){
@@ -150,7 +163,7 @@ export function quadro(ctx,n,u,cam){
  box(0,0,540,960,'#1a1017')
  grupo(270,480,zoom,()=>{
  c.translate(-lente.position.x,-lente.position.y)
- if([1,2,6,7,8,9,10,12].includes(n)){
+ if([1,2,6,7,8,9,10,12,16,24,25,26,27,33,34,46,47,48,52].includes(n)){
   if(fundo){c.drawImage(fundo,-90,-90,720,1170)}else cozinha()
   glow(48,511,175+12*sin(t*14),'#ff993077')
  }
@@ -159,6 +172,7 @@ export function quadro(ctx,n,u,cam){
  if(n===3||n===5)salao(n,t,u)
  if(n===6)cartaz(t,u)
  if([7,8,9,10,12].includes(n))banca(t)
+ if(n>13)historia(n,t,q)
  if(n===13){
  quarto();cama(105,t,true);cama(435,t,false)
  grupo(270,351,.68,()=>{
