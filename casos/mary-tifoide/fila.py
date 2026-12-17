@@ -1,0 +1,49 @@
+from pathlib import Path
+from subprocess import Popen, IDLE_PRIORITY_CLASS
+import sys, time, os, psutil
+psutil.Process().nice(psutil.IDLE_PRIORITY_CLASS)
+trava=Path(r'C:\Trabalho\render-trava.txt')
+nome='História Bizarra | Mary Tifoide | '+str(os.getpid())
+def jogo():
+ return any(p.info['name'] and p.info['name'].lower()=='cs2.exe' for p in psutil.process_iter(['name']))
+def rodar(*cmd):
+ while jogo():time.sleep(4)
+ with Popen(cmd,creationflags=IDLE_PRIORITY_CLASS) as proc:
+  while proc.poll() is None:
+   if jogo():
+    pausados=[]
+    try:
+     raiz=psutil.Process(proc.pid)
+     for p in [raiz,*raiz.children(recursive=True)]:
+      try:p.suspend();pausados.append(p)
+      except psutil.NoSuchProcess:pass
+     while jogo():time.sleep(5)
+    finally:
+     for p in reversed(pausados):
+      try:p.resume()
+      except psutil.NoSuchProcess:pass
+   time.sleep(.45)
+  if proc.returncode:raise RuntimeError((cmd[0],proc.returncode))
+def desenhar(*args):
+ lista=['../../package.json','../../node_modules','../../nucleo/core.js','../../nucleo/camera.js','../../nucleo/legenda.js','takes','estilo.js','narracao/tempos.js','pecas.js','filme.mjs','saida/filme']
+ leitura=['--allow-fs-read='+str(Path(x).resolve()) for x in lista]
+ rodar('node','--permission','--allow-addons','--allow-child-process',*leitura,'--allow-fs-write='+str(Path('saida/filme').resolve()),'filme.mjs',*args)
+if __name__=='__main__':
+ Path('saida/filme').mkdir(exist_ok=True)
+ while True:
+  if jogo():time.sleep(5);continue
+  try:
+   with trava.open('x',encoding='utf8') as arq:arq.write(nome)
+   break
+  except FileExistsError:time.sleep(6)
+ print('Trava obtida',nome,flush=True)
+ try:
+  modo=sys.argv[1]
+  if modo=='teste':desenhar('teste')
+  elif modo=='final':desenhar('final',*sys.argv[2:])
+  elif modo=='montar':rodar(sys.executable,'montagem.py')
+  elif modo=='revisar':rodar(sys.executable,'controle.py')
+  else:raise ValueError(modo)
+ finally:
+  if trava.read_text(encoding='utf8')==nome:trava.unlink()
+  print('Fila liberada',flush=True)
