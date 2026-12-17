@@ -1,8 +1,25 @@
-# MUDANÇA: do trecho aprovado ao vídeo inteiro
+# MUDANÇA: do vídeo 3D à edição sobre a filmagem real
 
 Branch: `edicao-um-prompt/caso-edicao-um-prompt`. Nada foi mudado no `main`.
 
-## O que mudou e por quê
+## Correção do Felipe (17/12, noite): edição sobre filmagem real, não recriar a pessoa
+
+> "Não era pra fazer 3d, era pra copiar somente o estilo de edição. Não refazer 3d."
+
+**Lição:** quando o pedido é "copiar o estilo de edição", a base é a filmagem real da pessoa falando. O trabalho é só a camada de edição (faixas, legenda palavra a palavra, textos grandes, neon, telas, sons, chamada "Comente X"). Não se recria a pessoa nem o cenário em 3D. Na dúvida sobre a base (filmar de novo, usar a original, recriar), perguntar ao Orquestrador antes de produzir.
+
+| O quê | Onde | Por quê |
+|---|---|---|
+| Base = filmagem original do Forseth (faixa do meio), sem o texto em inglês | `ferramentas/limpar.py` | escolha do Felipe: refazer só a edição por cima da filmagem dele |
+| Tirar o texto em inglês: um detector de texto acha as letras, só os traços viram máscara (não o retângulo, para não borrar o rosto), a máscara soma 3 quadros antes e depois (texto em fade) e o buraco é preenchido pelos vizinhos | `ferramentas/limpar.py` | não existe versão limpa da filmagem. Decisão minha, anotada: onde o texto grande cobria o rosto (neon "NOT EVEN"), o preenchimento fica borrado, mas o texto em português no mesmo lugar cobre |
+| Página nova só 2D: quadro limpo por baixo, português por cima nos mesmos lugares e instantes do inglês | `takes/real.html`, `takes/real.js` | a edição em pt segue as posições medidas em `saida/limpo/caixas.json` e os cortes da filmagem |
+| Frases longas em duas metades: a segunda metade começa junto com a metade da fala original (F06 "é uma pasta..." em 15,62 s; F09 "e uma indústria..." em 27,54 s) | `ferramentas/colocar_voz.py` (`METADES`) | a imagem agora é a dele e corta nesses instantes; a voz pt (eleven_v4, a mesma) precisa cair junto |
+| Efeitos do trecho movidos para os cortes da filmagem (neon 5,04; golpe 5,36 e 15,34; deslize 15,92; brilho da pasta 16,66; notificação 17,0; deslize 17,76) | `sons/eventos.json` | os instantes vinham dos planos 3D; agora seguem os cortes do original |
+| Áudio: só a nossa mixagem (voz pt + efeitos e trilha da ElevenLabs). Nenhum som do original, então não foi preciso separar voz e música | `ferramentas/mixar.py` (sem mudança) | a voz em inglês sai inteira junto com o áudio original |
+
+O vídeo 3D (`takes/video.js`) fica no branch como histórico, mas não é mais a entrega.
+
+## (Antes da correção) O que mudou e por quê
 
 | O quê | Onde | Por quê |
 |---|---|---|

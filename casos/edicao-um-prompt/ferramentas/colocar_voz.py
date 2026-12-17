@@ -71,6 +71,21 @@ for k, f in enumerate(fr):
         w = txt[j:e]; pa = inicio + (ta[j] - s0) / v; pb = inicio + (tb[e - 1] - s0) / v
         palavras.append({'w': w, 'a': round(pa, 3), 'b': round(pb, 3), 'frase': f['id']}); j = e
     rel[-1]['fim'] = round(fim_anterior, 3)
+# frases longas: a segunda metade começa junto com a metade correspondente da fala original (vídeo sobre a filmagem real,
+# a imagem corta nesse instante). (frase, palavra pt onde começa a metade, índice dessa palavra na frase, instante original)
+METADES = [('F06', 'é', 11, 15.62), ('F09', 'e', 11, 27.54)]
+for fid, w0, idx, t_orig in METADES:
+    ws = [p for p in palavras if p['frase'] == fid]
+    alvo = ws[idx]; assert alvo['w'] == w0, (fid, alvo['w'])
+    d = t_orig - alvo['a']
+    if d <= 0.05: continue
+    corte = (ws[idx - 1]['b'] + alvo['a']) / 2; fim = ws[-1]['b'] + 0.25
+    i0, i1, k = int(corte * sr), int(fim * sr), int(d * sr)
+    bloco = out[i0:i1].copy(); r = int(0.01 * sr); bloco[:r] *= np.linspace(0, 1, r)
+    out[i0 - r:i0] *= np.linspace(1, 0, r); out[i0:i1] = 0; out[i0 + k:i1 + k] += bloco
+    for p in ws[idx:]: p['a'] = round(p['a'] + d, 3); p['b'] = round(p['b'] + d, 3)
+    r_ = next(x for x in rel if x['id'] == fid); r_['metade'] = {'palavra': w0, 'atraso_s': round(d, 3)}; r_['fim'] = round(r_['fim'] + d, 3)
+    print(fid, 'metade em', w0, 'empurrada', round(d, 2), 's')
 for r in rel: print(r['id'], 'orig', r['inicio_original'], 'ini', float(r['inicio']), 'atraso', float(r['atraso']), 'fala', float(r['fala']), 'cabe', float(r['cabe']), 'v', float(r['aceleracao']))
 print('fora da regra:', [r['id'] for r in rel if not r['ok']])
 if '--aplicar' in sys.argv:

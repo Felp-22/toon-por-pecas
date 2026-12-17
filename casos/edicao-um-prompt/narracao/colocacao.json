@@ -63,7 +63,11 @@
   "cabe": 4.98,
   "aceleracao": 1.0,
   "ok": true,
-  "fim": 16.695
+  "fim": 17.19,
+  "metade": {
+   "palavra": "é",
+   "atraso_s": 0.495
+  }
  },
  {
   "id": "F07",
@@ -96,7 +100,11 @@
   "cabe": 8.64,
   "aceleracao": 1.0,
   "ok": true,
-  "fim": 29.855
+  "fim": 30.55,
+  "metade": {
+   "palavra": "e",
+   "atraso_s": 0.695
+  }
  },
  {
   "id": "F10",
