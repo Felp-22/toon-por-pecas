@@ -19,3 +19,11 @@
 - Mix e auditoria com scripts próprios (`trabalho/heroi_saddam/mixar.py`, `auditar.py`, `folha.py`): os de `ferramentas/` têm os cortes do Stálin fixos e não podem ser mexidos (outras tarefas usam).
 - O teto do fundo usa a voz da própria janela de 50 ms (não o pico em ±150 ms), para valer a regra dos 10 dB em todo instante.
 - Holofotes e faróis mais fracos no fim de tarde (a prévia estourou de branco); vidro da vitrine quase invisível e etiqueta dentro dela (na prévia a parede de veludo parecia cinza e a etiqueta caía embaixo da legenda).
+
+## v6 (correção do gancho, 18/12 noite)
+- Falas 1 e 2 trocadas pela regra do ESTILO_V6: "Um desses ditadores agora manda na sua vida. Vamos ver quem é." (áudio pronto `audio/gancho_v6.mp3`, nivelado com o resto da voz) e "Saddam." no instante em que a roleta para (4,45 s, reaproveitado da voz antiga). `scripts/montar_voz_v6.py` monta a voz nova e gera `narracao.js`.
+- Roleta só com ditadores do século 20: Ivã e Calígula saíram, entraram Mussolini e Mobutu (`elenco.js`). Cada cápsula tem o personagem dentro; nada de desfoque na galeria.
+- Ponteiro virou duas setas laterais (a barra vertical cortava o rosto do Saddam); neon "DITADORES" desligado (ficava cortado atrás das placas); luz vermelha mais fraca.
+- O resto do filme foi empurrado 1,65 s (`filme.js`, função `empurrar`), cada frase no mesmo plano de antes.
+- Mix: efeitos 16 dB abaixo da voz, ambiente 31 dB abaixo, final -14 LUFS.
+- Servidor na porta 8821: a 8794 estava ocupada pelo servidor de outro agente (não foi mexido).
