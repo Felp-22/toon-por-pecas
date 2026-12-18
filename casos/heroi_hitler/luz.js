@@ -11,7 +11,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { carregarFonte } from '../../nucleo/legenda.js';
 import { FONTE, FONTE2 } from './estilo.js';
-import { PALAVRAS } from './narracao.js';
+import { PALAVRAS, DESL } from './narracao.js';
 import { blocosLegenda, desenharLegenda } from './legenda.js';
 import { MEDIDAS } from './medidas.js';
 
@@ -77,12 +77,14 @@ export async function iniciar(planos, { inicio = 0 } = {}) {
   window.frame = async (tl) => {
     const t = inicio + tl;
     const p = await montar(planos.find(x => t >= x.ini && t < x.fim) || planos[planos.length - 1]);
-    p.mover(p.camera, t - p.ini, t, p); p.camera.updateProjectionMatrix();
+    /* v6: os planos 3+ seguem animados no tempo da v5 (o gancho novo empurrou tudo DESL s) */
+    const ts = p.n >= 3 ? t - DESL : t;
+    p.mover(p.camera, t - p.ini, ts, p); p.camera.updateProjectionMatrix();
     p.vg.uniforms.semente.value = (t * 37.13) % 100;
     p.comp.render();
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(renderer.domElement, 0, 0);
     ctx.save(); ctx.scale(k, k);
-    if (p.depois) p.depois(ctx, t - p.ini, t);
+    if (p.depois) p.depois(ctx, t - p.ini, ts);
     if (!p.semLegenda) desenharLegenda(ctx, blocos, t, vermelha);
     ctx.restore();
     return out.toDataURL('image/jpeg', 0.93);
@@ -92,7 +94,7 @@ export async function iniciar(planos, { inicio = 0 } = {}) {
 
 /* como no Stálin: legenda branca; vermelha só no gancho ("um carro para cada família"), na regra ("pode virar processo")
    e na pergunta final. Nunca vermelha nas frases sobre as vítimas. */
-const vermelha = (t) => (t >= 6.4 && t < 8.4) || (t >= 29.8 && t < 31.0) || t >= 61.0;
+const vermelha = (tr) => { const t = tr - DESL; return (t >= 6.4 && t < 8.4) || (t >= 29.8 && t < 31.0) || t >= 61.0; };
 
 /* ---------- câmera medida ----------
    fração acumulada do movimento em u (0..1) com a taxa de cada terço medida no original */
@@ -146,6 +148,7 @@ export function plano(n, base, cam, animar, op = {}) {
 /* boca pela narração: abre nas palavras do intervalo */
 export function bocaNarracao(t, a = -1, b = 999) {
   if (t < a || t > b) return 0;
+  t += DESL; /* v6: t, a e b vêm no tempo da v5 (planos 3+); PALAVRAS está no tempo real */
   for (const [, i, f] of PALAVRAS) if (t >= i && t <= f) { const u = (t - i) / Math.max(0.05, f - i); return 0.25 + 0.75 * Math.abs(Math.sin(u * Math.PI * Math.max(1, Math.round((f - i) / 0.13)))); }
   return 0;
 }

@@ -91,14 +91,15 @@ const D0 = 4.0, YC = 1.6; /* distância inicial da câmera às cápsulas */
 /* calibração medida: o pan saiu -5278 px contra -6219 px no original (o fundo fica mais longe que as cápsulas) */
 const CAL_PAN = 1.283; /* rodada 1: 1,178 deu -5708 px; rodada 2 corrige pela razão de novo */
 export const capsulasPlanos = [
-  plano(1, () => montarGaleria(), { mm: 28 }, (G, t) => { clima(G, suave((t - 2.2) / 0.6)); G.fundo.visible = false;
+  plano(1, () => montarGaleria(), { mm: 28 }, (G, t) => { clima(G, suave((t - 3.35) / 0.85)); /* v6: P1 vai até 4,40 (era 2,97) */ G.fundo.visible = false;
     /* a roleta para na cápsula do Hitler, com ele dentro (esta narração não fala em fuga) */
     G.figuras[IDX].mesh.visible = true; G.vidros[IDX].visible = true; }, {
     plano: { depois: (ctx, tl, t) => { ponteiro(ctx); desenharTarja(ctx, t, 'O CARRO QUE NUNCA CHEGOU'); } },
     /* pan, avanço e subida medidos: dx -6219 px, dy +595 px, zoom +23,7%, cada um com o perfil por terço medido */
     mover(c, tl, t, M) {
       const u = Math.min(1, tl / (M.fim - M.ini)), fov = lente(28), f = 960 / Math.tan(fov * Math.PI / 360);
-      const wx = acumulado(M.vel_ter, u), wy = acumulado(M.dy_ter, u), wz = acumulado(M.zoom_ter, u);
+      /* v6: com o P1 mais longo, o começo do pan mostrava 0,4 s de galeria vazia; o pan começa 6% adiante (já na 1ª cápsula) */
+      const wx = acumulado(M.vel_ter, 0.06 + 0.94 * u), wy = acumulado(M.dy_ter, u), wz = acumulado(M.zoom_ter, u);
       const d = D0 / Math.exp(Math.log(1 + M.zoom / 100) * wz * 1.14); /* calibrado no render final: saiu +20,6% contra +23,7% */
       const X = XS + M.dx * CAL_PAN * D0 / f * (1 - wx), Y = YC; /* dy medido (+595 px) não aparece nos quadros (placas e piso ficam na mesma altura): é paralaxe das luzes; fica na tabela */
       c.fov = fov; c.position.set(X, Y, d); c.lookAt(X, Y, 0);
@@ -110,7 +111,8 @@ export const capsulasPlanos = [
     /* clarão branco no corte */
     const fl = 1 - suave(tl / 0.3); if (fl > 0) { ctx.fillStyle = `rgba(255,255,255,${0.85 * fl})`; ctx.fillRect(0, 0, 1080, 1920); }
     if (tl < 0.15) ponteiro(ctx, 1 - tl / 0.15);
-    if (tl > 0.3) { const a = suave((tl - 0.3) / 0.25), s = 0.9 + 0.1 * a; ctx.save(); ctx.globalAlpha = a; ctx.translate(478, 1235); ctx.scale(s, s);
+    /* v6: o título entra junto com a voz dizendo "Hitler." (4,45–4,90) */
+    if (tl > 0.08) { const a = suave((tl - 0.08) / 0.2), s = 0.9 + 0.1 * a; ctx.save(); ctx.globalAlpha = a; ctx.translate(478, 1235); ctx.scale(s, s);
       ctx.font = '900 190px Poppins'; ctx.textBaseline = 'middle'; const w1 = ctx.measureText('HIT').width, w2 = ctx.measureText('LER').width, x0 = -(w1 + w2) / 2;
       ctx.lineJoin = 'round'; ctx.lineWidth = 16; ctx.strokeStyle = '#120406'; ctx.strokeText('HIT', x0, 0); ctx.strokeText('LER', x0 + w1, 0);
       ctx.shadowColor = 'rgba(255,40,40,0.6)'; ctx.shadowBlur = 30; ctx.fillStyle = '#ffffff'; ctx.fillText('HIT', x0, 0); ctx.fillStyle = '#ff2a2f'; ctx.fillText('LER', x0 + w1, 0); ctx.shadowBlur = 0;

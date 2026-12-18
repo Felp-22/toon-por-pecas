@@ -50,13 +50,14 @@ export const BRACO_SOLTO = [0.12, 0.05, 0.12, 0.05];
 
 /* cápsulas: ditadores em caricatura nossa (mesma galeria do Stálin); o Hitler entra no lugar do Stálin */
 export const DITADORES = [
-  ['IVÃ', { seed: 501, pele: '#e8b48e', cabelo: 'coroa', corCabelo: '#4a3424', roupa: 'vestido', corRoupa: '#6a1e1e', barba: true, corBarba: '#4a3424', humor: 'brava' }],
+  /* v6: a roleta é só de ditadores do século 20 (saíram Ivã e Calígula) */
+  ['MUSSOLINI', { seed: 501, pele: '#e8b48e', cabelo: 'careca', roupa: 'terno', humor: 'brava', largo: 1.06 }],
   ['SADDAM', { seed: 502, pele: '#c98e66', cabelo: 'repartido', corCabelo: '#1e1a18', roupa: 'farda', corRoupa: '#4e5636', bigode: 'grosso', corBigode: '#1e1a18', humor: 'neutra' }],
   ['BOKASSA', { seed: 503, pele: '#7a4a30', cabelo: 'coroa', corCabelo: '#1e1a18', roupa: 'colete', humor: 'alegre' }],
   ['FRANCO', { seed: 504, pele: '#e8b48e', cabelo: 'repartido', corCabelo: '#2e2119', roupa: 'farda', corRoupa: '#8a8460', bigode: 'fino', humor: 'neutra' }],
   ['GADDAFI', { seed: 505, pele: '#c98e66', cabelo: 'cachos', corCabelo: '#1e1a18', roupa: 'vestido', corRoupa: '#c9b48a', humor: 'brava' }],
   ['IDI AMIN', { seed: 506, pele: '#6a3e28', cabelo: 'quepe', corQuepe: '#4a5232', corFaixa: '#b38a2a', roupa: 'farda', corRoupa: '#4e5636', humor: 'alegre', largo: 1.12 }],
-  ['CALÍGULA', { seed: 507, pele: '#f0c4a0', cabelo: 'curto', corCabelo: '#c9a24a', roupa: 'vestido', corRoupa: '#7a2a5a', humor: 'neutra' }],
+  ['MOBUTU', { seed: 507, pele: '#6a3e28', cabelo: 'gorro', corCabelo: '#c9a24a', roupa: 'terno', oculos: true, humor: 'neutra' }],
   ['PINOCHET', { seed: 508, pele: '#eab48a', cabelo: 'quepe', corQuepe: '#5a5e66', corFaixa: '#c9a23a', roupa: 'farda', corRoupa: '#5a5e66', bigode: 'fino', corBigode: '#d8d4cc', humor: 'brava' }],
   ['CEAUȘESCU', { seed: 509, pele: '#eab48a', cabelo: 'repartido', corCabelo: '#8c8478', roupa: 'terno', humor: 'neutra' }],
   ['PAPA DOC', { seed: 510, pele: '#5a3a26', cabelo: 'curto', corCabelo: '#2a2420', roupa: 'terno', oculos: true, humor: 'neutra' }],
