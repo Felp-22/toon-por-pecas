@@ -28,5 +28,11 @@ Vídeo vertical de 60 s, narrado, no formato "monte um bicho": um gato cai no Ev
 
 | Faixa | Tomadas | Situação |
 |---|---|---|
-| 0 a 15 s | T01 a T09 (+ começo do chicote da T10) | trecho de prova enviado ao Orquestrador |
-| 15 a 60 s | T10 a T27 | aguardando ok do trecho |
+| 0 a 15 s | T01 a T09 | aprovado pelo Orquestrador |
+| 15 a 60 s | T10 a T30 (lista em `PLANO.md`, seção 7) | feito; vídeo final de 60 s entregue |
+
+## Lições do vídeo inteiro
+
+- **Rabo em cadeia:** a base gira na ordem 'YXZ'. Assim o giro lateral age depois de deitar o rabo; na ordem XYZ, o giro lateral não fazia nada. Para achar a pose do cachecol, simulei a cadeia em Python (`trabalho/rabo_sim.py`, fora do git), em vez de testar no olho.
+- **Rosetas em cascas:** anel fino (miolo a 66% do raio) e poucos cortes leem melhor. Anel grosso e muito quebrado borra e vira mancha.
+- **Legenda:** largura máxima de 640 px centrada em 540, para não passar de x=887 abaixo de y=1110.
