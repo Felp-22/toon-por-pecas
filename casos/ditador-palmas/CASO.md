@@ -27,21 +27,24 @@ Vídeo vertical de cerca de 61 s, em inglês e narrado. Uma roleta de cápsulas 
 
 Fica em `estilo.js`: paleta; tons do toon `[110, 175, 235, 255]`; contorno 0,0022 `#120f12`; legenda; tarja; palco; fonte.
 
-## Takes do trecho (0 a 15,03 s)
+- **Figurino do Stálin:** túnica militar cinza-claro (opções `golaAlta`, `placket`, `bolsoG` com `aba`, cinto com `fivela`) e penteado `paraTras` grisalho. Antes, a roupa lisa parecia peito nu e o cabelo parecia quepe.
+- **Elenco fixo** em `takes/comum.js`: você (de gorro no salão), diretor (óculos), dois oficiais, orador e agente. Também traz o operário da plateia e as poses SENTADO, DE_PE e aplauso.
+- **Salão com um relógio só:** `estadoSalao` decide pelo tempo do filme quem está de pé, aplaudindo ou sentado. Assim, todos os planos do salão combinam.
+- **Foto recortada:** é um render do próprio salão em sépia, para o rosto recortado ser o mesmo diretor.
 
-| Take | Tempo | Texto | Situação |
+## Takes (0 a 61,03 s)
+
+| Arquivo | Tempo | Frases | Conteúdo |
 |---|---|---|---|
-| t01 | 0 a 4,6 s | Um desses ditadores fugiu. / Agora, você vive sob o comando dele. | prévia |
-| t03 | 4,6 a 7,4 s | Stálin. | prévia |
-| t04 | 7,4 a 10,03 s | União Soviética, 1937. | prévia |
-| t05 | 10,03 a 11,3 s | Você divide um apartamento… | prévia |
-| t06 | 11,3 a 12,8 s | …com outras três famílias. | prévia |
-| t07 | 12,8 a 13,9 s | E em cada cômodo… | prévia |
-| t08 | 13,9 a 15,03 s | …está o retrato dele. | prévia |
+| `t01_t03.js` | 0 a 7,4 s | 1–3 | roleta de cápsulas e o Stálin com título |
+| `t04_t08.js` | 7,4 a 15,03 s | 4–6 | pátio, corredor, cozinha e retratos |
+| `t09_t19.js` | 15,03 a 32,83 s | 7–16 | a regra na cozinha, o salão, o aplauso e o diretor sentando |
+| `t20_t35.js` | 32,83 a 61,03 s | 17–30 | carro preto, foto recortada, jantar e risada, noite no quarto, botas, porta do vizinho, quarto vazio e retrato final |
 
-O plano t02 (a aproximação de 4,0 a 4,6 s) ficou dentro do t01 como um avanço da câmera, sem corte.
+O plano t02 (a aproximação de 4,0 a 4,6 s) ficou dentro do t01 como um avanço da câmera, sem corte. A revisão plano a plano está em `C:\Trabalho\producao-nullnuclear\REVISAO.md`.
 
 ## Como ver
 
 - Galeria de personagens: `casos/ditador-palmas/galeria.html`
-- Filme: `node nucleo/render.mjs pagina=casos/ditador-palmas/filme.html duracao=15.03 saida=casos/ditador-palmas/saida/trecho.mp4 w=540 h=960 fps=30`
+- Filme: `node nucleo/render.mjs pagina=casos/ditador-palmas/filme.html duracao=61.03 saida=casos/ditador-palmas/saida/final.mp4 w=1080 h=1920 fps=30`
+- Quadros soltos: `node nucleo/quadro.mjs pagina=casos/ditador-palmas/filme.html w=540 h=960 t=22,40 saida=casos/ditador-palmas/saida/q`
