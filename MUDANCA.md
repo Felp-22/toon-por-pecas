@@ -49,3 +49,15 @@ A configura??o de Will em `estilo.js` e os dois geradores locais de voz passam a
 **Antes / depois.** `casos/cachorro-gira/docs/antes_depois_area_segura.jpg`: nove momentos dos três trechos, em cima antes e embaixo depois, com a área segura em verde e a linha dos pés (y 1340) em amarelo.
 
 **Efeito nos próximos vídeos.** Todo take novo chama `cameraNoPalco` logo depois de `criarPalco`, desenha a cena dentro de `entrarNoPalco` e deixa legenda, vinheta e tarja fora. Zoom de câmera até 1,1, com o ponto do zoom na altura do chão. Conferir na folha de quadros com as guias antes de entregar. Os casos antigos não mudam sozinhos.
+
+### Zoom até 1,1 no cachorro de barriga e no close final
+
+**O que mudou.** As duas aproximações contínuas do quarto (de 36,9 a 39,3 s e de 42,6 a 44,5 s, mais de 6 vezes no total) viraram corte no começo da frase ("E se ele", 37,12 s; "Deixa", 42,80 s), seguido de um empurrão de no máximo 1,1 (largura 0,854→0,776 e 0,429→0,390). No plano de barriga, a câmera sobe até tirar os rostos dos donos do quadro. No close final, o cachorro ficou um pouco menor e mais à esquerda: focinho perto de y 250, patas de trás até y 1364 e x 870.
+
+**Por quê.** Regra da área segura: zoom até 1,1, e nenhum rosto cortado pela barra do topo.
+
+**Antes / depois.** `casos/cachorro-gira/docs/antes_depois_zoom_barriga.jpg`: os dois primeiros quadros são de antes (zoom contínuo, rosto cortado); os outros quatro são de depois.
+
+**Efeito nos próximos vídeos.** Uma aproximação grande vira corte na fala, com empurrão de até 1,1. Conferir rostos e patas com as guias.
+
+Ainda fora da regra neste caso: a abertura do quarto (29,6 a 30,4 s) afasta a câmera cerca de 1,3 vez para manter o encaixe com o trecho anterior, e o "perto" de 30,4 a 33,9 s aproxima e volta.

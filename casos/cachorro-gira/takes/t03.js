@@ -52,10 +52,11 @@ function lembranca(t){
 }
 function familia(t){
  const pan=s(t,29.59,30.43),perto=pulso(t,30.44,31.72,32.03,33.93);
- const barriga=s(t,36.87,39.27),zoom=s(t,42.56,44.47);
+ // área segura: zoom até 1,1. A aproximação vira corte no início da frase e só o empurrão final é contínuo (largura 0,854→0,776 e 0,429→0,390).
+ const barriga=t<37.12?0:.931+.069*s(t,37.12,39.27),zoom=t<42.8?0:.715+.081*s(t,42.8,44.8);
  const largura=lerp(e*encontro.largura,1.91,pan)-.89*perto-1.134*barriga-.485*zoom;
- const cx=X*(1-pan+perto+barriga);
- const cy=lerp(Y,-1.044,pan)+.018*perto+.022*barriga+.068*zoom+(.14*pan+.09*barriga)*largura*(1-zoom); // área segura: rostos dos donos abaixo de y 250
+ const cx=X*(1-pan+perto+barriga)+(zoom>0?.045*largura:0); // patas de trás antes da coluna de botões
+ const cy=lerp(Y,-1.044,pan)+.018*perto+.022*barriga+.068*zoom+(zoom>0?-.105:.17*pan-.27*barriga)*largura; // área segura: rostos dos donos inteiros abaixo de y 250 ou fora do quadro; patas até y 1340
  respirar(t);passeio(t);lembranca(t);filma(suite,cx,cy,largura);
  A.luzSuave(x,W,H,'255,219,173',.17);
  if(dog.g.visible)ator.desenhar(largura/e,1-s(t,29.52,30.03),(cx-X)/e,(cy-Y)/e);
