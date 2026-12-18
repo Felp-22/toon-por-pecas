@@ -26,6 +26,26 @@
 - Correções pedidas: closes de rosto não ocupam mais a tela inteira (a cabeça fica entre 30% e 45% da largura); ninguém é careca nem pálido; os oficiais têm rosto, cabelo, bigode e quepe diferentes.
 - Som do filme inteiro (`ferramentas\mixar_filme.py`, fora do repositório): em cada plano, o som que não é voz fica à mesma distância da voz que no original (medida com a voz separada), com efeitos só onde o original tem. Relatório: `analise_tecnica\som_nosso_luz.txt`.
 
+## Rodada 4: correções do Felipe (18/12 noite)
+- **Transparência**: a causa era a oclusão de ambiente (GTAO), que pintava sombra por cima dos recortes 2D e deixava gente "vazada". Agora ela está desligada por padrão (`luz.js`) e os recortes desfocados ficam opacos (`recortes.js`). Antes: personagens meio transparentes. Depois: nenhum.
+- **Retrato do Stálin** (`cena_salao.js`): agora é desenhado no mesmo traço 2D dos personagens, com fundo vermelho, raios e moldura. Antes era um rosto em outro estilo.
+- **Cozinha comendo de verdade** (`cena_apartamento.js`, `recortes.js`): tigelas com sopa, batatas e pão. A colher vai do prato à boca, com mastigação. O braço segue a mão (`bracoAte`), com mão de colher vazia ou cheia.
+- **Narração = imagem**: o vizinho sussurra com a mão na boca (P24) e você ri na tela (P26, 0,85 s). P28 mostra você dormindo vestido, sem coberta. P1 mostra a cápsula do Stálin vazia ("fugiu"). Os agentes chegam andando à porta no P34. As botas pisam no topo dos degraus (P32), em vez de afundar. Tabela frase→ação: `entrega\ditador_luz\narracao_acao.md`.
+- **Partes escuras** (`cena_noite.js`, `cena_patio.js`, `cena_apartamento.js`): mais luz no pátio, no quarto, na escada, nas botas sob a porta (P33), no corredor e nos retratos. O você de costas na cozinha ganhou luz própria leve, para não virar uma mancha preta.
+- **Som** (`ferramentas\mixar_filme.py` e `ferramentas\auditar_som.py`, fora do repositório): auditoria plano a plano contra o original. O controle de nível agora vale a cada instante: os efeitos ficam pelo menos 10 dB abaixo da voz em toda janela de 50 ms.
+  - P16, P19, P29 e P35 passaram a bater com o original.
+  - Entraram o segundo estalo do salão (20,0) e as palmas desde 22,9.
+  - A tesoura ficou com um corte só (36,9).
+  - As botas viraram um passo por pisada que aparece na tela.
+  - O boom final foi para 60,3, junto com a estática.
+  - Duas emendas da voz estalavam (16,47 e 27,87). Agora cada trecho tem rampas de 6 ms (`ferramentas\suavizar_juncoes.py`).
+  - Relatório: `entrega\ditador_luz\auditoria_som.md`.
+
+### Efeito nos próximos vídeos
+- Não ligar a oclusão de ambiente (GTAO) sobre recortes 2D. Se precisar, use `aoForcado`.
+- Antes de entregar, rodar `auditar_som.py`: ele aponta plano fora do alvo, instante com efeito a menos de 10 dB da voz e estalo nas emendas.
+- Efeito pontual (passo, corte, batida) entra no quadro da ação, não como trilha corrida.
+
 ## Antes e depois (local, não sobe)
 - Antes: `C:\Trabalho\producao-nullnuclear\entrega\final.mp4` (ditador-palmas reprovado).
 - Depois (filme): `C:\Trabalho\producao-nullnuclear\entrega\ditador_luz\final.mp4` e `lado_a_lado.mp4`.
