@@ -37,10 +37,15 @@ export function desenharLegenda(ctx, blocos, t, vermelha = null) {
   ctx.restore();
 }
 /* tarja da marca e, logo abaixo, o gancho do tema (aparece já no primeiro segundo) */
+/* BRIEF 18/12 20:37: no gancho (fala 1 e o nome, até 5,6 s) a tarja do topo é "QUEM MANDA NA SUA VIDA?" (nunca "LADO SOMBRIO"), largura máxima 860 px */
+const TARJA_GANCHO = 'QUEM MANDA NA SUA VIDA?', FIM_GANCHO = 5.59;
 export function desenharTarja(ctx, t, gancho = null) {
+  const noGancho = t < FIM_GANCHO, texto = noGancho ? TARJA_GANCHO : TARJA.texto;
+  if (noGancho) gancho = null;
   ctx.save(); ctx.font = `900 64px Poppins`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const x = 505; ctx.lineJoin = 'round'; ctx.lineWidth = 10; ctx.strokeStyle = '#1a0304'; ctx.shadowColor = 'rgba(255,30,30,.9)'; ctx.shadowBlur = 28; ctx.strokeText(TARJA.texto, x, TARJA.y);
-  ctx.shadowBlur = 0; ctx.fillStyle = '#ff2b30'; ctx.fillText(TARJA.texto, x, TARJA.y);
+  const k = Math.min(1, 860 / ctx.measureText(texto).width); if (k < 1) ctx.font = `900 ${Math.floor(64 * k)}px Poppins`;
+  const x = 505; ctx.lineJoin = 'round'; ctx.lineWidth = 10; ctx.strokeStyle = '#1a0304'; ctx.shadowColor = 'rgba(255,30,30,.9)'; ctx.shadowBlur = 28; ctx.strokeText(texto, x, TARJA.y);
+  ctx.shadowBlur = 0; ctx.fillStyle = '#ff2b30'; ctx.fillText(texto, x, TARJA.y);
   if (gancho) { ctx.font = '700 44px Poppins'; ctx.lineWidth = 8; ctx.strokeStyle = '#0b0708'; ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 16; ctx.strokeText(gancho, x, TARJA.y + 70); ctx.shadowBlur = 0; ctx.fillStyle = '#ffffff'; ctx.fillText(gancho, x, TARJA.y + 70); }
   ctx.restore();
 }
