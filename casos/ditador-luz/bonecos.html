@@ -1,18 +1,19 @@
 <!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#333}</style>
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script></head>
 <body><script type="module">
-/* folha de prova dos personagens 2D (não entra no vídeo) */
-import { desenharPessoa, figurante } from './recortes.js';
+/* folha de prova do elenco 2D (não entra no vídeo) */
+import { desenharPessoa } from './recortes.js';
+import * as E from './elenco.js';
 const P = new URLSearchParams(location.search); const W = +(P.get('w') || 1080), H = +(P.get('h') || 1920);
 const cv = document.createElement('canvas'); cv.width = W; cv.height = H; document.body.appendChild(cv); const c = cv.getContext('2d');
 const lista = [
-  [{ seed: 41, pele: '#efc29b', cabelo: 'curto', corCabelo: '#6a625a', roupa: 'sueter', humor: 'brava', velho: true, iris: '#5a7a3a', corSobrancelha: '#4a4038' }, { boca: 0.6, braco: [0.14, -0.35, 1.32, 0.25] }],
-  [{ seed: 7, pele: '#eebd96', cabelo: 'gorro', corCabelo: '#7b5a35', roupa: 'jaqueta', corRoupa: '#3f4d3a' }, {}],
-  [{ seed: 7, pele: '#eebd96', cabelo: 'gorro', corCabelo: '#7b5a35', roupa: 'jaqueta', corRoupa: '#3f4d3a', costas: true }, {}],
-  [figurante(3), { braco: [-0.5, -1.2, -0.5, -1.2], mao: 'fechada' }], [figurante(5), {}], [figurante(9), {}],
+  [E.VOCE, E.aplaudindo(0)], [E.VOCE, E.aplaudindo(0.5)],[E.VIZINHO, { boca: 0.6, braco: [0.14, -0.35, 1.32, 0.25] }], [E.VIZINHA, {}], [E.IDOSA, {}],
+  [E.DIRETOR, { suor: 0.5 }], ...E.OFICIAIS.map(o => [o, {}]),
+  [E.ORADOR, { braco: [0.1, 0.05, 1.45, 0.15] }], [E.AGENTE_A, {}], [E.AGENTE_B, {}], [E.STALIN, {}], [E.OPERARIO, {}], [E.MENINO, {}],
+  ...E.DITADORES.slice(0, 4).map(([, o]) => [o, {}]),
 ];
 window.frame = () => { c.fillStyle = '#556'; c.fillRect(0, 0, W, H);
-  lista.forEach(([o, a], i) => { c.save(); c.translate((i % 3) * W / 3, Math.floor(i / 3) * H / 2); c.scale(W / 3 / 700, W / 3 / 700); c.translate(100, 40); desenharPessoa(c, o, a); c.restore(); });
+  const col = 5, lw = W / col; lista.forEach(([o, a], i) => { c.save(); c.translate((i % col) * lw, Math.floor(i / col) * H / 4); c.scale(lw / 560, lw / 560); c.translate(30, 40); desenharPessoa(c, o, a); c.restore(); });
   return cv.toDataURL('image/jpeg', 0.9); };
 window.READY = true;
 </script></body></html>
