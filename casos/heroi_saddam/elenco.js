@@ -27,12 +27,12 @@ export const CRUZADOS = () => pose([330, 520], [170, 500]);
 
 /* cápsulas da roleta: as mesmas caricaturas do Stálin aprovado */
 export const DITADORES = [
-  ['IVÃ', { seed: 501, pele: '#e8b48e', cabelo: 'coroa', corCabelo: '#4a3424', roupa: 'vestido', corRoupa: '#6a1e1e', barba: true, corBarba: '#4a3424', humor: 'brava' }],
+  ['MUSSOLINI', { seed: 501, pele: '#e2ab84', cabelo: 'quepe', corQuepe: '#1a1a1e', corFaixa: '#8a7a3a', roupa: 'farda', corRoupa: '#1e1e22', humor: 'brava', largo: 1.08 }],
   ['BOKASSA', { seed: 503, pele: '#7a4a30', cabelo: 'coroa', corCabelo: '#1e1a18', roupa: 'colete', humor: 'alegre' }],
   ['FRANCO', { seed: 504, pele: '#e8b48e', cabelo: 'repartido', corCabelo: '#2e2119', roupa: 'farda', corRoupa: '#8a8460', bigode: 'fino', humor: 'neutra' }],
   ['GADDAFI', { seed: 505, pele: '#c98e66', cabelo: 'cachos', corCabelo: '#1e1a18', roupa: 'vestido', corRoupa: '#c9b48a', humor: 'brava' }],
   ['IDI AMIN', { seed: 506, pele: '#6a3e28', cabelo: 'quepe', corQuepe: '#4a5232', corFaixa: '#b38a2a', roupa: 'farda', corRoupa: '#4e5636', humor: 'alegre', largo: 1.12 }],
-  ['CALÍGULA', { seed: 507, pele: '#f0c4a0', cabelo: 'curto', corCabelo: '#c9a24a', roupa: 'vestido', corRoupa: '#7a2a5a', humor: 'neutra' }],
+  ['MOBUTU', { seed: 507, pele: '#5e3c28', cabelo: 'gorro', corCabelo: '#c9a04a', roupa: 'terno', corRoupa: '#3a3a40', oculos: true, humor: 'neutra' }],
   ['PINOCHET', { seed: 508, pele: '#eab48a', cabelo: 'quepe', corQuepe: '#5a5e66', corFaixa: '#c9a23a', roupa: 'farda', corRoupa: '#5a5e66', bigode: 'fino', corBigode: '#d8d4cc', humor: 'brava' }],
   ['CEAUȘESCU', { seed: 509, pele: '#eab48a', cabelo: 'repartido', corCabelo: '#8c8478', roupa: 'terno', humor: 'neutra' }],
   ['POL POT', { seed: 511, pele: '#d9a37a', cabelo: 'curto', corCabelo: '#1e1a18', roupa: 'jaqueta', corRoupa: '#202228', humor: 'alegre' }],

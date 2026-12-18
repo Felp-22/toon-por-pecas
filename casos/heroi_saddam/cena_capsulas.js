@@ -1,6 +1,6 @@
 /* P1 e P2 — a mesma galeria de cápsulas do Stálin aprovado (caricaturas nossas), agora a roleta cai no Saddam.
-   P1 (frase 1 "Um ditador vai mandar na sua vida."): travelling lateral que desacelera e para na cápsula do Saddam; no fim, luz vermelha.
-   P2 (frase 2 "Caiu o Saddam."): clarão branco, raios vermelhos e o título; sem legenda. */
+   P1 (fala 1, gancho fixo do ESTILO_V6: "Um desses ditadores agora manda na sua vida. Vamos ver quem é."): roleta só de ditadores do século 20, travelling lateral que desacelera e para na cápsula do Saddam (com ele dentro); nada desfocado na frente.
+   P2 (fala 2 "Saddam.", dita quando a roleta para): clarão branco, raios vermelhos e o título; sem legenda. */
 import * as THREE from 'three';
 import * as T from './texturas.js';
 import { recorte } from './recortes.js';
@@ -50,7 +50,8 @@ function montarGaleria() {
   for (let i = -3; i <= DITADORES.length + 2; i++) caixa(0.12, 6, 0.1, new THREE.MeshStandardMaterial({ color: '#2a0507', roughness: 0.5, metalness: 0.4 }), i * ESP + ESP / 2, 3, -1.25);
   caixa(L, 0.2, 14, new THREE.MeshStandardMaterial({ color: '#0a0a0c', roughness: 1 }), cx, 4.4, 2);
   const tn = neon('DITADORES');
-  for (let i = 0; i < DITADORES.length; i += 3) { const s = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 0.32), new THREE.MeshBasicMaterial({ map: tn, transparent: true, color: new THREE.Color(2.2, 2.2, 2.2) })); s.position.set(i * ESP + ESP * 0.5, 3.55, -1.25); scene.add(s); }
+  /* v6: sem o neon DITADORES (ficava cortado atrás das placas: título cortado por cenário é defeito da v6) */
+  if (false) for (let i = 0; i < DITADORES.length; i += 3) { const s = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 0.32), new THREE.MeshBasicMaterial({ map: tn, transparent: true, color: new THREE.Color(2.2, 2.2, 2.2) })); s.position.set(i * ESP + ESP * 0.5, 3.55, -1.25); scene.add(s); }
   const vidro = new THREE.MeshPhysicalMaterial({ color: '#cfe3ee', roughness: 0.05, metalness: 0, transparent: true, opacity: 0.14, side: THREE.DoubleSide, depthWrite: false, clearcoat: 1 });
   const metal = new THREE.MeshStandardMaterial({ color: '#2a2a30', roughness: 0.35, metalness: 0.8 });
   const luzes = [], tampas = [], figuras = [];
@@ -77,21 +78,23 @@ function montarGaleria() {
 function clima(G, v) {
   G.luzes.forEach(l => { l.intensity = 10 * (1 - 0.7 * v); l.color.setRGB(1, 0.94 - 0.7 * v, 0.86 - 0.7 * v); });
   G.tampas.forEach(m => m.material.color.setRGB(1, 1 - 0.8 * v, 1 - 0.8 * v).multiplyScalar(0.6 - 0.3 * v));
-  G.verm.intensity = 40 * v; G.hemi.intensity = 0.6 * (1 - 0.5 * v); G.geral.intensity = 34 * (1 - 0.6 * v);
+  G.verm.intensity = 22 * v; G.hemi.intensity = 0.6 * (1 - 0.5 * v); G.geral.intensity = 34 * (1 - 0.6 * v);
 }
-function ponteiro(ctx, a = 1) { ctx.save(); ctx.globalAlpha = a; ctx.shadowColor = 'rgba(255,210,60,0.9)'; ctx.shadowBlur = 18; ctx.fillStyle = '#e8b82a'; ctx.fillRect(536, 360, 8, 640); ctx.fillRect(516, 352, 48, 10); ctx.fillRect(516, 1000, 48, 10); ctx.restore(); }
+/* v6: o ponteiro são duas setas nos lados da cápsula, sem a barra que cortava o rosto do escolhido */
+function ponteiro(ctx, a = 1) { ctx.save(); ctx.globalAlpha = a; ctx.shadowColor = 'rgba(255,210,60,0.9)'; ctx.shadowBlur = 18; ctx.fillStyle = '#e8b82a';
+  for (const [x, s] of [[268, 1], [812, -1]]) { ctx.beginPath(); ctx.moveTo(x, 860); ctx.lineTo(x, 960); ctx.lineTo(x + 60 * s, 910); ctx.closePath(); ctx.fill(); } ctx.restore(); }
 
-const D0 = 4.0, YC = 1.6, CORRIDA = -10 * ESP; /* a roleta passa por 10 cápsulas (da primeira até o Saddam) e desacelera */
-const P2_INI = 2.30;
+const D0 = 4.0, YC = 1.6, CORRIDA = -10 * ESP; /* a roleta passa por 10 cápsulas (da primeira até o Saddam) e desacelera até parar em 4,3 s */
+const P2_INI = 4.45; /* "Saddam." começa em 4,45 */
 export const capsulasPlanos = [
-  plano(0, P2_INI, () => montarGaleria(), { mm: 28 }, (G, t) => { clima(G, suave((t - 1.7) / 0.5)); G.fundo.visible = false; }, {
+  plano(0, P2_INI, () => montarGaleria(), { mm: 28 }, (G, t) => { clima(G, suave((t - 3.6) / 0.6)); G.fundo.visible = false; }, {
     plano: { depois: (ctx, tl, t) => { ponteiro(ctx); desenharTarja(ctx, t); } },
     mover(c, tl, t, u) {
-      const w = 1 - Math.pow(1 - Math.min(1, u / 0.9), 3); /* para em 90% do plano e fica 0,2 s parado */
+      const w = 1 - Math.pow(1 - Math.min(1, u / 0.965), 3); /* para em 4,3 s e fica 0,15 s parado até o "Saddam" */
       const X = XS + CORRIDA * (1 - w), d = D0 / (1 + 0.08 * w);
       c.fov = lente(28); c.position.set(X, YC, d); c.lookAt(X, YC, 0);
     } }),
-  plano(P2_INI, 4.70, () => montarGaleria(), { pos: [XS, YC, D0 / 1.08], alvo: [XS, YC, 0], mm: 28, zoom: 5 }, (G, t, tl) => {
+  plano(P2_INI, 6.35, () => montarGaleria(), { pos: [XS, YC, D0 / 1.08], alvo: [XS, YC, 0], mm: 28, zoom: 5 }, (G, t, tl) => {
     const v = 1 - suave((tl - 0.25) / 0.3); G.fundo.visible = tl > 0.35; clima(G, 0);
     G.luzes.forEach(l => l.intensity = 14 + 400 * v); G.geral.intensity = 30 + 600 * v; G.hemi.intensity = 0.6 + 6 * v;
   }, { plano: { semLegenda: true, depois: (ctx, tl, t) => {
