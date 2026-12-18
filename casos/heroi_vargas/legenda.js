@@ -1,10 +1,10 @@
-/* Estilo do Vargas (heroi_vargas): o mesmo do Stálin aprovado (legenda Poppins 900, tarja LADO SOMBRIO) e a área segura (AREA_SEGURA.md). */
+/* Estilo do Vargas (heroi_vargas): o mesmo do Stálin aprovado (legenda Poppins 900, tarja do gancho fixo) e a área segura (AREA_SEGURA.md). */
 export const LEG = { x: 478.5, y: 1440, larg: 780, size: 88, fonte: 'Poppins', peso: 900, maxChars: 15, maxPalavras: 3, ligacao: ['de', 'do', 'da', 'um', 'uma', 'a', 'o', 'e', 'em', 'na', 'no', 'com', 'sob', 'se', 'que', 'pela', 'para', 'pro', 'os', 'as'] };
-export const TARJA = { y: 280, texto: 'LADO SOMBRIO', ate: 7.4 };
+export const TARJA = { y: 280, texto: 'QUEM MANDA NA SUA VIDA?', ate: 5.409, larg: 860 }; /* gancho fixo: tarja igual à fala 1, até o fim do S2 */
 /* palco reduzido para a área segura: escala 0,91, centro em x 505, sobe 30 px (o cenário 3D continua além da borda) */
 export const PALCO = { s: 0.91, cx: 505, sobe: 30 };
 /* uma ou duas palavras vermelhas por frase: o que a tela mostra */
-export const VERMELHAS = ['RÁDIO', '1937', 'CONGRESSO', 'PORTAS', 'BANDEIRAS', 'FOGUEIRA', '1938', 'OBRIGADA', 'HORA', 'SAMBA', 'DISCURSO', 'ESTAÇÃO', '"FALA', 'SOZINHO"',
+export const VERMELHAS = ['MANDA', 'VIDA', 'VARGAS', 'RÁDIO', '1937', 'CONGRESSO', 'PORTAS', 'BANDEIRAS', 'FOGUEIRA', '1938', 'OBRIGADA', 'HORA', 'SAMBA', 'DISCURSO', 'ESTAÇÃO', '"FALA', 'SOZINHO"',
   '1939', 'DIP', 'PROPAGANDA', 'CENSOR', 'MESA', '1940', 'ARMAS', '1945', 'DONOS', 'PRESO', 'ELEIÇÃO', 'PODER', 'FICOU', 'VOZ', 'TOCAR', 'SOBREVIVERIA'];
 export const FONTE = { nome: 'Poppins', url: '/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2', peso: 900 };
 export const FONTE2 = { nome: 'Poppins', url: '/node_modules/@fontsource/poppins/files/poppins-latin-700-normal.woff2', peso: 700 };
@@ -46,6 +46,8 @@ export function desenharLegenda(ctx, blocos, t) {
 }
 export function desenharTarja(ctx) {
   ctx.save(); ctx.font = `900 64px Poppins`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const x = 505; ctx.lineJoin = 'round'; ctx.lineWidth = 10; ctx.strokeStyle = '#1a0304'; ctx.shadowColor = 'rgba(255,30,30,.9)'; ctx.shadowBlur = 28; ctx.strokeText(TARJA.texto, x, TARJA.y);
-  ctx.shadowBlur = 0; ctx.fillStyle = '#ff2b30'; ctx.fillText(TARJA.texto, x, TARJA.y); ctx.restore();
+  const x = 505, L = TARJA.larg - 60; /* fundo escuro liso (sem desfoque) para a placa da cápsula não cruzar o texto; largura total <= 860 px */
+  ctx.fillStyle = 'rgba(12,3,4,0.9)'; ctx.beginPath(); ctx.roundRect(x - TARJA.larg / 2, TARJA.y - 52, TARJA.larg, 104, 18); ctx.fill();
+  ctx.lineJoin = 'round'; ctx.lineWidth = 10; ctx.strokeStyle = '#1a0304'; ctx.shadowColor = 'rgba(255,30,30,.9)'; ctx.shadowBlur = 28; ctx.strokeText(TARJA.texto, x, TARJA.y, L);
+  ctx.shadowBlur = 0; ctx.fillStyle = '#ff2b30'; ctx.fillText(TARJA.texto, x, TARJA.y, L); ctx.restore();
 }

@@ -1,14 +1,14 @@
 # Mudança: heroi_vargas (Getúlio Vargas, Estado Novo 1937–1945, @vilaoxheroi)
 
 ## O que é
-- Vídeo de 70,6 s, 26 planos, no estilo aprovado no Stálin (`ditador-luz`): cenário 3D em three.js com luz e sombra reais, personagens 2D desenhados em Canvas e colados como recortes, bloom, vinheta e grão, sem GTAO.
+- Vídeo de 71,7 s, 26 planos, no estilo aprovado no Stálin (`ditador-luz`): cenário 3D em three.js com luz e sombra reais, personagens 2D desenhados em Canvas e colados como recortes, bloom, vinheta e grão, sem GTAO.
 - Gancho (H07): o programa que toda rádio é obrigada a tocar (Hora do Brasil, hoje A Voz do Brasil). Depois: Congresso fechado (1937), bandeiras estaduais queimadas, DIP (1939) e censura, Estadão tomado (1940–1945), polícia política, deposição (1945). Fontes em `roteiros\heroi_vargas_fontes.md` (fora do repositório, copiada para a entrega como `fontes.md`).
 - Datas: o programa nasceu em 22/07/1935 (Programa Nacional); a transmissão obrigatória em todo o país, como Hora do Brasil, começa em janeiro de 1938. Por isso a fala diz "em 1938, toda rádio é obrigada", e não "ele cria".
 - Não repete o Salazar (H08): sem lápis azul, sem isqueiro, sem PIDE.
 
 ## Arquivos
 - Do `heroi_mao` sem mudança de técnica: `luz.js`, `texturas.js`, `texturas_vila.js`, `recortes.js`, `molde_stalin.js`, `mundo.js`, `filme.html`.
-- `legenda.js`: palavras em vermelho do Vargas. `cena_capsulas.js`: título "VARGAS" e "HORA DO BRASIL".
+- `legenda.js`: palavras em vermelho do Vargas. `cena_capsulas.js`: nome "GETÚLIO VARGAS" no S2.
 - `atores.js`: poses novas (cortar com tesoura, carimbar, charuto, apontar, guarda, dormir, susto) e props (charuto, jornal recortado, tesoura, carimbo).
 - `elenco.js`: família (você, esposa, filha, avô), censor, três policiais, dois militares, o jornalista e o Vargas de charuto.
 - `desenhos.js`: retrato do Vargas, painel do rádio (dial, ponteiro e letreiro), notas, balão do discurso, jornal, placas, carimbo CENSURADO, bandeiras genéricas de estado, papel de parede, cartaz de propaganda, calendário.
@@ -32,3 +32,12 @@
 - S15–S16: luminária da mesa mais fraca (o jornal estourava).
 - S18, S23: câmera mais perto; S21: a câmera mostra a porta e o policial entra até a frente.
 - S26: o braço de "você" saía na borda; ele fica fora deste plano.
+
+## Gancho fixo (regra nova de 18/12 noite, ESTILO_V6 "Gancho")
+- Fala 1 exata: "Um desses ditadores agora manda na sua vida. Vamos ver quem é." Fala 2: "É o Getúlio Vargas." (não "Caiu": tem dois sentidos, ele foi deposto). Sem "fugiu" e sem "vai mandar".
+- Só as duas falas novas foram geradas (mesma voz e ajustes, `ferramentas\heroi_vargas\voz_gancho.py` fora do repositório) e coladas antes da frase 3 antiga; a abertura ficou 1,109 s mais longa.
+- `luz.js`: `DESLOC`; os planos do S3 em diante andam 1,109 s e as animações recebem o tempo antigo, então nada muda dentro deles. S1 0–3,85 (roleta durante a fala 1), S2 3,85–5,409 (nome).
+- Roleta só de ditadores: saíram Ivã e Calígula (não eram ditadores), entraram Mussolini e Salazar.
+- Tarja "QUEM MANDA NA SUA VIDA?" (antes "LADO SOMBRIO") até o fim do S2, 860 px de largura com fundo escuro liso para a placa da cápsula não cruzar o texto. Tirado "HORA DO BRASIL" da abertura.
+- Nada desfocado na frente: a galeria não tem profundidade de campo; o vidro das cápsulas é transparente e nítido.
+- Som: `roleta_longa` (4 s, desacelera) no S1, impacto em 3,7 s, demais camadas +1,109 s.

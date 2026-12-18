@@ -106,8 +106,13 @@ export function camMolde(cam, tl, D, { pos, alvo, mm = 35, molde = 5, zoom, pivo
 
 /* plano: ini/fim em s do roteiro; base(ctx) -> { scene, atualizar?(cam,t), visual? } (cenário em cache, montado uma vez);
    cam = opções de camMolde ou função (c, tl, D) própria; animar(b, t, tl, cam) depois da câmera. op: semLegenda, depois, visual. */
+/* gancho novo (fala 1 fixa, 18/12 noite): a abertura ficou 1,109 s mais longa; os planos a partir do S3 andam esse tanto
+   e as animações recebem o tempo antigo (t - dz), então nada muda dentro deles. */
+export const DESLOC = 1.109;
 export function plano(nome, ini, fim, base, cam, animar, op = {}) {
-  return { nome, ini, fim, semLegenda: op.semLegenda, depois: op.depois,
+  const dz = ini >= 4.29 ? DESLOC : 0; ini += dz; fim += dz;
+  const depois = op.depois && ((ctx, tl, t) => op.depois(ctx, tl, t - dz));
+  return { nome, ini, fim, semLegenda: op.semLegenda, depois,
     montar(ctx) {
       const b = base(ctx);
       const camera = new THREE.PerspectiveCamera(lente(cam.mm || 35), 9 / 16, op.perto ?? 0.05, op.longe ?? 600);
@@ -116,8 +121,8 @@ export function plano(nome, ini, fim, base, cam, animar, op = {}) {
           const D = fim - ini;
           if (typeof cam === 'function') cam(c, tl, D, ctx.W, ctx.H); else camMolde(c, tl, D, cam, ctx.W, ctx.H);
           c.updateMatrixWorld();
-          if (animar) animar(b, t, tl, c);
-          if (b.atualizar) b.atualizar(c, t, tl);
+          if (animar) animar(b, t - dz, tl, c);
+          if (b.atualizar) b.atualizar(c, t - dz, tl);
         } };
     } };
 }
