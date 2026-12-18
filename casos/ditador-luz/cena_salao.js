@@ -4,39 +4,31 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import * as T from './texturas.js';
-import { recorte, figurante } from './recortes.js';
+import { recorte, figurante, desenharPessoa } from './recortes.js';
 import { lente, suave, plano, bocaNarracao } from './luz.js';
 import * as E from './elenco.js';
 
 const tela = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 
-/* retrato a óleo feito por nós: busto de bigode, quepe e túnica, com pinceladas. tom = 'normal' | 'escuro' */
+/* retrato do Stálin no MESMO traço dos bonecos 2D (rodada 4: o retrato a óleo parecia outro desenho).
+   Busto desenhado com desenharPessoa(E.STALIN) sobre fundo chapado, contorno de tinta e uma borda interna, como os outros recortes. */
 export function retrato() {
-  const W = 600, H = 800, cv = tela(W, H), c = cv.getContext('2d'), r = T.rng(77);
-  const g = c.createRadialGradient(W / 2, H * 0.38, 40, W / 2, H * 0.45, W * 0.8); g.addColorStop(0, '#a4502a'); g.addColorStop(0.5, '#5a2a16'); g.addColorStop(1, '#1e0f08');
+  const W = 600, H = 800, cv = tela(W, H), c = cv.getContext('2d');
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#c4533a'); g.addColorStop(1, '#8a2a1e');
   c.fillStyle = g; c.fillRect(0, 0, W, H);
-  const pincel = (n, x0, y0, w, h, cores, tam = [6, 18]) => { for (let i = 0; i < n; i++) { c.fillStyle = cores[Math.floor(r() * cores.length)]; c.globalAlpha = 0.25 + r() * 0.35; c.save(); c.translate(x0 + r() * w, y0 + r() * h); c.rotate((r() - 0.5) * 1.2); c.fillRect(0, 0, tam[0] + r() * tam[1], 3 + r() * 4); c.restore(); } c.globalAlpha = 1; };
-  pincel(900, 0, 0, W, H, ['#6a3018', '#8a4424', '#3a1a0c', '#b0623a']);
-  c.fillStyle = '#7d7a62'; c.beginPath(); c.moveTo(70, H); c.bezierCurveTo(80, 600, 160, 545, 300, 540); c.bezierCurveTo(440, 545, 520, 600, 530, H); c.fill();
-  pincel(700, 80, 560, 440, 240, ['#8e8b70', '#6a6852', '#a5a284', '#57553f']);
-  c.fillStyle = '#5e5b46'; c.fillRect(285, 560, 30, 240);
-  for (const s of [-1, 1]) { c.fillStyle = '#6c6a52'; c.fillRect(300 + s * 120 - 45, 640, 90, 60); c.strokeStyle = '#3e3c2c'; c.lineWidth = 4; c.strokeRect(300 + s * 120 - 45, 640, 90, 60); }
-  c.fillStyle = '#c9a23a'; c.beginPath(); c.arc(220, 620, 9, 0, 7); c.fill();
-  c.fillStyle = '#c99a72'; c.fillRect(250, 470, 100, 80); c.fillStyle = '#6c6a52'; c.fillRect(235, 530, 130, 32);
-  const rg = c.createRadialGradient(285, 330, 20, 300, 360, 150); rg.addColorStop(0, '#e2b48a'); rg.addColorStop(0.7, '#b98058'); rg.addColorStop(1, '#6a3e26');
-  c.fillStyle = rg; c.beginPath(); c.ellipse(300, 370, 112, 140, 0, 0, 7); c.fill();
-  pincel(260, 200, 250, 200, 240, ['#d9a87c', '#a8704a', '#e8c098'], [4, 10]);
-  /* cabelo grisalho penteado para trás (sem quepe) */
-  c.fillStyle = '#6e6a62'; c.beginPath(); c.ellipse(300, 262, 126, 70, 0, Math.PI, 0); c.lineTo(426, 300); c.quadraticCurveTo(300, 236, 174, 300); c.fill();
-  pincel(220, 180, 196, 240, 90, ['#8a867c', '#55524c', '#9e9a90'], [8, 16]);
-  for (const s of [-1, 1]) { c.fillStyle = '#3a2216'; c.fillRect(300 + s * 46 - 28, 322, 56, 12); c.fillStyle = '#2a1a10'; c.beginPath(); c.ellipse(300 + s * 45, 352, 15, 9, 0, 0, 7); c.fill(); c.fillStyle = 'rgba(255,230,200,0.5)'; c.fillRect(300 + s * 45 - 3, 348, 4, 3); }
-  c.fillStyle = 'rgba(110,60,36,0.6)'; c.beginPath(); c.moveTo(300, 360); c.lineTo(318, 410); c.lineTo(290, 414); c.fill();
-  c.fillStyle = '#2c1c12'; c.beginPath(); c.moveTo(232, 448); c.bezierCurveTo(250, 418, 290, 420, 300, 428); c.bezierCurveTo(310, 420, 350, 418, 368, 448); c.bezierCurveTo(340, 452, 320, 446, 300, 444); c.bezierCurveTo(280, 446, 260, 452, 232, 448); c.fill();
-  pincel(60, 240, 425, 120, 22, ['#3d2a1c', '#1c120c'], [4, 8]);
-  const v = c.createRadialGradient(W / 2, H / 2, W * 0.3, W / 2, H / 2, W * 0.85); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(10,4,0,0.55)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
+  /* raios claros atrás da cabeça, chapados como nos cenários 2D */
+  c.save(); c.translate(W / 2, 300); c.fillStyle = 'rgba(255,214,150,0.18)';
+  for (let i = 0; i < 12; i++) { c.rotate(Math.PI / 6); c.beginPath(); c.moveTo(0, 0); c.lineTo(-40, -700); c.lineTo(40, -700); c.closePath(); c.fill(); }
+  c.restore();
+  c.fillStyle = 'rgba(255,226,170,0.35)'; c.beginPath(); c.ellipse(W / 2, 300, 230, 230, 0, 0, 7); c.fill();
+  /* busto: a figura tem 500 x 1000 unidades; mostramos a parte de cima em escala 1,3 */
+  c.save(); c.translate((W - 500 * 1.3) / 2, 40); c.scale(1.3, 1.3);
+  desenharPessoa(c, { ...E.STALIN, humor: 'preocupada' /* sobrancelhas para dentro = olhar duro */ }, { braco: [0.08, 0.02, 0.08, 0.02], boca: 0 });
+  c.restore();
+  /* borda interna de tinta */
+  c.lineWidth = 14; c.strokeStyle = '#1a1410'; c.strokeRect(7, 7, W - 14, H - 14);
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
-
 /* faixa vermelha com rabiscos amarelos (letreiro ilegível, de propósito) */
 export function faixa(seed) {
   const W = 1024, H = 128, cv = tela(W, H), c = cv.getContext('2d'), r = T.rng(seed);
