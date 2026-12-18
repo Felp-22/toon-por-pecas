@@ -58,7 +58,7 @@ export const patio = {
     scene.add(new THREE.HemisphereLight('#4a5a82', '#141820', 0.6));
     const camera = new THREE.PerspectiveCamera(lente(21), 9 / 16, 0.1, 300);
     return {
-      scene, camera, ao: 0.6, aoRaio: 1.0, bloom: { forca: 0.8, raio: 0.5, limiar: 0.95 }, vinheta: 0.65,
+      scene, camera, carro, arco, luzArco, ao: 0.6, aoRaio: 1.0, bloom: { forca: 0.8, raio: 0.5, limiar: 0.95 }, vinheta: 0.65,
       mover(cam, tl) {
         const x = tl / 2.63, u = 0.2 * x + 0.8 * suave(x); /* original: recua e inclina para cima, mais rápido no meio */
         cam.position.set(-0.6 + u * 0.1, 1.0 + u * 0.5, 18.5 + u * 2.2);
