@@ -15,6 +15,8 @@
 
 ## Antes e depois
 
+As imagens ficam fora do git, porque o `.gitignore` do repositório ignora `*.jpg`. Elas estão no disco, em `C:\Trabalho\producao-nullnuclear\toon-por-pecas\casos\ditador-palmas\revisao\`.
+
 - Stálin e pátio, antes: `revisao/folha_trecho_15s.jpg`. A roupa lisa parece peito nu, o cabelo parece quepe e o pátio está vazio.
 - Depois: `revisao/folha_final.jpg`, com 1 quadro a cada 2,5 s do filme inteiro. A túnica tem gola, botões e bolsos, o cabelo está penteado para trás e o pátio tem janelas acesas e vultos.
 - Cozinha, antes e depois: `revisao/antes_cozinha.jpg` e `revisao/depois_cozinha.jpg`. Antes, um pano do varal tampava a mesa.
