@@ -104,11 +104,11 @@ export const capsulasPlanos = [
       c.fov = fov; c.position.set(X, Y, d); c.lookAt(X, Y, 0);
     } }),
   plano(2, () => montarGaleria(), { pos: [XS, YC, D0 / 1.237], alvo: [XS, YC, 0], mm: 28 }, (G, t, tl) => {
-    const v = 1 - suave((tl - 0.25) / 0.3); G.fundo.visible = tl > 0.35; clima(G, 0); G.figuras[IDX].mesh.visible = true; G.vidros[IDX].visible = true;
+    const v = 1 - suave((tl - 0.12) / 0.25); G.fundo.visible = tl > 0.25; clima(G, 0); G.figuras[IDX].mesh.visible = true; G.vidros[IDX].visible = true;
     G.luzes.forEach(l => l.intensity = 14 + 400 * v); G.geral.intensity = 30 + 600 * v; G.hemi.intensity = 0.5 + 6 * v;
   }, { plano: { semLegenda: true, depois: (ctx, tl, t) => {
     /* clarão branco no corte */
-    const fl = 1 - suave(tl / 0.45); if (fl > 0) { ctx.fillStyle = `rgba(255,255,255,${0.9 * fl})`; ctx.fillRect(0, 0, 1080, 1920); }
+    const fl = 1 - suave(tl / 0.3); if (fl > 0) { ctx.fillStyle = `rgba(255,255,255,${0.85 * fl})`; ctx.fillRect(0, 0, 1080, 1920); }
     if (tl < 0.15) ponteiro(ctx, 1 - tl / 0.15);
     if (tl > 0.3) { const a = suave((tl - 0.3) / 0.25), s = 0.9 + 0.1 * a; ctx.save(); ctx.globalAlpha = a; ctx.translate(478, 1235); ctx.scale(s, s);
       ctx.font = '900 190px Poppins'; ctx.textBaseline = 'middle'; const w1 = ctx.measureText('HIT').width, w2 = ctx.measureText('LER').width, x0 = -(w1 + w2) / 2;

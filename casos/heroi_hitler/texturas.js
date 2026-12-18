@@ -184,6 +184,27 @@ export function espinhaDePeixe(seed = 17, tom = [1, 0.6, 0.3]) {
   return pacote({ cor, alt, rough: ru, forca: 1.5 });
 }
 
+/* assoalho de tábuas retas (substitui o taco em espinha: o padrão fazia ganchos escuros que podiam lembrar símbolo) */
+export function tabuado(seed = 31, tom = [1, 0.6, 0.3]) {
+  const S = 1024, r = rng(seed), cor = tela(S, S), alt = tela(S, S), ru = tela(S, S);
+  const c = cor.getContext('2d'), a = alt.getContext('2d'), u = ru.getContext('2d');
+  c.fillStyle = '#3a1e0e'; c.fillRect(0, 0, S, S); a.fillStyle = '#000'; a.fillRect(0, 0, S, S); u.fillStyle = '#aaa'; u.fillRect(0, 0, S, S);
+  const W = 85;
+  for (let i = 0; i * W < S; i++) {
+    let y = -r() * 400;
+    while (y < S) {
+      const comp = 300 + r() * 400, t = 120 + r() * 50;
+      c.fillStyle = `rgb(${(t + 40) * tom[0] | 0},${t * tom[1] | 0},${t * tom[2] | 0})`; c.fillRect(i * W + 2, y + 2, W - 4, comp - 4);
+      for (let k = 0; k < 10; k++) { c.fillStyle = `rgba(60,25,8,${0.12 + r() * 0.18})`; c.fillRect(i * W + 4 + r() * (W - 8), y + 2, 1.5, comp - 4); }
+      a.fillStyle = '#d0d0d0'; a.fillRect(i * W + 2, y + 2, W - 4, comp - 4);
+      u.fillStyle = `#${(80 + r() * 40 | 0).toString(16).repeat(3)}`; u.fillRect(i * W + 2, y + 2, W - 4, comp - 4);
+      y += comp;
+    }
+  }
+  manchas(c, S, S, r, 200, 'rgba(10,5,0,A)', [20, 90], [0.03, 0.1]);
+  return pacote({ cor, alt, rough: ru, forca: 1.5 });
+}
+
 /* veludo vermelho com pregas verticais */
 export function veludo(seed = 19, base = [120, 14, 18], pregas = 16) {
   const S = 512, r = rng(seed), cor = tela(S, S), alt = tela(S, S), c = cor.getContext('2d'), a = alt.getContext('2d');

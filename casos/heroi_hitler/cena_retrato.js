@@ -11,7 +11,7 @@ function montar() {
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#050101');
   const caixa = caixaEm(scene);
   caixa(6, 5, 0.1, T.material(T.repetir(T.papelParede(131, '#4a1a16', '#3a1410', '#8a2a20', '#2a1a10'), 2, 1.6), { roughness: 0.85 }), 0, 2.5, -0.1);
-  const chao = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), T.material(T.repetir(T.espinhaDePeixe(19, [0.7, 0.3, 0.2]), 3, 3))); chao.rotation.x = -Math.PI / 2; chao.position.set(0, 0, 2.5); chao.receiveShadow = true; scene.add(chao);
+  const chao = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), T.material(T.repetir(T.tabuado(19, [0.7, 0.3, 0.2]), 3, 3))); chao.rotation.x = -Math.PI / 2; chao.position.set(0, 0, 2.5); chao.receiveShadow = true; scene.add(chao);
   const mold = T.material(T.madeira(51, [120, 84, 30]), { metalness: 0.4, roughness: 0.35 });
   caixa(1.36, 1.76, 0.08, mold, 0, 1.75, 0.0);
   const ret = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.6), new THREE.MeshStandardMaterial({ map: retratoHitler(), roughness: 0.5, emissive: '#ffffff', emissiveIntensity: 0.04 }));

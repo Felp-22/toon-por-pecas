@@ -16,7 +16,7 @@ function montarCasa() {
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#050403');
   const caixa = caixaEm(scene);
   /* piso de tacos, papel de parede florido com rodapé de madeira, teto de reboco */
-  const piso = new THREE.Mesh(new THREE.PlaneGeometry(7, 7), T.material(T.repetir(T.espinhaDePeixe(43, [0.9, 0.55, 0.32]), 3, 3), { roughness: 0.55 }));
+  const piso = new THREE.Mesh(new THREE.PlaneGeometry(7, 7), T.material(T.repetir(T.tabuado(43, [0.9, 0.55, 0.32]), 3, 3), { roughness: 0.55 }));
   piso.rotation.x = -Math.PI / 2; piso.position.set(0, 0, 0.3); piso.receiveShadow = true; scene.add(piso);
   const papel = T.material(T.repetir(T.papelParede(101), 2.5, 1.3), { roughness: 0.85 });
   const papelLado = T.material(T.repetir(T.papelParede(102), 2.5, 1.3), { roughness: 0.85 });

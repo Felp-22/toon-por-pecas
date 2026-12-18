@@ -24,3 +24,7 @@
 - Fábrica e retrato estourados: luzes e bloom mais baixos.
 - Câmeras que batiam em gente ou em objeto (fila da poupança, jipe, desenho de giz, escada): reposicionadas.
 - Universidade e rua escuras ou estouradas nos rostos: luz de frente ajustada.
+
+## Rodada 2 de revisão
+- Piso da casa e do retrato: taco em espinha (`espinhaDePeixe`) trocado por tábuas retas (`tabuado`, novo em `texturas.js`). O taco fazia ganchos escuros sobre vermelho que podiam lembrar símbolo.
+- P2: clarão branco mais curto (0,3 s em vez de 0,45 s) para o título aparecer antes.
