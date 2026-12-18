@@ -70,6 +70,6 @@ export function desenharLegenda(ctx, blocos, t, vermelha = null) {
 }
 export function desenharTarja(ctx, t) {
   ctx.save(); ctx.font = `900 64px Poppins`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const x = 505; ctx.lineJoin = 'round'; ctx.lineWidth = 10; ctx.strokeStyle = '#1a0304'; ctx.shadowColor = 'rgba(255,30,30,.9)'; ctx.shadowBlur = 28; ctx.strokeText(TARJA.texto, x, TARJA.y);
-  ctx.shadowBlur = 0; ctx.fillStyle = '#ff2b30'; ctx.fillText(TARJA.texto, x, TARJA.y); ctx.restore();
+  const x = 505; ctx.lineJoin = 'round'; ctx.lineWidth = 10; ctx.strokeStyle = '#1a0304'; ctx.shadowColor = 'rgba(255,30,30,.9)'; ctx.shadowBlur = 28; ctx.strokeText(TARJA.texto, x, TARJA.y, 860);
+  ctx.shadowBlur = 0; ctx.fillStyle = '#ff2b30'; ctx.fillText(TARJA.texto, x, TARJA.y, 860); ctx.restore(); /* 860 px: cabe em x 75–935 (área segura) */
 }

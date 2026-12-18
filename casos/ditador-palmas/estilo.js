@@ -15,7 +15,7 @@ export const PALETA = {
 export const TOON = { rampa: [110, 175, 235, 255], contorno: { largura: 0.0022, cor: '#120f12' } };
 /* legenda: regra AREA_SEGURA (centro x 478,5 / y 1440, tamanho até 88, largura até 780) */
 export const LEG = { x: 478.5, y: 1440, larg: 780, size: 88, fonte: 'Poppins', peso: 900, maxChars: 15, maxPalavras: 3, ligacao: ['de', 'do', 'da', 'um', 'uma', 'a', 'o', 'e', 'em', 'na', 'no', 'com', 'sob', 'se', 'que', 'pela', 'para'] };
-export const TARJA = { y: 280, texto: 'LADO SOMBRIO', ate: 7.4 };
+export const TARJA = { y: 280, texto: 'QUEM MANDA NA SUA VIDA?', /* gancho v6 (Felipe, 18/12 noite): tudo nos primeiros 4 s combina com a fala 1 */ ate: 7.4 };
 /* palco reduzido para a área segura: escala .91, centro em x 505, sobe 30 px */
 export const PALCO = { s: 0.91, cx: 505, sobe: 30 };
 export const VERMELHAS = ['FUGIU', 'DELE', 'STÁLIN', '1937', 'REGRA', 'NUNCA', 'APLAUDIR', 'ARDENDO', 'PARAR', 'PRETO', 'RECORTADO', 'RI', 'SILÊNCIO', 'VESTIDO', 'MANHÃ', 'TETO', 'ESCADA', 'VIZINHO', 'VAZIO', 'RIR'];
