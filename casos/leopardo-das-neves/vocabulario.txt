@@ -1,0 +1,9 @@
+# Termos deste caso. Não podem aparecer no método sem a marca [caso: leopardo-das-neves].
+leopardo
+gato
+bichano
+carneiro
+nevasca
+picolé
+rosetas
+penhasco
