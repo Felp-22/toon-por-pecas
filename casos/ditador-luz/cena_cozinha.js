@@ -92,8 +92,8 @@ export const cozinhaOmbro = {
       scene: c.scene, camera, ao: 0.8, aoRaio: 0.35, bloom: { forca: 0.55, raio: 0.5, limiar: 1.3 }, vinheta: 0.55,
       mover(cam, tl, t) {
         c.voce.mesh.visible = true; c.paoFrente.mesh.visible = false; c.garrafa.visible = true; animarVizinho(c.viz, t, true);
-        const u = suave(tl / 1.27);
-        cam.position.set(0.5, 1.78 - u * 0.03, 2.55 - u * 0.15); cam.lookAt(-0.08, 1.05, -0.8);
+        const u = tl / 1.27; /* original: zoom constante ~+9,8%/s, sem frear */
+        cam.position.set(0.5, 1.78 - u * 0.06, 2.55 - u * 0.32); cam.lookAt(-0.08, 1.05, -0.8);
       },
     };
   },
@@ -108,8 +108,8 @@ export const cozinhaProximo = {
       scene: c.scene, camera, ao: false, bloom: { forca: 0.8, raio: 0.6, limiar: 1.15 }, vinheta: 0.5,
       mover(cam, tl, t) {
         c.voce.mesh.visible = false; c.paoFrente.mesh.visible = true; c.garrafa.visible = false; animarVizinho(c.viz, t, false);
-        const u = suave(tl / 2.03);
-        cam.position.set(0.04, 1.02, 1.05 - u * 0.12); cam.lookAt(0.0, 1.17, -0.86);
+        const u = tl / 2.03; /* original: zoom constante ~+9,3%/s */
+        cam.position.set(0.04, 1.02, 1.05 - u * 0.24); cam.lookAt(0.0, 1.17, -0.86);
         c.paoFrente.mesh.position.set(-0.11, 0.8, 0.45); c.paoFrente.mesh.lookAt(cam.position.x, 0.86, cam.position.z);
       },
     };

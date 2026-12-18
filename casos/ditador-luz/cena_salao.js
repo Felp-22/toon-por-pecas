@@ -150,8 +150,8 @@ export const salao = {
     return {
       scene, camera, ao: 0.7, aoRaio: 0.6, bloom: { forca: 0.7, raio: 0.5, limiar: 1.1 }, vinheta: 0.55,
       mover(cam, tl, t) {
-        const u = suave(tl / 2.54);
-        cam.position.set(0, 4.0 - u * 0.1, 11 - u * 0.8); cam.lookAt(0, 2.4 - u * 0.05, -13);
+        const u = tl / 2.54; /* original: avanço constante, zoom ~+20%/s (cresce um pouco por chegar perto) */
+        cam.position.set(0, 4.0 - u * 0.2, 11 - u * 3.05); cam.lookAt(0, 2.4 + u * 0.1, -13);
         const b = Math.sin(t * 2.5) * 0.08;
         orador.redesenhar({ braco: [0.1, 0.05, 1.45 + b, 0.15], boca: (Math.sin(t * 17) > 0.2) ? 0.6 : 0.1 });
       },

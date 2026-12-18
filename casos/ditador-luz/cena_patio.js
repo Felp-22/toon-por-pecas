@@ -60,9 +60,9 @@ export const patio = {
     return {
       scene, camera, ao: 0.6, aoRaio: 1.0, bloom: { forca: 0.8, raio: 0.5, limiar: 0.95 }, vinheta: 0.65,
       mover(cam, tl) {
-        const u = suave(tl / 2.63);
-        cam.position.set(-0.6 + u * 0.1, 1.0 + u * 0.25, 18.5 - u * 1.0);
-        cam.lookAt(3.6, 5.4 + u * 0.25, -4);
+        const x = tl / 2.63, u = 0.2 * x + 0.8 * suave(x); /* original: recua e inclina para cima, mais rápido no meio */
+        cam.position.set(-0.6 + u * 0.1, 1.0 + u * 0.5, 18.5 + u * 2.2);
+        cam.lookAt(3.6, 5.4 + u * 4.3, -4);
       },
     };
   },
