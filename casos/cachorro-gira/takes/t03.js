@@ -55,7 +55,7 @@ function familia(t){
  const barriga=s(t,36.87,39.27),zoom=s(t,42.56,44.47);
  const largura=lerp(e*encontro.largura,1.91,pan)-.89*perto-1.134*barriga-.485*zoom;
  const cx=X*(1-pan+perto+barriga);
- const cy=lerp(Y,-1.044,pan)+.018*perto+.022*barriga+.068*zoom;
+ const cy=lerp(Y,-1.044,pan)+.018*perto+.022*barriga+.068*zoom+(.14*pan+.09*barriga)*largura*(1-zoom); // área segura: rostos dos donos abaixo de y 250
  respirar(t);passeio(t);lembranca(t);filma(suite,cx,cy,largura);
  A.luzSuave(x,W,H,'255,219,173',.17);
  if(dog.g.visible)ator.desenhar(largura/e,1-s(t,29.52,30.03),(cx-X)/e,(cy-Y)/e);

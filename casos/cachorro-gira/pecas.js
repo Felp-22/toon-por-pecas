@@ -502,7 +502,7 @@ export function vinheta(ctx, W, H, forca = 0.55, cor = '10,6,4') {
 }
 export function luzSuave(ctx, W, H, cor = '255,236,200', forca = 0.12, cx = 0.38, cy = 0.36) {
   ctx.save(); ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(W * cx, H * cy, 0, W * cx, H * cy, H * 0.55);
-  g.addColorStop(0, `rgba(${cor},${forca})`); g.addColorStop(1, `rgba(${cor},0)`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
+  g.addColorStop(0, `rgba(${cor},${forca})`); g.addColorStop(1, `rgba(${cor},0)`); ctx.fillStyle = g; ctx.fillRect(-W * 0.3, -H * 0.3, W * 1.6, H * 1.6); ctx.restore(); // passa da borda: também cobre o palco reduzido
 }
 /* ---------- legenda karaokê com contorno ---------- */
 export function palavrasParaTexto(palavras) { return palavras.map(p => `${p.palavra}|${p.ini}|${p.fim}`).join(';'); }
@@ -512,8 +512,8 @@ export function legendaKaraoke(ctx, W, H, blocos, palavras, t, E = LEGENDA) {
   if (!bloco || t > bloco.b + 0.6) return;
   const fs = Math.round(W * E.tamanho); ctx.save(); ctx.font = `${E.peso} ${fs}px ${E.fonte}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
   const esp = fs * 0.36, larg = bloco.words.map(w => ctx.measureText(w.toUpperCase()).width); const total = larg.reduce((a, b) => a + b, 0) + esp * (larg.length - 1);
-  const escala = Math.min(1, W * 0.88 / total); const idade = t - bloco.a, pop = idade < 0.12 ? 0.88 + 0.12 * ease(idade / 0.12) : 1;
-  ctx.translate(W / 2, H * E.altura); ctx.scale(escala * pop, escala * pop); let px = -total / 2;
+  const escala = Math.min(1, W * (E.largura ?? 0.88) / total); const idade = t - bloco.a, pop = idade < 0.12 ? 0.88 + 0.12 * ease(idade / 0.12) : 1;
+  ctx.translate(W * (E.x ?? 0.5), H * E.altura); ctx.scale(escala * pop, escala * pop); let px = -total / 2;
   bloco.words.forEach((w, i) => {
     const info = lista[k0 + i], txt = w.toUpperCase(), falada = info && t >= info.ini - 0.03, atual = info && t >= info.ini - 0.03 && t < (lista[k0 + i + 1]?.ini ?? 99);
     const chave = DESTAQUES.includes(w.toLowerCase()) && falada;

@@ -2,6 +2,7 @@
 // Uma unidade de desenho é a escala do cão. A largura da câmera é dada nessa unidade.
 import { THREE } from '../../nucleo/core.js';
 import { Cao, espDeCirculo, cameraDeCima } from './pecas.js';
+import { pintarCamada } from '../../nucleo/area_segura.js';
 
 export const primeira = { r:.166, a:1.2-(2*2.6+2/3)-.35, vira:-.90,
   largura:3.1*2*Math.tan(Math.PI/12)*9/16 };
@@ -25,7 +26,7 @@ export function protagonista(renderer,ctx,camera){
   cameraDeCima(camera,cx,cy,largura/(2*Math.tan(Math.PI/12)*W/H));
   renderer.setClearColor(0,0);
   renderer.render(cena,camera);
-  ctx.drawImage(renderer.domElement,0,0);
+  pintarCamada(ctx,renderer.domElement);
   // Para conferir a silhueta sem o fundo, em prévias de teste.
   if(window.auditar)window.auditar(renderer.domElement);
  };

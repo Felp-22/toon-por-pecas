@@ -3,7 +3,9 @@ import { criarPalco } from '../../nucleo/palco.js';
 import { blocosDeLegenda, carregarFonte } from '../../nucleo/legenda.js';
 import * as A from './pecas.js';
 import { LEGENDA, FONTE } from './estilo.js';
+import { cameraNoPalco, entrarNoPalco, pintarCamada } from '../../nucleo/area_segura.js';
 export const {W,H,ctx:x,renderer,camera}=criarPalco({fov:30,perto:.05,longe:50});
+cameraNoPalco(camera,W,H); // área segura: ajuste único do palco
 export const T=Math.PI*2, {sin,cos}=Math, s=A.passo;
 export const pulso=(t,a,b,c,d)=>s(t,a,b)-s(t,c,d);
 export function cor(g,...cores){cores.forEach((c,i)=>g.addColorStop(i/(cores.length-1),c));return g}
@@ -13,14 +15,14 @@ export function risco(c,d,f,l=0){const p=new Path2D(d);if(l){c.strokeStyle=f;c.l
 export function tela(w,h){const z=document.createElement('canvas');z.width=w;z.height=h;const c=z.getContext('2d');c.lineJoin=c.lineCap='round';return c}
 export function filma(cena,cx,cy,larg){
  A.cameraDeCima(camera,cx,cy,larg/(2*Math.tan(Math.PI/12)*W/H));
- renderer.render(cena,camera);x.drawImage(renderer.domElement,0,0);
+ renderer.render(cena,camera);pintarCamada(x,renderer.domElement);
 }
 export async function montar(inicio,desenha){
  await carregarFonte(FONTE.nome,FONTE.url,FONTE.peso);
  const words=(await (await fetch('../narracao/palavras.json')).json()).palavras;
  const blocos=blocosDeLegenda(A.palavrasParaTexto(words),99,LEGENDA);
  window.frame=tempo=>{
-  const t=inicio+tempo;x.save();desenha(t);x.restore();
+  const t=inicio+tempo;x.fillStyle='#000';x.fillRect(0,0,W,H);x.save();entrarNoPalco(x,W);desenha(t);x.restore();
   A.vinheta(x,W,H,.52,'23,10,13');
   A.legendaKaraoke(x,W,H,blocos,words,t,LEGENDA);
   return x.canvas.toDataURL('image/jpeg',.95);

@@ -35,3 +35,17 @@ Nos próximos filmes, aplicar I-24 e conferir a cobertura do personagem sem o fu
 ## Modelo das pr?ximas narra??es
 
 A configura??o de Will em `estilo.js` e os dois geradores locais de voz passam a usar `eleven_v4` por orienta??o de Felipe. O identificador e os par?metros foram mantidos. N?o h? trecho novo de compara??o porque a mudan?a s? vale para a pr?xima grava??o. O filme, a narra??o e os efeitos existentes ficam preservados.
+
+## Área segura do vídeo vertical (regra fixa do Felipe, 18/12)
+
+**O que mudou.** Novo `nucleo/area_segura.js` com um ajuste único do palco (`PALCO = { s: .91, cx: 505, yOrig: 362, yDest: 330 }`):
+- a câmera 3D recebe o mapa por `setViewOffset` (`cameraNoPalco`). Ela vê um pouco mais do mundo, então o fundo vai até a borda do quadro, sem faixa preta e sem mudar a perspectiva;
+- as camadas 2D em coordenadas de tela recebem o mesmo mapa pelo contexto (`entrarNoPalco`), e a imagem do renderizador é pintada sem transformação (`pintarCamada`);
+- a legenda sai do palco: centro em (478, 1440), largura até 745, letra de 84 (limite 88). `luzSuave` passa da borda para cobrir o quadro todo.
+- No quarto (trecho 3), a câmera desce um pouco enquanto a cama aparece, para os rostos dos donos ficarem abaixo de y 250.
+
+**Por quê.** No TikTok e no Instagram, a barra do topo, a coluna de botões da direita e o nome do perfil embaixo cobrem a beira do vídeo. Tudo que importa precisa ficar em x 70–1025 de y 250 a 1110 e em x 70–887 de y 1110 a 1500 (`Shared\regras\AREA_SEGURA.md`).
+
+**Antes / depois.** `casos/cachorro-gira/docs/antes_depois_area_segura.jpg`: nove momentos dos três trechos, em cima antes e embaixo depois, com a área segura em verde e a linha dos pés (y 1340) em amarelo.
+
+**Efeito nos próximos vídeos.** Todo take novo chama `cameraNoPalco` logo depois de `criarPalco`, desenha a cena dentro de `entrarNoPalco` e deixa legenda, vinheta e tarja fora. Zoom de câmera até 1,1, com o ponto do zoom na altura do chão. Conferir na folha de quadros com as guias antes de entregar. Os casos antigos não mudam sozinhos.

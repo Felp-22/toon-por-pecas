@@ -5,10 +5,12 @@ import { criarPalco } from '../../../nucleo/palco.js';
 import { blocosDeLegenda, carregarFonte } from '../../../nucleo/legenda.js';
 import * as A from '../pecas.js';
 import { LEGENDA, FONTE } from '../estilo.js';
+import { cameraNoPalco, entrarNoPalco, pintarCamada } from '../../../nucleo/area_segura.js';
 if (window.SEMCONTORNO) LEGENDA.contorno = null; // só para o clipe ANTES/DEPOIS
 const DUR = 15.0, T0 = 0; // T0: onde este take começa no vídeo (legenda usa o tempo do vídeo)
 const { W, H, renderer, ctx, camera } = criarPalco({ fov: 30, perto: 0.1, longe: 50 });
 renderer.setClearColor('#000000');
+cameraNoPalco(camera, W, H); // área segura: ajuste único do palco
 const TAU = Math.PI * 2;
 const pulso = (t, a, dur) => { const u = (t - a) / dur; return u > 0 && u < 1 ? Math.sin(u * Math.PI) : 0; };
 
@@ -93,20 +95,21 @@ let BLOCOS = [], PALAVRAS = [];
 const frente = A.primeiroPlano(W * 1.2 | 0, H * 1.2 | 0);
 window.frame = (t) => {
   const tv = T0 + t;
-  ctx.globalAlpha = 1;
+  ctx.globalAlpha = 1; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  ctx.save(); entrarNoPalco(ctx, W);
   const u=A.passo(t,5.6,7.6);
   let largura=primeira.largura;
   if (u<1) {
     cenaAem(Math.min(t,5.6));
     largura=camera.position.z*2*Math.tan(Math.PI/12)*W/H;
-    renderer.render(cenaA,camera);ctx.drawImage(renderer.domElement,0,0);
+    renderer.render(cenaA,camera);pintarCamada(ctx,renderer.domElement);
     A.luzSuave(ctx,W,H,'255,226,180',.14);
   }
   if (u>0) {
     largura=cenaBem(t);renderer.render(cenaB,camera);
     ctx.save();
     if (u<1) espiral(ctx,W,H,u);
-    ctx.drawImage(renderer.domElement,0,0);
+    pintarCamada(ctx,renderer.domElement);
     A.luzSuave(ctx,W,H,'150,225,215',.13);
     ctx.globalAlpha=.9;ctx.drawImage(frente,-W*.1,-H*.1);
     ctx.restore();
@@ -114,6 +117,7 @@ window.frame = (t) => {
   if (t>=5.6 && t<=7.6) repouso(cao,primeira);
   if (t>=14.9) repouso(cao,voltando);
   ator.desenhar(largura,A.passo(t,6.1,7.28));
+  ctx.restore();
   A.vinheta(ctx,W,H,.45+.19*u,'12,8,9');
   A.legendaKaraoke(ctx, W, H, BLOCOS, PALAVRAS, tv, LEGENDA);
   return ctx.canvas.toDataURL('image/jpeg', 0.92);

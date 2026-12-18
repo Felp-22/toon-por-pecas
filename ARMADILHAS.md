@@ -31,3 +31,5 @@ Problemas que já custaram tempo, com a correção. Número entre colchetes = in
 - [Vídeo completo, PC] O shell Linux do PC (device_bash) não abre: a virtualização está desligada. Usar o PowerShell.
 
 - [I-24] Uma máscara aplicada à cena inteira também recorta o protagonista. Se a troca deve preservar a figura, componha os dois fundos, restaure o recorte e só então desenhe uma vez a figura com sua sombra. Compare a cobertura da camada isolada em cada quadro da passagem. Entre planos, confira o último quadro de um e o primeiro do seguinte antes de avaliar o movimento de câmera.
+
+- [Área segura] Encolher a imagem final do renderizador (escala 0,91) deixa faixa preta nas bordas. Mapear a câmera por `setViewOffset` e pintar a camada 3D sem transformação; só o 2D em coordenadas de tela entra no palco. Preenchimentos de tela cheia dentro do palco (luz, tinta) precisam passar da borda.
