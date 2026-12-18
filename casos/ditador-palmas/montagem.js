@@ -51,11 +51,11 @@ export function blocosLegenda(pal) {
   for (let i = 0; i < out.length; i++) out[i].ate = i + 1 < out.length ? Math.min(out[i + 1].a, out[i].b + 0.6) : out[i].b + 0.6;
   return out;
 }
-export function desenharLegenda(ctx, blocos, t) {
+export function desenharLegenda(ctx, blocos, t, vermelha = null) {
   const c = blocos.find(x => t >= x.a - 0.03 && t < x.ate); if (!c) return;
   const age = t - c.a; const pop = age < 0.09 ? 0.86 + 0.14 * clamp(age / 0.09) : 1;
   let fs = LEG.size; ctx.font = `${LEG.peso} ${fs}px ${LEG.fonte}`;
-  const partes = c.w.map(w => ({ w, red: VERMELHAS.includes(w.replace(/[?]/g, '')) }));
+  const partes = c.w.map(w => ({ w, red: vermelha ? vermelha(c.a) : VERMELHAS.includes(w.replace(/[?]/g, '')) }));
   const esp = fs * 0.28; const medir = () => partes.reduce((s, p) => s + ctx.measureText(p.w).width, 0) + esp * (partes.length - 1);
   let L = medir(); if (L > LEG.larg) { fs = Math.floor(fs * LEG.larg / L); ctx.font = `${LEG.peso} ${fs}px ${LEG.fonte}`; L = medir(); }
   ctx.save(); ctx.translate(LEG.x, LEG.y); ctx.scale(pop, pop); ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
