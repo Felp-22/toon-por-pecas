@@ -12,6 +12,10 @@
 - Som em camadas feito na ElevenLabs (vento, cidade, poste, eco, gente, lâmpadas, tensão), somado cerca de 16 dB abaixo da voz. Os scripts ficam fora deste repositório: `ferramentas\gerar_camadas.py` e `ferramentas\mixar_camadas.py`.
 - Nada do original entra no render: o código não lê a pasta `referencia`. A referência só aparece no lado a lado.
 
+## Rodada 2: câmera e som medidos no original
+- O Felipe achou a câmera lenta demais. Medi o original com rastreamento de pontos (`ferramentas\medir_camera.py`): a câmera já entra andando, em velocidade quase constante, e o teste anterior andava de 2 a 5 vezes menos. Os 3 planos agora batem com o original (tabela em MEDIDAS_CAMERA.md).
+- Som: o ambiente ficou no nível do original, de 32 a 33 dB abaixo da voz, e o golpe do corte do pátio ficou 16 dB abaixo. Corrigi um erro do mixador: um fade de 0 s virava 1 s e apagava o golpe.
+
 ## Antes e depois (local, não sobe)
 - Antes: `C:\Trabalho\producao-nullnuclear\entrega\final.mp4` (ditador-palmas reprovado).
 - Depois (teste): `C:\Trabalho\producao-nullnuclear\entrega\teste_luz\lado_a_lado.mp4` (3 planos, nosso x original, primeiro com o nosso som e depois com o som original), mais `patio.mp4`, `cozinha.mp4` e `salao.mp4` em 1080x1920.
