@@ -35,7 +35,7 @@ function montarPatioNoite() {
   dir.redesenhar({ braco: [0.3, 0.1, 0.3, 0.1], olhar: -0.3 });
   /* luz fraca de uma porta aberta perto do grupo */
   const porta = new THREE.SpotLight('#ffc98a', 22, 12, 0.6, 0.8, 1.5); porta.position.set(1.5, 3.2, 15.5); porta.target.position.copy(GRUPO).add(new THREE.Vector3(0, 1.2, 0)); porta.castShadow = true; porta.shadow.mapSize.set(1024, 1024); porta.shadow.bias = -0.002; scene.add(porta, porta.target);
-  PT = { scene, carro, grupo, agA, dir, agB, visual: { ao: m.ao, aoRaio: m.aoRaio, bloom: m.bloom, vinheta: m.vinheta } };
+  PT = { scene, carro, grupo, agA, dir, agB, visual: { exposicao: 1.45, ao: m.ao, aoRaio: m.aoRaio, bloom: m.bloom, vinheta: m.vinheta } };
   return PT;
 }
 const patioPlanos = [
@@ -143,7 +143,7 @@ function montarQuarto() {
   botas.mesh.position.set(1.6, 0, -Z - 0.35); scene.add(botas.mesh);
   /* mala pronta perto da porta */
   const couro = new THREE.MeshStandardMaterial({ color: '#4a2c18', roughness: 0.6 });
-  { const lm = new THREE.PointLight('#c8d4ff', 1.6, 2.4, 1.5); lm.position.set(-0.2, 1.1, -0.9); scene.add(lm); } /* luar rebatido na mala */
+  const luzMala = new THREE.PointLight('#c8d4ff', 4, 3, 1.5); luzMala.position.set(-0.2, 1.1, -0.9); scene.add(luzMala); /* luar rebatido na mala (rodada 4: mais forte, a mala tem de aparecer) */
   caixa(0.62, 0.42, 0.2, couro, 0.2, 0.21, -1.82); caixa(0.16, 0.03, 0.04, new THREE.MeshStandardMaterial({ color: '#1a120c' }), 0.2, 0.45, -1.82);
   for (const x of [-0.18, 0.18]) caixa(0.03, 0.43, 0.21, new THREE.MeshStandardMaterial({ color: '#2a1a0e' }), 0.2 + x, 0.21, -1.82);
   /* cama de ferro com colchão, travesseiro e cobertor escuro */
@@ -174,21 +174,21 @@ function montarQuarto() {
   const sol = new THREE.DirectionalLight('#fff4e0', 0); sol.position.set(-X - 4, 4, -0.5); sol.target.position.set(0.5, 0, 0); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 0.5, far: 15 }); sol.shadow.bias = -0.001; scene.add(sol, sol.target);
   const hemi = new THREE.HemisphereLight('#5a5660', '#1a1410', 0.3); scene.add(hemi);
   const morno = new THREE.PointLight('#d8a070', 1.2, 6, 1.8); morno.position.set(0.8, 2.4, 1.2); scene.add(morno);
-  Q = { scene, voce, coberta, trav, cad, papeis, botas, luzCorr, lua, farol, sol, hemi, morno, visual: { ao: 0.75, aoRaio: 0.35, bloom: { forca: 0.6, raio: 0.5, limiar: 1.1 }, vinheta: 0.65 } };
+  Q = { scene, voce, coberta, trav, cad, papeis, botas, luzCorr, lua, farol, sol, hemi, morno, luzMala, visual: { exposicao: 1.5, ao: 0.75, aoRaio: 0.35, bloom: { forca: 0.6, raio: 0.5, limiar: 1.1 }, vinheta: 0.65 } };
   return Q;
 }
 function quarto(Q, t, modo, tl = 0) {
   const manha = modo === 'manha';
-  Q.voce.mesh.visible = !manha; Q.coberta.visible = !manha; Q.cad.visible = manha; Q.papeis.visible = manha;
+  Q.voce.mesh.visible = !manha; Q.coberta.visible = false; /* rodada 4: "dorme vestido": deitado por cima da cama, de jaqueta e botinas, sem coberta */ Q.cad.visible = manha; Q.papeis.visible = manha;
   Q.lua.intensity = manha ? 0 : 30; Q.sol.intensity = manha ? 14 : 0; Q.hemi.intensity = manha ? 2.2 : 0.9; Q.morno.intensity = manha ? 20 : 9; Q.morno.color.set(manha ? '#e8eef8' : '#d8a070');
   Q.luzCorr.intensity = modo === 'fresta' ? 4 : 0; Q.botas.mesh.visible = modo === 'fresta';
   Q.farol.intensity = 0;
-  if (!manha) { const q = Math.floor(t * 12); if (Q._q !== q) { Q._q = q; Q.voce.redesenhar({ piscar: (t % 4.2) > 4.05 ? 1 : 0, olhar: modo === 'cama' ? -0.2 : 0, braco: [0.15, 0.05, 0.15, 0.05] }); } }
+  if (!manha) { const q = Math.floor(t * 12); if (Q._q !== q) { Q._q = q; Q.voce.redesenhar({ piscar: modo === 'dorme' ? 1 : (t % 4.2) > 4.05 ? 1 : 0, olhar: modo === 'cama' ? -0.2 : 0, braco: [0.15, 0.05, 0.15, 0.05] }); } }
 }
 const qz = () => montarQuarto();
 const CAMA = { pos: [0.45, 2.4, 0.95], alvo: [-1.3, 0.5, -1.05], mm: 26 };
 const quartoPlanos = [
-  plano(28, qz, CAMA, (Q, t) => quarto(Q, t, 'cama')),
+  plano(28, qz, CAMA, (Q, t) => quarto(Q, t, 'dorme')),
   /* P29: porta branca e a mala */
   plano(29, qz, { pos: [-0.9, 1.35, 1.1], alvo: [0.75, 0.95, -2], mm: 26 }, (Q, t) => quarto(Q, t, 'cama')),
   plano(30, qz, CAMA, (Q, t) => quarto(Q, t, 'cama')),
@@ -198,7 +198,7 @@ const quartoPlanos = [
     Q.farol.intensity = 260 * Math.min(1, tl / 0.2) * (1 - suave((tl - 1.2) / 0.2)); Q.farol.target.position.set(lerp(-1.4, 1.8, u), 3.0, lerp(1.6, -1.8, u)); }),
   /* P33: escuro, fresta de luz embaixo da porta e as botas passando para a esquerda (~218 px/s medido) */
   plano(33, qz, { pos: [0.9, 0.11, -1.5], alvo: [0.9, 0.12, -2.4], mm: 40 }, (Q, t, tl) => {
-    quarto(Q, t, 'fresta'); Q.hemi.intensity = 0.02; Q.lua.intensity = 0; Q.morno.intensity = 0;
+    quarto(Q, t, 'fresta'); Q.hemi.intensity = 0.5; Q.lua.intensity = 6; Q.morno.intensity = 2; /* rodada 4: porta e botas legíveis */
     /* 218 px/s na escala 1080: largura visível na distância das botas (0,85 m) = 0,85·20,25/40 m */
     const v = 218 / 1080 * (0.85 * 20.25 / 40); Q.botas.mesh.position.x = 1.05 - v * tl;
     const q = Math.floor(t * 15); if (Q._qb !== q) { Q._qb = q; Q.botas.redesenhar({ f: t * 0.9 }); } }),
@@ -226,15 +226,15 @@ function montarEscada() {
   /* lâmpadas de parede quentes */
   for (const [y, z] of [[2.4, -0.5], [4.4, -4.5]]) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), emissor('#ffd8a0', 7)); b.position.set(LARG / 2 - 0.05, y, z); scene.add(b);
     const l = new THREE.PointLight('#ffc888', 6, 7, 1.6); l.position.set(LARG / 2 - 0.25, y, z); l.castShadow = true; l.shadow.mapSize.set(1024, 1024); l.shadow.bias = -0.003; scene.add(l); }
-  scene.add(new THREE.HemisphereLight('#6a5a48', '#100a06', 0.9)); const enche = new THREE.PointLight('#ffc888', 4, 6, 1.6); enche.position.set(0.3, 2.6, 1.6); scene.add(enche);
+  scene.add(new THREE.HemisphereLight('#6a5a48', '#100a06', 1.6)); const enche = new THREE.PointLight('#ffc888', 4, 6, 1.6); enche.position.set(0.3, 2.6, 1.6); scene.add(enche);
   const ag = [[E.AGENTE_A, 0.12, 0], [E.AGENTE_B, -0.22, 0.9]].map(([o, x, atraso]) => { const p = recorte({ ...o, costas: true }, { altura: 1.84, res: 1.2 }); p.mesh.position.x = x; scene.add(p.mesh); return { p, x, atraso }; });
-  ES = { scene, ag, RISE, RUN, visual: { ao: 0.7, aoRaio: 0.35, bloom: { forca: 0.6, raio: 0.5, limiar: 1.1 }, vinheta: 0.65 } };
+  ES = { scene, ag, RISE, RUN, visual: { exposicao: 1.6, ao: 0.7, aoRaio: 0.35, bloom: { forca: 0.6, raio: 0.5, limiar: 1.1 }, vinheta: 0.65 } };
   return ES;
 }
 const escadaPlanos = [
   plano(32, montarEscada, { pos: [0.1, 1.75, 2.6], alvo: [0, 2.0, -2.5], mm: 26 }, (S, t, tl) => {
-    for (const a of S.ag) { const zf = 0.95 - (tl * 0.95 + 0.4) + a.atraso; /* ~0,95 m/s na horizontal */
-      const i = Math.max(0, (0.6 - zf) / S.RUN); a.p.mesh.position.set(a.x, Math.max(0, Math.floor(i + 0.5)) * S.RISE + Math.abs(Math.sin(tl * 6.5 + a.atraso)) * 0.03, zf); }
+    for (const a of S.ag) { const zf = -0.9 - tl * 0.95 + a.atraso * 0.75; /* rodada 4: começam mais acima para as botas aparecerem nos degraus */ /* ~0,95 m/s na horizontal */
+      const i = Math.max(0, (0.6 - zf) / S.RUN); a.p.mesh.position.set(a.x, (Math.max(0, Math.floor(i + 0.5)) + 1) * S.RISE /* rodada 4: pisa no topo do degrau (antes afundava um degrau e escondia as botas) */ + Math.abs(Math.sin(tl * 6.5 + a.atraso)) * 0.03, zf); }
   }),
 ];
 
