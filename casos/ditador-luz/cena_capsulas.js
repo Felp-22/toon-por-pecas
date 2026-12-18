@@ -55,12 +55,12 @@ function montarGaleria() {
   for (let i = 0; i < DITADORES.length; i += 3) { const s = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 0.32), new THREE.MeshBasicMaterial({ map: tn, transparent: true, color: new THREE.Color(2.2, 2.2, 2.2) })); s.position.set(i * ESP + ESP * 0.5, 3.55, -1.25); scene.add(s); }
   const vidro = new THREE.MeshPhysicalMaterial({ color: '#cfe3ee', roughness: 0.05, metalness: 0, transparent: true, opacity: 0.14, side: THREE.DoubleSide, depthWrite: false, clearcoat: 1 });
   const metal = new THREE.MeshStandardMaterial({ color: '#2a2a30', roughness: 0.35, metalness: 0.8 });
-  const luzes = [], tampas = [], figuras = [];
+  const luzes = [], tampas = [], figuras = [], vidros = [];
   DITADORES.forEach(([nome, o], i) => {
     const x = i * ESP;
     const base = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.66, 0.16, 40), metal); base.position.set(x, 0.08, 0); base.receiveShadow = true; scene.add(base);
     const anel = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.02, 8, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color('#cfe4ff').multiplyScalar(0.9) })); anel.rotation.x = Math.PI / 2; anel.position.set(x, 0.17, 0); scene.add(anel); tampas.push(anel);
-    const cil = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.58, 2.4, 48, 1, true), vidro); cil.position.set(x, 1.36, 0); cil.renderOrder = 2; scene.add(cil);
+    const cil = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.58, 2.4, 48, 1, true), vidro); cil.position.set(x, 1.36, 0); cil.renderOrder = 2; scene.add(cil); vidros.push(cil);
     for (const a of [-0.5, 0.35]) { const brilho = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 2.3), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.22, depthWrite: false })); brilho.position.set(x + Math.sin(a) * 0.57, 1.36, Math.cos(a) * 0.57); brilho.lookAt(x + Math.sin(a) * 3, 1.36, Math.cos(a) * 3); scene.add(brilho); }
     const topo = new THREE.Mesh(new THREE.CylinderGeometry(0.64, 0.62, 0.2, 40), metal); topo.position.set(x, 2.66, 0); scene.add(topo);
     const disco = new THREE.Mesh(new THREE.CircleGeometry(0.42, 32), new THREE.MeshBasicMaterial({ color: new THREE.Color('#fff6e6').multiplyScalar(1.2) })); disco.rotation.x = Math.PI / 2; disco.position.set(x, 2.555, 0); scene.add(disco); tampas.push(disco);
@@ -73,7 +73,7 @@ function montarGaleria() {
   const verm = new THREE.PointLight('#ff1a1a', 0, 12, 1.4); verm.position.set(XS, 3.6, 2.5); scene.add(verm);
   const hemi = new THREE.HemisphereLight('#6a5a70', '#200608', 0.5); scene.add(hemi);
   const geral = new THREE.SpotLight('#ffd8d0', 30, 30, 1.0, 1, 1.3); geral.position.set(XS, 4.2, 6); geral.target.position.set(XS, 1, 0); scene.add(geral, geral.target);
-  G = { scene, luzes, tampas, figuras, fundo, verm, hemi, geral, visual: { ao: 0.5, aoRaio: 0.4, bloom: { forca: 0.55, raio: 0.5, limiar: 1.0 }, vinheta: 0.6 } };
+  G = { scene, luzes, tampas, figuras, vidros, fundo, verm, hemi, geral, visual: { ao: 0.5, aoRaio: 0.4, bloom: { forca: 0.55, raio: 0.5, limiar: 1.0 }, vinheta: 0.6 } };
   return G;
 }
 
@@ -91,7 +91,9 @@ const D0 = 4.0, YC = 1.6; /* distância inicial da câmera às cápsulas */
 /* calibração medida: o pan saiu -5278 px contra -6219 px no original (o fundo fica mais longe que as cápsulas) */
 const CAL_PAN = 1.283; /* rodada 1: 1,178 deu -5708 px; rodada 2 corrige pela razão de novo */
 export const capsulasPlanos = [
-  plano(1, () => montarGaleria(), { mm: 28 }, (G, t) => { clima(G, suave((t - 3.75) / 0.8)); G.fundo.visible = false; }, {
+  plano(1, () => montarGaleria(), { mm: 28 }, (G, t) => { clima(G, suave((t - 3.75) / 0.8)); G.fundo.visible = false;
+    /* rodada 4 ("um desses ditadores fugiu"): a cápsula do Stálin está vazia e sem vidro no P1 */
+    G.figuras[IDX].mesh.visible = false; G.vidros[IDX].visible = false; }, {
     plano: { depois: (ctx, tl, t) => { ponteiro(ctx); desenharTarja(ctx, t); } },
     /* pan, avanço e subida medidos: dx -6219 px, dy +595 px, zoom +23,7%, cada um com o perfil por terço medido */
     mover(c, tl, t, M) {
@@ -102,7 +104,7 @@ export const capsulasPlanos = [
       c.fov = fov; c.position.set(X, Y, d); c.lookAt(X, Y, 0);
     } }),
   plano(2, () => montarGaleria(), { pos: [XS, YC, D0 / 1.237], alvo: [XS, YC, 0], mm: 28 }, (G, t, tl) => {
-    const v = 1 - suave((tl - 0.25) / 0.3); G.fundo.visible = tl > 0.35; clima(G, 0);
+    const v = 1 - suave((tl - 0.25) / 0.3); G.fundo.visible = tl > 0.35; clima(G, 0); G.figuras[IDX].mesh.visible = true; G.vidros[IDX].visible = true;
     G.luzes.forEach(l => l.intensity = 14 + 400 * v); G.geral.intensity = 30 + 600 * v; G.hemi.intensity = 0.5 + 6 * v;
   }, { plano: { semLegenda: true, depois: (ctx, tl, t) => {
     /* clarão branco no corte */
