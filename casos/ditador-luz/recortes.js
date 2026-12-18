@@ -54,6 +54,9 @@ function braco(c, ox, oy, a1, a2, lado, cor, pele, r, mao = 'aberta') {
     for (let i = -1; i <= 2; i++) { elipse(c, i * 13 - 4, 46, 6.5, 16, i * 0.12); c.fill(); contorno(c, 2.5); }
     elipse(c, -30, 12, 8, 17, 0.8); c.fill(); contorno(c, 2.5);
   } else {
+    /* rodada 4: colher na mão fechada (jantar); o cabo atravessa o punho e a concha fica além dos dedos */
+    if (mao === 'colher' || mao === 'colherCheia') { c.fillStyle = '#c9ccd2'; retRed(c, -6, -30, 12, 100, 6); c.fill(); contorno(c, 2.5); elipse(c, 0, 92, 20, 28); c.fill(); contorno(c, 3);
+      if (mao === 'colherCheia') { c.fillStyle = '#a8662e'; elipse(c, 0, 94, 15, 18); c.fill(); c.fillStyle = '#e8c24a'; elipse(c, -5, 88, 6, 6); c.fill(); } }
     c.fillStyle = pele; elipse(c, 0, 12, 28, 28); c.fill(); contorno(c, 3);
     c.strokeStyle = 'rgba(80,40,30,0.5)'; c.lineWidth = 2; for (let i = -1; i <= 1; i++) { c.beginPath(); c.moveTo(i * 10, 8); c.lineTo(i * 10, 30); c.stroke(); }
   }
@@ -268,8 +271,8 @@ export function desenharPessoa(c, o, a = {}) {
   const desenhaBraco = (lado, a1, a2) => {
     const cor = manga || R.base;
     if (o.roupa === 'listras') { /* manga listrada: desenha base e listras por cima, retas */
-      braco(c, 250 + lado * 118, 336, a1, a2, lado, R.base, o.pele, r, a.mao || 'aberta');
-    } else braco(c, 250 + lado * 118, 336, a1, a2, lado, cor, o.pele, r, a.mao || 'aberta');
+      braco(c, 250 + lado * 118, 336, a1, a2, lado, R.base, o.pele, r, (lado > 0 ? a.maoD : a.maoE) || a.mao || 'aberta');
+    } else braco(c, 250 + lado * 118, 336, a1, a2, lado, cor, o.pele, r, (lado > 0 ? a.maoD : a.maoE) || a.mao || 'aberta');
   };
   /* braços atrás quando abaixados, à frente quando a pose cruza o tronco */
   const frenteE = a.frente || br[0] < -0.2, frenteD = a.frente || br[2] < -0.2;
@@ -277,6 +280,15 @@ export function desenharPessoa(c, o, a = {}) {
   corpo(c, o, a, r);
   if (o.costas) cabecaCostas(c, o, r); else cabeca(c, o, a, r);
   if (frenteE) desenhaBraco(-1, br[0], br[1]); if (frenteD) desenhaBraco(1, br[2], br[3]);
+}
+
+/* rodada 4: ângulos do braço para a mão chegar ao ponto (x, y) da figura (500 x 1000). Cotovelo para fora. */
+export function bracoAte(lado, x, y) {
+  const L1 = 165, L2 = 178, sx = 250 + lado * 118, sy = 336, dx = (x - sx) * lado, dy = y - sy;
+  const d = Math.min(L1 + L2 - 1, Math.max(Math.abs(L1 - L2) + 1, Math.hypot(dx, dy))), fi = Math.atan2(dx, dy);
+  const al = Math.acos((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d)), a1 = fi + al;
+  const ex = Math.sin(a1) * L1, ey = Math.cos(a1) * L1, k = d / Math.hypot(dx, dy) || 1;
+  return [a1, Math.atan2(dx * k - ex, dy * k - ey) - a1];
 }
 
 /* recorte: plano com textura desenhada. altura em metros da figura (1000 unidades). corte = fração de cima mostrada (1 = inteira).
@@ -295,7 +307,7 @@ export function recorte(o, { altura = 1.7, corte = 1, res = 1, desfoque = 0, a =
   const larguraM = altura * (cv.width / res) / 1000, alturaM = altura * corte;
   const geo = new THREE.PlaneGeometry(larguraM, alturaM); geo.translate(0, alturaM / 2, 0);
   const mat = new THREE.MeshStandardMaterial({ map: t, alphaTest: 0.5, transparent: false, roughness: 0.92, metalness: 0, side: THREE.DoubleSide });
-  if (desfoque) { mat.alphaTest = 0.02; mat.transparent = true; mat.depthWrite = false; }
+  /* rodada 4: nenhum recorte fica transparente, nem os desfocados (antes: alphaTest 0,02 + transparent deixava ver através) */
   const mesh = new THREE.Mesh(geo, mat); mesh.castShadow = sombra; mesh.receiveShadow = true; mesh.userData.recorte = true;
   mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: t, alphaTest: 0.5 });
   mesh.customDistanceMaterial = new THREE.MeshDistanceMaterial({ map: t, alphaTest: 0.5 });

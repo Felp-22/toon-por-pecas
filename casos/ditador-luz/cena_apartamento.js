@@ -2,7 +2,7 @@
    Todas as câmeras usam o avanço medido no original (camMedida via plano()). */
 import * as THREE from 'three';
 import * as T from './texturas.js';
-import { recorte } from './recortes.js';
+import { recorte, bracoAte } from './recortes.js';
 import { plano, bocaNarracao, suave } from './luz.js';
 import * as E from './elenco.js';
 import { retrato, cadeiraGeo } from './cena_salao.js';
@@ -59,13 +59,27 @@ function montarCozinha() {
   caixa(1.16, 0.04, 0.86, toalha, 0, 0.76, -0.3); caixa(1.18, 0.16, 0.88, toalha, 0, 0.67, -0.3);
   for (const [x, z] of [[-0.52, -0.68], [0.52, -0.68], [-0.52, 0.08], [0.52, 0.08]]) caixa(0.06, 0.6, 0.06, madeira, x, 0.3, z);
   const cad = new THREE.Mesh(cadeiraGeo(), madeira); cad.position.set(0.05, 0, -1.1); cad.rotation.y = Math.PI; cad.castShadow = true; scene.add(cad);
-  const garrafa = new THREE.Group(); garrafa.position.set(-0.12, 0.78, -0.12); scene.add(garrafa);
+  const garrafa = new THREE.Group(); garrafa.position.set(-0.4, 0.78, -0.3); scene.add(garrafa);
   const gm = new THREE.MeshStandardMaterial({ color: '#3c4a40', roughness: 0.15, metalness: 0.2 });
   const g1 = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.055, 0.24, 20), gm); g1.position.y = 0.12; g1.castShadow = true; garrafa.add(g1);
   const g2 = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.045, 0.1, 16), gm); g2.position.y = 0.29; garrafa.add(g2);
   const pratoMat = new THREE.MeshStandardMaterial({ color: '#e6e0d2', roughness: 0.35 });
-  for (const [x, z] of [[0.18, -0.42], [0.3, 0.0], [-0.2, -0.05]]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.1, 0.015, 28), pratoMat); p.position.set(x, 0.786, z); p.castShadow = p.receiveShadow = true; scene.add(p); }
-  const pao = new THREE.Mesh(new THREE.SphereGeometry(0.15, 24, 16), new THREE.MeshStandardMaterial({ color: '#9b5a22', roughness: 0.7 })); pao.scale.set(1.25, 0.45, 0.8); pao.position.set(0.42, 0.83, -0.28); pao.castShadow = true; scene.add(pao);
+  /* rodada 4: o jantar servido. Prato com tigela de sopa vermelha (borsch) e creme para o vizinho e para você;
+     batatas e pão fatiado no meio; um prato com batatas para a terceira família */
+  const tigelaGeo = new THREE.LatheGeometry([[0.0, 0], [0.055, 0], [0.085, 0.02], [0.1, 0.06], [0.096, 0.064]].map(([x, y]) => new THREE.Vector2(x, y)), 28);
+  const tigelaMat = new THREE.MeshStandardMaterial({ color: '#e9e2d0', roughness: 0.35, side: THREE.DoubleSide });
+  const sopaMat = new THREE.MeshStandardMaterial({ color: '#9c2a22', roughness: 0.25 }), cremeMat = new THREE.MeshStandardMaterial({ color: '#f4efe2', roughness: 0.5 });
+  const batataMat = new THREE.MeshStandardMaterial({ color: '#d9b25a', roughness: 0.6 });
+  const prato = (x, z, sopa) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.1, 0.015, 28), pratoMat); p.position.set(x, 0.786, z); p.castShadow = p.receiveShadow = true; scene.add(p);
+    if (sopa) { const tg = new THREE.Mesh(tigelaGeo, tigelaMat); tg.position.set(x, 0.794, z); tg.castShadow = true; scene.add(tg);
+      const sp = new THREE.Mesh(new THREE.CircleGeometry(0.088, 28), sopaMat); sp.rotation.x = -Math.PI / 2; sp.position.set(x, 0.846, z); scene.add(sp);
+      const cr = new THREE.Mesh(new THREE.SphereGeometry(0.025, 12, 8), cremeMat); cr.scale.y = 0.35; cr.position.set(x + 0.02, 0.848, z - 0.01); scene.add(cr); }
+    else for (const [dx, dz] of [[-0.04, 0.02], [0.04, -0.01], [0.0, -0.05]]) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 10), batataMat); b.scale.y = 0.8; b.position.set(x + dx, 0.81, z + dz); b.castShadow = true; scene.add(b); } };
+  prato(-0.02, -0.52, true); prato(0.05, -0.04, true); prato(0.38, -0.3, false);
+  /* pão no meio da mesa, já cortado */
+  const pao = new THREE.Mesh(new THREE.SphereGeometry(0.12, 24, 16), new THREE.MeshStandardMaterial({ color: '#9b5a22', roughness: 0.7 })); pao.scale.set(1.25, 0.5, 0.8); pao.position.set(-0.32, 0.81, 0.0); pao.castShadow = true; scene.add(pao);
+  const miolo = new THREE.MeshStandardMaterial({ color: '#e8d2a2', roughness: 0.8 });
+  for (let i = 0; i < 2; i++) { const f = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.018, 18), miolo); f.rotation.z = 1.2; f.position.set(-0.13 + i * 0.03, 0.81, 0.02 + i * 0.01); f.castShadow = true; scene.add(f); }
   /* luz: pendente no meio do cômodo (fio, cúpula, lâmpada) com sombra; janela fria fraca */
   caixa(0.01, TETO - 2.55, 0.01, fio, 0.12, (TETO + 2.55) / 2, -0.3);
   const cupula = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.18, 24, 1, true), new THREE.MeshStandardMaterial({ color: '#d9d3c3', roughness: 0.5, side: THREE.DoubleSide })); cupula.position.set(0.12, 2.5, -0.3); scene.add(cupula);
@@ -80,6 +94,8 @@ function montarCozinha() {
   viz.mesh.position.set(-0.02, 0.5, -0.86); viz.mesh.receiveShadow = false; scene.add(viz.mesh);
   const voceCostas = recorte({ ...E.VOCE, costas: true, sentado: true }, { altura: 1.7, corte: 0.66, res: 1.4, desfoque: 9 });
   voceCostas.mesh.position.set(0.62, 0.3, 1.55); voceCostas.mesh.rotation.y = -0.35; scene.add(voceCostas.mesh);
+  /* de costas para a lampada: luz propria leve para nao virar mancha preta no celular */
+  voceCostas.mesh.material.emissive = new THREE.Color(0xffffff); voceCostas.mesh.material.emissiveMap = voceCostas.mesh.material.map; voceCostas.mesh.material.emissiveIntensity = 0.45; voceCostas.mesh.material.needsUpdate = true;
   /* você do outro lado da mesa, de frente (P26 e plano geral) */
   const voceFrente = recorte({ ...E.VOCE, sentado: true }, { altura: 1.7, corte: 0.66, res: 2.0, largura: 900 });
   voceFrente.mesh.position.set(0.05, 0.5, 0.55); voceFrente.mesh.rotation.y = Math.PI; scene.add(voceFrente.mesh);
@@ -102,18 +118,35 @@ function cozinhaEstado(K, t, tipo, { silencio = false } = {}) {
   K.outros.forEach(x => { x.p.mesh.visible = geral; });
   if (geral && K._q !== Math.floor(t * 12)) { K._q = Math.floor(t * 12); K.outros.forEach(x => x.p.redesenhar({ piscar: piscar(t, x.fase), olhar: silencio ? 0.6 : 0 })); }
 }
-function falaVizinho(K, t, { gesto = false, sussurro = false } = {}) {
-  const boca = sussurro ? bocaNarracao(t, 39.7, 42.5) * 0.45 : bocaNarracao(t, 15.0, 18.6);
-  const braco = gesto ? [0.14, -0.35, 1.32 + Math.sin(t * 2.2) * 0.12, 0.25 + Math.sin(t * 2.2 + 1) * 0.1] : [0.14, -0.35, 0.14, -0.35];
-  K.viz.redesenhar({ boca, piscar: piscar(t), olhar: gesto ? 0.35 : 0.1, braco });
+/* rodada 4: comer de verdade. Ciclo de 2,4 s: colher no prato, sobe cheia até a boca, boca abre, desce e mastiga.
+   Pontos na figura (500 x 1000): mesa na altura ~495 nos recortes sentados; boca em (250, 245). */
+const lerpN = (a, b, u) => a + (b - a) * u;
+function comer(t, fase = 0, { parado = -1 } = {}) {
+  const P = 2.4, u = parado >= 0 ? parado : (((t + fase) % P) + P) % P / P;
+  const sobe = suave((u - 0.28) / 0.2) * (1 - suave((u - 0.64) / 0.2));
+  const [a1, a2] = bracoAte(1, lerpN(300, 296, sobe), lerpN(468, 318, sobe));
+  const cheia = u > 0.26 && u < 0.6;
+  const naBoca = u > 0.5 && u < 0.64, mastiga = u > 0.66 || u < 0.2;
+  const boca = parado >= 0 ? 0 : naBoca ? 0.55 : mastiga ? 0.08 + 0.18 * Math.abs(Math.sin((t + fase) * 9)) : 0;
+  return { braco: [...bracoAte(-1, 196, 478), a1, a2], maoD: cheia ? 'colherCheia' : 'colher', frente: true, boca };
 }
-
+function falaVizinho(K, t, { gesto = false, sussurro = false, come = false, parado = -1 } = {}) {
+  K.viz.mesh.rotation.x = sussurro ? 0.1 : 0;
+  if (come || parado >= 0) { K.viz.redesenhar({ ...comer(t, 0.3, { parado }), piscar: piscar(t), olhar: 0.1 }); return; }
+  const boca = sussurro ? bocaNarracao(t, 39.7, 42.5) * 0.45 : bocaNarracao(t, 15.0, 18.6);
+  /* falando: segura a colher; no gesto a mão da colher acompanha a fala; no sussurro a outra mão tapa o lado da boca */
+  const braco = gesto ? [...bracoAte(-1, 196, 478), 1.32 + Math.sin(t * 2.2) * 0.12, 0.25 + Math.sin(t * 2.2 + 1) * 0.1]
+    : sussurro ? [...bracoAte(-1, 168, 262), ...bracoAte(1, 300, 468)] : [...bracoAte(-1, 196, 478), ...bracoAte(1, 300, 468)];
+  K.viz.redesenhar({ boca, piscar: piscar(t), olhar: gesto ? 0.35 : sussurro ? 0.5 : 0.1, braco, maoD: 'colher', frente: true });
+}
+/* você à mesa visto de costas no plano geral: só o ombro sobe e desce com a colher */
+function voceComeCostas(K, t) { K.voceGeral.mesh.position.y = 0.42 + Math.max(0, Math.sin((t + 1.1) / 2.4 * Math.PI * 2)) * 0.012; }
 const GERAL_K = { pos: [2.35, 2.85, 3.1], alvo: [-0.6, 0.8, -1.0], mm: 20 };
 const OMBRO = { pos: [0.5, 1.78, 2.55], alvo: [-0.08, 1.05, -0.8], mm: 28 };
 const kz = () => montarCozinha();
 const cozinhaPlanos = [
   /* P5: geral do canto alto; as famílias em volta */
-  plano(5, kz, GERAL_K, (K, t) => { cozinhaEstado(K, t, 'geral'); falaVizinho(K, t); }),
+  plano(5, kz, GERAL_K, (K, t) => { cozinhaEstado(K, t, 'geral'); falaVizinho(K, t, { come: true }); voceComeCostas(K, t); }),
   /* P8: por cima do ombro do você; vizinho gesticula */
   plano(8, kz, OMBRO, (K, t) => { cozinhaEstado(K, t, 'ombro'); falaVizinho(K, t, { gesto: true }); }),
   /* P9: vizinho de perto (cabeça ~45% da largura), pão borrado na frente */
@@ -121,26 +154,29 @@ const cozinhaPlanos = [
     cozinhaEstado(K, t, 'proximo'); falaVizinho(K, t);
     K.paoFrente.mesh.position.set(-0.11, 0.8, 0.45); K.paoFrente.mesh.lookAt(c.position.x, 0.86, c.position.z); }),
   /* P23: geral (ninguém pergunta) */
-  plano(23, kz, GERAL_K, (K, t) => { cozinhaEstado(K, t, 'geral'); falaVizinho(K, t); }),
+  plano(23, kz, GERAL_K, (K, t) => { cozinhaEstado(K, t, 'geral'); falaVizinho(K, t, { come: true }); voceComeCostas(K, t); }),
   /* P24: ombro, o vizinho sussurra */
   plano(24, kz, OMBRO, (K, t) => { cozinhaEstado(K, t, 'ombro'); falaVizinho(K, t, { sussurro: true }); }),
   /* P26: você ri (olhos fechados de riso), depois se assusta */
   plano(26, kz, { pos: [0.05, 1.05, -1.2], alvo: [0.05, 1.12, 0.55], mm: 35 }, (K, t, tl) => {
     cozinhaEstado(K, t, 'rindo');
     const rindo = tl < 0.55;
-    K.voceFrente.redesenhar(rindo ? { boca: 0.6 + 0.3 * Math.abs(Math.sin(tl * 22)), piscar: 1, humor: 'alegre' } : { boca: 0.35, olhar: 0, piscar: 0 });
+    K.voceFrente.redesenhar({ boca: 0, olhar: 0, piscar: 0, braco: [...bracoAte(-1, 196, 478), ...bracoAte(1, 300, 468)], maoD: 'colher', frente: true });
   }, { plano: {} }),
   /* P27: geral, silêncio */
-  plano(27, kz, GERAL_K, (K, t) => { cozinhaEstado(K, t, 'geral', { silencio: true }); K.viz.redesenhar({ boca: 0, piscar: piscar(t), braco: [0.14, -0.35, 0.14, -0.35] }); }),
+  plano(27, kz, GERAL_K, (K, t) => { cozinhaEstado(K, t, 'geral', { silencio: true }); falaVizinho(K, t, { parado: 0.45 }); K.voceGeral.mesh.position.y = 0.42; }),
 ];
+/* rodada 4: o riso dura a frase "Você ri, só uma vez" (42,60–43,4 s); depois para de repente */
+const RISO = 0.85;
 /* no P26 o você de frente precisa do humor alegre só no riso: um recorte com humor alegre troca com o neutro */
 {
   const p26 = cozinhaPlanos[5], montar0 = p26.montar;
   p26.montar = (ctx) => { const m = montar0(ctx); const K = montarCozinha();
     if (!K.voceRindo) { K.voceRindo = recorte({ ...E.VOCE, sentado: true, humor: 'alegre' }, { altura: 1.7, corte: 0.66, res: 2.0, largura: 900 }); K.voceRindo.mesh.position.copy(K.voceFrente.mesh.position); K.voceRindo.mesh.rotation.y = Math.PI; K.scene.add(K.voceRindo.mesh); }
-    const mover0 = m.mover; m.mover = (c, tl, t) => { mover0(c, tl, t); const rindo = tl < 0.55;
+    const mover0 = m.mover; m.mover = (c, tl, t) => { mover0(c, tl, t); const rindo = tl < RISO;
       K.voceRindo.mesh.visible = rindo; K.voceFrente.mesh.visible = !rindo;
-      if (rindo) K.voceRindo.redesenhar({ boca: 0.6 + 0.3 * Math.abs(Math.sin(tl * 22)), piscar: 1 }); };
+      K.voceRindo.mesh.position.y = 0.5 + (rindo ? Math.abs(Math.sin(tl * 13)) * 0.014 : 0);
+      if (rindo) K.voceRindo.redesenhar({ boca: 0.7 + 0.3 * Math.abs(Math.sin(tl * 13)), piscar: 1, braco: [...bracoAte(-1, 196, 478), ...bracoAte(1, 300, 468)], maoD: 'colher', frente: true }); };
     return m; };
 }
 /* esconde o você rindo nos outros planos da cozinha */
@@ -176,19 +212,21 @@ function montarCorredor() {
   for (let z = 0.6; z > -13; z -= 3) { const l = lamp(0, TETO - 0.25, z, 3.2); luzes.push(l); }
   const pendurada = lamp(0.25, 2.25, -2.2, 0); pendurada.castShadow = true; pendurada.shadow.mapSize.set(1024, 1024); pendurada.shadow.bias = -0.002;
   const princ = new THREE.SpotLight('#ffd6a0', 10, 9, 1.1, 0.9, 1.5); princ.position.set(0.1, TETO - 0.3, 2.3); princ.target.position.set(0, 0, -3); princ.castShadow = true; princ.shadow.mapSize.set(1024, 1024); princ.shadow.bias = -0.001; scene.add(princ, princ.target);
-  scene.add(new THREE.HemisphereLight('#4a4236', '#140e08', 0.35));
+  const hemi = new THREE.HemisphereLight('#4a4236', '#140e08', 0.35); scene.add(hemi);
   const voce = recorte({ ...E.VOCE, costas: true }, { altura: 1.72, res: 1.2 }); voce.mesh.position.set(-0.12, 0, -0.7); scene.add(voce.mesh);
   const fundo = recorte(E.IDOSA, { altura: 1.66, res: 0.6 }); fundo.mesh.position.set(0.2, 0, -9.5); scene.add(fundo.mesh);
   /* agentes batendo na porta verde (P34): de lado para a câmera, virados para a porta */
   const ag = [E.AGENTE_A, E.AGENTE_B].map((o, i) => { const p = recorte({ ...o, costas: true }, { altura: 1.8, res: 1.0 }); p.mesh.position.set(0.18 - i * 0.05, 0, -2.05 - i * 0.55); p.mesh.rotation.y = 0.9; scene.add(p.mesh); return { p, o }; });
-  C = { scene, voce, fundo, ag, luzes, pendurada, princ, visual: { ao: 0.7, aoRaio: 0.4, bloom: { forca: 0.6, raio: 0.5, limiar: 1.1 }, vinheta: 0.6 } };
+  C = { scene, voce, fundo, ag, luzes, pendurada, princ, hemi, visual: { ao: 0.7, aoRaio: 0.4, bloom: { forca: 0.6, raio: 0.5, limiar: 1.1 }, vinheta: 0.6 } };
   return C;
 }
 function corredorEstado(C, t, noite) {
   C.voce.mesh.visible = !noite; C.fundo.mesh.visible = !noite; C.ag.forEach(a => a.p.mesh.visible = noite);
-  C.luzes.forEach((l, i) => l.intensity = noite ? 0 : 3.2); C.pendurada.intensity = noite ? 5 : 0; C.princ.intensity = noite ? 0 : 10;
+  C.luzes.forEach((l, i) => l.intensity = noite ? 0 : 3.2); C.pendurada.intensity = noite ? 12 : 0; C.princ.intensity = noite ? 4 : 10; C.hemi.intensity = noite ? 0.9 : 0.35; /* rodada 4: agentes legíveis */
   if (!noite) { const passo = Math.sin(t * 7) * 0.01; C.voce.mesh.position.y = Math.abs(passo); C.fundo.mesh.position.z = -9.5 + (t - 10) * 0.25; }
-  else { /* batidas na porta: o braço do agente da frente bate três vezes a partir de 55,45 s */
+  else { /* rodada 4: no P34 os agentes ainda chegam andando até a porta do vizinho (pisadas em 54,40/54,55/54,85/55,00, iguais ao som) */
+    const u = suave((t - 54.23) / 0.95); C.ag.forEach((a, i) => { a.p.mesh.position.z = -2.05 - i * 0.55 + 0.8 * (1 - u); a.p.mesh.position.y = u < 1 ? Math.abs(Math.sin(t * Math.PI * 2.2 + i)) * 0.025 : 0; });
+    /* batidas na porta: o braço do agente da frente bate três vezes a partir de 55,45 s */
     const q = Math.floor(t * 15); if (C._q !== q) { C._q = q; const k = t - 55.45, bate = k > 0 && k < 1.2 ? Math.max(0, Math.sin(k * Math.PI * 2 * 2.5)) : 0;
       C.ag[0].p.redesenhar({ braco: [0.12, 0.05, 1.2 + 0.35 * bate, 1.1] }); } }
 }
@@ -218,9 +256,9 @@ function montarRetrato(tipo) {
   caixa(b, H, 0.07, moldMat, -W / 2 - b / 2, 1.0, 0.03); caixa(b, H, 0.07, moldMat, W / 2 + b / 2, 1.0, 0.03);
   if (tipo === 'ouro') for (let i = 0; i < 7; i++) for (const y of [1.0 + H / 2 + b / 2, 1.0 - H / 2 - b / 2]) { const o = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), moldMat); o.scale.z = 0.5; o.position.set(-0.5 + i * (1 / 6), y, 0.075); scene.add(o); }
   const cor = tipo === 'vermelho' ? '#ff7a5a' : '#ffd8a0';
-  const spot = new THREE.SpotLight(cor, tipo === 'vermelho' ? 12 : tipo === 'escuro' ? 6 : 14, 8, 0.5, 0.75, 1.5); spot.position.set(tipo === 'vermelho' ? 1.4 : 0.3, 3.0, 1.6); spot.target.position.set(0, 1.0, 0); spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); spot.shadow.bias = -0.001; scene.add(spot, spot.target);
-  scene.add(new THREE.HemisphereLight(tipo === 'vermelho' ? '#3a1414' : '#5a5040', '#100806', tipo === 'escuro' ? 0.25 : 0.45));
-  RT[tipo] = { scene, visual: { ao: 0.6, aoRaio: 0.3, bloom: { forca: 0.5, raio: 0.5, limiar: 1.1 }, vinheta: tipo === 'ouro' ? 0.5 : 0.75 } };
+  const spot = new THREE.SpotLight(cor, tipo === 'vermelho' ? 26 : tipo === 'escuro' ? 13 : 14, 8, 0.5, 0.75, 1.5); spot.position.set(tipo === 'vermelho' ? 1.4 : 0.3, 3.0, 1.6); spot.target.position.set(0, 1.0, 0); spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); spot.shadow.bias = -0.001; scene.add(spot, spot.target);
+  scene.add(new THREE.HemisphereLight(tipo === 'vermelho' ? '#3a1414' : '#5a5040', '#100806', tipo === 'escuro' ? 0.6 : tipo === 'vermelho' ? 0.9 : 0.45));
+  RT[tipo] = { scene, visual: { exposicao: tipo === 'ouro' ? 1 : 1.35, ao: 0.6, aoRaio: 0.3, bloom: { forca: 0.5, raio: 0.5, limiar: 1.1 }, vinheta: tipo === 'ouro' ? 0.5 : 0.75 } };
   return RT[tipo];
 }
 const retratoPlanos = [
