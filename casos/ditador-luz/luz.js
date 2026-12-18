@@ -8,10 +8,12 @@ import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { carregarFonte } from '../../nucleo/legenda.js';
 import { FONTE, FONTE2 } from '../ditador-palmas/estilo.js';
 import { PALAVRAS } from '../ditador-palmas/narracao.js';
 import { blocosLegenda, desenharLegenda } from '../ditador-palmas/montagem.js';
+import { MEDIDAS } from './medidas.js';
 
 /* lente em mm (full frame, lado maior 36 mm na vertical) -> campo de visão vertical */
 export const lente = (mm) => 2 * Math.atan(18 / mm) * 180 / Math.PI;
@@ -27,17 +29,22 @@ const VinhetaGrao = {
       float n = (h(vUv * 1000.0) - 0.5) * grao; c.rgb += n * (0.3 + c.rgb); gl_FragColor = c; }`,
 };
 
+/* Cada plano é montado só quando o tempo chega nele (cenas ficam em cache dentro dos módulos);
+   o pós-processo do plano anterior é descartado para caber os 37 planos na memória da placa. */
 export async function iniciar(planos, { inicio = 0 } = {}) {
   await carregarFonte(FONTE.nome, FONTE.url, FONTE.peso); await carregarFonte(FONTE2.nome, FONTE2.url, FONTE2.peso);
   const P = new URLSearchParams(location.search); const W = +(P.get('w') || 1080), H = +(P.get('h') || 1920);
+  if (P.get('inicio')) inicio = +P.get('inicio');
   const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(1); renderer.setSize(W, H);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   const out = document.createElement('canvas'); out.width = W; out.height = H; document.body.appendChild(out); const ctx = out.getContext('2d');
   const k = W / 1080;
-  const montados = [];
-  for (const p of planos) {
+  let atual = null;
+  const montar = async (p) => {
+    if (atual && atual.p === p) return atual;
+    if (atual) { atual.comp.renderTarget1.dispose(); atual.comp.renderTarget2.dispose(); atual.comp.passes.forEach(x => x.dispose && x.dispose()); }
     const m = await p.montar({ renderer, W, H });
     const camera = m.camera || new THREE.PerspectiveCamera(50, W / H, 0.05, 400); camera.aspect = W / H; camera.updateProjectionMatrix();
     const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
@@ -52,27 +59,85 @@ export async function iniciar(planos, { inicio = 0 } = {}) {
       ao.overrideVisibility = () => { ov(); m.scene.traverse(o => { if (o.userData.recorte) o.visible = false; }); };
       comp.addPass(ao);
     }
+    /* profundidade de campo só onde o original tem fundo borrado (ex.: mãos no P17) */
+    if (m.foco) comp.addPass(new BokehPass(m.scene, camera, { focus: m.foco.distancia, aperture: m.foco.abertura, maxblur: m.foco.max ?? 0.012 }));
+    /* cena por cima (nítida, com luz própria): recortes em primeiro plano que não podem entrar no desfoque */
+    if (m.sobre) { const rp = new RenderPass(m.sobre, camera); rp.clear = false; rp.clearDepth = true; comp.addPass(rp); }
     const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), m.bloom?.forca ?? 0.7, m.bloom?.raio ?? 0.55, m.bloom?.limiar ?? 1.0);
     comp.addPass(bloom);
     const vg = new ShaderPass(VinhetaGrao); vg.uniforms.forca.value = m.vinheta ?? 0.55; vg.uniforms.aspecto.value = W / H; comp.addPass(vg);
     comp.addPass(new OutputPass());
-    montados.push({ ...p, ...m, camera, comp, vg });
-  }
+    renderer.toneMappingExposure = m.exposicao ?? 1.0;
+    atual = { p, ...p, ...m, camera, comp, vg, bloom };
+    return atual;
+  };
   const blocos = blocosLegenda(PALAVRAS);
-  window.frame = (tl) => {
+  window.frame = async (tl) => {
     const t = inicio + tl;
-    const p = montados.find(x => t >= x.ini && t < x.fim) || montados[montados.length - 1];
-    p.mover(p.camera, t - p.ini, t); p.camera.updateProjectionMatrix();
+    const p = await montar(planos.find(x => t >= x.ini && t < x.fim) || planos[planos.length - 1]);
+    p.mover(p.camera, t - p.ini, t, p); p.camera.updateProjectionMatrix();
     p.vg.uniforms.semente.value = (t * 37.13) % 100;
     p.comp.render();
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(renderer.domElement, 0, 0);
     ctx.save(); ctx.scale(k, k);
     if (p.depois) p.depois(ctx, t - p.ini, t);
-    if (!p.semLegenda) desenharLegenda(ctx, blocos, t);
+    if (!p.semLegenda) desenharLegenda(ctx, blocos, t, vermelha);
     ctx.restore();
     return out.toDataURL('image/jpeg', 0.93);
   };
   window.READY = true;
+}
+
+/* como no original: legenda branca; vermelha só na regra (P9) e na pergunta final (P37) */
+const vermelha = (t) => (t >= 16.5 && t < 18.6) || t >= 59.2;
+
+/* ---------- câmera medida ----------
+   fração acumulada do movimento em u (0..1) com a taxa de cada terço medida no original */
+export function acumulado(ter, u) {
+  const a = ter.map(Math.abs), s = a[0] + a[1] + a[2] || 1; let c = 0;
+  for (let i = 0; i < 3; i++) { const ini = i / 3, fim = (i + 1) / 3; if (u >= fim) c += a[i] / 3; else { c += a[i] * Math.max(0, u - ini); break; } }
+  return c / (s / 3);
+}
+const _a = new THREE.Vector3(), _d = new THREE.Vector3();
+/* n = número do plano no original. pos/alvo: câmera e ponto que ela mira no início. mm: lente.
+   O avanço (dolly) faz o que está na distância do alvo crescer exatamente o zoom medido, com o perfil medido.
+   Opções: zoom (%) e perfil ([3 taxas]) para trocar o medido quando a medida não vale (anotado no plano);
+   ajuste = multiplica o zoom em escala logarítmica, calibrado medindo o nosso render; pan = usa o pan medido. */
+export function camMedida(cam, tl, M, { pos, alvo, mm, zoom, perfil, ajuste = 1, pan = false, panPx, rolar = 0 }) {
+  const D = M.fim - M.ini, u = Math.min(1, Math.max(0, tl / D));
+  const Z = zoom ?? M.zoom, w = acumulado(perfil ?? M.zoom_ter, u);
+  const s = Math.exp(Math.log(1 + Z / 100) * ajuste * w);
+  _a.set(...alvo); _d.set(...pos).sub(_a); const d0 = _d.length();
+  cam.position.copy(_a).addScaledVector(_d.normalize(), d0 / s);
+  cam.fov = lente(mm); cam.lookAt(_a);
+  if (pan || panPx) {
+    const f = 960 / Math.tan(cam.fov * Math.PI / 360);
+    const dx = panPx ? panPx[0] : M.dx, dy = panPx ? panPx[1] : M.dy;
+    const wx = acumulado(M.dx_ter, u), wy = acumulado(M.dy_ter, u);
+    cam.rotateY(Math.atan(dx * wx / f)); cam.rotateX(Math.atan(dy * wy / f));
+  }
+  if (rolar) cam.rotateZ(rolar);
+}
+
+/* Plano do filme com câmera medida.
+   n = número do plano no original (tempos e câmera saem de MEDIDAS[n]).
+   base(ctx) -> { scene, ... } (cenário em cache). cam = opções de camMedida (pos, alvo, mm, ajuste...).
+   animar(b, t, tl, camera) roda depois da câmera. op.visual = ao/bloom/vinheta/foco/exposicao; op.sobre(b) = cena nítida por cima;
+   op.plano = semLegenda/depois; op.mover substitui camMedida quando o plano tem movimento próprio (anotado no plano). */
+export const AJUSTE = {};
+export function plano(n, base, cam, animar, op = {}) {
+  const M = MEDIDAS[String(n)];
+  return { n, ini: M.ini, fim: M.fim, ...(op.plano || {}),
+    montar(ctx) {
+      const b = base(ctx);
+      const camera = new THREE.PerspectiveCamera(lente(cam.mm || 35), 9 / 16, cam.perto ?? 0.05, cam.longe ?? 400);
+      return { ...(b.visual || {}), ...(op.visual || {}), scene: b.scene, sobre: op.sobre ? op.sobre(b) : undefined, camera,
+        mover(c, tl, t) {
+          c.up.set(...(cam.up || [0, 1, 0]));
+          if (op.mover) op.mover(c, tl, t, M, b); else camMedida(c, tl, M, { ...cam, ajuste: (cam.ajuste ?? 1) * (AJUSTE[n] ?? 1) });
+          if (animar) animar(b, t, tl, c);
+        } };
+    } };
 }
 
 /* boca pela narração: abre nas palavras do intervalo */
