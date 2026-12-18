@@ -50,7 +50,9 @@ export async function iniciar(planos, { inicio = 0 } = {}) {
     const rt = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
     const comp = new EffectComposer(renderer, rt); comp.setPixelRatio(1); comp.setSize(W, H);
     comp.addPass(new RenderPass(m.scene, camera));
-    if (m.ao !== false) {
+    /* rodada 4: oclusão desligada. Ela era calculada sem os recortes e pintada por cima deles:
+       o fundo (cadeiras, parede) aparecia através dos personagens. */
+    if (m.ao !== false && m.aoForcado) {
       const ao = new GTAOPass(m.scene, camera, W, H);
       ao.updateGtaoMaterial({ radius: m.aoRaio ?? 0.5, distanceExponent: 1.5, thickness: 1.0, scale: 1.0, samples: 16 });
       ao.blendIntensity = m.ao ?? 0.85;
