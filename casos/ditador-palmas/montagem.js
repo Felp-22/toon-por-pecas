@@ -27,7 +27,7 @@ export async function iniciarFilme(takes, { duracao } = {}) {
     ctx.save(); ctx.scale(k, k);
     if (tk.depois) tk.depois(ctx, 1080, 1920, tl, t);
     if (t < TARJA.ate) desenharTarja(ctx, t);
-    desenharLegenda(ctx, blocos, t);
+    if (!(tk.semLegenda && t >= tk.semLegenda[0] && t < tk.semLegenda[1])) desenharLegenda(ctx, blocos, t);
     ctx.restore();
     return out.toDataURL('image/jpeg', 0.92);
   };

@@ -23,9 +23,12 @@ export function boneco(o = {}) {
   /* tronco */
   const tr = grp(quadril, [0, 0, 0]);
   const corpo = lathe(perfilTronco(larg), roupa, { parent: tr, pos: [0, -0.06, 0] }); corpo.scale.z = 0.78;
-  if (o.cinto) cyl(0.25 * larg, 0.25 * larg, 0.06, o.cinto, { parent: tr, pos: [0, 0.04, 0], seg: 28 }).scale.z = 0.8;
-  if (o.botoes) for (let i = 0; i < 4; i++) sph(0.018, o.botoes, { parent: tr, pos: [0, 0.1 + i * 0.1, 0.205 * (i < 3 ? 1 : 0.92)], out: false });
-  if (o.bolsos) for (const s of [-1, 1]) box(0.1, 0.07, 0.02, o.bolsos, { parent: tr, pos: [s * 0.11, 0.36, 0.195], rot: [-0.15, s * 0.25, 0], r: 0.01 });
+  if (o.cinto) { cyl(0.25 * larg, 0.25 * larg, 0.06, o.cinto, { parent: tr, pos: [0, 0.04, 0], seg: 28 }).scale.z = 0.8; box(0.07, 0.055, 0.02, o.fivela || '#b89b52', { parent: tr, pos: [0, 0.04, 0.205], r: 0.008 }); }
+  if (o.golaAlta) { cyl(0.095, 0.115, 0.1, o.golaAlta, { parent: tr, pos: [0, 0.575, 0], seg: 24 }); box(0.012, 0.09, 0.01, '#5a5b52', { parent: tr, pos: [0, 0.575, 0.11], r: 0, out: false }); }
+  if (o.placket) box(0.05, 0.48, 0.012, o.placket, { parent: tr, pos: [0, 0.3, 0.2], r: 0.006, out: false });
+  if (o.botoes) for (let i = 0; i < 4; i++) sph(o.botaoR || 0.018, o.botoes, { parent: tr, pos: [0, 0.1 + i * 0.1, 0.208 * (i < 3 ? 1 : 0.92)], out: false });
+  if (o.bolsos) for (const s of [-1, 1]) { box(o.bolsoG ? 0.12 : 0.1, o.bolsoG ? 0.11 : 0.07, 0.02, o.bolsos, { parent: tr, pos: [s * 0.115, o.bolsoG ? 0.34 : 0.36, 0.195], rot: [-0.15, s * 0.25, 0], r: 0.01 });
+    if (o.bolsoG) { box(0.13, 0.035, 0.025, o.aba || o.bolsos, { parent: tr, pos: [s * 0.115, 0.4, 0.2], rot: [-0.15, s * 0.25, 0], r: 0.008 }); sph(0.013, o.botoes || '#b89b52', { parent: tr, pos: [s * 0.112, 0.39, 0.218], out: false }); } }
   if (o.colete) { const c = lathe(perfilTronco(larg * 1.04).map(([r, y]) => [r, Math.min(y, 0.52)]).filter(([, y], i, a) => i === 0 || y > a[i - 1][1]), o.colete, { parent: tr, pos: [0, 0.0, 0] }); c.scale.z = 0.8;
     box(0.07, 0.46, 0.04, o.camisa || P.branco, { parent: tr, pos: [0, 0.28, 0.205], r: 0.015 }); }
   if (o.listras) for (let i = 0; i < 5; i++) torus(0.25 * larg - i * 0.003, 0.012, o.listras, { parent: tr, pos: [0, 0.1 + i * 0.09, 0], rot: [Math.PI / 2, 0, 0], out: false }).scale.set(1, 0.8, 1);
@@ -62,7 +65,7 @@ export function boneco(o = {}) {
     sph(R * 0.085, '#0c0a0a', { parent: ir, pos: [0, 0, R * 0.035], out: false }).scale.set(1, 1, 0.4);
     const brilho = new THREE.Mesh(new THREE.SphereGeometry(R * 0.035, 10, 8), B('#ffffff')); brilho.position.set(R * 0.04, R * 0.05, R * 0.07); ir.add(brilho);
     olhos.push(og); iris.push(ir);
-    if (o.sobrancelha !== false) { const sb = box(R * 0.36, R * 0.07 * (o.sobrGrossa || 1), R * 0.08, o.cabelo || P.cabeloPreto, { parent: hd, pos: [s * R * 0.36, C0 + R * 0.4, R * 0.86], rot: [-0.25, 0, s * -0.12], r: R * 0.03 }); olhos[olhos.length - 1].sobr = sb; }
+    if (o.sobrancelha !== false) { const sb = box(R * 0.36, R * 0.07 * (o.sobrGrossa || 1), R * 0.08, o.cabelo || P.cabeloPreto, { parent: hd, pos: [s * R * 0.36, C0 + R * 0.4, R * 0.86], rot: [-0.25, 0, s * (o.sobrAng ?? -0.12)], r: R * 0.03 }); olhos[olhos.length - 1].sobr = sb; }
     if (o.oculos) { const a = torus(R * 0.22, R * 0.025, '#2a2522', { parent: og, pos: [0, 0, R * 0.13] }); }
   }
   /* boca: lábio fechado (curva) e boca aberta (oval escura) */
@@ -74,11 +77,16 @@ export function boneco(o = {}) {
   const cabelo = o.cabelo || P.cabeloPreto;
   const capa = (cor, esc = 1.06, corte = 0.42) => { const c = sph(R * esc, cor, { parent: hd, pos: [0, C0, -R * 0.03], theta: Math.PI * corte, seg: 40 }); c.scale.set(1, 1.02, 0.96); c.rotation.x = -0.6; return c; };
   if (o.penteado === 'curto') capa(cabelo, 1.06, 0.42);
-  if (o.penteado === 'paraTras') { const c = sph(R * 1.08, cabelo, { parent: hd, pos: [0, C0 + R * 0.1, -R * 0.1], theta: Math.PI * 0.42, seg: 40 }); c.rotation.x = -0.3; c.scale.set(1.03, 1.05, 1.08); sph(R * 0.6, cabelo, { parent: hd, pos: [0, C0 + R * 0.88, -R * 0.12] }).scale.set(1.55, 0.6, 1.5); for (const s of [-1, 1]) sph(R * 0.3, cabelo, { parent: hd, pos: [s * R * 0.86, C0 + R * 0.18, -R * 0.3] }).scale.set(0.5, 0.9, 1.1); }
+  if (o.penteado === 'paraTras') { /* testa alta, volume em cima jogado para trás, mechas marcadas */
+    const c = sph(R * 1.07, cabelo, { parent: hd, pos: [0, C0 + R * 0.02, -R * 0.06], theta: Math.PI * 0.4, seg: 40 }); c.rotation.x = -0.85; c.scale.set(1.02, 1.0, 1.06);
+    const topo = sph(R * 0.7, cabelo, { parent: hd, pos: [0, C0 + R * 0.78, -R * 0.2] }); topo.scale.set(1.42, 0.85, 1.45); topo.rotation.x = 0.3;
+    for (const x of [-0.36, 0, 0.36]) { const o2 = sph(R * 0.3, cabelo, { parent: hd, pos: [x * R, C0 + R * (1.02 - Math.abs(x) * 0.25), R * 0.3] }); o2.scale.set(1.25, 0.85, 1.1); }
+    for (const s of [-1, 1]) sph(R * 0.34, cabelo, { parent: hd, pos: [s * R * 0.84, C0 + R * 0.3, -R * 0.32] }).scale.set(0.5, 1.0, 1.15);
+  }
   if (o.penteado === 'lados') for (const s of [-1, 1]) sph(R * 0.36, cabelo, { parent: hd, pos: [s * R * 0.8, C0 + R * 0.05, -R * 0.32] }).scale.set(0.5, 0.8, 1);
   if (o.penteado === 'coque') { capa(cabelo, 1.05, 0.4); sph(R * 0.33, cabelo, { parent: hd, pos: [0, C0 + R * 0.55, -R * 0.72] }); }
   if (o.lenco) { const c = capa(o.lenco, 1.1, 0.5); c.rotation.x = -0.75; cone(R * 0.35, R * 0.6, o.lenco, { parent: hd, pos: [0, C0 - R * 0.55, -R * 0.85], rot: [Math.PI + 0.5, 0, 0] }); sph(R * 0.16, o.lenco, { parent: hd, pos: [0, C0 - R * 0.95, -R * 0.2] }); }
-  if (o.gorro) { const c = capa(o.gorro, 1.12, 0.45); c.rotation.x = -0.3; torus(R * 1.02, R * 0.09, o.gorro, { parent: hd, pos: [0, C0 + R * 0.12, 0], rot: [Math.PI / 2 + 0.15, 0, 0] }); }
+  if (o.gorro) { const c = capa(o.gorro, 1.12, 0.45); c.rotation.x = -0.42; torus(R * 1.04, R * 0.09, o.gorro, { parent: hd, pos: [0, C0 + R * 0.16, -R * 0.03], rot: [Math.PI / 2 - 0.42, 0, 0] }); }
   if (o.quepe) { const q = grp(hd, [0, C0 + R * 0.55, 0.0], [-0.12, 0, 0]);
     cyl(R * 1.05, R * 0.98, R * 0.45, o.quepe, { parent: q, pos: [0, R * 0.25, 0], seg: 40 });
     cyl(R * 1.0, R * 1.0, R * 0.16, o.faixaQuepe || P.vermelho, { parent: q, pos: [0, R * 0.05, 0], seg: 40, out: false });
@@ -125,7 +133,7 @@ export const FIGURINO = {
   vizinho: { nome: 'vizinho', roupa: '#efece2', manga: '#efece2', colete: '#6d4a2e', camisa: '#efece2', calca: '#3a3530', penteado: 'lados', cabelo: '#a7a49c', bigode: '#5c5650', larg: 1.08, botoes: '#3a2a1c' },
   vizinha: { nome: 'vizinha', roupa: '#3f5f8f', manga: '#3f5f8f', saia: '#3f5f8f', calca: '#e8c6a6', lenco: '#d9a531', cabelo: '#5a3a26', sapato: '#3a2a20' },
   idosa: { nome: 'idosa', roupa: '#6b6a70', manga: '#6b6a70', saia: '#3b3a42', calca: '#e8c6a6', penteado: 'coque', cabelo: '#e9e6df', lenco2: '#8b8a8f', larg: 1.05, sapato: '#2a2422' },
-  stalin: { nome: 'stalin', roupa: '#d8d0b8', manga: '#d8d0b8', calca: '#3a3a3a', penteado: 'paraTras', cabelo: '#57514b', bigode: '#3b3632', sobrGrossa: 1.6, gola: '#cfc6ad', bolsos: '#c4bba0', botoes: '#b89b52', estrela: '#e3b02a', botas: true, larg: 1.08, olho: '#3a2a1e' },
+  stalin: { nome: 'stalin', roupa: '#9c9d90', manga: '#9c9d90', calca: '#34363a', penteado: 'paraTras', cabelo: '#948f87', bigode: '#3b3632', sobrGrossa: 1.6, sobrAng: 0.16, golaAlta: '#8c8d80', placket: '#86877a', bolsos: '#8f9083', bolsoG: true, aba: '#7c7d70', botoes: '#c9a447', botaoR: 0.024, cinto: '#3a2a1c', estrela: '#e3b02a', botas: true, larg: 1.08, olho: '#3a2a1e' },
 };
 
 /* ---------------- objetos ---------------- */
@@ -219,10 +227,10 @@ let RET = null;
 export function texturaRetrato(renderer) {
   if (RET) return RET;
   const sc = new THREE.Scene(); sc.background = new THREE.Color(P.retratoFundo);
-  sc.add(new THREE.HemisphereLight('#ffe9c8', '#3a1a10', 1.3)); const l = new THREE.DirectionalLight('#fff0d8', 2.0); l.position.set(-2, 3, 4); sc.add(l);
-  const fundo = new THREE.Mesh(new THREE.PlaneGeometry(4, 5), new THREE.MeshBasicMaterial({ map: ctex(256, 320, (x, W, H) => { const gr = x.createRadialGradient(W * 0.5, H * 0.38, 10, W * 0.5, H * 0.5, W * 0.75); gr.addColorStop(0, '#a5603a'); gr.addColorStop(1, '#3a1a10'); x.fillStyle = gr; x.fillRect(0, 0, W, H); }) }));
+  sc.add(new THREE.HemisphereLight('#e8d2b0', '#1a0a06', 0.7)); const l = new THREE.DirectionalLight('#ffe6c0', 2.1); l.position.set(-3, 2.5, 2.5); sc.add(l);
+  const fundo = new THREE.Mesh(new THREE.PlaneGeometry(4, 5), new THREE.MeshBasicMaterial({ map: ctex(256, 320, (x, W, H) => { const gr = x.createRadialGradient(W * 0.5, H * 0.38, 10, W * 0.5, H * 0.5, W * 0.75); gr.addColorStop(0, '#5e3420'); gr.addColorStop(1, '#0e0604'); x.fillStyle = gr; x.fillRect(0, 0, W, H); }) }));
   fundo.position.set(0, 1.4, -1.2); sc.add(fundo);
-  const b = boneco(FIGURINO.stalin); b.olhar(0, 0); b.g.rotation.y = -0.18; b.hd.rotation.y = 0.12; sc.add(b.g);
+  const b = boneco(FIGURINO.stalin); b.olhar(0, 0); b.boca(0, -0.12); b.g.rotation.y = -0.18; b.hd.rotation.y = 0.12; sc.add(b.g);
   const cam = new THREE.PerspectiveCamera(24, 0.8, 0.1, 20); cam.position.set(0, 1.62, 3.0); cam.lookAt(0, 1.52, 0);
   const rt = new THREE.WebGLRenderTarget(512, 640, { samples: 4 });
   renderer.setRenderTarget(rt); renderer.render(sc, cam); renderer.setRenderTarget(null);
@@ -234,7 +242,7 @@ export function quadroRetrato(renderer, w = 0.6, h = 0.75) {
   const mold = T(P.moldura, { emissive: new THREE.Color('#3a2600') });
   for (const [x, y, ww, hh] of [[0, h / 2 + f / 2, w + 2 * f, f], [0, -h / 2 - f / 2, w + 2 * f, f], [-w / 2 - f / 2, 0, f, h], [w / 2 + f / 2, 0, f, h]]) box(ww, hh, 0.06, mold, { parent: g, pos: [x, y, 0.03], r: 0.015 });
   box(w + 2 * f - 0.03, h + 2 * f - 0.03, 0.02, P.molduraEsc, { parent: g, pos: [0, 0, -0.005], r: 0, out: false });
-  const tela = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: texturaRetrato(renderer), color: '#d9cbb8' })); tela.position.z = 0.012; g.add(tela);
+  const tela = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: texturaRetrato(renderer), color: '#bfae98' })); tela.position.z = 0.012; g.add(tela);
   const verniz = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshPhongMaterial({ color: '#000', transparent: true, opacity: 0.0, specular: '#ffffff', shininess: 60 })); verniz.position.z = 0.014; g.add(verniz);
   g.userData.tela = tela; return g;
 }
