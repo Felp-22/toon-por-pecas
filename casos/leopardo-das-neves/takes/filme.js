@@ -73,7 +73,7 @@ const TOMADAS = [
   { nome: 'T03', a: 3.25, b: 4.5, cam: (t, g) => { const u = seg(t, 3.25, 4.5); return { pos: [lerp(0.55, 0.45, u), lerp(0.78, 0.76, u), lerp(2.0, 1.75, u)], alvo: [0, 0.6, 0.1], fov: 34 }; } },
   { nome: 'T04', a: 4.5, b: 5.0, cam: (t, g) => ({ pos: [0.85, 0.78, 2.5], alvo: [0, 0.48, -0.1], fov: 34 }) },
   { nome: 'T05', a: 5.0, b: 7.3, cam: (t, g) => { const u = seg(t, 5.0, 7.0); const ang = lerp(0.5, 0.05, seg(t, 5.0, 7.3)); return { pos: [Math.sin(ang) * 2.4, 0.8, 0.05 + Math.cos(ang) * 2.4], alvo: [0.05, 0.6, 0.12], fov: 34 }; } },
-  { nome: 'T06', a: 7.3, b: 8.1, cam: (t, g) => { const u = seg(t, 7.3, 8.1); return { pos: [lerp(-0.34, -0.3, u), 0.725, g.z - 0.06], alvo: [0, 0.715, g.z - 0.06], fov: 34 }; } },
+  { nome: 'T06', a: 7.3, b: 8.1, cam: (t, g) => { const u = seg(t, 7.3, 8.1); return { pos: [lerp(2.05, 1.9, u), 0.84, g.z + 0.6], alvo: [0, 0.66, g.z + 0.2], fov: 34 }; } },
   { nome: 'T07', a: 8.1, b: 11.1, cam: (t, g) => ({ pos: rel(g, [0.75, 0.85, 2.35]), alvo: rel(g, [0, 0.52, 0]), fov: 34 }) },
   { nome: 'T08', a: 11.1, b: 13.2, cam: (t, g) => { const u = seg(t, 11.1, 13.0); return { pos: rel(g, [lerp(0.8, 0.6, u), lerp(0.34, 0.26, u), lerp(2.5, 1.95, u)]), alvo: rel(g, [0, 0.22, 0.15]), fov: 34 }; } },
   { nome: 'T09', a: 13.2, b: 14.88, cam: (t, g) => { const u = seg(t, 13.2, 14.75); return { pos: rel(g, [0.05, lerp(0.9, 0.85, u), lerp(2.35, 2.2, u)]), alvo: rel(g, [0, 0.28, 0]), fov: 34 }; } },
@@ -124,7 +124,7 @@ window.frame = (t) => {
   const g = { x: p.x, z: p.z, y0: alturaChao(p.x, p.z) + trilhas.afunda(t) * 0.5 };
   const c = cameraNo(t, g); camera.position.set(...c.pos); camera.lookAt(...c.alvo); if (camera.fov !== c.fov) { camera.fov = c.fov; camera.updateProjectionMatrix(); }
   /* régua só na tomada T06, encostada no flanco esquerdo, apontando pra fora */
-  regua.visible = t > 7.15 && t < 8.15; regua.position.set(0.0, 0.69 + 7 * CM * 1024 / 984, p.z - 0.06); regua.rotation.set(0, -Math.PI / 2, -Math.PI / 2, 'YXZ');
+  regua.visible = t > 7.15 && t < 8.15; regua.position.set(0.07, 0.69, p.z + 0.02); regua.rotation.set(0, -Math.PI / 2, -Math.PI / 2, 'YXZ'); regua.scale.setScalar(3.2); regua.position.y = 0.62 + 3.2 * 7 * CM * 1024 / 984;
   M.seguirSol(new THREE.Vector3(p.x, 0.4, p.z));
   nev.forca = 1; nev.atualizar(t, camera); part.atualizar(t);
   return palco.quadro(scene, (ctx) => {
