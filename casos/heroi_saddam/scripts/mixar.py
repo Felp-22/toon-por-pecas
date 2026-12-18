@@ -1,4 +1,4 @@
-"""Mixa o heroi_saddam (0-63,785 s): voz final + efeitos da ElevenLabs (efeitos/).
+"""Mixa o heroi_saddam v6 (0-65,414 s): voz v6 + efeitos da ElevenLabs (efeitos/).
 Uso: python mixar.py <saida.wav>
 Cópia adaptada de ferramentas/mixar_filme.py (aquela é fixa no Stálin): aqui não há original para copiar,
 então cada camada tem uma distância-alvo abaixo da fala (ambiente ~28 dB, efeitos ~14-18 dB) e depois vale
@@ -9,20 +9,24 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
 EF = AQUI / 'efeitos'
-VOZ = AQUI / 'audio' / 'voz_final.wav'
-DUR = 63.785
+VOZ = AQUI / 'audio' / 'voz_v6.wav'  # v6: gancho fixo + voz antiga empurrada D
+D = 1.65
+DUR = 65.414
 SR = 44100
-CORTES = [0, 2.30, 4.70, 6.75, 9.58, 11.57, 14.18, 15.75, 17.52, 19.69, 22.48, 24.87, 26.03, 29.20, 31.00, 32.62,
-          34.21, 36.18, 38.47, 40.78, 43.20, 45.44, 47.10, 48.78, 50.80, 52.85, 54.60, 57.13, 59.03, 60.75, DUR]
+CORTES_ANTIGOS = [6.75, 9.58, 11.57, 14.18, 15.75, 17.52, 19.69, 22.48, 24.87, 26.03, 29.20, 31.00, 32.62,
+          34.21, 36.18, 38.47, 40.78, 43.20, 45.44, 47.10, 48.78, 50.80, 52.85, 54.60, 57.13, 59.03, 60.75]
+CORTES = [0, 4.45, 6.35] + [round(c + D, 3) for c in CORTES_ANTIGOS] + [DUR]
 NP = len(CORTES) - 1
 MIN_DIST = 10.0
 JAN, PASSO = 2205, 441
 
 # (arquivo, início, duração, fade in, fade out, distância-alvo abaixo da fala em dB, trecho do arquivo)
-CAMADAS = [
-    ('roleta', 0.0, 2.30, 0.02, 0.15, 12, 0.0),            # roleta das cápsulas desacelerando
-    ('whoosh_impacto', 2.0, 1.2, 0.0, 0.2, 12, 0.0),       # passa para o título
-    ('boom', 2.30, 2.40, 0.0, 0.9, 13, 0.0),               # impacto grave do título
+GANCHO = [
+    ('roleta', 0.0, 4.45, 0.02, 0.15, 12, 0.0),            # roleta das cápsulas desacelerando (para em 4,3)
+    ('whoosh_impacto', 4.15, 1.2, 0.0, 0.2, 12, 0.0),      # passa para o título
+    ('boom', 4.45, 1.90, 0.0, 0.9, 13, 0.0),               # impacto grave no "Saddam."
+]
+CAMADAS_ANTIGAS = [
     ('canteiro_dia', 4.70, 15.0, 0.25, 0.4, 28, 0.0),      # ar do canteiro ao sol
     ('canteiro_dia', 19.70, 16.48, 0.4, 0.4, 28, 2.0),
     ('passos_tabua', 9.62, 1.90, 0.02, 0.2, 16, 0.0),      # você anda na tábua
@@ -45,6 +49,9 @@ CAMADAS = [
     ('drone', 60.75, 3.035, 0.6, 1.0, 20, 0.0),            # pergunta final
     ('boom', 62.25, 1.53, 0.0, 1.0, 13, 0.0),              # corte final
 ]
+CAMADAS = GANCHO + [(a, t0 + D, *r) for a, t0, *r in CAMADAS_ANTIGAS]  # tempos antigos + D
+# ESTILO_V6 regra 11: efeitos 16 dB abaixo da voz, ambiente 30-35 dB abaixo
+CAMADAS = [(a, t0, d, fi, fo, 31 if dist >= 26 else max(dist, 16), o) for a, t0, d, fi, fo, dist, o in CAMADAS]
 
 
 def ler(arq, canais=2):

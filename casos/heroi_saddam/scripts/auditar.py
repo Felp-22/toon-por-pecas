@@ -7,7 +7,7 @@ from pathlib import Path
 import mixar as M
 
 A = Path(__file__).resolve().parent / 'audio'
-vz, bd, fim = M.ler(A / 'voz_estereo.wav'), M.ler(A / 'fundo.wav'), M.ler(A / 'mix_final.wav')
+vz, bd, fim = M.ler(A / 'voz_estereo.wav'), M.ler(A / 'fundo.wav'), M.ler(A / 'mix_v6_14.wav')
 vr, t = M.rms_quadros(vz)
 br, _ = M.rms_quadros(bd)
 fala = M.nivel_fala(vr, t)
@@ -23,7 +23,7 @@ def estalos(x, pontos):
             achados.append(round(p, 3))
     return achados
 
-voz_json = json.load(open(Path(__file__).resolve().parent / 'audio' / 'voz_final.json', encoding='utf-8'))
+voz_json = json.load(open(Path(__file__).resolve().parent / 'audio' / 'voz_v6.json', encoding='utf-8'))
 emendas = []
 for f in (voz_json if isinstance(voz_json, list) else voz_json.get('frases', [])):
     if isinstance(f, dict):
@@ -36,7 +36,7 @@ est = estalos(fim, emendas)
 bordas = sorted(set(round(x, 3) for c in M.CAMADAS for x in (c[1], c[1] + c[2]) if 0 < x < M.DUR - 0.01))
 est_fundo = estalos(bd, bordas)
 
-linhas = ['# Auditoria do som — heroi_saddam', '',
+linhas = ['# Auditoria do som — heroi_saddam v6', '',
           f'Fala média {fala:.1f} dB (antes do loudnorm). Regra: em toda janela de 50 ms com fala (voz a menos de 13 dB da fala média do plano), fundo pelo menos 10 dB abaixo da voz.',
           'Medido nas trilhas separadas (voz_estereo.wav e fundo.wav) que entram no mix final; o loudnorm aplica o mesmo ganho às duas.', '',
           '| Plano | Início | Fim | Dist. média (dB) | Dist. mínima 50 ms (dB) | Janelas ≥ 10 dB |', '|---|---|---|---|---|---|']
