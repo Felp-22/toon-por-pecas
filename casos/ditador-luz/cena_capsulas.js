@@ -92,8 +92,8 @@ const D0 = 4.0, YC = 1.6; /* distância inicial da câmera às cápsulas */
 const CAL_PAN = 1.283; /* rodada 1: 1,178 deu -5708 px; rodada 2 corrige pela razão de novo */
 export const capsulasPlanos = [
   plano(1, () => montarGaleria(), { mm: 28 }, (G, t) => { clima(G, suave((t - 3.75) / 0.8)); G.fundo.visible = false;
-    /* rodada 4 ("um desses ditadores fugiu"): a cápsula do Stálin está vazia e sem vidro no P1 */
-    G.figuras[IDX].mesh.visible = false; G.vidros[IDX].visible = false; }, {
+    /* gancho v6 ("Um desses ditadores agora manda na sua vida. Vamos ver quem é."): nada de cápsula vazia; a roleta para no Stálin, dentro da cápsula */
+    G.figuras[IDX].mesh.visible = true; G.vidros[IDX].visible = true; }, {
     plano: { depois: (ctx, tl, t) => { ponteiro(ctx); desenharTarja(ctx, t); } },
     /* pan, avanço e subida medidos: dx -6219 px, dy +595 px, zoom +23,7%, cada um com o perfil por terço medido */
     mover(c, tl, t, M) {
