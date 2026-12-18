@@ -98,7 +98,7 @@ export const t01 = {
 
 /* ---------- t03: STÁLIN na cápsula aberta + título (4,6–7,4 s) ---------- */
 export const t03 = {
-  ini: 4.6, fim: 7.4, fundo: '#0b0203',
+  ini: 4.6, fim: 7.4, fundo: '#0b0203', semLegenda: [4.6, 7.4],
   montar({ W, H, k }) {
     const { scene, caps } = galeria(k); const cam = new THREE.PerspectiveCamera(34, W / H, 0.05, 200);
     const S = caps[IDX];

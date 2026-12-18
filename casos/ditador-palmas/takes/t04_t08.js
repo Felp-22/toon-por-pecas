@@ -11,47 +11,62 @@ const texParedeApto = (x, W, H) => { texParedeSuja(P.paredeBege, P.paredeMancha,
   for (let i = 0; i < 40; i++) { x.fillStyle = `rgba(200,190,150,${rnd() * 0.25})`; x.beginPath(); x.ellipse(rnd() * W, H - rnd() * hb, 4 + rnd() * 14, 3 + rnd() * 9, 0, 0, 7); x.fill(); }
   x.fillStyle = '#1a2a20'; x.fillRect(0, H - hb - 6, W, 8); };
 
-/* ---------- t04: pátio noturno (7,4–10,03) ---------- */
+/* ---------- t04: pátio noturno (7,4–10,03) ----------
+   Pátio estreito e fundo entre dois blocos de tijolo; janelas acesas com vultos de moradores; no fim, o arco do prédio com luz. */
+const texVulto = () => ctex(128, 160, (x, W, H) => { x.clearRect(0, 0, W, H); x.fillStyle = '#fff';
+  x.beginPath(); x.arc(W * 0.5, H * 0.42, W * 0.17, 0, 7); x.fill();
+  x.beginPath(); x.moveTo(W * 0.12, H); x.quadraticCurveTo(W * 0.14, H * 0.62, W * 0.5, H * 0.6); x.quadraticCurveTo(W * 0.86, H * 0.62, W * 0.88, H); x.fill(); });
 export const t04 = {
   ini: 7.4, fim: 10.03, fundo: P.ceuNoite,
   montar({ W, H }) {
     setSeed(21);
-    const scene = new THREE.Scene(); scene.background = new THREE.Color(P.ceuNoite); scene.fog = new THREE.Fog('#0f1626', 14, 40);
-    scene.add(new THREE.HemisphereLight('#5a6c9a', '#1a1410', 0.9));
-    const lua = new THREE.DirectionalLight('#9fb4e0', 0.5); lua.position.set(-6, 10, 4); scene.add(lua);
-    const tij = mapa(texTijolo(), [3, 3]);
-    /* prédio em L: parede do fundo com arco e parede da direita */
-    const fundo = grp(scene, [0, 0, -8]);
-    box(9, 9, 0.6, tij, { parent: fundo, pos: [-3.5, 4.5, 0], r: 0 }); box(9, 9, 0.6, tij, { parent: fundo, pos: [8.5, 4.5, 0], r: 0 });
-    box(3, 6, 0.6, tij, { parent: fundo, pos: [2.5, 6, 0], r: 0 });
-    const arco = torus(1.5, 0.25, '#5a4030', { parent: fundo, pos: [2.5, 3.0, 0.32], arc: Math.PI, seg: 24 });
-    box(3, 3, 0.2, '#07080c', { parent: fundo, pos: [2.5, 1.5, -0.25], r: 0, out: false });
-    const meia = new THREE.Mesh(new THREE.CircleGeometry(1.5, 24, 0, Math.PI), B('#07080c')); meia.position.set(2.5, 3.0, 0.05); fundo.add(meia);
-    const lateral = grp(scene, [8.5, 0, -2], [0, -Math.PI / 2, 0]); box(14, 9, 0.6, tij, { parent: lateral, pos: [0, 4.5, 0], r: 0 });
-    /* janelas: algumas acesas */
-    const janela = (par, x, y, acesa) => { box(0.95, 1.25, 0.12, '#2a1f18', { parent: par, pos: [x, y, 0.33], r: 0.02 });
-      const v = box(0.8, 1.1, 0.05, acesa ? T(P.janelaAcesa, { emissive: new THREE.Color('#8a5a20') }) : P.janelaApagada, { parent: par, pos: [x, y, 0.38], r: 0, out: false });
-      box(0.05, 1.1, 0.06, '#2a1f18', { parent: par, pos: [x, y, 0.42], r: 0, out: false }); box(0.8, 0.05, 0.06, '#2a1f18', { parent: par, pos: [x, y + 0.1, 0.42], r: 0, out: false }); };
-    for (const x of [-6.5, -4.5, -2.5, -0.5, 6, 8, 10]) for (const y of [3.0, 5.4, 7.6]) janela(fundo, x, y, rnd() < 0.3);
-    for (const x of [-4, -1.5, 1, 3.5]) for (const y of [3.0, 5.4, 7.6]) janela(lateral, x, y, rnd() < 0.25);
-    /* chão de paralelepípedo */
-    plane(40, 40, mapa(texParalelepipedo(), [14, 14]), { parent: scene, pos: [0, 0, 0], rot: [-Math.PI / 2, 0, 0] });
-    /* poste com lanterna e luz */
-    const pg = grp(scene, [0.4, 0, -4]); cyl(0.06, 0.09, 3.6, P.poste, { parent: pg, pos: [0, 1.8, 0], seg: 12 }); cyl(0.16, 0.2, 0.2, P.poste, { parent: pg, pos: [0, 0.1, 0] });
-    box(0.3, 0.45, 0.3, T(P.lanterna, { emissive: new THREE.Color('#d09040') }), { parent: pg, pos: [0, 3.8, 0], r: 0.04 }); cone(0.26, 0.2, P.poste, { parent: pg, pos: [0, 4.12, 0], seg: 4 });
-    const luz = new THREE.PointLight('#ffc98a', 18, 12, 1.6); luz.position.set(0.4, 3.7, -3.6); scene.add(luz);
-    const hal = brilho(2.2, '#ffcf8a', 0.8); hal.position.set(0.4, 3.8, -3.8); scene.add(hal);
-    /* estrelas no céu */
-    for (let i = 0; i < 60; i++) { const s = brilho(0.12 + rnd() * 0.12, '#cfe0ff', 0.7); s.position.set(-12 + rnd() * 26, 10 + rnd() * 8, -12); scene.add(s); }
-    const cam = new THREE.PerspectiveCamera(46, W / H, 0.05, 200);
+    const scene = new THREE.Scene(); scene.background = new THREE.Color(P.ceuNoite); scene.fog = new THREE.Fog('#121a2c', 12, 34);
+    scene.add(new THREE.HemisphereLight('#6a7cab', '#1a1410', 0.95));
+    const lua = new THREE.DirectionalLight('#a9bce6', 0.7); lua.position.set(-4, 12, 6); scene.add(lua);
+    const tij = mapa(texTijolo(), [5, 3]);
+    const vulto = texVulto(); const matVulto = new THREE.MeshBasicMaterial({ map: vulto, transparent: true, color: '#140804', depthWrite: false });
+    const X = 3.0, Z0 = -6;
+    const janela = (par, x, y, acesa, comVulto) => { box(0.95, 1.25, 0.14, '#2a1f18', { parent: par, pos: [x, y, 0.05], r: 0.02 });
+      box(0.8, 1.1, 0.05, acesa ? T(P.janelaAcesa, { emissive: new THREE.Color('#a06a28') }) : P.janelaApagada, { parent: par, pos: [x, y, 0.1], r: 0, out: false });
+      if (acesa && comVulto) { const v = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.78), matVulto); v.position.set(x + (rnd() - 0.5) * 0.16, y - 0.16, 0.13); par.add(v); }
+      box(0.05, 1.1, 0.06, '#2a1f18', { parent: par, pos: [x, y, 0.14], r: 0, out: false }); box(0.8, 0.05, 0.06, '#2a1f18', { parent: par, pos: [x, y + 0.1, 0.14], r: 0, out: false });
+      box(1.05, 0.08, 0.22, '#4a3a2e', { parent: par, pos: [x, y - 0.66, 0.1], r: 0.01 }); };
+    /* duas paredes laterais compridas (de z = 4 a z = -16) */
+    for (const s of [-1, 1]) {
+      const lat = grp(scene, [s * X, 0, Z0], [0, -s * Math.PI / 2, 0]);
+      box(20, 11, 0.6, tij, { parent: lat, pos: [0, 5.5, -0.3], r: 0 });
+      for (const lx of [-8.6, -6.2, -3.8, -1.4, 1.0, 3.4, 5.8, 8.2]) for (const y of [2.4, 4.6, 6.8, 9.0]) { const ac = rnd() < 0.42; janela(lat, lx, y, ac, rnd() < 0.55); }
+      box(20, 0.25, 0.3, '#3a2a20', { parent: lat, pos: [0, 1.2, 0.1], r: 0 });
+    }
+    /* parede do fundo com arco e passagem iluminada */
+    const fundo = grp(scene, [0, 0, -16]);
+    box(1.9, 11, 0.6, tij, { parent: fundo, pos: [-2.1, 5.5, 0], r: 0 }); box(1.9, 11, 0.6, tij, { parent: fundo, pos: [2.1, 5.5, 0], r: 0 });
+    box(2.4, 7.2, 0.6, tij, { parent: fundo, pos: [0, 7.4, 0], r: 0 });
+    const sh = new THREE.Shape(); sh.moveTo(-1.2, 0); sh.lineTo(-1.2, 1.2); sh.lineTo(1.2, 1.2); sh.lineTo(1.2, 0); sh.absarc(0, 0, 1.2, 0, Math.PI, false);
+    const canto = new THREE.Mesh(new THREE.ShapeGeometry(sh), T('#5a3a2c')); canto.position.set(0, 2.6, 0.3); fundo.add(canto);
+    torus(1.2, 0.18, '#6a4a38', { parent: fundo, pos: [0, 2.6, 0.32], arc: Math.PI, seg: 24 });
+    for (const s of [-1, 1]) { plane(4, 3.8, T('#20160f'), { parent: fundo, pos: [s * 1.2, 1.9, -2], rot: [0, -s * Math.PI / 2, 0] }); }
+    plane(8, 6, B('#c98a4c'), { parent: fundo, pos: [0, 3, -4.2] });
+    const vArco = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 1.7), new THREE.MeshBasicMaterial({ color: '#120a06' })); vArco.position.set(0.35, 0.85, -3.0); fundo.add(vArco);
+    sph(0.15, B('#120a06'), { parent: fundo, pos: [0.35, 1.85, -3.0], out: false });
+    const hArco = brilho(3.0, '#ffb870', 0.55); hArco.position.set(0, 2.0, -3.6); fundo.add(hArco);
+    /* chão, varal e postes */
+    plane(40, 40, mapa(texParalelepipedo(), [16, 16]), { parent: scene, pos: [0, 0, 0], rot: [-Math.PI / 2, 0, 0] });
+    cyl(0.008, 0.008, 2 * X, '#cfcfcf', { parent: scene, pos: [0, 4.0, -9], rot: [0, 0, Math.PI / 2], out: false });
+    [-1.8, -1.0, -0.1, 0.8, 1.7].forEach((x, i) => box(0.42, 0.55, 0.02, ['#3a3a40', '#6a5a4a', '#8a8070', '#4a3a30', '#5a6070'][i], { parent: scene, pos: [x, 3.68, -9], rot: [0, 0, (rnd() - 0.5) * 0.1], r: 0.01 }));
+    const poste = (x, z, I) => { const pg = grp(scene, [x, 0, z]); cyl(0.06, 0.09, 3.6, P.poste, { parent: pg, pos: [0, 1.8, 0], seg: 12 }); cyl(0.16, 0.2, 0.2, P.poste, { parent: pg, pos: [0, 0.1, 0] });
+      box(0.3, 0.45, 0.3, T(P.lanterna, { emissive: new THREE.Color('#d09040') }), { parent: pg, pos: [0, 3.8, 0], r: 0.04 }); cone(0.26, 0.2, P.poste, { parent: pg, pos: [0, 4.12, 0], seg: 4 });
+      const l = new THREE.PointLight('#ffc98a', I, 11, 1.6); l.position.set(x, 3.7, z + 0.3); scene.add(l); const h = brilho(2.0, '#ffcf8a', 0.75); h.position.set(x, 3.8, z); scene.add(h); };
+    poste(1.6, -3.5, 16); poste(-1.7, -11, 12);
+    for (let i = 0; i < 70; i++) { const s = brilho(0.12 + rnd() * 0.12, '#cfe0ff', 0.7); s.position.set(-5 + rnd() * 10, 13 + rnd() * 10, -14 + rnd() * 14); scene.add(s); }
+    const cam = new THREE.PerspectiveCamera(56, W / H, 0.05, 200);
     return { scene, cam,
-      camera(c, t) { const v = ease(t / 2.63); c.position.set(lerp(-0.6, -0.2, v), lerp(0.7, 2.4, v), lerp(4.5, 3.6, v)); c.lookAt(lerp(1.2, 1.5, v), lerp(2.6, 3.4, v), -8); } };
+      camera(c, t) { const v = ease(t / 2.63); c.position.set(lerp(0.3, 0.0, v), lerp(0.6, 2.1, v), lerp(4.5, 3.2, v)); c.lookAt(lerp(0.2, 0.0, v), lerp(2.6, 3.6, v), -16); } };
   },
 };
-
 /* ---------- corredor do apartamento (t05 e t08) ---------- */
 let CORR = null;
-function corredor(renderer) {
+export function corredor(renderer) {
   if (CORR) return CORR; setSeed(31);
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#0a0806'); scene.fog = new THREE.Fog('#120d08', 6, 16);
   scene.add(new THREE.HemisphereLight('#ffe2b0', '#2a1a10', 0.55));
@@ -88,6 +103,7 @@ export const t05 = {
     const C = corredor(renderer); const cam = new THREE.PerspectiveCamera(50, W / H, 0.05, 100);
     return { scene: C.scene, cam,
       camera(c, t) {
+        if (C.agentes) C.agentes.g.visible = false; C.voce.g.visible = true;
         const z = lerp(-0.6, -2.6, t / 1.27); C.voce.g.position.set(0, 0, z); C.voce.g.rotation.y = Math.PI; C.voce.pose(passo(t * 1.6));
         c.position.set(0.1, 1.55, z + 2.4); c.lookAt(0, 1.1, z - 4);
       } };
@@ -98,13 +114,13 @@ export const t08 = {
   montar({ W, H, renderer }) {
     const C = corredor(renderer); const cam = new THREE.PerspectiveCamera(40, W / H, 0.05, 100);
     return { scene: C.scene, cam,
-      camera(c, t) { C.voce.g.position.set(0, 0, -7.6); const v = ease(t / 1.13); c.position.set(lerp(-0.78, -0.62, v), 1.74, lerp(-2.35, -2.5, v)); c.lookAt(0.85, 1.72, -2.6); } };
+      camera(c, t) { if (C.agentes) C.agentes.g.visible = false; C.voce.g.visible = true; C.voce.g.position.set(0, 0, -7.6); const v = ease(t / 1.13); c.position.set(lerp(-0.78, -0.62, v), 1.74, lerp(-2.35, -2.5, v)); c.lookAt(0.85, 1.72, -2.6); } };
   },
 };
 
 /* ---------- cozinha comunitária (t06 e t07) ---------- */
 let COZ = null;
-function cozinha(renderer) {
+export function cozinha(renderer) {
   if (COZ) return COZ; setSeed(41);
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#0a0806');
   scene.add(new THREE.HemisphereLight('#ffe2b0', '#3a2414', 0.55));
