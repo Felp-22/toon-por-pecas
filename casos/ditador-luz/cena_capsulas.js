@@ -97,7 +97,7 @@ export const capsulasPlanos = [
     mover(c, tl, t, M) {
       const u = Math.min(1, tl / (M.fim - M.ini)), fov = lente(28), f = 960 / Math.tan(fov * Math.PI / 360);
       const wx = acumulado(M.vel_ter, u), wy = acumulado(M.dy_ter, u), wz = acumulado(M.zoom_ter, u);
-      const d = D0 / Math.exp(Math.log(1 + M.zoom / 100) * wz);
+      const d = D0 / Math.exp(Math.log(1 + M.zoom / 100) * wz * 1.14); /* calibrado no render final: saiu +20,6% contra +23,7% */
       const X = XS + M.dx * CAL_PAN * D0 / f * (1 - wx), Y = YC; /* dy medido (+595 px) não aparece nos quadros (placas e piso ficam na mesma altura): é paralaxe das luzes; fica na tabela */
       c.fov = fov; c.position.set(X, Y, d); c.lookAt(X, Y, 0);
     } }),

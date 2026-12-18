@@ -46,9 +46,9 @@ const patioPlanos = [
   }, { mover(c, tl, t, M) {
     /* medido: parado no início, avanço rápido no meio (+62,5%), giro para a esquerda (+387 px) até o grupo */
     const u = Math.min(1, tl / (M.fim - M.ini)), wz = acumulado(M.zoom_ter, u), wp = acumulado(M.dx_ter, u);
-    const s = Math.exp(Math.log(1 + M.zoom / 100) * wz * 1.141 /* calibrado: rodada 1 +36,4%, rodada 2 (x1,565) +94,6%, contra +62,5% */), alvoG = GRUPO.clone().add(new THREE.Vector3(0, 1.45, 0));
+    const s = Math.exp(Math.log(1 + M.zoom / 100) * wz * 1.29 /* calibrado: x1 deu +36,4%, x1,565 deu +94,6%, x1,141 deu +47,7%; alvo +62,5% */), alvoG = GRUPO.clone().add(new THREE.Vector3(0, 1.45, 0));
     c.fov = lente(35); c.position.copy(P0).lerp(alvoG, 1 - 1 / s);
-    c.lookAt(ARCO.clone().lerp(alvoG, 0.34).lerp(alvoG, wp)); /* calibrado: o giro inteiro saiu +587 px contra +387 px */
+    c.lookAt(ARCO.clone().lerp(alvoG, 0.40).lerp(alvoG, wp)); /* calibrado: o giro inteiro saiu +587 px, depois +434 px, contra +387 px */
   } }),
 ];
 
