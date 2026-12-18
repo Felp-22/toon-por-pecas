@@ -18,13 +18,14 @@ export const DIPLOMATA = { seed: 101, pele: '#f3cfae', cabelo: 'repartido', corC
 /* cápsulas: caricaturas nossas. Mao: cabelo para trás com testa alta, pinta no queixo, terno cinza fechado (sem cinto) */
 export const MAO = { seed: 500, pele: '#e8b48e', cabelo: 'paraTras', corCabelo: '#1e1a18', roupa: 'maoTerno', corRoupa: '#8a8f86', pinta: true, humor: 'neutra', iris: '#2a1d16', largo: 1.1, alto: 1.06, corSobrancelha: '#1e1a18' };
 export const DITADORES = [
-  ['IVÃ', { seed: 501, pele: '#e8b48e', cabelo: 'coroa', corCabelo: '#4a3424', roupa: 'vestido', corRoupa: '#6a1e1e', barba: true, corBarba: '#4a3424', humor: 'brava' }],
+  /* v6: só ditadores do século 20 (sai Ivã e Calígula, entram Mussolini e Tito) */
+  ['MUSSOLINI', { seed: 501, pele: '#e8b48e', cabelo: 'quepe', corQuepe: '#1e1e22', corFaixa: '#8a8a8a', roupa: 'farda', corRoupa: '#2a2a2e', humor: 'brava', largo: 1.08 }],
   ['SADDAM', { seed: 502, pele: '#c98e66', cabelo: 'repartido', corCabelo: '#1e1a18', roupa: 'farda', corRoupa: '#4e5636', bigode: 'grosso', corBigode: '#1e1a18', humor: 'neutra' }],
   ['STÁLIN', { seed: 520, pele: '#e2ab84', cabelo: 'paraTras', corCabelo: '#8e8a84', roupa: 'tunica', bigode: 'grosso', corBigode: '#3a342e', corSobrancelha: '#4a443c', humor: 'brava', iris: '#5a4a2a', velho: true, largo: 1.04 }],
   ['FRANCO', { seed: 504, pele: '#e8b48e', cabelo: 'repartido', corCabelo: '#2e2119', roupa: 'farda', corRoupa: '#8a8460', bigode: 'fino', humor: 'neutra' }],
   ['GADDAFI', { seed: 505, pele: '#c98e66', cabelo: 'cachos', corCabelo: '#1e1a18', roupa: 'vestido', corRoupa: '#c9b48a', humor: 'brava' }],
   ['IDI AMIN', { seed: 506, pele: '#6a3e28', cabelo: 'quepe', corQuepe: '#4a5232', corFaixa: '#b38a2a', roupa: 'farda', corRoupa: '#4e5636', humor: 'alegre', largo: 1.12 }],
-  ['CALÍGULA', { seed: 507, pele: '#f0c4a0', cabelo: 'curto', corCabelo: '#c9a24a', roupa: 'vestido', corRoupa: '#7a2a5a', humor: 'neutra' }],
+  ['TITO', { seed: 507, pele: '#eab48a', cabelo: 'paraTras', corCabelo: '#9a948a', roupa: 'farda', corRoupa: '#d8d4c4', humor: 'neutra', velho: true }],
   ['PINOCHET', { seed: 508, pele: '#eab48a', cabelo: 'quepe', corQuepe: '#5a5e66', corFaixa: '#c9a23a', roupa: 'farda', corRoupa: '#5a5e66', bigode: 'fino', corBigode: '#d8d4cc', humor: 'brava' }],
   ['CEAUȘESCU', { seed: 509, pele: '#eab48a', cabelo: 'repartido', corCabelo: '#8c8478', roupa: 'terno', humor: 'neutra' }],
   ['PAPA DOC', { seed: 510, pele: '#5a3a26', cabelo: 'curto', corCabelo: '#2a2420', roupa: 'terno', oculos: true, humor: 'neutra' }],

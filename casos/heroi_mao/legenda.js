@@ -1,6 +1,7 @@
 /* Estilo do Mao (heroi_mao): o mesmo do Stálin aprovado (legenda Poppins 900, tarja LADO SOMBRIO) e a área segura (AREA_SEGURA.md). */
 export const LEG = { x: 478.5, y: 1440, larg: 780, size: 88, fonte: 'Poppins', peso: 900, maxChars: 15, maxPalavras: 3, ligacao: ['de', 'do', 'da', 'um', 'uma', 'a', 'o', 'e', 'em', 'na', 'no', 'com', 'sob', 'se', 'que', 'pela', 'para', 'pro', 'os', 'as'] };
-export const TARJA = { y: 280, texto: 'LADO SOMBRIO', ate: 7.4 };
+/* v6 (regra do gancho): o texto grande dos primeiros segundos combina com a fala 1 ("agora manda na sua vida") */
+export const TARJA = { y: 280, texto: 'QUEM MANDA NA SUA VIDA?', ate: 5.751, larg: 860 };
 /* palco reduzido para a área segura: escala 0,91, centro em x 505, sobe 30 px (o cenário 3D continua além da borda) */
 export const PALCO = { s: 0.91, cx: 505, sobe: 30 };
 /* uma ou duas palavras vermelhas por frase: o que a tela mostra */
@@ -45,7 +46,9 @@ export function desenharLegenda(ctx, blocos, t) {
   ctx.restore();
 }
 export function desenharTarja(ctx) {
-  ctx.save(); ctx.font = `900 64px Poppins`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.save(); ctx.font = `900 64px Poppins`; const lw = ctx.measureText(TARJA.texto).width;
+  if (TARJA.larg && lw > TARJA.larg) ctx.font = `900 ${Math.floor(64 * TARJA.larg / lw)}px Poppins`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const x = 505; ctx.lineJoin = 'round'; ctx.lineWidth = 10; ctx.strokeStyle = '#1a0304'; ctx.shadowColor = 'rgba(255,30,30,.9)'; ctx.shadowBlur = 28; ctx.strokeText(TARJA.texto, x, TARJA.y);
   ctx.shadowBlur = 0; ctx.fillStyle = '#ff2b30'; ctx.fillText(TARJA.texto, x, TARJA.y); ctx.restore();
 }
