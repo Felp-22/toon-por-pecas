@@ -52,7 +52,7 @@ function montar() {
   const sol = new THREE.SpotLight('#ffc888', 30, 12, 0.6, 0.5, 1.2); sol.position.set(-1.7, 2.6, -3.5); sol.target.position.set(0.2, 0.6, 0.2); scene.add(sol, sol.target);
   scene.add(new THREE.HemisphereLight('#ffe8d0', '#3a2414', 0.9));
   const enche = new THREE.PointLight('#ffe0c0', 3.2, 8, 1.4); enche.position.set(0.3, 1.8, 1.6); scene.add(enche);
-  const sal = { h: 1.7 }; sal.r = recorte({ desenho: (c, a) => desenharSalazar(c, a, { sentado: true }) }, { altura: 1.7, corte: 0.66, res: 1.6, largura: 800 }); scene.add(sal.r.mesh);
+  const sal = { h: 1.7 }; sal.r = recorte({ desenho: (c, a) => desenharSalazar(c, a, { sentado: true }) }, { altura: 1.7, corte: 0.66, res: 1.6, largura: 800, pernas: { calca: '#24262e', assento: 0.5 } }); scene.add(sal.r.mesh);
   sal.r.mesh.position.set(0, 0.5, -1.45);
 
   /* ---- terraço do forte no Estoril (x em torno de 20) ---- */
@@ -75,7 +75,7 @@ function montar() {
   for (const s of [-1, 1]) { cc(0.04, 0.04, 0.95, pau, s * 0.3, 0.38, 0.1); cc(0.04, 0.8, 0.04, pau, s * 0.3, 0.6, -0.32); cc(0.04, 0.4, 0.04, pau, s * 0.3, 0.2, 0.5); }
   const assento = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.95), lona); assento.rotation.x = -Math.PI / 2 + 0.25; assento.position.set(0, 0.38, 0.1); cad.add(assento);
   const encosto = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.8), lona); encosto.rotation.x = -0.35; encosto.position.set(0, 0.68, -0.3); cad.add(encosto);
-  const sal2 = { h: 1.7 }; sal2.r = recorte({ desenho: (c, a) => desenharSalazar(c, a, { sentado: true }) }, { altura: 1.7, corte: 0.66, res: 1.6, largura: 800 }); cad.add(sal2.r.mesh);
+  const sal2 = { h: 1.7 }; sal2.r = recorte({ desenho: (c, a) => desenharSalazar(c, a, { sentado: true }) }, { altura: 1.7, corte: 0.66, res: 1.6, largura: 800, pernas: { calca: '#24262e', assento: 0.42 } }); cad.add(sal2.r.mesh);
   sal2.r.mesh.position.set(0, 0.42, -0.05);
   const solT = new THREE.DirectionalLight('#fff0d8', 3.2); solT.position.set(X + 6, 10, 6); solT.target.position.set(X, 0.5, 0); solT.castShadow = true; solT.shadow.mapSize.set(2048, 2048);
   Object.assign(solT.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, far: 30 }); solT.shadow.bias = -0.0005; scene.add(solT, solT.target);

@@ -318,7 +318,7 @@ export function bracoAte(lado, x, y) {
 
 /* recorte: plano com textura desenhada. altura em metros da figura (1000 unidades). corte = fração de cima mostrada (1 = inteira).
    devolve { mesh, redesenhar(a) } */
-export function recorte(o, { altura = 1.7, corte = 1, res = 1, desfoque = 0, a = {}, sombra = true, largura = 500 } = {}) {
+export function recorte(o, { altura = 1.7, corte = 1, res = 1, desfoque = 0, a = {}, sombra = true, largura = 500, pernas = null } = {}) {
   const W = Math.round(largura * res), Hc = Math.round(1000 * corte * res);
   const cv = tela(W + 40 * res, Hc), cx = cv.getContext('2d');
   const desenhar = (an) => {
@@ -336,6 +336,23 @@ export function recorte(o, { altura = 1.7, corte = 1, res = 1, desfoque = 0, a =
   const mesh = new THREE.Mesh(geo, mat); mesh.castShadow = sombra; mesh.receiveShadow = true; mesh.userData.recorte = true;
   mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: t, alphaTest: 0.5 });
   mesh.customDistanceMaterial = new THREE.MeshDistanceMaterial({ map: t, alphaTest: 0.5 });
+  /* 18/12 noite, bug "pernas que somem": o sentado era só o tronco (corte 0,66) e, embaixo de mesa de café ou de cadeira, aparecia o vazio.
+     Agora ganha coxas (plano deitado, do tronco até o joelho) e canelas (plano em pé, 0,26 m à frente), até o chão. */
+  if (corte < 1 && (o.sentado || pernas) && pernas !== false) {
+    const calca = (pernas && pernas.calca) || roupaDe(o).calca, assento = (pernas && pernas.assento) || 0.5, u = 1000 / altura;
+    const fazer = (Lm, desenho) => { const c2 = tela(cv.width, Math.round(Lm * u * res)), x2 = c2.getContext('2d');
+      x2.setTransform(res, 0, 0, res, 20 * res + (largura - 500) / 2 * res, 0); desenho(x2, Lm * u);
+      const t2 = new THREE.CanvasTexture(c2); t2.colorSpace = THREE.SRGBColorSpace;
+      const m2 = new THREE.Mesh(new THREE.PlaneGeometry(larguraM, Lm), new THREE.MeshStandardMaterial({ map: t2, alphaTest: 0.5, roughness: 0.92, side: THREE.DoubleSide }));
+      m2.castShadow = sombra; m2.receiveShadow = true; m2.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: t2, alphaTest: 0.5 }); return m2; };
+    const coxa = fazer(0.3, (c, L) => { c.fillStyle = calca; for (const s of [-1, 1]) { retRed(c, 250 + s * 58 - 52, 0, 104, L, 18); c.fill(); contorno(c, 3.5); } });
+    coxa.rotation.x = -Math.PI / 2; coxa.position.set(0, 0.03, 0.13); mesh.add(coxa);
+    const Lc = assento + 0.06;
+    const canela = fazer(Lc, (c, L) => { c.fillStyle = calca; for (const s of [-1, 1]) { retRed(c, 250 + s * 58 - 50, 0, 100, 90, 22); c.fill(); contorno(c, 3.5); retRed(c, 250 + s * 58 - 44, 40, 88, L - 70, 12); c.fill(); contorno(c, 3.5); }
+      c.fillStyle = 'rgba(255,255,255,0.10)'; for (const s of [-1, 1]) { elipse(c, 250 + s * 58, 30, 34, 14); c.fill(); }
+      c.fillStyle = '#16120f'; for (const s of [-1, 1]) { elipse(c, 250 + s * 62, L - 28, 54, 28); c.fill(); } });
+    canela.position.set(0, 0.04 - Lc / 2, 0.27); mesh.add(canela);
+  }
   /* o pé do recorte fica na origem do objeto: posição = ponto no chão */
   return { mesh, redesenhar: (an) => { desenhar(an); t.needsUpdate = true; }, textura: t };
 }
