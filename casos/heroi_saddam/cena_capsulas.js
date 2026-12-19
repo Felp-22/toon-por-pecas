@@ -6,7 +6,13 @@ import * as T from './texturas.js';
 import { recorte } from './recortes.js';
 import { plano, suave, lente } from './luz.js';
 import { DITADORES } from './elenco.js';
-import { desenharTarja } from '../ditador-palmas/montagem.js';
+/* tarja do gancho v6 (Felipe, 18/12 noite): tudo nos primeiros 4 s combina com a fala 1; largura máxima 860 px (área segura x 75–935) */
+const TARJA_TEXTO = 'QUEM MANDA NA SUA VIDA?', TARJA_Y = 280;
+function desenharTarja(ctx) {
+  ctx.save(); ctx.font = `900 64px Poppins`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const x = 505; ctx.lineJoin = 'round'; ctx.lineWidth = 10; ctx.strokeStyle = '#1a0304'; ctx.shadowColor = 'rgba(255,30,30,.9)'; ctx.shadowBlur = 28; ctx.strokeText(TARJA_TEXTO, x, TARJA_Y, 860);
+  ctx.shadowBlur = 0; ctx.fillStyle = '#ff2b30'; ctx.fillText(TARJA_TEXTO, x, TARJA_Y, 860); ctx.restore();
+}
 
 const tela = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 const ESP = 1.6, IDX = DITADORES.findIndex(([n]) => n === 'SADDAM'), XS = IDX * ESP;
