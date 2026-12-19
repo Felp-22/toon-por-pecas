@@ -90,7 +90,8 @@ const D0 = 4.0, YC = 1.6; /* distância inicial da câmera às cápsulas */
 const CAL_PAN = 1.283; /* rodada 1: 1,178 deu -5708 px; rodada 2 corrige pela razão de novo */
 export const capsulasPlanos = [
   plano(1, () => montarGaleria(), { mm: 28 }, (G, t) => { clima(G, suave((t - 3.75) / 0.8)); G.fundo.visible = false;
-    /* gancho tradicional ("Um ditador vai mandar na sua vida." … "Caiu o Stálin."): nada de cápsula vazia; a roleta para no Stálin, dentro da cápsula */
+    /* gancho tradicional ("Um ditador vai mandar na sua vida." … roleta só com o som dela … "Stálin."): nada de cápsula vazia;
+       a roleta trava no Stálin no quadro 137 (4,567 s), o mesmo em que a voz começa o nome (Felipe 19/12: proibido "Caiu o") */
     G.figuras[IDX].mesh.visible = true; G.vidros[IDX].visible = true; }, {
     plano: { depois: (ctx, tl, t) => { desenharTarja(ctx, t); } }, /* sem a linha amarela do ponteiro (reprovada: parece guia de debug) */
     /* pan, avanço e subida medidos: dx -6219 px, dy +595 px, zoom +23,7%, cada um com o perfil por terço medido */
