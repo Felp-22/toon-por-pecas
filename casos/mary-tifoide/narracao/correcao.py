@@ -1,4 +1,5 @@
 """Uma geração por faixa. Não executa automaticamente na montagem."""
+import sys as _s; _s.path.insert(0, r"C:\Users\felip\OpenBot\Shared\elevenlabs"); import portao_shim; portao_shim.ativar(quem='História Bizarra')  # portão do Orçamento: voz/efeito/música vão por eleven.pedir
 import os,sys,base64,json,requests
 from pathlib import Path
 p=Path('saida/retomada')
