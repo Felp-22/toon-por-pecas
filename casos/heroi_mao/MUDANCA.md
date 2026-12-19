@@ -31,3 +31,12 @@
 - S11: o bando cansado voa mais perto e um pardal desce em espiral até o chão, na frente da família.
 - S19: os gafanhotos ficaram maiores e mais perto (antes quase não apareciam).
 - S28: câmera recuou para caber os três rostos.
+
+## v6: gancho corrigido (regra do Felipe, 18/12 noite; ESTILO_V6, seção Gancho)
+- Fala 1: "Um desses ditadores agora manda na sua vida. Vamos ver quem é." (áudio pronto `audio\gancho_v6.mp3`, mesma voz, com atempo 1,10 e o mesmo corte de pausas). Fala 2: "Mao Tsé-Tung.", recortada da tomada já gravada; entra no instante em que a roleta para. Nenhuma voz nova foi gerada.
+- `cena_capsulas.js`: S1 vai de 0 a 4,25 s e só assenta no fim; aproxima menos para as placas não subirem até a tarja; no S2 as placas somem (o título MAO já diz o nome).
+- `elenco.js`: roleta só com ditadores do século 20 (saem Ivã e Calígula, entram Mussolini e Tito).
+- `legenda.js`: a tarja dos primeiros segundos vira "QUEM MANDA NA SUA VIDA?" (combina com a fala 1) e vai até o fim do S2.
+- `filme.js`: os planos S3 em diante continuam escritos nos tempos da v1 e são empurrados 1,701 s; dentro deles o relógio volta aos tempos da v1, então cada ação continua casada com a mesma palavra.
+- `narracao.js`: gerado de novo a partir de `trabalho\heroi_mao\audio_v6\linha.json` (ferramentas `voz_v6.py` e `mixar_v6.py`, fora do repositório). Efeitos com alvo 16 dB abaixo da voz.
+- Servidor de prévia na porta 8897: a 8795 já estava ocupada por outro processo desde as 19:55, que não foi tocado.
