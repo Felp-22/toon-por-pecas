@@ -90,7 +90,7 @@ Ouvi a faixa inteira e examinei a sequência em 262 imagens da versão final, um
 
 A primeira frase termina perto de 3,03 s e a segunda vai de 3,35 a 4,44 s. A gravação eleven_v4 com speed 1,15 foi acelerada mais 1,15 vezes por trecho, sem trocar palavras. A música sobe depois da fala e o pulso entra aos 5,30 s com a revelação do ano. Montei a continuação por compassos da mesma composição de 136 batidas por minuto. As teclas reaparecem no microscópio, no calendário e no olhar final.
 
-A soma dos efeitos da ElevenLabs ficou pelo menos 20,04 dB abaixo da voz em janelas móveis de 10 ms com fala ativa. O maior nível de efeitos em qualquer janela de 10 ms do filme ficou 16,40 dB abaixo da média da narração. A música foi medida separadamente. Na v4b não houve nova geração de voz, efeito ou música.
+A soma dos efeitos da ElevenLabs ficou pelo menos 20,04 dB abaixo da voz em janelas móveis de 10 ms com fala ativa. O maior nível de efeitos em qualquer janela de 10 ms do filme ficou 16,40 dB abaixo da média da narração. A música foi medida separadamente. Na v4b a única geração nova foi a voz eleven_v4 com speed 1,15 (39 créditos). Efeitos e música são os mesmos.
 
 ## Origem e testes
 
