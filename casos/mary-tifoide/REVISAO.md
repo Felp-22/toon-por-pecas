@@ -80,7 +80,7 @@ Ouvi a faixa inteira e examinei a sequência em 262 imagens da versão final, um
 - **Leitura e apoio.** Afastei a legenda do centro da taça, subi a palma e alinhei o pé da taça com os dedos. Completei a silhueta sob a saia e subi a bancada do título.
 - **Jantar.** Os convidados agora fecham os olhos quando o rubor aumenta. A sala escurece e as cadeiras ficam nos mesmos lugares.
 - **Receita.** A fruta diminui a cada corte. A sorveteira fica parada enquanto Mary usa a faca. No detalhe seguinte o pulso acompanha a manivela e o eixo permanece visível sobre a tampa. A volta à bancada já mostra as mãos livres.
-- **Tempo.** A voz de Brian em eleven_v4 termina em 6,93 s. A diferença de 2,77 s para o original se concentra na abertura. A bandeja aparece aos 7,07 s e os tempos voltam a coincidir no detalhe da manivela. A transição para o rosto do paciente ocorre aos 15,45 s.
+- **Tempo.** Na v4 a voz terminava em 6,93 s, 2,77 s depois do original. Na v4b a voz de Brian em eleven_v4, acelerada 1,15 vezes, termina em 4,44 s, +0,28 s. Os cortes da abertura são os do original, a bandeja aparece aos 5,30 s e a transição para o rosto do paciente ocorre aos 15,45 s.
 - **Mãos e luz.** No plano fechado do garfo, os dedos se curvam sobre o cabo com comprimentos diferentes. Quando o braço baixa, a mão relaxa. A luz do quarto é fria. Na cozinha, a luz vem da direita e o fogo ilumina o lado oposto.
 - **Microscópio e garfo.** O tubo parecia flutuar. Acrescentei a ligação com a armação. Abri espaço ao lado da cabeça de Mary para ler as pontas do garfo mesmo no enquadramento fechado.
 - **Hospital.** A enfermeira encobria a paciente central. Subi a fileira de trás e desloquei a enfermeira para baixo. Agora dá para contar as cinco pacientes e acompanhar quais dois leitos recebem flores.
@@ -88,9 +88,9 @@ Ouvi a faixa inteira e examinei a sequência em 262 imagens da versão final, um
 
 ## Som
 
-A primeira frase termina em 4,33 s e a segunda começa em 4,80 s. A fala segue sem aceleração. O pulso entra aos 5,30 s, recua durante a frase e volta com a revelação do ano. Montei a continuação por compassos da mesma composição de 136 batidas por minuto. As teclas reaparecem no microscópio, no calendário e no olhar final.
+A primeira frase termina perto de 3,03 s e a segunda vai de 3,35 a 4,44 s. A gravação eleven_v4 com speed 1,15 foi acelerada mais 1,15 vezes por trecho, sem trocar palavras. A música sobe depois da fala e o pulso entra aos 5,30 s com a revelação do ano. Montei a continuação por compassos da mesma composição de 136 batidas por minuto. As teclas reaparecem no microscópio, no calendário e no olhar final.
 
-A soma dos efeitos da ElevenLabs ficou pelo menos 17,12 dB abaixo da voz em janelas móveis de 10 ms com fala ativa. O maior nível de efeitos em qualquer janela de 10 ms do filme ficou 16,40 dB abaixo da média da narração. A música foi medida separadamente. Não houve nova geração de voz ou de música.
+A soma dos efeitos da ElevenLabs ficou pelo menos 20,04 dB abaixo da voz em janelas móveis de 10 ms com fala ativa. O maior nível de efeitos em qualquer janela de 10 ms do filme ficou 16,40 dB abaixo da média da narração. A música foi medida separadamente. Na v4b não houve nova geração de voz, efeito ou música.
 
 ## Origem e testes
 
@@ -102,6 +102,6 @@ O comparativo mede 1080 × 1016 e tem os mesmos 3.918 quadros do filme. A cópia
 
 ## Comparação de acabamento
 
-Conferi nove pares depois da revisão isolada. Aos 3,9 s os convidados ainda estão à mesa na versão brasileira. Aos 7,9 s a bandeja ainda está em cena. A voz natural leva mais tempo e os cortes convergem na manivela. A partir do quarto, a sequência acompanha os mesmos acontecimentos.
+Conferi nove pares depois da revisão isolada. Na v4b os cortes da abertura são os do original e a fala termina 0,28 s depois. A sequência acompanha os mesmos acontecimentos desde o início.
 
 Na versão brasileira, os olhos são maiores e os rostos mais arredondados. A luz fria separa a enfermaria da cozinha. O polegar acompanha o garfo, mas os passos da perseguição ainda são regulares. A repetição do motivo de teclas é mais perceptível que na referência.

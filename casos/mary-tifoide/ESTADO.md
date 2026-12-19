@@ -1,5 +1,9 @@
 # Estado da produção
 
+## 18/12 | Mary Tifoide, fala no tempo do original
+
+O Orquestrador aprovou visual e música da v4 e pediu a fala no máximo 0,5 s depois do original. A voz acelerada termina em 4,44 s, +0,28 s. Só os planos 1 a 13 foram redesenhados; os planos 14 a 56 são os mesmos. Entrega em integral_v4b, sem apagar integral_v4. A linha geral continua pausada. Nenhuma publicação.
+
 ## 17/12 | Mary Tifoide, montagem integral com Eleven v4
 
 Por solicitação do Orquestrador, concluí somente este filme. A linha de produção geral permanece pausada. Nenhuma publicação ou retomada de rotinas. A aprovação recebida se refere à prévia. O filme integral segue para avaliação.

@@ -1,5 +1,13 @@
 # Mary Tifoide | a mão que move a máquina
 
+## 18/12 | Fala no tempo do original
+
+O Orquestrador pediu que a fala termine no máximo 0,5 s depois do original (4,16 s). A abertura passou a usar `saida/sinc/voz_ajustada.wav`, feita por `narracao/encaixe.py` a partir da gravação eleven_v4 com speed 1,15 já existente (`narracao/ritmo.py`, 39 créditos, rodado uma vez). Cada trecho foi acelerado 1,15 vezes com rubberband, preservando o timbre. As palavras são as mesmas do roteiro. Um "a" de ligação entre "matava" e "gente" foi retirado no corte entre 4,95 e 5,13 s da gravação. A transcrição local confirma "Sua comida matava gente." A fala termina em 4,44 s, +0,28 s.
+
+Os cortes de 1 a 9 voltaram aos do original: 0; 1,167; 1,800; 3,300; 3,933; 5,300; 7,067; 8,383; 9,717. A legenda da primeira frase sai 0,08 s antes de "Sua". MATAVA entra no plano 5. Em `mistura.py` as janelas de fala vêm do alinhamento e a música sobe depois da fala para a batida do título aos 5,30 s.
+
+Para a próxima história, medir o fim da fala contra o original logo na primeira gravação, antes de mover os cortes.
+
 ## Filme integral com a abertura corrigida
 
 A montagem de 17/12 mantém a fala natural até 6,93 s. Aos 15,45 s entra o plano 14, com os mesmos tempos da continuação. O pulso atravessa a emenda sem a queda de volume da prévia. A trilha vem da composição da ElevenLabs e as viradas ficam em um canal de efeitos separado antes da mistura.

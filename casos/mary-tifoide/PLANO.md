@@ -16,19 +16,19 @@ A taça liga a cozinha ao jantar. O jantar vazio pede uma causa. A receita leva 
 
 ## Filmagem
 
-Tempos absolutos em segundos, fim exclusivo. As falas 1 e 2 seguem as duas primeiras linhas do roteiro. As demais linhas são lidas em silêncio sobre a trilha. O texto se mantém nos cortes de continuidade. Luz e aproximação acompanham o foco de cada gesto. A abertura corrigida termina no corte de 15,450 s. A voz de Brian permanece na velocidade da gravação. Em ROTEIRO_PT.md, os tempos são os da fonte. A primeira frase termina em 4,33 s, a segunda vai de 4,80 a 6,93 s nesta montagem.
+Tempos absolutos em segundos, fim exclusivo. As falas 1 e 2 seguem as duas primeiras linhas do roteiro. As demais linhas são lidas em silêncio sobre a trilha. O texto se mantém nos cortes de continuidade. Luz e aproximação acompanham o foco de cada gesto. A abertura corrigida termina no corte de 15,450 s. Em 18/12 a voz de Brian (eleven_v4) passou a ser a gravação com speed 1,15, acelerada mais 1,15 vezes por trecho, sem trocar palavras. Em ROTEIRO_PT.md, os tempos são os da fonte. Nesta montagem a primeira frase vai até cerca de 3,03 s, a segunda vai de 3,35 a 4,44 s. O original termina a fala em 4,16 s; a diferença é de +0,28 s. Os cortes da abertura voltaram aos do original, com o 3 e o 4 logo antes de "Sua" e "matava".
 
 |Plano|Intervalo|Câmera|Quem e o que aparece|Ação|Voz|Texto da sequência|Som|
 |---|---|---|---|---|---|---|---|
-|1|0,000 a 1,717|Detalhe frontal|taça sobre renda, colher diagonal, duas bolas e pêssegos|A luz atravessa o vidro e revela a sobremesa|1|Em 1907, uma cozinheira de Nova York espalhou uma febre.|Voz 1 e teclas|
-|2|1,717 a 2,750|Médio lateral|Mary de touca, vestido azul e avental|Mary apresenta a taça sobre a palma|1|Em 1907, uma cozinheira de Nova York espalhou uma febre.|Voz 1 e teclas|
-|3|2,750 a 4,400|Conjunto frontal|Mary, homem de gravata, duas mulheres, toalha, quatro taças, velas|O rubor toma os rostos dos três convidados|1|Em 1907, uma cozinheira de Nova York espalhou uma febre.|Voz 1, teclas e subida|
-|4|4,400 a 5,717|Detalhe frontal|taça sobre preto, bacilos verdes|Os germes aparecem sobre o creme|2|Sua comida matava gente.|Fim da subida, voz 2 e pulso aos 5,30 s|
-|5|5,717 a 7,067|Conjunto frontal|quatro cadeiras, velas e mesa posta|Corte para lugares vazios, a luz se apaga|2|Sua comida matava gente.|Fim da voz e ritmo abafado|
-|6|7,067 a 8,383|Conjunto lateral|Mary à direita, bandeja e campânula|A tampa sobe e revela 1907|Sem fala|1907 · MARY TIFOIDE|Pulso eletrônico em primeiro plano|
-|7|8,383 a 9,267|Médio frontal|Mary, balcão, frutas, faca, tábua e sorveteira|Mary prepara o pêssego com a sorveteira ao lado|Sem fala|O nome dela era Mary Mallon.|Pulso eletrônico|
-|8|9,267 a 10,150|Rosto frontal|rosto de Mary, touca e broche|Mary pisca e sorri|Sem fala|O nome dela era Mary Mallon.|Pulso eletrônico|
-|9|10,150 a 11,033|Detalhe frontal|mãos, faca, pêssego, taça e tábua|Mary baixa a lâmina e separa fatias de pêssego|Sem fala|Seu melhor prato: sorvete de pêssego.|Pulso eletrônico|
+|1|0,000 a 1,167|Detalhe frontal|taça sobre renda, colher diagonal, duas bolas e pêssegos|A luz atravessa o vidro e revela a sobremesa|1|Em 1907, uma cozinheira de Nova York espalhou uma febre.|Voz 1 e teclas|
+|2|1,167 a 1,800|Médio lateral|Mary de touca, vestido azul e avental|Mary apresenta a taça sobre a palma|1|Em 1907, uma cozinheira de Nova York espalhou uma febre.|Voz 1 e teclas|
+|3|1,800 a 3,300|Conjunto frontal|Mary, homem de gravata, duas mulheres, toalha, quatro taças, velas|O rubor toma os rostos dos três convidados|1|Em 1907, uma cozinheira de Nova York espalhou uma febre.|Voz 1 e teclas|
+|4|3,300 a 3,933|Detalhe frontal|taça sobre preto, bacilos verdes|Os germes aparecem sobre o creme|2|Sua comida matava gente.|Voz 2|
+|5|3,933 a 5,300|Conjunto frontal|quatro cadeiras, velas e mesa posta|Corte para lugares vazios, a luz se apaga|2|Sua comida matava gente.|Fim da voz aos 4,44 s e subida|
+|6|5,300 a 7,067|Conjunto lateral|Mary à direita, bandeja e campânula|A tampa sobe e revela 1907|Sem fala|1907 · MARY TIFOIDE|Pulso eletrônico em primeiro plano|
+|7|7,067 a 8,383|Médio frontal|Mary, balcão, frutas, faca, tábua e sorveteira|Mary prepara o pêssego com a sorveteira ao lado|Sem fala|O nome dela era Mary Mallon.|Pulso eletrônico|
+|8|8,383 a 9,717|Rosto frontal|rosto de Mary, touca e broche|Mary pisca e sorri|Sem fala|O nome dela era Mary Mallon.|Pulso eletrônico|
+|9|9,717 a 11,033|Detalhe frontal|mãos, faca, pêssego, taça e tábua|Mary baixa a lâmina e separa fatias de pêssego|Sem fala|Seu melhor prato: sorvete de pêssego.|Pulso eletrônico|
 |10|11,033 a 12,367|Detalhe lateral|sorveteira de madeira, gelo e manivela|Mary gira a manivela sobre o balde|Sem fala|Seu melhor prato: sorvete de pêssego.|Pulso eletrônico|
 |11|12,367 a 13,250|Detalhe frontal|taça e névoa fria sobre preto|A névoa sobe atrás das bolas|Sem fala|Servido bem gelado.|Pulso eletrônico|
 |12|13,250 a 14,133|Médio frontal|Mary ao balcão com a taça|Mary sorri com a sobremesa pronta|Sem fala|Servido bem gelado.|Virada de bateria|
