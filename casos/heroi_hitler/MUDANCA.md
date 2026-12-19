@@ -40,3 +40,4 @@
 ## Roleta trava no nome (Felipe 19/12, ESTILO_V6; Orquestrador)
 - Sem "Caiu o": a voz é a mesma gravação, com "Caiu o" silenciado de 2,853 s a 3,381 s e fade de 8 ms até 3,389 s (início do "Hitler"). Antes do nome não há ponto abaixo de -45 dB ("o Hi" é contínuo); o corte foi no mais quieto (-38,6 dB), como no Vargas.
 - P1 vai de 0 a 3,39 s (a roleta gira mais devagar, com `roleta_v6` já gravada) e trava no Hitler; o P2 (clarão e título) começa em 3,39 s, no nome. O vermelho do fim do P1 entra 0,4 s mais tarde. Whoosh e boom acompanham o corte. Nada depois de 4,15 s mudou de tempo.
+- Medido no final_cta: a roleta trava no quadro 102 (3,400 s), quando entra o clarão; o nome começa na voz em 3,389 s (diferença 0,011 s). Whisper medium dá "Hitler" em 3,32 s na voz (0,08 s) e em 3,52 s no mix (0,12 s). O Whisper small erra depois de silêncio (2,82 a 2,94 s). medir_picote --mix: OK.
