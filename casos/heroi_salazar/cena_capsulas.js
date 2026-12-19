@@ -85,12 +85,13 @@ function clima(G, v, exposicaoClarão = 0) {
 /* linha amarela de seleção (o "ponteiro" da roleta), fixa no centro da tela */
 function ponteiro(ctx, a = 1) { ctx.save(); ctx.globalAlpha = a; ctx.shadowColor = 'rgba(255,210,60,0.9)'; ctx.shadowBlur = 18; ctx.fillStyle = '#e8b82a'; ctx.fillRect(536, 360, 8, 640); ctx.fillRect(516, 352, 48, 10); ctx.fillRect(516, 1000, 48, 10); ctx.restore(); }
 
-const D0 = 4.0, YC = 1.6; /* distância inicial da câmera às cápsulas */
+const D0 = 4.0, YC = 1.6, X0 = -0.45; /* distância inicial da câmera às cápsulas */
 /* calibração medida: o pan saiu -5278 px contra -6219 px no original (o fundo fica mais longe que as cápsulas) */
 const CAL_PAN = 1.283; /* rodada 1: 1,178 deu -5708 px; rodada 2 corrige pela razão de novo */
 export const capsulasPlanos = [
-  plano(1, () => montarGaleria(), { mm: 28 }, (G, t) => { clima(G, suave((t - 3.3) / 0.7)); G.fundo.visible = false;
+  plano(1, () => montarGaleria(), { mm: 28 }, (G, t) => { clima(G, suave((t - 3.67) / 0.7)); G.fundo.visible = false;
     /* a roleta para na cápsula do Salazar, com ele dentro (esta narração não fala em fuga) */
+    /* 19/12 (Felipe: proibido "Caiu o"): a roleta gira só com o som dela e trava no quadro 137 (4,567 s), o mesmo em que a voz começa "Salazar." */
     G.figuras[IDX].mesh.visible = true; G.vidros[IDX].visible = true; }, {
     plano: { depois: (ctx, tl, t) => { desenharTarja(ctx, t, 'QUEM MANDA NA SUA VIDA?'); } }, /* 18/12 noite: sem a linha amarela do ponteiro (Orquestrador reprovou no Mao v6; molde 384852e) */
     /* pan, avanço e subida medidos: dx -6219 px, dy +595 px, zoom +23,7%, cada um com o perfil por terço medido */
@@ -98,7 +99,7 @@ export const capsulasPlanos = [
       const u = Math.min(1, tl / (M.fim - M.ini)), fov = lente(28), f = 960 / Math.tan(fov * Math.PI / 360);
       const wx = acumulado(M.vel_ter, u), wy = acumulado(M.dy_ter, u), wz = acumulado(M.zoom_ter, u);
       const d = D0 / Math.exp(Math.log(1 + M.zoom / 100) * wz); /* Salazar: zoom de 10% (regra da área segura, máximo 1,1) */
-      const X = XS + M.dx * CAL_PAN * D0 / f * (1 - wx), Y = YC; /* dy medido (+595 px) não aparece nos quadros (placas e piso ficam na mesma altura): é paralaxe das luzes; fica na tabela */
+      const X = XS - (XS - X0) * (1 - wx), Y = YC; /* 19/12: começa já com o Mussolini na tela (antes eram 0,5 s de tela preta à esquerda da 1ª cápsula) */ /* dy medido (+595 px) não aparece nos quadros (placas e piso ficam na mesma altura): é paralaxe das luzes; fica na tabela */
       c.fov = fov; c.position.set(X, Y, d); c.lookAt(X, Y, 0);
     } }),
   plano(2, () => montarGaleria(), { pos: [XS, YC, D0 / 1.1], alvo: [XS, YC, 0], mm: 28 }, (G, t, tl) => {

@@ -1,8 +1,9 @@
 /* Cortes e câmera do filme do Salazar. Os tempos saem da nossa narração (trabalho/heroi_salazar/audio/linha.json):
    cada corte cai entre palavras. Câmera no molde do Stálin/Hitler: avanço leve e contínuo, de 4% a 10%
-   (regra da área segura: zoom máximo 1,1). [n, ini, fim, zoom %, perfil por terço] */
+   (regra da área segura: zoom máximo 1,1). [n, ini, fim, zoom %, perfil por terço]
+   19/12 (sem "Caiu o"): P1 vai até o quadro 137 (4,5667 s), em que a roleta trava e a voz começa "Salazar.". */
 const CORTES = [
-  [1, 0.00, 4.17, 10, [0.29, 2.7, 11.27]], [2, 4.17, 5.59, 1.5],
+  [1, 0.00, 4.5667, 10, [0.29, 2.7, 11.27]], [2, 4.5667, 5.59, 1.5],
   [3, 5.59, 8.36, 8], [4, 8.36, 9.64, 7],
   [5, 9.64, 11.60, 8], [6, 11.60, 13.90, 7], [7, 13.90, 15.73, 8],
   [8, 15.73, 17.93, 9], [9, 17.93, 20.21, 7], [10, 20.21, 21.61, 6],
