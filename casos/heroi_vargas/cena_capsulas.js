@@ -49,8 +49,7 @@ function montarGaleria() {
   caixa(L, 6, 0.2, painel, cx, 3, -1.4);
   for (let i = -1; i <= DITADORES.length; i++) caixa(0.12, 6, 0.1, new THREE.MeshStandardMaterial({ color: '#2a0507', roughness: 0.5, metalness: 0.4 }), i * ESP + ESP / 2, 3, -1.25);
   caixa(L, 0.2, 14, new THREE.MeshStandardMaterial({ color: '#0a0a0c', roughness: 1 }), cx, 4.4, 2);
-  const tn = neon('DITADORES');
-  for (let i = 0; i < DITADORES.length; i += 3) { const s = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 0.32), new THREE.MeshBasicMaterial({ map: tn, transparent: true, color: new THREE.Color(2.2, 2.2, 2.2) })); s.position.set(i * ESP + ESP * 0.5, 3.55, -1.25); scene.add(s); }
+  /* sem letreiro "DITADORES" ao fundo: nos primeiros 4 s tudo combina com a fala 1 (Orquestrador 18/12, reprovado no Mao v6) */
   const vidro = new THREE.MeshPhysicalMaterial({ color: '#cfe3ee', roughness: 0.05, metalness: 0, transparent: true, opacity: 0.14, side: THREE.DoubleSide, depthWrite: false, clearcoat: 1 });
   const metal = new THREE.MeshStandardMaterial({ color: '#2a2a30', roughness: 0.35, metalness: 0.8 });
   const luzes = [], tampas = [], figuras = [];
@@ -80,8 +79,7 @@ function clima(G, v) {
   G.tampas.forEach(m => m.material.color.setRGB(1, 1 - 0.8 * v, 1 - 0.8 * v).multiplyScalar(0.55 - 0.35 * v));
   G.verm.intensity = 40 * v; G.hemi.intensity = 0.5 * (1 - 0.6 * v); G.geral.intensity = 30 * (1 - 0.7 * v);
 }
-/* linha amarela da roleta, fixa no centro */
-function ponteiro(ctx, a = 1) { ctx.save(); ctx.globalAlpha = a; ctx.shadowColor = 'rgba(255,210,60,0.9)'; ctx.shadowBlur = 18; ctx.fillStyle = '#e8b82a'; ctx.fillRect(501, 360, 8, 640); ctx.fillRect(481, 352, 48, 10); ctx.fillRect(481, 1000, 48, 10); ctx.restore(); }
+/* sem a linha amarela do ponteiro da roleta (reprovada pelo Orquestrador: parece guia de debug) */
 
 const D0 = 4.0, YC = 1.55, PAN = 11 * ESP; /* começa 11 cápsulas antes e desacelera até o Vargas */
 export const capsulasPlanos = [
@@ -89,14 +87,12 @@ export const capsulasPlanos = [
     const u = Math.min(1, tl / D), w = 1 - Math.pow(1 - u, 3); /* desacelera */
     const X = XS - PAN * (1 - w), d = D0 - 0.7 * suave(u);
     c.fov = lente(28); c.clearViewOffset(); c.position.set(X, YC, d); c.lookAt(X, YC, 0);
-  }, (G, t) => { clima(G, suave((t - 1.7) / 0.5)); G.fundo.visible = false; },
-  { depois: (ctx) => ponteiro(ctx) }),
+  }, (G, t) => { clima(G, suave((t - 1.7) / 0.5)); G.fundo.visible = false; }),
   plano('S2', 2.2, 4.3, montarGaleria, { pos: [XS, YC, D0 - 0.8], alvo: [XS, YC, 0], mm: 28, molde: 2, zoom: 6 }, (G, t, tl) => {
     const v = 1 - suave((tl - 0.25) / 0.3); G.fundo.visible = tl > 0.35; clima(G, 0);
     G.luzes.forEach(l => l.intensity = 14 + 400 * v); G.geral.intensity = 30 + 600 * v; G.hemi.intensity = 0.5 + 6 * v;
   }, { semLegenda: true, depois: (ctx, tl) => {
     const fl = 1 - suave(tl / 0.45); if (fl > 0) { ctx.fillStyle = `rgba(255,255,255,${0.9 * fl})`; ctx.fillRect(0, 0, 1080, 1920); }
-    if (tl < 0.15) ponteiro(ctx, 1 - tl / 0.15);
     if (tl > 0.3) { const a = suave((tl - 0.3) / 0.25), s = 0.9 + 0.1 * a; ctx.save(); ctx.globalAlpha = a; ctx.translate(478, 1235); ctx.scale(s, s);
       ctx.textBaseline = 'middle'; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
       ctx.font = '900 104px Poppins'; ctx.lineWidth = 14; ctx.strokeStyle = '#120406'; ctx.strokeText('GETÚLIO', 0, -118); ctx.fillStyle = '#ffffff'; ctx.fillText('GETÚLIO', 0, -118);

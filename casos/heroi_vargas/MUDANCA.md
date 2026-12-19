@@ -46,3 +46,8 @@
 - Para ditadores vale o formato tradicional: começa direto na roleta com "Um ditador vai mandar na sua vida." e para em "Caiu o Getúlio Vargas.". A voz e os tempos voltaram aos originais (`DESLOC = 0` em `luz.js`; S1 0–2,2, S2 2,2–4,3).
 - Ficam da rodada anterior: tarja "QUEM MANDA NA SUA VIDA?" (860 px, até 4,3 s), roleta só de ditadores do século 20 (Mussolini e Salazar no lugar de Ivã e Calígula), nome GETÚLIO VARGAS no S2, nada desfocado na frente.
 - Bug das pernas: "você" ficava dentro do braço do sofá (x 0,82, z -1,5) e as pernas sumiam nele. Agora fica em x 0,98, z -1,38, na frente do braço; as pernas aparecem nos planos da sala.
+
+## Gancho limpo (Orquestrador, 18/12, reprovação do Mao v6; ref. commit 384852e)
+- Tirada a linha vertical amarela do ponteiro da roleta (S1 e começo do S2).
+- Tirado o letreiro de neon "DITADORES" acima das cápsulas.
+- CTA de seguir no fim (ESTILO_V6 item 13) com a fala já gravada `audio\cta_seguir.mp3`; entrega `final_cta.mp4`, `final_cta_ultimos3s.jpg`, `gancho_0-4s.mp4` e `gancho_folha.jpg`. Data: 23/12 às 08:08.
