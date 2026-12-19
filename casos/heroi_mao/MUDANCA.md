@@ -40,3 +40,4 @@
 - `filme.js`: os planos S3 em diante continuam escritos nos tempos da v1 e são empurrados 1,701 s; dentro deles o relógio volta aos tempos da v1, então cada ação continua casada com a mesma palavra.
 - `narracao.js`: gerado de novo a partir de `trabalho\heroi_mao\audio_v6\linha.json` (ferramentas `voz_v6.py` e `mixar_v6.py`, fora do repositório). Efeitos com alvo 16 dB abaixo da voz.
 - Servidor de prévia na porta 8897: a 8795 já estava ocupada por outro processo desde as 19:55, que não foi tocado.
+- v6 (ordem do Felipe, 18/12): nos primeiros 4 s tudo combina com a fala 1: tarja 'QUEM MANDA NA SUA VIDA?' (larg máx. 860 px), neon 'DITADORES' no fundo e placas com os nomes. O título MAO entra só na fala 2 (4,33 s). Nenhum 'LADO SOMBRIO' no vídeo.
