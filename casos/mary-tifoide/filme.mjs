@@ -15,7 +15,7 @@ prepararFundo(createCanvas)
 const integral=['integral','amostra'].includes(process.argv[2])
 const abertura=integral?await import('./takes/abertura.js'):null
 if(integral){
- const voz=JSON.parse(fs.readFileSync('saida/retomada/voz.json','utf8'))
+ const voz=JSON.parse(fs.readFileSync('saida/sinc/voz_ajustada.json','utf8'))
  if(voz.modelo!=='eleven_v4'||abertura.cortes.at(-1)!==927)throw Error('Voz ou cortes')
  abertura.preparar(createCanvas,voz.alinhamento)
 }

@@ -12,13 +12,13 @@ for(const arq of ['referencia/ref.mp4','../../../referencia/7719667328815959318.
 const pasta='saida/retomada/'
 globalThis.Path2D=Path2D
 GlobalFonts.registerFromPath('../../node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff','Poppins')
-const voz=JSON.parse(fs.readFileSync(pasta+'voz.json','utf8'))
+const voz=JSON.parse(fs.readFileSync('saida/sinc/voz_ajustada.json','utf8'))
 if(voz.modelo!=='eleven_v4'||cortes.at(-1)!==927)throw Error('Conferir voz e duração')
 preparar(createCanvas,voz.alinhamento)
 const tela=createCanvas(540,960),ctx=tela.getContext('2d')
 if(process.argv[2]==='teste'){
  const folha=createCanvas(1080,1280),f=folha.getContext('2d')
- const lista=[28,132,218,249,316,365,404,471,538,570,630,711,773,823,872,916]
+ const lista=[28,90,150,192,215,232,250,268,290,312,330,404,471,538,711,872]
  lista.forEach((k,i)=>{
   frame(ctx,k)
   f.drawImage(tela,i%6*180,Math.floor(i/6)*320,180,320)

@@ -30,7 +30,7 @@ def desenhar(*args):
  if args[0] in ('integral','amostra'):
   pasta='saida/integral'
   lista.remove('saida/filme')
-  lista.extend(['saida/integral','saida/retomada/voz.json'])
+  lista.extend(['saida/integral','saida/sinc/voz_ajustada.json'])
  leitura=['--allow-fs-read='+str(Path(x).resolve()) for x in lista]
  rodar('node','--permission','--allow-addons','--allow-child-process',*leitura,'--allow-fs-write='+str(Path(pasta).resolve()),'filme.mjs',*args)
 if __name__=='__main__':
@@ -45,7 +45,7 @@ if __name__=='__main__':
  try:
   modo=sys.argv[1]
   if modo=='abertura':
-   permitidos=['../../package.json','../../node_modules','../../nucleo/core.js','../../nucleo/camera.js','../../nucleo/legenda.js','takes','estilo.js','narracao/tempos.js','pecas.js','abertura.mjs','saida/retomada/voz.json','saida/retomada/previa.tmp.mp4']
+   permitidos=['../../package.json','../../node_modules','../../nucleo/core.js','../../nucleo/camera.js','../../nucleo/legenda.js','takes','estilo.js','narracao/tempos.js','pecas.js','abertura.mjs','saida/sinc/voz_ajustada.json','saida/retomada/previa.tmp.mp4']
    ler=['--allow-fs-read='+str(Path(p).resolve()) for p in permitidos]
    rodar('node','--permission','--allow-addons','--allow-child-process',*ler,'--allow-fs-write='+str(Path('saida/retomada').resolve()),'abertura.mjs',*sys.argv[2:])
   elif modo=='dupla':rodar(sys.executable,'dupla.py')

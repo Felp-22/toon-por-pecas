@@ -4,7 +4,8 @@ import {caminhoDeCamera} from '../../../nucleo/camera.js'
 import {THREE} from '../../../nucleo/core.js'
 const {sin,cos,PI}=Math
 const creme='#fff8e5',mel='#ffd684',rubro='#ff5038'
-export const cortes=[0,103,165,264,343,424,503,556,609,662,742,795,848,927]
+// Cortes do original, com o 3 e o 4 logo antes de "Sua" e "matava" na voz acelerada.
+export const cortes=[0,70,108,198,236,318,424,503,583,662,742,795,848,927]
 // Centro, altura, aproximação inicial e final.
 const focos=[[270,441,1,1.09],[270,435,1.02,1.104],[270,449,1,1.075],[270,421,1,1.14],[270,466,1.095,1],[270,470,1,1.026],[270,428,1.035,1.08],[270,339,1.51,1.61],[271,540,1.54,1.65],[450,451,1.68,1.78],[270,430,1.04,1.095],[270,409,1.27,1.33],[270,487,1,1.055]]
 const lentes=focos.map(([x,y,a,b],i)=>{
@@ -126,7 +127,7 @@ function texto(n,t,u){
  const y=695
  if(n<6){
   const vis=tempos.filter(a=>a<=t+.025).length
-  if(t<4.40){
+  if(t<tempos[10]-.08){
    const linhas=[vis>1?'Em 1907,':'Em',vis>2?'uma cozinheira':'',vis>6?'de Nova York':vis>5?'de Nova':'',vis>8?'espalhou uma':vis>7?'espalhou':''].filter(Boolean)
    const topo=n===1?520:n===2?658:500
    box(-10,topo-97,560,440,V(topo-97,topo+343,'#0c070800','#0c080ba6','#0b060a00'))
