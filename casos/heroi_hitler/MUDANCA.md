@@ -33,4 +33,5 @@
 - O Felipe voltou atrás na troca da fala 1: para ditadores vale o gancho tradicional ("Um ditador vai mandar na sua vida." / "Caiu o Hitler."). A voz, os tempos e o som são os da v5 (63,4 s); a tentativa com o gancho novo foi desfeita.
 - Roleta só com ditadores do século 20: Ivã e Calígula trocados por Mussolini e Mobutu (`elenco.js`). O Hitler continua dentro da cápsula escolhida.
 - Tarja do topo: "LADO SOMBRIO" virou "QUEM MANDA NA SUA VIDA?" (no máximo 860 px, área segura), como no Stálin (67bb3cf). O P1 não mostra mais "O CARRO QUE NUNCA CHEGOU" embaixo da tarja: na fala 1, só o que ela diz. A frase fica no título do P2.
+- Gancho sem a linha amarela do ponteiro e sem o letreiro de neon "DITADORES" ao fundo (reprovados no Mao v6; igual à 384852e).
 - Pernas: o caso não usa `semPernas`; só os bonecos `sentado` ficam sem pernas, e sempre atrás da mesa ou de costas na cadeira. Conferido na folha.
