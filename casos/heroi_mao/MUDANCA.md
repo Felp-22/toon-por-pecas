@@ -46,3 +46,7 @@
 - O Felipe voltou atrás: para ditadores vale o formato tradicional. Falas 1 e 2 voltam a ser 'Um ditador vai mandar na sua vida.' e 'Caiu o Mao Tsé-Tung.', com a voz, a mixagem e os tempos da v1 (64,7 s). filme.js, narracao.js e cena_capsulas.js voltaram ao 1e17679.
 - Ficam da v6 só a tarja 'QUEM MANDA NA SUA VIDA?' (larg. máx. 860 px, até 7,4 s como na v1), a roleta só de ditadores (Mussolini e Tito no lugar de Ivã e Calígula) e as placas escondidas no S2, para não ficarem sob a tarja.
 - Pernas: conferidas nos 64 quadros da folha; nenhum boneco perde as pernas.
+
+## v6c (18/12 22:07): gancho sem a linha amarela e sem o letreiro
+- Reprovado pelo Orquestrador: a barra amarela vertical do ponteiro cortava a cápsula e o clarão, e o neon 'DITADORES' aparecia cortado ao fundo.
+- Como no Saddam v6: o ponteiro virou duas setas nos lados da cápsula (x 233 e 777, y 860-960) e o neon saiu da galeria. Áudio e tempos não mudaram (mix da v1), e o CTA foi emendado de novo.

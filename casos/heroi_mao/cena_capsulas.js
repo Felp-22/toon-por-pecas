@@ -49,7 +49,8 @@ function montarGaleria() {
   for (let i = -1; i <= DITADORES.length; i++) caixa(0.12, 6, 0.1, new THREE.MeshStandardMaterial({ color: '#2a0507', roughness: 0.5, metalness: 0.4 }), i * ESP + ESP / 2, 3, -1.25);
   caixa(L, 0.2, 14, new THREE.MeshStandardMaterial({ color: '#0a0a0c', roughness: 1 }), cx, 4.4, 2);
   const tn = neon('DITADORES');
-  for (let i = 0; i < DITADORES.length; i += 3) { const s = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 0.32), new THREE.MeshBasicMaterial({ map: tn, transparent: true, color: new THREE.Color(2.2, 2.2, 2.2) })); s.position.set(i * ESP + ESP * 0.5, 3.55, -1.25); scene.add(s); }
+  /* v6: sem o neon DITADORES no gancho (aparecia cortado ao fundo); como no Saddam v6 */
+  if (false) for (let i = 0; i < DITADORES.length; i += 3) { const s = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 0.32), new THREE.MeshBasicMaterial({ map: tn, transparent: true, color: new THREE.Color(2.2, 2.2, 2.2) })); s.position.set(i * ESP + ESP * 0.5, 3.55, -1.25); scene.add(s); }
   const vidro = new THREE.MeshPhysicalMaterial({ color: '#cfe3ee', roughness: 0.05, metalness: 0, transparent: true, opacity: 0.14, side: THREE.DoubleSide, depthWrite: false, clearcoat: 1 });
   const metal = new THREE.MeshStandardMaterial({ color: '#2a2a30', roughness: 0.35, metalness: 0.8 });
   const luzes = [], tampas = [], figuras = [], placas = [];
@@ -79,8 +80,9 @@ function clima(G, v) {
   G.tampas.forEach(m => m.material.color.setRGB(1, 1 - 0.8 * v, 1 - 0.8 * v).multiplyScalar(0.55 - 0.35 * v));
   G.verm.intensity = 40 * v; G.hemi.intensity = 0.5 * (1 - 0.6 * v); G.geral.intensity = 30 * (1 - 0.7 * v);
 }
-/* linha amarela da roleta, fixa no centro */
-function ponteiro(ctx, a = 1) { ctx.save(); ctx.globalAlpha = a; ctx.shadowColor = 'rgba(255,210,60,0.9)'; ctx.shadowBlur = 18; ctx.fillStyle = '#e8b82a'; ctx.fillRect(501, 360, 8, 640); ctx.fillRect(481, 352, 48, 10); ctx.fillRect(481, 1000, 48, 10); ctx.restore(); }
+/* v6: o ponteiro são duas setas nos lados da cápsula (montagem do Saddam v6), sem a barra amarela vertical que cortava a cápsula */
+function ponteiro(ctx, a = 1) { ctx.save(); ctx.globalAlpha = a; ctx.shadowColor = 'rgba(255,210,60,0.9)'; ctx.shadowBlur = 18; ctx.fillStyle = '#e8b82a';
+  for (const [x, s] of [[233, 1], [777, -1]]) { ctx.beginPath(); ctx.moveTo(x, 860); ctx.lineTo(x, 960); ctx.lineTo(x + 60 * s, 910); ctx.closePath(); ctx.fill(); } ctx.restore(); }
 
 const D0 = 4.0, YC = 1.55, PAN = 11 * ESP; /* começa 11 cápsulas antes e desacelera até o Mao */
 export const capsulasPlanos = [
