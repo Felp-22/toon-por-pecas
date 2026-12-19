@@ -39,8 +39,8 @@ export function desenharLegenda(ctx, blocos, t, vermelha = null) {
 /* tarja da marca e, logo abaixo, o gancho do tema (aparece já no primeiro segundo) */
 export function desenharTarja(ctx, t, gancho = null) {
   ctx.save(); ctx.font = `900 64px Poppins`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const x = 505; ctx.lineJoin = 'round'; ctx.lineWidth = 10; ctx.strokeStyle = '#1a0304'; ctx.shadowColor = 'rgba(255,30,30,.9)'; ctx.shadowBlur = 28; ctx.strokeText(TARJA.texto, x, TARJA.y);
-  ctx.shadowBlur = 0; ctx.fillStyle = '#ff2b30'; ctx.fillText(TARJA.texto, x, TARJA.y);
+  const x = 505; ctx.lineJoin = 'round'; ctx.lineWidth = 10; ctx.strokeStyle = '#1a0304'; ctx.shadowColor = 'rgba(255,30,30,.9)'; ctx.shadowBlur = 28; ctx.strokeText(TARJA.texto, x, TARJA.y, 860);
+  ctx.shadowBlur = 0; ctx.fillStyle = '#ff2b30'; ctx.fillText(TARJA.texto, x, TARJA.y, 860); /* 860 px: cabe em x 75–935 (área segura) */
   if (gancho) { ctx.font = '700 44px Poppins'; ctx.lineWidth = 8; ctx.strokeStyle = '#0b0708'; ctx.shadowColor = 'rgba(0,0,0,.9)'; ctx.shadowBlur = 16; ctx.strokeText(gancho, x, TARJA.y + 70); ctx.shadowBlur = 0; ctx.fillStyle = '#ffffff'; ctx.fillText(gancho, x, TARJA.y + 70); }
   ctx.restore();
 }

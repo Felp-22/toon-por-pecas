@@ -35,4 +35,5 @@
 - `medidas.js` em tempo real; `luz.js` passa para os planos 3+ o tempo da história (`t - DESL`), assim as cenas antigas não mudaram. `vermelha()` e a boca da narração descontam o deslocamento.
 - P1 mais longo (0–4,40): a panorâmica começa 6% adiante (sem galeria vazia no início) e a luz vermelha entra no fim. P2: o título entra com a palavra (0,08 s).
 - Nada desfocado na frente da tela no gancho; nenhum símbolo.
+- Tarja do topo: "LADO SOMBRIO" virou "QUEM MANDA NA SUA VIDA?" (no máximo 860 px, área segura), como no Stálin (67bb3cf). O P1 não mostra mais "O CARRO QUE NUNCA CHEGOU" embaixo da tarja: nos primeiros 4 s, só o que a fala 1 diz. A frase fica no título do P2.
 - Som: roleta nova de 4,6 s; os outros efeitos deslocados 1,43 s; todos ≥11,5 dB abaixo da voz em cada janela de 50 ms.

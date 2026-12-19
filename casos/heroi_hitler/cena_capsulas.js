@@ -94,7 +94,7 @@ export const capsulasPlanos = [
   plano(1, () => montarGaleria(), { mm: 28 }, (G, t) => { clima(G, suave((t - 3.35) / 0.85)); /* v6: P1 vai até 4,40 (era 2,97) */ G.fundo.visible = false;
     /* a roleta para na cápsula do Hitler, com ele dentro (esta narração não fala em fuga) */
     G.figuras[IDX].mesh.visible = true; G.vidros[IDX].visible = true; }, {
-    plano: { depois: (ctx, tl, t) => { ponteiro(ctx); desenharTarja(ctx, t, 'O CARRO QUE NUNCA CHEGOU'); } },
+    plano: { depois: (ctx, tl, t) => { ponteiro(ctx); desenharTarja(ctx, t); /* v6: sem "O CARRO QUE NUNCA CHEGOU" aqui; nos primeiros 4 s só o que a fala 1 diz */ } },
     /* pan, avanço e subida medidos: dx -6219 px, dy +595 px, zoom +23,7%, cada um com o perfil por terço medido */
     mover(c, tl, t, M) {
       const u = Math.min(1, tl / (M.fim - M.ini)), fov = lente(28), f = 960 / Math.tan(fov * Math.PI / 360);
