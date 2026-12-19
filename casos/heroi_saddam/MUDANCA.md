@@ -27,3 +27,4 @@
 - O resto do filme foi empurrado 1,65 s (`filme.js`, função `empurrar`), cada frase no mesmo plano de antes.
 - Mix: efeitos 16 dB abaixo da voz, ambiente 31 dB abaixo, final -14 LUFS.
 - Servidor na porta 8821: a 8794 estava ocupada pelo servidor de outro agente (não foi mexido).
+- Tarja do topo: "LADO SOMBRIO" virou "QUEM MANDA NA SUA VIDA?" (largura máx. 860 px), para tudo nos primeiros 4 s combinar com a fala 1. Função própria em `cena_capsulas.js`, sem mexer no `ditador-palmas`.
