@@ -83,12 +83,12 @@ function clima(G, v) {
 
 const D0 = 4.0, YC = 1.55, PAN = 11 * ESP; /* começa 11 cápsulas antes e desacelera até o Vargas */
 export const capsulasPlanos = [
-  plano('S1', 0, 2.2, montarGaleria, (c, tl, D) => {
+  plano('S1', 0, 3.133, montarGaleria, (c, tl, D) => {
     const u = Math.min(1, tl / D), w = 1 - Math.pow(1 - u, 3); /* desacelera */
     const X = XS - PAN * (1 - w), d = D0 - 0.7 * suave(u);
     c.fov = lente(28); c.clearViewOffset(); c.position.set(X, YC, d); c.lookAt(X, YC, 0);
-  }, (G, t) => { clima(G, suave((t - 1.7) / 0.5)); G.fundo.visible = false; }),
-  plano('S2', 2.2, 4.3, montarGaleria, { pos: [XS, YC, D0 - 0.8], alvo: [XS, YC, 0], mm: 28, molde: 2, zoom: 6 }, (G, t, tl) => {
+  }, (G, t) => { clima(G, suave((t - 2.63) / 0.5)); G.fundo.visible = false; }),
+  plano('S2', 3.133, 4.3, montarGaleria, { pos: [XS, YC, D0 - 0.8], alvo: [XS, YC, 0], mm: 28, molde: 2, zoom: 6 }, (G, t, tl) => {
     const v = 1 - suave((tl - 0.25) / 0.3); G.fundo.visible = tl > 0.35; clima(G, 0);
     G.luzes.forEach(l => l.intensity = 14 + 400 * v); G.geral.intensity = 30 + 600 * v; G.hemi.intensity = 0.5 + 6 * v;
   }, { semLegenda: true, depois: (ctx, tl) => {

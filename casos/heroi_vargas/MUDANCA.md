@@ -51,3 +51,8 @@
 - Tirada a linha vertical amarela do ponteiro da roleta (S1 e começo do S2).
 - Tirado o letreiro de neon "DITADORES" acima das cápsulas.
 - CTA de seguir no fim (ESTILO_V6 item 13) com a fala já gravada `audio\cta_seguir.mp3`; entrega `final_cta.mp4`, `final_cta_ultimos3s.jpg`, `gancho_0-4s.mp4` e `gancho_folha.jpg`. Data: 23/12 às 08:08.
+
+## Roleta trava no nome (Felipe 19/12, ESTILO_V6; Orquestrador)
+- Sem "Caiu o": a voz é a mesma gravação, com "Caiu o" silenciado de 2,65 s a 3,198 s e fade de 12 ms até 3,210 s (início do "Getúlio" pela ElevenLabs: 3,214 s). Antes do nome não há ponto abaixo de -45 dB ("o Ge" é contínuo); o corte foi no mais quieto (-34 dB).
+- S1 vai de 0 a 3,133 s (a roleta gira em silêncio, só com o som dela, `roleta_longa` já gravada) e trava no quadro 94; S2 começa em 3,133 s. Whisper small marca "Getúlio" em 3,04 s (diferença 0,09 s); início real 3,21 s (0,08 s).
+- Voz: três pausas antigas (12,4, 39,2 e 52,6 s) tinham borda seca; ganharam fade (10 a 30 ms) sem mudar tempo. medir_picote: OK na voz e no mix.
