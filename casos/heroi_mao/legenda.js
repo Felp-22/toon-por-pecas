@@ -1,7 +1,6 @@
 /* Estilo do Mao (heroi_mao): o mesmo do Stálin aprovado (legenda Poppins 900, tarja vermelha do topo, desde a v6 "QUEM MANDA NA SUA VIDA?" com no máximo 860 px) e a área segura (AREA_SEGURA.md). */
 export const LEG = { x: 478.5, y: 1440, larg: 780, size: 88, fonte: 'Poppins', peso: 900, maxChars: 15, maxPalavras: 3, ligacao: ['de', 'do', 'da', 'um', 'uma', 'a', 'o', 'e', 'em', 'na', 'no', 'com', 'sob', 'se', 'que', 'pela', 'para', 'pro', 'os', 'as'] };
-/* v6 (regra do gancho): o texto grande dos primeiros segundos combina com a fala 1 ("agora manda na sua vida") */
-export const TARJA = { y: 280, texto: 'QUEM MANDA NA SUA VIDA?', ate: 5.751, larg: 860 };
+export const TARJA = { y: 280, texto: 'QUEM MANDA NA SUA VIDA?', ate: 7.4, larg: 860 };
 /* palco reduzido para a área segura: escala 0,91, centro em x 505, sobe 30 px (o cenário 3D continua além da borda) */
 export const PALCO = { s: 0.91, cx: 505, sobe: 30 };
 /* uma ou duas palavras vermelhas por frase: o que a tela mostra */

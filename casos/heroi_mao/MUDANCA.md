@@ -41,3 +41,8 @@
 - `narracao.js`: gerado de novo a partir de `trabalho\heroi_mao\audio_v6\linha.json` (ferramentas `voz_v6.py` e `mixar_v6.py`, fora do repositório). Efeitos com alvo 16 dB abaixo da voz.
 - Servidor de prévia na porta 8897: a 8795 já estava ocupada por outro processo desde as 19:55, que não foi tocado.
 - v6 (ordem do Felipe, 18/12): nos primeiros 4 s tudo combina com a fala 1: tarja 'QUEM MANDA NA SUA VIDA?' (larg máx. 860 px), neon 'DITADORES' no fundo e placas com os nomes. O título MAO entra só na fala 2 (4,33 s). Nenhum 'LADO SOMBRIO' no vídeo.
+
+## v6b (18/12 noite): volta ao gancho tradicional
+- O Felipe voltou atrás: para ditadores vale o formato tradicional. Falas 1 e 2 voltam a ser 'Um ditador vai mandar na sua vida.' e 'Caiu o Mao Tsé-Tung.', com a voz, a mixagem e os tempos da v1 (64,7 s). filme.js, narracao.js e cena_capsulas.js voltaram ao 1e17679.
+- Ficam da v6 só a tarja 'QUEM MANDA NA SUA VIDA?' (larg. máx. 860 px, até 7,4 s como na v1), a roleta só de ditadores (Mussolini e Tito no lugar de Ivã e Calígula) e as placas escondidas no S2, para não ficarem sob a tarja.
+- Pernas: conferidas nos 64 quadros da folha; nenhum boneco perde as pernas.
