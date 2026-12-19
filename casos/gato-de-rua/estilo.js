@@ -30,3 +30,6 @@ export const GRITO = { texto: 'VIXE MARIA!', cor: '#ffd21f', borda: '#5a3a00', t
 export const FECHO = { topo: 'SEGUE PRA VER O PRÓXIMO', botao: 'Seguir', corBotao: '#fe2c55', cyTopo: 280 / 1920 };
 export const FONTE = { nome: 'Poppins', url: '/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2', peso: 800 };
 export const VOZ = { servico: 'ElevenLabs', nome: 'Cicero (sotaque nordestino)', id: 'bOfmGBubwU6YlrKXeRkh', modelo: 'eleven_v4_turbo' };
+
+/* ---- v2 (trecho "Seu Zé da padaria"): superfícies lisas e 4 tons de sombra, sem contorno ---- */
+export const TOON2 = { rampa: [120, 178, 222, 255] };
