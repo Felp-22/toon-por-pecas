@@ -29,11 +29,8 @@
 - Piso da casa e do retrato: taco em espinha (`espinhaDePeixe`) trocado por tábuas retas (`tabuado`, novo em `texturas.js`). O taco fazia ganchos escuros sobre vermelho que podiam lembrar símbolo.
 - P2: clarão branco mais curto (0,3 s em vez de 0,45 s) para o título aparecer antes.
 
-## v6: gancho novo (regra de 18/12)
-- Fala 1 trocada por "Um desses ditadores agora manda na sua vida. Vamos ver quem é." (`audio\gancho_v6.mp3`, mesma voz, -1,8 dB) e fala 2 por "Hitler." no momento em que a roleta para (4,40 s). O resto da voz entra 1,43 s mais tarde (`DESL` em `narracao.js`).
-- Roleta só com ditadores do século 20: Ivã e Calígula trocados por Mussolini e Mobutu (`elenco.js`). O Hitler fica dentro da cápsula escolhida.
-- `medidas.js` em tempo real; `luz.js` passa para os planos 3+ o tempo da história (`t - DESL`), assim as cenas antigas não mudaram. `vermelha()` e a boca da narração descontam o deslocamento.
-- P1 mais longo (0–4,40): a panorâmica começa 6% adiante (sem galeria vazia no início) e a luz vermelha entra no fim. P2: o título entra com a palavra (0,08 s).
-- Nada desfocado na frente da tela no gancho; nenhum símbolo.
-- Tarja do topo: "LADO SOMBRIO" virou "QUEM MANDA NA SUA VIDA?" (no máximo 860 px, área segura), como no Stálin (67bb3cf). O P1 não mostra mais "O CARRO QUE NUNCA CHEGOU" embaixo da tarja: nos primeiros 4 s, só o que a fala 1 diz. A frase fica no título do P2.
-- Som: roleta nova de 4,6 s; os outros efeitos deslocados 1,43 s; todos ≥11,5 dB abaixo da voz em cada janela de 50 ms.
+## v6: só texto e roleta (gancho tradicional mantido)
+- O Felipe voltou atrás na troca da fala 1: para ditadores vale o gancho tradicional ("Um ditador vai mandar na sua vida." / "Caiu o Hitler."). A voz, os tempos e o som são os da v5 (63,4 s); a tentativa com o gancho novo foi desfeita.
+- Roleta só com ditadores do século 20: Ivã e Calígula trocados por Mussolini e Mobutu (`elenco.js`). O Hitler continua dentro da cápsula escolhida.
+- Tarja do topo: "LADO SOMBRIO" virou "QUEM MANDA NA SUA VIDA?" (no máximo 860 px, área segura), como no Stálin (67bb3cf). O P1 não mostra mais "O CARRO QUE NUNCA CHEGOU" embaixo da tarja: na fala 1, só o que ela diz. A frase fica no título do P2.
+- Pernas: o caso não usa `semPernas`; só os bonecos `sentado` ficam sem pernas, e sempre atrás da mesa ou de costas na cadeira. Conferido na folha.
