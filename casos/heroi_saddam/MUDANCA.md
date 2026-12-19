@@ -28,3 +28,8 @@
 - Mix: efeitos 16 dB abaixo da voz, ambiente 31 dB abaixo, final -14 LUFS.
 - Servidor na porta 8821: a 8794 estava ocupada pelo servidor de outro agente (não foi mexido).
 - Tarja do topo: "LADO SOMBRIO" virou "QUEM MANDA NA SUA VIDA?" (largura máx. 860 px), para tudo nos primeiros 4 s combinar com a fala 1. Função própria em `cena_capsulas.js`, sem mexer no `ditador-palmas`.
+
+## v6 cancelado (Felipe voltou atrás, 18/12 noite)
+- Para ditadores vale o gancho tradicional: voltaram a voz, a narração e os tempos do v1 ("Um ditador vai mandar na sua vida." / "Caiu o Saddam."). `narracao.js`, `filme.js` e `cena_antiga.js` voltaram ao v1, e `cena_capsulas.js` voltou aos tempos do v1.
+- Ficaram só as correções de texto: tarja "QUEM MANDA NA SUA VIDA?" (máx. 860 px), roleta só com ditadores (Mussolini e Mobutu no lugar de Ivã e Calígula), setas laterais e sem o neon cortado.
+- Pernas dos bonecos conferidas em todos os planos: sem falha.

@@ -1,12 +1,13 @@
 /* P1 e P2 — a mesma galeria de cápsulas do Stálin aprovado (caricaturas nossas), agora a roleta cai no Saddam.
-   P1 (fala 1, gancho fixo do ESTILO_V6: "Um desses ditadores agora manda na sua vida. Vamos ver quem é."): roleta só de ditadores do século 20, travelling lateral que desacelera e para na cápsula do Saddam (com ele dentro); nada desfocado na frente.
-   P2 (fala 2 "Saddam.", dita quando a roleta para): clarão branco, raios vermelhos e o título; sem legenda. */
+   P1 (frase 1 "Um ditador vai mandar na sua vida."): roleta só de ditadores do século 20, travelling lateral que desacelera e para na cápsula do Saddam (com ele dentro); no fim, luz vermelha.
+   P2 (frase 2 "Caiu o Saddam."): clarão branco, raios vermelhos e o título; sem legenda.
+   Gancho tradicional (Felipe voltou atrás em 18/12 noite); do v6 ficaram só a tarja "QUEM MANDA NA SUA VIDA?" e a roleta sem Ivã e Calígula. */
 import * as THREE from 'three';
 import * as T from './texturas.js';
 import { recorte } from './recortes.js';
 import { plano, suave, lente } from './luz.js';
 import { DITADORES } from './elenco.js';
-/* tarja do gancho v6 (Felipe, 18/12 noite): tudo nos primeiros 4 s combina com a fala 1; largura máxima 860 px (área segura x 75–935) */
+/* tarja do gancho (Felipe, 18/12 noite): nada de LADO SOMBRIO; largura máxima 860 px (área segura x 75–935) */
 const TARJA_TEXTO = 'QUEM MANDA NA SUA VIDA?', TARJA_Y = 280;
 function desenharTarja(ctx) {
   ctx.save(); ctx.font = `900 64px Poppins`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -90,17 +91,17 @@ function clima(G, v) {
 function ponteiro(ctx, a = 1) { ctx.save(); ctx.globalAlpha = a; ctx.shadowColor = 'rgba(255,210,60,0.9)'; ctx.shadowBlur = 18; ctx.fillStyle = '#e8b82a';
   for (const [x, s] of [[268, 1], [812, -1]]) { ctx.beginPath(); ctx.moveTo(x, 860); ctx.lineTo(x, 960); ctx.lineTo(x + 60 * s, 910); ctx.closePath(); ctx.fill(); } ctx.restore(); }
 
-const D0 = 4.0, YC = 1.6, CORRIDA = -10 * ESP; /* a roleta passa por 10 cápsulas (da primeira até o Saddam) e desacelera até parar em 4,3 s */
-const P2_INI = 4.45; /* "Saddam." começa em 4,45 */
+const D0 = 4.0, YC = 1.6, CORRIDA = -10 * ESP; /* a roleta passa por 10 cápsulas (da primeira até o Saddam) e desacelera */
+const P2_INI = 2.30;
 export const capsulasPlanos = [
-  plano(0, P2_INI, () => montarGaleria(), { mm: 28 }, (G, t) => { clima(G, suave((t - 3.6) / 0.6)); G.fundo.visible = false; }, {
+  plano(0, P2_INI, () => montarGaleria(), { mm: 28 }, (G, t) => { clima(G, suave((t - 1.7) / 0.5)); G.fundo.visible = false; }, {
     plano: { depois: (ctx, tl, t) => { ponteiro(ctx); desenharTarja(ctx, t); } },
     mover(c, tl, t, u) {
-      const w = 1 - Math.pow(1 - Math.min(1, u / 0.965), 3); /* para em 4,3 s e fica 0,15 s parado até o "Saddam" */
+      const w = 1 - Math.pow(1 - Math.min(1, u / 0.9), 3); /* para em 90% do plano e fica 0,2 s parado */
       const X = XS + CORRIDA * (1 - w), d = D0 / (1 + 0.08 * w);
       c.fov = lente(28); c.position.set(X, YC, d); c.lookAt(X, YC, 0);
     } }),
-  plano(P2_INI, 6.35, () => montarGaleria(), { pos: [XS, YC, D0 / 1.08], alvo: [XS, YC, 0], mm: 28, zoom: 5 }, (G, t, tl) => {
+  plano(P2_INI, 4.70, () => montarGaleria(), { pos: [XS, YC, D0 / 1.08], alvo: [XS, YC, 0], mm: 28, zoom: 5 }, (G, t, tl) => {
     const v = 1 - suave((tl - 0.25) / 0.3); G.fundo.visible = tl > 0.35; clima(G, 0);
     G.luzes.forEach(l => l.intensity = 14 + 400 * v); G.geral.intensity = 30 + 600 * v; G.hemi.intensity = 0.6 + 6 * v;
   }, { plano: { semLegenda: true, depois: (ctx, tl, t) => {

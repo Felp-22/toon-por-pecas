@@ -72,7 +72,7 @@ export const antigaPlanos = [
   /* P26: o campo de tijolos; o pedreiro em pé atrás do tijolo do rei */
   plano(52.85, 54.6, () => montarAntiga(), { pos: [1.1, 0.95, 1.9], alvo: [0.15, 0.55, -0.3], mm: 30, zoom: 7, pan: [-40, 0] }, (A, t) => { riscar(A, t); A.mao.visible = false; A.ped.mesh.visible = true; }),
   /* P27: close de cima, a mão risca o nome ao lado do carimbo */
-  plano(54.6, 57.13, () => montarAntiga(), { pos: [0.06, 0.88, 0.62], alvo: [0.06, 0.05, 0.0], mm: 35, zoom: 6 }, (A, t, tl, cam) => {
+  plano(54.6, F22.fim + 0.1, () => montarAntiga(), { pos: [0.06, 0.88, 0.62], alvo: [0.06, 0.05, 0.0], mm: 35, zoom: 6 }, (A, t, tl, cam) => {
     const v = riscar(A, t); A.ped.mesh.visible = false; A.mao.visible = true;
     const [u, w] = B.pontaRisco(Math.max(0.0001, v >= 1 ? 0.9999 : v));
     A.mao.position.set(-0.25 + u * 0.5, 0.091, -0.125 + w * 0.25);
