@@ -84,7 +84,7 @@ function clima(G, v) {
 const D0 = 4.0, YC = 1.55, PAN = 11 * ESP; /* começa 11 cápsulas antes e desacelera até o Vargas */
 export const capsulasPlanos = [
   plano('S1', 0, 3.133, montarGaleria, (c, tl, D) => {
-    const u = Math.min(1, tl / D), w = 1 - Math.pow(1 - u, 3); /* desacelera */
+    const u = Math.min(1, tl / D), w = 1 - Math.pow(1 - u, 2); /* desacelera, mas ainda anda até travar no nome em 3,133 s */
     const X = XS - PAN * (1 - w), d = D0 - 0.7 * suave(u);
     c.fov = lente(28); c.clearViewOffset(); c.position.set(X, YC, d); c.lookAt(X, YC, 0);
   }, (G, t) => { clima(G, suave((t - 2.63) / 0.5)); G.fundo.visible = false; }),
