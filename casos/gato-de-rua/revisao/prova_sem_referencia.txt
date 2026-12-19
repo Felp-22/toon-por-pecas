@@ -1,0 +1,19 @@
+Arquivos que o servidor local (porta 8777) entregou ao navegador durante TODOS os renders e previas do caso (contagem, caminho):
+      9 "GET /casos/gato-de-rua/estilo.js
+      9 "GET /casos/gato-de-rua/narracao/palavras.txt
+      9 "GET /casos/gato-de-rua/pecas.js
+      1 "GET /casos/gato-de-rua/takes/montagem.html
+      1 "GET /casos/gato-de-rua/takes/montagem.html?w=270&h=480
+      6 "GET /casos/gato-de-rua/takes/montagem.html?w=540&h=960
+      2 "GET /casos/gato-de-rua/takes/montagem.html?w=720&h=1280
+      9 "GET /casos/gato-de-rua/takes/montagem.js
+      9 "GET /favicon.ico
+      9 "GET /node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2
+      9 "GET /node_modules/three/build/three.module.js
+      9 "GET /node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js
+      9 "GET /node_modules/three/examples/jsm/utils/BufferGeometryUtils.js
+      9 "GET /nucleo/core.js
+      9 "GET /nucleo/legenda.js
+      9 "GET /nucleo/palco.js
+
+Busca por 'referencia' ou 'estudo' nos fontes do caso, do nucleo e da mixagem: nenhum resultado.
