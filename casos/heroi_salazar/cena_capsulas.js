@@ -52,7 +52,8 @@ function montarGaleria() {
   caixa(L, 0.2, 14, new THREE.MeshStandardMaterial({ color: '#0a0a0c', roughness: 1 }), cx, 4.4, 2);
   /* letreiro de neon vermelho acima das cápsulas, repetido ao longo da galeria */
   const tn = neon('DITADORES');
-  for (let i = 0; i < DITADORES.length; i += 3) { const s = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 0.32), new THREE.MeshBasicMaterial({ map: tn, transparent: true, color: new THREE.Color(2.2, 2.2, 2.2) })); s.position.set(i * ESP + ESP * 0.5, 3.55, -1.25); scene.add(s); }
+  /* 18/12 noite: o letreiro saía cortado atrás das placas e da tarja ("DITAI O"), defeito "título cortado por cenário": desligado */
+  if (false) for (let i = 0; i < DITADORES.length; i += 3) { const s = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 0.32), new THREE.MeshBasicMaterial({ map: tn, transparent: true, color: new THREE.Color(2.2, 2.2, 2.2) })); s.position.set(i * ESP + ESP * 0.5, 3.55, -1.25); scene.add(s); }
   const vidro = new THREE.MeshPhysicalMaterial({ color: '#cfe3ee', roughness: 0.05, metalness: 0, transparent: true, opacity: 0.14, side: THREE.DoubleSide, depthWrite: false, clearcoat: 1 });
   const metal = new THREE.MeshStandardMaterial({ color: '#2a2a30', roughness: 0.35, metalness: 0.8 });
   const luzes = [], tampas = [], figuras = [], vidros = [];
