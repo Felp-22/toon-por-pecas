@@ -33,3 +33,10 @@
 - P23: você estava fora do quadro; agora fica sob os riscos dos dias.
 - P26: flores da frente movidas para não cobrir a legenda.
 - `teste_elenco.html` é só de teste local e não entra no commit.
+
+## Voz sem picote (18/12, 23h40)
+
+- medir_picote.py deu RUIM: a frase 21 ("Você sobreviveria?") começava seca em 64,75 s depois de 400 ms de silêncio digital (o voz.py cortava 30 ms antes da 1a letra).
+- Refeita só essa emenda com a voz já gravada (voz.wav, atempo 1.10), usando achar_corte/pedaco/montar de Shared\voz\voz_sem_picote.py: corte a -77 dB, fade de 8 ms. Tempo da fala igual em 10 ms, legendas sem mudança. Script: trabalho\heroi_salazar\voz_frase21.py.
+- Depois: voz_final.wav NOTA OK; final_cta.mp4 --mix NOTA OK; -14,2 LUFS, pico -1,0.
+- Próximos vídeos: começar o quadro 0 já com as cápsulas na tela (dica do Orquestrador).
