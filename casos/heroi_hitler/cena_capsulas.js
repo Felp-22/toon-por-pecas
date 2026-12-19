@@ -89,7 +89,7 @@ const D0 = 4.0, YC = 1.6; /* distância inicial da câmera às cápsulas */
 /* calibração medida: o pan saiu -5278 px contra -6219 px no original (o fundo fica mais longe que as cápsulas) */
 const CAL_PAN = 1.283; /* rodada 1: 1,178 deu -5708 px; rodada 2 corrige pela razão de novo */
 export const capsulasPlanos = [
-  plano(1, () => montarGaleria(), { mm: 28 }, (G, t) => { clima(G, suave((t - 2.2) / 0.6)); G.fundo.visible = false;
+  plano(1, () => montarGaleria(), { mm: 28 }, (G, t) => { clima(G, suave((t - 2.6) / 0.6)); /* 19/12: sem "Caiu o", a roleta trava no "Hitler" (3,39 s) */ G.fundo.visible = false;
     /* a roleta para na cápsula do Hitler, com ele dentro (esta narração não fala em fuga) */
     G.figuras[IDX].mesh.visible = true; G.vidros[IDX].visible = true; }, {
     plano: { depois: (ctx, tl, t) => { desenharTarja(ctx, t); /* sem a linha amarela do ponteiro (reprovada: parece guia de debug); sem "O CARRO QUE NUNCA CHEGOU" aqui: na fala 1 só o que ela diz; a frase fica no título do P2 */ } },

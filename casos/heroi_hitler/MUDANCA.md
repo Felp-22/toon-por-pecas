@@ -36,3 +36,7 @@
 - Gancho sem a linha amarela do ponteiro e sem o letreiro de neon "DITADORES" ao fundo (reprovados no Mao v6; igual à 384852e).
 - Pernas: o caso não usa `semPernas`; só os bonecos `sentado` ficam sem pernas, e sempre atrás da mesa ou de costas na cadeira. Conferido na folha.
 - Voz sem picote (regra nova): o medir_picote achou um corte em 12,3 s. A pausa de 104 ms entre as falas 4 e 5 tinha sido posta depois que o "Mais" já começava. Agora a pausa entra no ponto mais quieto (12,24 s, −73 dB), com fade de 8 ms, usando só a voz bruta que já existia (sem voz nova). Tudo depois continua no mesmo tempo. Nota: OK na voz e no mp4 mixado.
+
+## Roleta trava no nome (Felipe 19/12, ESTILO_V6; Orquestrador)
+- Sem "Caiu o": a voz é a mesma gravação, com "Caiu o" silenciado de 2,853 s a 3,381 s e fade de 8 ms até 3,389 s (início do "Hitler"). Antes do nome não há ponto abaixo de -45 dB ("o Hi" é contínuo); o corte foi no mais quieto (-38,6 dB), como no Vargas.
+- P1 vai de 0 a 3,39 s (a roleta gira mais devagar, com `roleta_v6` já gravada) e trava no Hitler; o P2 (clarão e título) começa em 3,39 s, no nome. O vermelho do fim do P1 entra 0,4 s mais tarde. Whoosh e boom acompanham o corte. Nada depois de 4,15 s mudou de tempo.
