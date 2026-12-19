@@ -1,7 +1,7 @@
 /* S1 e S2: galeria de cápsulas de vidro com os ditadores (caricaturas nossas), adaptada do ditador-luz.
    S1: travelling lateral que desacelera e para no Vargas; no fim as luzes ficam vermelhas.
-   S2: clarão branco, fundo de raios vermelhos e o nome GETÚLIO VARGAS (fala 2); sem legenda.
-   Gancho fixo (18/12 noite): S1 dura a fala 1 inteira, a roleta só tem ditadores e a tarja global é "QUEM MANDA NA SUA VIDA?". */
+   S2: clarão branco, fundo de raios vermelhos e o nome GETÚLIO VARGAS (fala 2: "Caiu o Getúlio Vargas."); sem legenda.
+   Gancho tradicional (18/12 noite): S1 na fala 1 "Um ditador vai mandar na sua vida.", roleta só de ditadores do século 20 e a tarja global é "QUEM MANDA NA SUA VIDA?". */
 import * as THREE from 'three';
 import * as T from './texturas.js';
 import { recorte } from './recortes.js';
@@ -85,13 +85,13 @@ function ponteiro(ctx, a = 1) { ctx.save(); ctx.globalAlpha = a; ctx.shadowColor
 
 const D0 = 4.0, YC = 1.55, PAN = 11 * ESP; /* começa 11 cápsulas antes e desacelera até o Vargas */
 export const capsulasPlanos = [
-  plano('S1', 0, 3.85, montarGaleria, (c, tl, D) => {
+  plano('S1', 0, 2.2, montarGaleria, (c, tl, D) => {
     const u = Math.min(1, tl / D), w = 1 - Math.pow(1 - u, 3); /* desacelera */
     const X = XS - PAN * (1 - w), d = D0 - 0.7 * suave(u);
     c.fov = lente(28); c.clearViewOffset(); c.position.set(X, YC, d); c.lookAt(X, YC, 0);
-  }, (G, t) => { clima(G, suave((t - 3.3) / 0.5)); G.fundo.visible = false; },
+  }, (G, t) => { clima(G, suave((t - 1.7) / 0.5)); G.fundo.visible = false; },
   { depois: (ctx) => ponteiro(ctx) }),
-  plano('S2', 3.85, 5.409, montarGaleria, { pos: [XS, YC, D0 - 0.8], alvo: [XS, YC, 0], mm: 28, molde: 2, zoom: 6 }, (G, t, tl) => {
+  plano('S2', 2.2, 4.3, montarGaleria, { pos: [XS, YC, D0 - 0.8], alvo: [XS, YC, 0], mm: 28, molde: 2, zoom: 6 }, (G, t, tl) => {
     const v = 1 - suave((tl - 0.25) / 0.3); G.fundo.visible = tl > 0.35; clima(G, 0);
     G.luzes.forEach(l => l.intensity = 14 + 400 * v); G.geral.intensity = 30 + 600 * v; G.hemi.intensity = 0.5 + 6 * v;
   }, { semLegenda: true, depois: (ctx, tl) => {

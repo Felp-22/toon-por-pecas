@@ -13,7 +13,8 @@ import { retratoVargas, painelRadio, notas, balao, papelParede, tela, textura } 
 
 const PAREDE = -2.2, X0 = -2.8, X1 = 2.8, ALTO = 2.8;
 const RADIO = [1.25, 0.7, -1.9], PORTA = { x: -2.05, w: 0.85, h: 2.05 };
-const P = { voce: [0.82, -1.5], esposa: [-0.55, -1.7], filha: [0.2, -1.7], avo: [-1.3, -0.95], policia: [-2.05, -2.55] };
+/* você fica fora do braço do sofá (x 0,70–0,86, z até -1,43): antes as pernas sumiam dentro dele */
+const P = { voce: [0.98, -1.38], esposa: [-0.55, -1.7], filha: [0.2, -1.7], avo: [-1.3, -0.95], policia: [-2.05, -2.55] };
 
 function caixa(scene, w, h, d, mat, x, y, z) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; scene.add(m); return m; }
 /* material com textura de canvas repetida pelo tamanho da peça */

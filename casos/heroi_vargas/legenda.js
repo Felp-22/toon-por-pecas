@@ -1,6 +1,6 @@
 /* Estilo do Vargas (heroi_vargas): o mesmo do Stálin aprovado (legenda Poppins 900, tarja do gancho fixo) e a área segura (AREA_SEGURA.md). */
 export const LEG = { x: 478.5, y: 1440, larg: 780, size: 88, fonte: 'Poppins', peso: 900, maxChars: 15, maxPalavras: 3, ligacao: ['de', 'do', 'da', 'um', 'uma', 'a', 'o', 'e', 'em', 'na', 'no', 'com', 'sob', 'se', 'que', 'pela', 'para', 'pro', 'os', 'as'] };
-export const TARJA = { y: 280, texto: 'QUEM MANDA NA SUA VIDA?', ate: 5.409, larg: 860 }; /* gancho fixo: tarja igual à fala 1, até o fim do S2 */
+export const TARJA = { y: 280, texto: 'QUEM MANDA NA SUA VIDA?', ate: 4.3, larg: 860 }; /* gancho: tarja combina com a fala 1, até o fim do S2 */
 /* palco reduzido para a área segura: escala 0,91, centro em x 505, sobe 30 px (o cenário 3D continua além da borda) */
 export const PALCO = { s: 0.91, cx: 505, sobe: 30 };
 /* uma ou duas palavras vermelhas por frase: o que a tela mostra */

@@ -1,7 +1,7 @@
 # Mudança: heroi_vargas (Getúlio Vargas, Estado Novo 1937–1945, @vilaoxheroi)
 
 ## O que é
-- Vídeo de 71,7 s, 26 planos, no estilo aprovado no Stálin (`ditador-luz`): cenário 3D em three.js com luz e sombra reais, personagens 2D desenhados em Canvas e colados como recortes, bloom, vinheta e grão, sem GTAO.
+- Vídeo de 70,6 s, 26 planos, no estilo aprovado no Stálin (`ditador-luz`): cenário 3D em three.js com luz e sombra reais, personagens 2D desenhados em Canvas e colados como recortes, bloom, vinheta e grão, sem GTAO.
 - Gancho (H07): o programa que toda rádio é obrigada a tocar (Hora do Brasil, hoje A Voz do Brasil). Depois: Congresso fechado (1937), bandeiras estaduais queimadas, DIP (1939) e censura, Estadão tomado (1940–1945), polícia política, deposição (1945). Fontes em `roteiros\heroi_vargas_fontes.md` (fora do repositório, copiada para a entrega como `fontes.md`).
 - Datas: o programa nasceu em 22/07/1935 (Programa Nacional); a transmissão obrigatória em todo o país, como Hora do Brasil, começa em janeiro de 1938. Por isso a fala diz "em 1938, toda rádio é obrigada", e não "ele cria".
 - Não repete o Salazar (H08): sem lápis azul, sem isqueiro, sem PIDE.
@@ -41,3 +41,8 @@
 - Tarja "QUEM MANDA NA SUA VIDA?" (antes "LADO SOMBRIO") até o fim do S2, 860 px de largura com fundo escuro liso para a placa da cápsula não cruzar o texto. Tirado "HORA DO BRASIL" da abertura.
 - Nada desfocado na frente: a galeria não tem profundidade de campo; o vidro das cápsulas é transparente e nítido.
 - Som: `roleta_longa` (4 s, desacelera) no S1, impacto em 3,7 s, demais camadas +1,109 s.
+
+## Volta ao gancho tradicional (Felipe, 18/12 noite, ESTILO_V6)
+- Para ditadores vale o formato tradicional: começa direto na roleta com "Um ditador vai mandar na sua vida." e para em "Caiu o Getúlio Vargas.". A voz e os tempos voltaram aos originais (`DESLOC = 0` em `luz.js`; S1 0–2,2, S2 2,2–4,3).
+- Ficam da rodada anterior: tarja "QUEM MANDA NA SUA VIDA?" (860 px, até 4,3 s), roleta só de ditadores do século 20 (Mussolini e Salazar no lugar de Ivã e Calígula), nome GETÚLIO VARGAS no S2, nada desfocado na frente.
+- Bug das pernas: "você" ficava dentro do braço do sofá (x 0,82, z -1,5) e as pernas sumiam nele. Agora fica em x 0,98, z -1,38, na frente do braço; as pernas aparecem nos planos da sala.

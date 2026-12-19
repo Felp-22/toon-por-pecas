@@ -108,7 +108,7 @@ export function camMolde(cam, tl, D, { pos, alvo, mm = 35, molde = 5, zoom, pivo
    cam = opções de camMolde ou função (c, tl, D) própria; animar(b, t, tl, cam) depois da câmera. op: semLegenda, depois, visual. */
 /* gancho novo (fala 1 fixa, 18/12 noite): a abertura ficou 1,109 s mais longa; os planos a partir do S3 andam esse tanto
    e as animações recebem o tempo antigo (t - dz), então nada muda dentro deles. */
-export const DESLOC = 1.109;
+export const DESLOC = 0; /* 18/12 noite: o Felipe voltou ao gancho tradicional, os tempos voltaram aos originais */
 export function plano(nome, ini, fim, base, cam, animar, op = {}) {
   const dz = ini >= 4.29 ? DESLOC : 0; ini += dz; fim += dz;
   const depois = op.depois && ((ctx, tl, t) => op.depois(ctx, tl, t - dz));
