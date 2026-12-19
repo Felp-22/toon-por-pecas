@@ -1,0 +1,974 @@
+[
+{
+"id": "01",
+"quem": "monstro",
+"arquivo": "f01_monstro.mp3",
+"entra": 0.1,
+"escala": 1.3333333333333333,
+"texto": "Po! Po! Po!",
+"palavras": [
+{
+"w": "Po!",
+"a": 0.1,
+"b": 0.967,
+"v": true
+},
+{
+"w": "Po!",
+"a": 1.044,
+"b": 1.648,
+"v": true
+},
+{
+"w": "Po!",
+"a": 1.725,
+"b": 2.515,
+"v": true
+}
+]
+},
+{
+"id": "02",
+"quem": "narrador",
+"arquivo": "f02_narrador.mp3",
+"entra": 2.82,
+"escala": 1.0,
+"texto": "Nesta lenda urbana japonesa, uma mulher de dois metros e meio bate na sua porta.",
+"palavras": [
+{
+"w": "Nesta",
+"a": 2.82,
+"b": 3.226,
+"v": false
+},
+{
+"w": "lenda",
+"a": 3.273,
+"b": 3.482,
+"v": false
+},
+{
+"w": "urbana",
+"a": 3.505,
+"b": 3.865,
+"v": false
+},
+{
+"w": "japonesa,",
+"a": 3.911,
+"b": 4.62,
+"v": true
+},
+{
+"w": "uma",
+"a": 4.782,
+"b": 4.968,
+"v": false
+},
+{
+"w": "mulher",
+"a": 5.003,
+"b": 5.316,
+"v": true
+},
+{
+"w": "de",
+"a": 5.386,
+"b": 5.444,
+"v": false
+},
+{
+"w": "dois",
+"a": 5.502,
+"b": 5.688,
+"v": false
+},
+{
+"w": "metros",
+"a": 5.757,
+"b": 6.094,
+"v": true
+},
+{
+"w": "e",
+"a": 6.14,
+"b": 6.164,
+"v": false
+},
+{
+"w": "meio",
+"a": 6.233,
+"b": 6.489,
+"v": true
+},
+{
+"w": "bate",
+"a": 6.547,
+"b": 6.802,
+"v": false
+},
+{
+"w": "na",
+"a": 6.849,
+"b": 6.93,
+"v": false
+},
+{
+"w": "sua",
+"a": 6.976,
+"b": 7.151,
+"v": false
+},
+{
+"w": "porta.",
+"a": 7.209,
+"b": 7.928,
+"v": true
+}
+]
+},
+{
+"id": "03",
+"quem": "narrador",
+"arquivo": "f03_narrador.mp3",
+"entra": 8.12,
+"escala": 1.0,
+"texto": "Ela leva crianças, usando vozes em que elas confiam.",
+"palavras": [
+{
+"w": "Ela",
+"a": 8.12,
+"b": 8.341,
+"v": false
+},
+{
+"w": "leva",
+"a": 8.387,
+"b": 8.596,
+"v": false
+},
+{
+"w": "crianças,",
+"a": 8.642,
+"b": 9.304,
+"v": true
+},
+{
+"w": "usando",
+"a": 9.385,
+"b": 9.734,
+"v": false
+},
+{
+"w": "vozes",
+"a": 9.78,
+"b": 10.14,
+"v": true
+},
+{
+"w": "em",
+"a": 10.198,
+"b": 10.245,
+"v": false
+},
+{
+"w": "que",
+"a": 10.291,
+"b": 10.361,
+"v": false
+},
+{
+"w": "elas",
+"a": 10.384,
+"b": 10.546,
+"v": false
+},
+{
+"w": "confiam.",
+"a": 10.605,
+"b": 11.371,
+"v": true
+}
+]
+},
+{
+"id": "04",
+"quem": "monstro_mae",
+"arquivo": "f04_mae_falsa.mp3",
+"entra": 12.24,
+"escala": 1.0,
+"texto": "Timmy, meu amor?",
+"palavras": [
+{
+"w": "Timmy,",
+"a": 12.24,
+"b": 12.728,
+"v": true
+},
+{
+"w": "meu",
+"a": 12.751,
+"b": 12.89,
+"v": false
+},
+{
+"w": "amor?",
+"a": 12.937,
+"b": 13.587,
+"v": false
+}
+]
+},
+{
+"id": "05",
+"quem": "monstro_mae",
+"arquivo": "f05_mae_falsa.mp3",
+"entra": 13.5,
+"escala": 1.0,
+"texto": "É a mamãe.",
+"palavras": [
+{
+"w": "É",
+"a": 13.5,
+"b": 13.604,
+"v": false
+},
+{
+"w": "a",
+"a": 13.651,
+"b": 13.686,
+"v": false
+},
+{
+"w": "mamãe.",
+"a": 13.744,
+"b": 14.522,
+"v": true
+}
+]
+},
+{
+"id": "06",
+"quem": "monstro_mae",
+"arquivo": "f06_mae_falsa.mp3",
+"entra": 14.6,
+"escala": 1.0,
+"texto": "Abre a porta.",
+"palavras": [
+{
+"w": "Abre",
+"a": 14.6,
+"b": 14.867,
+"v": false
+},
+{
+"w": "a",
+"a": 14.89,
+"b": 14.913,
+"v": false
+},
+{
+"w": "porta.",
+"a": 14.972,
+"b": 15.715,
+"v": true
+}
+]
+},
+{
+"id": "07",
+"quem": "narrador",
+"arquivo": "f07_narrador.mp3",
+"entra": 16.02,
+"escala": 1.0,
+"texto": "O sal impede que ela entre, a não ser que você abra a porta.",
+"palavras": [
+{
+"w": "O",
+"a": 16.02,
+"b": 16.124,
+"v": false
+},
+{
+"w": "sal",
+"a": 16.229,
+"b": 16.415,
+"v": true
+},
+{
+"w": "impede",
+"a": 16.473,
+"b": 16.902,
+"v": false
+},
+{
+"w": "que",
+"a": 16.949,
+"b": 17.018,
+"v": false
+},
+{
+"w": "ela",
+"a": 17.042,
+"b": 17.193,
+"v": false
+},
+{
+"w": "entre,",
+"a": 17.251,
+"b": 17.611,
+"v": false
+},
+{
+"w": "a",
+"a": 17.808,
+"b": 17.866,
+"v": false
+},
+{
+"w": "não",
+"a": 17.936,
+"b": 18.063,
+"v": false
+},
+{
+"w": "ser",
+"a": 18.133,
+"b": 18.272,
+"v": false
+},
+{
+"w": "que",
+"a": 18.33,
+"b": 18.4,
+"v": false
+},
+{
+"w": "você",
+"a": 18.446,
+"b": 18.667,
+"v": false
+},
+{
+"w": "abra",
+"a": 18.725,
+"b": 18.922,
+"v": false
+},
+{
+"w": "a",
+"a": 18.946,
+"b": 18.969,
+"v": false
+},
+{
+"w": "porta.",
+"a": 19.027,
+"b": 19.735,
+"v": true
+}
+]
+},
+{
+"id": "08",
+"quem": "timmy",
+"arquivo": "f08_timmy.mp3",
+"entra": 19.72,
+"escala": 1.0,
+"texto": "Tá me dizendo que você é minha mãe?",
+"palavras": [
+{
+"w": "Tá",
+"a": 19.72,
+"b": 19.883,
+"v": false
+},
+{
+"w": "me",
+"a": 19.952,
+"b": 20.033,
+"v": false
+},
+{
+"w": "dizendo",
+"a": 20.08,
+"b": 20.626,
+"v": false
+},
+{
+"w": "que",
+"a": 20.684,
+"b": 20.765,
+"v": false
+},
+{
+"w": "você",
+"a": 20.823,
+"b": 21.067,
+"v": false
+},
+{
+"w": "é",
+"a": 21.125,
+"b": 21.16,
+"v": false
+},
+{
+"w": "minha",
+"a": 21.206,
+"b": 21.438,
+"v": false
+},
+{
+"w": "mãe?",
+"a": 21.508,
+"b": 22.181,
+"v": true
+}
+]
+},
+{
+"id": "09",
+"quem": "monstro_mae",
+"arquivo": "f09_mae_falsa.mp3",
+"entra": 22.42,
+"escala": 1.0,
+"texto": "Sim, meu amor, do que você tá falando?",
+"palavras": [
+{
+"w": "Sim,",
+"a": 22.42,
+"b": 22.745,
+"v": false
+},
+{
+"w": "meu",
+"a": 22.768,
+"b": 22.884,
+"v": false
+},
+{
+"w": "amor,",
+"a": 22.931,
+"b": 23.244,
+"v": false
+},
+{
+"w": "do",
+"a": 23.268,
+"b": 23.326,
+"v": false
+},
+{
+"w": "que",
+"a": 23.36,
+"b": 23.43,
+"v": false
+},
+{
+"w": "você",
+"a": 23.465,
+"b": 23.651,
+"v": false
+},
+{
+"w": "tá",
+"a": 23.709,
+"b": 23.778,
+"v": false
+},
+{
+"w": "falando?",
+"a": 23.836,
+"b": 24.649,
+"v": false
+}
+]
+},
+{
+"id": "10",
+"quem": "timmy",
+"arquivo": "f10_timmy.mp3",
+"entra": 25.4,
+"escala": 1.0,
+"texto": "Peraí, deixa eu conferir.",
+"palavras": [
+{
+"w": "Peraí,",
+"a": 25.4,
+"b": 25.957,
+"v": false
+},
+{
+"w": "deixa",
+"a": 25.992,
+"b": 26.178,
+"v": false
+},
+{
+"w": "eu",
+"a": 26.201,
+"b": 26.248,
+"v": false
+},
+{
+"w": "conferir.",
+"a": 26.282,
+"b": 27.072,
+"v": true
+}
+]
+},
+{
+"id": "11",
+"quem": "mae",
+"arquivo": "f11_mae.mp3",
+"entra": 28.66,
+"escala": 1.0,
+"texto": "O que você quer, Timmy? Lavou a louça?",
+"palavras": [
+{
+"w": "O",
+"a": 28.66,
+"b": 28.753,
+"v": false
+},
+{
+"w": "que",
+"a": 28.823,
+"b": 28.892,
+"v": false
+},
+{
+"w": "você",
+"a": 28.939,
+"b": 29.159,
+"v": false
+},
+{
+"w": "quer,",
+"a": 29.275,
+"b": 29.531,
+"v": false
+},
+{
+"w": "Timmy?",
+"a": 29.577,
+"b": 30.042,
+"v": true
+},
+{
+"w": "Lavou",
+"a": 30.239,
+"b": 30.576,
+"v": false
+},
+{
+"w": "a",
+"a": 30.657,
+"b": 30.68,
+"v": false
+},
+{
+"w": "louça?",
+"a": 30.727,
+"b": 31.493,
+"v": true
+}
+]
+},
+{
+"id": "12",
+"quem": "timmy",
+"arquivo": "f12_timmy.mp3",
+"entra": 32.68,
+"escala": 1.0,
+"texto": "É, deixa pra lá.",
+"palavras": [
+{
+"w": "É,",
+"a": 32.68,
+"b": 33.133,
+"v": false
+},
+{
+"w": "deixa",
+"a": 33.168,
+"b": 33.411,
+"v": false
+},
+{
+"w": "pra",
+"a": 33.458,
+"b": 33.597,
+"v": false
+},
+{
+"w": "lá.",
+"a": 33.655,
+"b": 34.213,
+"v": false
+}
+]
+},
+{
+"id": "13",
+"quem": "timmy",
+"arquivo": "f13_timmy.mp3",
+"entra": 35.36,
+"escala": 1.0,
+"texto": "Com certeza essa não é minha mãe.",
+"palavras": [
+{
+"w": "Com",
+"a": 35.36,
+"b": 35.581,
+"v": false
+},
+{
+"w": "certeza",
+"a": 35.627,
+"b": 36.08,
+"v": false
+},
+{
+"w": "essa",
+"a": 36.103,
+"b": 36.242,
+"v": false
+},
+{
+"w": "não",
+"a": 36.3,
+"b": 36.405,
+"v": false
+},
+{
+"w": "é",
+"a": 36.475,
+"b": 36.498,
+"v": false
+},
+{
+"w": "minha",
+"a": 36.544,
+"b": 36.718,
+"v": false
+},
+{
+"w": "mãe.",
+"a": 36.776,
+"b": 37.403,
+"v": true
+}
+]
+},
+{
+"id": "20",
+"quem": "timmy",
+"arquivo": "f20_timmy.mp3",
+"entra": 44.7,
+"escala": 1.0,
+"texto": "Alô?",
+"palavras": [
+{
+"w": "Alô?",
+"a": 44.7,
+"b": 45.675,
+"v": false
+}
+]
+},
+{
+"id": "21",
+"quem": "timmy",
+"arquivo": "f21_timmy.mp3",
+"entra": 46.26,
+"escala": 1.0,
+"texto": "Ainda vai fazer o seu barulhinho de po?",
+"palavras": [
+{
+"w": "Ainda",
+"a": 46.26,
+"b": 46.806,
+"v": false
+},
+{
+"w": "vai",
+"a": 46.852,
+"b": 46.968,
+"v": false
+},
+{
+"w": "fazer",
+"a": 47.038,
+"b": 47.456,
+"v": false
+},
+{
+"w": "o",
+"a": 47.479,
+"b": 47.537,
+"v": false
+},
+{
+"w": "seu",
+"a": 47.595,
+"b": 47.7,
+"v": false
+},
+{
+"w": "barulhinho",
+"a": 47.746,
+"b": 48.292,
+"v": false
+},
+{
+"w": "de",
+"a": 48.338,
+"b": 48.443,
+"v": false
+},
+{
+"w": "po?",
+"a": 48.524,
+"b": 49.139,
+"v": true
+}
+]
+},
+{
+"id": "22",
+"quem": "monstro",
+"arquivo": "f22_monstro.mp3",
+"entra": 49.28,
+"escala": 1.0,
+"texto": "Não, eu vou embora.",
+"palavras": [
+{
+"w": "Não,",
+"a": 49.28,
+"b": 49.988,
+"v": false
+},
+{
+"w": "eu",
+"a": 50.197,
+"b": 50.429,
+"v": false
+},
+{
+"w": "vou",
+"a": 50.487,
+"b": 50.731,
+"v": false
+},
+{
+"w": "embora.",
+"a": 50.824,
+"b": 51.741,
+"v": false
+}
+]
+},
+{
+"id": "23",
+"quem": "monstro",
+"arquivo": "f23_monstro.mp3",
+"entra": 51.55,
+"escala": 1.0,
+"texto": "Vou embora.",
+"palavras": [
+{
+"w": "Vou",
+"a": 51.55,
+"b": 51.887,
+"v": false
+},
+{
+"w": "embora.",
+"a": 51.98,
+"b": 52.99,
+"v": false
+}
+]
+},
+{
+"id": "24",
+"quem": "timmy",
+"arquivo": "f24_timmy.mp3",
+"entra": 54.36,
+"escala": 1.0,
+"texto": "Cai fora da porra do meu bairro!",
+"palavras": [
+{
+"w": "Cai",
+"a": 54.36,
+"b": 54.639,
+"v": false
+},
+{
+"w": "fora",
+"a": 54.755,
+"b": 55.01,
+"v": false
+},
+{
+"w": "da",
+"a": 55.057,
+"b": 55.149,
+"v": false
+},
+{
+"w": "p*rra",
+"a": 55.231,
+"b": 55.556,
+"v": false
+},
+{
+"w": "do",
+"a": 55.614,
+"b": 55.672,
+"v": false
+},
+{
+"w": "meu",
+"a": 55.73,
+"b": 55.881,
+"v": false
+},
+{
+"w": "bairro!",
+"a": 55.974,
+"b": 56.728,
+"v": true
+}
+]
+},
+{
+"id": "25",
+"quem": "monstro",
+"arquivo": "f25_monstro.mp3",
+"entra": 58.9,
+"escala": 1.0,
+"texto": "Puta merda, esse moleque é doido!",
+"palavras": [
+{
+"w": "Puta",
+"a": 58.9,
+"b": 59.829,
+"v": false
+},
+{
+"w": "m*rda,",
+"a": 60.003,
+"b": 60.862,
+"v": false
+},
+{
+"w": "esse",
+"a": 60.955,
+"b": 61.292,
+"v": false
+},
+{
+"w": "moleque",
+"a": 61.35,
+"b": 61.872,
+"v": false
+},
+{
+"w": "é",
+"a": 61.907,
+"b": 61.942,
+"v": false
+},
+{
+"w": "doido!",
+"a": 62.035,
+"b": 62.801,
+"v": true
+}
+]
+},
+{
+"id": "26",
+"quem": "narrador",
+"arquivo": "f26_narrador.mp3",
+"entra": 62.78,
+"escala": 1.0,
+"texto": "Chamam ela de Hasshaku-sama.",
+"palavras": [
+{
+"w": "Chamam",
+"a": 62.78,
+"b": 63.152,
+"v": false
+},
+{
+"w": "ela",
+"a": 63.233,
+"b": 63.419,
+"v": false
+},
+{
+"w": "de",
+"a": 63.477,
+"b": 63.558,
+"v": false
+},
+{
+"w": "Hasshaku-sama.",
+"a": 63.628,
+"b": 64.963,
+"v": true
+}
+]
+},
+{
+"id": "27",
+"quem": "narrador",
+"arquivo": "f27_narrador.mp3",
+"entra": 65.3,
+"escala": 1.0,
+"texto": "Dois metros e meio de altura.",
+"palavras": [
+{
+"w": "Dois",
+"a": 65.3,
+"b": 65.613,
+"v": false
+},
+{
+"w": "metros",
+"a": 65.695,
+"b": 66.078,
+"v": true
+},
+{
+"w": "e",
+"a": 66.148,
+"b": 66.171,
+"v": false
+},
+{
+"w": "meio",
+"a": 66.24,
+"b": 66.496,
+"v": true
+},
+{
+"w": "de",
+"a": 66.531,
+"b": 66.577,
+"v": false
+},
+{
+"w": "altura.",
+"a": 66.612,
+"b": 67.343,
+"v": true
+}
+]
+}
+]
