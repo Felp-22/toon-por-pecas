@@ -56,3 +56,11 @@
 - Sem "Caiu o": a voz é a mesma gravação, com "Caiu o" silenciado de 2,65 s a 3,198 s e fade de 12 ms até 3,210 s (início do "Getúlio" pela ElevenLabs: 3,214 s). Antes do nome não há ponto abaixo de -45 dB ("o Ge" é contínuo); o corte foi no mais quieto (-34 dB).
 - S1 vai de 0 a 3,133 s (a roleta gira em silêncio, só com o som dela, `roleta_longa` já gravada) e trava no quadro 94; S2 começa em 3,133 s. Whisper small marca "Getúlio" em 3,04 s (diferença 0,09 s); início real 3,21 s (0,08 s).
 - Voz: três pausas antigas (12,4, 39,2 e 52,6 s) tinham borda seca; ganharam fade (10 a 30 ms) sem mudar tempo. medir_picote: OK na voz e no mix.
+
+## Nome regravado sozinho (19/12, 02h)
+- Ordem do Orquestrador: gravar só "Getúlio Vargas." pelo portão (eleven_v4_turbo, mesma voz acdKA5HckGxoxxvy40dA, 15 caracteres, conta 4) e trocar se ficar limpo.
+- Montagem em `trabalho/heroi_vargas/semcaiu/voz_sc.py` com a lógica de `Shared/voz/voz_sem_picote.py`: trecho velho zerado de 2,633 a 4,325 s (cortes a -240 dB), nome novo colado com fade de 8 ms (cortes a -58 e -71 dB), ganho -1,9 dB para casar o nível.
+- Nome começa em 3,151 s; Whisper (small, mp4 final) põe "Getúlio" em 3,14 s; trava em 3,133 s. Sem resto de "o": o trecho antigo inteiro virou silêncio.
+- Tom: altura 112,6 Hz contra 107,5 a 110 Hz das frases vizinhas; brilho e volume entre as frases 1 e 3.
+- Remix completo; gancho renderizado de 0 a 4,4 s e emendado no quadro 130 (4,333 s, pausa zerada) no final_cta.mp4 e no final.mp4. medir_picote no wav e no mp4 --mix: NOTA OK.
+- Versão anterior (corte a -34 dB) guardada em `entrega/heroi_vargas/reserva_corte34`.
