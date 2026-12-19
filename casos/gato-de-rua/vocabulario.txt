@@ -1,0 +1,8 @@
+# Termos deste caso. Não podem aparecer no método sem a marca [caso: gato-de-rua].
+gato
+mainha
+caixa de papelão
+recife
+vixe
+cicero
+roda de exercício
