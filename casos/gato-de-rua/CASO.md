@@ -28,3 +28,9 @@ Em `estilo.js`: paleta (céu de dia, tarde e noite), tons do toon `[175, 220, 25
 - Corpo do gato parado demais nos planos de diálogo (falta respiração).
 - Braços da Mainha rígidos, sem mão aberta.
 - Pálpebra do gato mais clara que o pelo no close.
+
+## v2: "Seu Zé da padaria" (trecho das falas 1 a 8)
+- Página: `takes/padaria.html`; peças: `pecas2.js`; tempos: `narracao/v2/`.
+- Toon com rampa de 4 tons (`TOON2`), sem contorno, sombras ligadas.
+- Gato em (-0,28; 0; 0,05), cabeça a ~0,29 m do chão quando sentado. Seu Zé dentro em (0,6; 0; -1,75) e na porta em (0,22; 0; -0,62).
+- Duração 17,2 s (fala 13,3 s + pausas de punch). Pendências na `REVISAO.md` do projeto, seção 5.
