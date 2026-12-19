@@ -35,3 +35,4 @@
 - Tarja do topo: "LADO SOMBRIO" virou "QUEM MANDA NA SUA VIDA?" (no máximo 860 px, área segura), como no Stálin (67bb3cf). O P1 não mostra mais "O CARRO QUE NUNCA CHEGOU" embaixo da tarja: na fala 1, só o que ela diz. A frase fica no título do P2.
 - Gancho sem a linha amarela do ponteiro e sem o letreiro de neon "DITADORES" ao fundo (reprovados no Mao v6; igual à 384852e).
 - Pernas: o caso não usa `semPernas`; só os bonecos `sentado` ficam sem pernas, e sempre atrás da mesa ou de costas na cadeira. Conferido na folha.
+- Voz sem picote (regra nova): o medir_picote achou um corte em 12,3 s. A pausa de 104 ms entre as falas 4 e 5 tinha sido posta depois que o "Mais" já começava. Agora a pausa entra no ponto mais quieto (12,24 s, −73 dB), com fade de 8 ms, usando só a voz bruta que já existia (sem voz nova). Tudo depois continua no mesmo tempo. Nota: OK na voz e no mp4 mixado.
