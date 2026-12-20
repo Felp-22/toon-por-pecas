@@ -1,0 +1,26 @@
+{
+  "_nota": "Cada efeito: arquivo de saida/audio/sons (ElevenLabs sound-generation), instante em segundos no NOSSO filme, volume (1 = cheio). Ligado ao plano do PLANO.md.",
+  "musica": {"arquivo": "musica", "volume": 0.13, "abaixar": [[9.3, 10.5, 0.04]]},
+  "efeitos": [
+    {"t": 0.05, "s": "chicote", "v": 0.7, "plano": "P01 câmera avança"},
+    {"t": 1.0, "s": "moedas", "v": 0.8, "plano": "P01 pote desce no buraco"},
+    {"t": 2.46, "s": "chicote", "v": 0.6, "plano": "corte P02"},
+    {"t": 3.73, "s": "chicote", "v": 0.6, "plano": "corte P03"},
+    {"t": 3.95, "s": "brilho", "v": 0.8, "plano": "P03 pote brilha"},
+    {"t": 5.52, "s": "chicote", "v": 0.6, "plano": "corte P05"},
+    {"t": 5.75, "s": "pazada", "v": 0.9, "plano": "P05 primeira pazada"},
+    {"t": 6.45, "s": "pazada", "v": 0.9, "plano": "P05 segunda pazada"},
+    {"t": 7.07, "s": "chicote", "v": 0.6, "plano": "corte P06"},
+    {"t": 7.58, "s": "chicote", "v": 0.6, "plano": "corte P07"},
+    {"t": 7.75, "s": "pazada", "v": 0.9, "plano": "P07 pá embaixo do bode"},
+    {"t": 7.85, "s": "terra_caindo", "v": 0.6, "plano": "P07 terra espirra"},
+    {"t": 9.24, "s": "chicote", "v": 0.6, "plano": "corte P08"},
+    {"t": 9.6, "s": "bode_bravo", "v": 1.0, "plano": "P08 bode berra"},
+    {"t": 10.42, "s": "chicote", "v": 0.6, "plano": "corte P09"},
+    {"t": 10.7, "s": "pazadas_rapidas", "v": 0.35, "plano": "P09 cavando ao longe"},
+    {"t": 12.92, "s": "chicote", "v": 0.6, "plano": "corte P10"},
+    {"t": 13.55, "s": "bracos_muro", "v": 0.8, "plano": "P10 vizinho apoia no muro"},
+    {"t": 14.92, "s": "chicote", "v": 0.6, "plano": "corte P11"},
+    {"t": 15.05, "s": "boing", "v": 0.7, "plano": "P11 close do vizinho"}
+  ]
+}
