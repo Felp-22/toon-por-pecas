@@ -43,21 +43,30 @@ O Felipe reprovou o v1 porque ele não parecia o original: o traço era fino, de
 - **`takes/trecho_planos.js`:**
   - Só mudaram as transições (fusão nos planos 4, 10 e 15, cortina de 0,8 s no 9, deslize no 16, corte seco no 18).
   - A tarja do plano 1 agora sai no quadro 0.
-  - Os efeitos continuam nos mesmos tempos.
+  - Os efeitos andaram junto com os cortes que mudaram (ver a revisão abaixo).
 - **`takes/entradas_v2.mjs` (novo):** lista tudo o que a página pede ao desenhar e avisa se algo toca a pasta `referencia`.
 - O v1 (`pecas.js`, `trecho.js`) fica como estava, para comparar.
+
+### Revisão de 0,5 em 0,5 s (mesmo dia, 23h45)
+
+- **Cortes mais perto do original:** os planos 2, 5 e 13 caem em palavras mais próximas do corte do original (0,90 "seis", 3,42 "que", 9,98 "do Nagato").
+- **Clarões:** saíram os clarões brancos dos planos 1 e 5, porque o original não tem.
+- **Plaquinhas:** saíram as repetidas nos planos 11 e 14.
+- **Planos 17 e 20:** as batidas ficaram mais rápidas (0,15 e 0,12 s), e os efeitos andaram junto.
+- **Plano 18:** os medalhões ficaram maiores.
+- **`som/mixar_trecho.py`:** aceita `v2` e grava `trecho_som_v2.wav` e `trecho_segredo_jiraiya_v2.mp4` sem tocar no som e no vídeo do v1. Usa os mesmos 19 efeitos ElevenLabs.
 
 ### Antes e depois (fora do git, caminhos locais)
 
 - **ANTES (v1, 9,5 MB):** `casos/segredo-jiraiya/saida/trecho_segredo_jiraiya.mp4`
-- **DEPOIS (v2, 11,2 MB, acima de 10 MB):** `casos/segredo-jiraiya/saida/trecho_segredo_jiraiya_v2.mp4`
+- **DEPOIS (v2, 10,9 MB, acima de 10 MB):** `casos/segredo-jiraiya/saida/trecho_segredo_jiraiya_v2.mp4`
 - **Comparação com o original, a cada 2 s:** `C:\Trabalho\producao-segredo-ninja\comparacao_v2.png`. Fica fora do git porque tem quadros do original.
 
 ### Como rodar o v2
 
 1. Sirva a raiz: `python -m http.server 8793`.
 2. Renderize: `PORTA=8793 node nucleo/render.mjs pagina=casos/segredo-jiraiya/takes/trecho_v2.html duracao=15.75 saida=casos/segredo-jiraiya/saida/trecho_video_v2.mp4 fps=30`.
-3. Junte o som de antes: `ffmpeg -i trecho_video_v2.mp4 -i trecho_som.wav -c:v copy -c:a aac -b:a 192k -shortest trecho_segredo_jiraiya_v2.mp4`.
+3. Mixe e junte o som: `python casos/segredo-jiraiya/som/mixar_trecho.py v2`.
 4. Prove as entradas: `PORTA=8793 node casos/segredo-jiraiya/takes/entradas_v2.mjs`.
 
 ### Como isso afeta os próximos vídeos
