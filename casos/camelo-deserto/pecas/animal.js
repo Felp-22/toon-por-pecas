@@ -59,7 +59,7 @@ export function animal(ctx, o) {
   for (const p of pernas) if (p.longe) perna(ctx, p, cfg, true);
   ctx.save(); ctx.translate(0, yC); ctx.rotate(o.inclina || 0);
   // rabo
-  { const bal = Math.sin((o.t || 0) * 3) * 5 - (o.vento || 0) * 22, r0 = [-316, -66], r1 = [-346, -6], r2 = [-330 + bal, 66];
+  { const bal = Math.sin((o.t || 0) * 3) * 5, r0 = [-316, -66], r1 = [-346, -6], r2 = [-330 + bal, 66];
     const pr = u => [(1 - u) * (1 - u) * r0[0] + 2 * u * (1 - u) * r1[0] + u * u * r2[0], (1 - u) * (1 - u) * r0[1] + 2 * u * (1 - u) * r1[1] + u * u * r2[1]];
     ctx.lineCap = 'round'; for (const [cor, lw] of [[MUSCULO.contorno, 22], [MUSCULO.base, 18]]) { ctx.strokeStyle = cor; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(r0[0], r0[1]); ctx.quadraticCurveTo(r1[0], r1[1], r2[0], r2[1]); ctx.stroke(); }
     for (let i = 1; i <= 5; i++) { const [bx, by] = pr(i / 5.4); bola(ctx, bx, by, 6.5 - i * .5, OSSO); } }
