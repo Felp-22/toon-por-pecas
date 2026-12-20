@@ -20,9 +20,9 @@ O método só tinha casos em 3D. Este vídeo pede desenho 2D chapado com sombrea
 
 ## Antes e depois
 
-O trecho passou por quatro versões. Entre uma e outra, um revisor que não fez o vídeo assistiu aos quadros sem ver a versão anterior e escreveu um parecer. Isso segue a regra do método: ninguém revisa o próprio trabalho.
+O trecho passou por cinco versões. Entre uma e outra, um revisor que não fez o vídeo assistiu aos quadros sem ver a versão anterior e escreveu um parecer. Isso segue a regra do método: ninguém revisa o próprio trabalho.
 
-| | Antes (versão 1) | Depois (versão 4) |
+| | Antes (versão 1) | Depois (versão 5) |
 |---|---|---|
 | Arquivo | `docs/trecho_antes.mp4` (540x960, 1,5 MB) | `docs/trecho_depois.mp4` (540x960) |
 | Casco vira pé largo | fusão de 0,1 s, fora da palavra | mudança à vista em meio segundo, na palavra "largos": o casco vira a unha |
@@ -30,12 +30,13 @@ O trecho passou por quatro versões. Entre uma e outra, um revisor que não fez 
 | Pé enquanto o chão esquenta | parado | dedos mexem e o pé dá levantadinhas antes de queimar |
 | Sola grossa | sem contorno, some na areia | camada escura com contorno e sombra de contato |
 | Poeira do pouso | passava na frente do pé e lavava a unha | sai pelos lados, por trás do pé |
+| Unha no chão | a linha da areia cortava a base da unha | a unha apoia na areia e fica inteira |
 | "Ergue o corpo" | sobe 105 pontos, sem mostrar o problema antes | barriga em brasa perto do chão, depois sobe 193 pontos |
 | Termômetro no plano aberto | solto, verde sobre areia laranja | ligado ao lombo por um fio |
 | Tempestade | véu fraco | paredão de poeira que entra pela direita e cobre a tela, com rajadas de borda macia |
 | Área segura | título alto demais, ponta do pé no limite | tudo medido dentro (ver `REVISAO.md` na pasta do trabalho) |
 
-Quadros lado a lado: `docs/antes_depois.jpg` (em cima a versão 1, embaixo a versão 4).
+Quadros lado a lado: `docs/antes_depois.jpg` (em cima a versão 1, embaixo a versão 5).
 
 ## Efeito nos próximos vídeos
 
