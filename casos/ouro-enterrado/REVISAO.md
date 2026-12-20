@@ -43,3 +43,11 @@ Arquivo: `saida/trecho/trecho.mp4` (1080x1920, 30 qps, 16,3 s, voz + 20 efeitos 
 - Braços e pernas são tubos simples; a referência tem mãos com dedos e mais expressão no rosto.
   - Depois do envio (pedido do Orquestrador, sem render novo): mãos com 3 dedos e polegar que fecham ao segurar a pá e abrem ao dar de ombros, punho de manga e manga mais cheia perto do pulso; mãos do vizinho agora apoiadas em cima do muro. Quadros de teste: `saida/teste/maos_zoom.jpg` e `viz_maos.jpg`. Entra no próximo render.
 - Pouca animação secundária (roupa, barba) e o homem anda pouco entre os planos.
+
+## Revisão 2 (20/12): voz Cassio Cruz e mãos novas
+- Voz trocada pela aprovada **Cassio Cruz** (eleven_v4_turbo), gerada UMA vez pelo portão `Shared/elevenlabs/eleven.py` (`ferramentas/gerar_voz_trecho.py`, 253 caracteres, fatia testes). Só o texto das frases 1 a 8.
+- Encaixe (`ferramentas/montar_voz_trecho.py`): cada frase entra no mesmo instante de antes, então cortes, efeitos e imagem não mudaram. Aceleração de 1,0x a 1,31x (antes chegava a 1,42x). Termina em 16,19 s, dentro dos 16,3 s.
+- Conferência com transcrição automática: o texto volta inteiro e certo; legenda e fala com diferença de 0,2 a 0,4 s no máximo. Volume final −14,8 LUFS.
+- Render novo com as mãos de 3 dedos e polegar. Folha a cada 1 s junto do original: `saida/revisao/folha_lado.jpg`. Legenda dentro da área segura em todos os quadros.
+- Lado a lado (original à esquerda, só o som do nosso): `C:\Users\felip\Downloads\mashallah_lado_a_lado.mp4`. O original só entra nessa montagem, nunca no nosso render.
+- A voz anterior (Cicero) ficou guardada em `saida/audio/cicero/`.
