@@ -25,7 +25,7 @@ export function t02(ctx, t, D) {
   const dor = arde * (1 - suave(t, engrossa - .1, engrossa + .2));
   const incomodo = suave(t, mas + .35, quente.a) * (1 - arde);          // o chão esquenta: o pé começa a se incomodar, com levantadinhas cada vez maiores
   sobe += 20 * incomodo * Math.pow(Math.max(0, Math.sin((t - mas - .35) * 9)), 2);
-  const dedos = t > pousa ? (.05 + .05 * incomodo) * Math.sin((t - pousa) * 5.2) * (1 - grossura) : 0;   // os dedos não ficam parados
+  const dedos = t > pousa ? -(.05 + .05 * incomodo) * (.5 - .5 * Math.cos((t - pousa) * 5.2)) * (1 - grossura) : 0;   // os dedos não ficam parados; só sobem, para a unha não entrar na areia
   sobe += 30 * Math.abs(Math.sin((t - queima) * 9)) * dor;             // queimou: o pé pula de dor até a sola engrossar
   sobe += 34 * suave(t, firme - .28, firme - .1) * (1 - suave(t, firme - .06, firme + .04));   // no fim, pisa firme na areia quente
   const treme = dor * Math.sin(t * 70) * 5;
@@ -35,22 +35,23 @@ export function t02(ctx, t, D) {
   fundoDesfocado(ctx, o);
   chao(ctx, o, Y_CHAO - 150, 0);
   sombra(ctx, X + 40 * ESC, Y_CHAO + 4, lerp(150, 300, forma) * abre * ESC, 30, .34 * (1 - clamp(sobe / 260)));
+  // poeira do pouso e da pisada firme: sai pelos lados, por trás do pé, para não lavar a unha nem a sola
+  poeira(ctx, X - 230, Y_CHAO + 2, (t - pousa) / .7, 31, { escala: 1.8, alfa: .62, abre: 1.5 });
+  poeira(ctx, X + 370, Y_CHAO + 2, (t - pousa) / .7, 37, { escala: 1.8, alfa: .62, abre: 1.5 });
+  poeira(ctx, X - 250, Y_CHAO + 2, (t - firme) / .6, 41, { escala: 1.5, alfa: .5, abre: 1.5, cor: [238, 150, 84] });
+  poeira(ctx, X + 400, Y_CHAO + 2, (t - firme) / .6, 47, { escala: 1.5, alfa: .5, abre: 1.5, cor: [238, 150, 84] });
   ctx.save(); ctx.translate(X + treme, Y_CHAO); ctx.scale(ESC, ESC); ctx.translate(-X, -Y_CHAO);
   peDePerto(ctx, { x: X, yChao: Y_CHAO, sobe, afunda, forma, abre: abre + mole, amassa, grossura, queima: queimado, dedos, t });
   ctx.restore();
   chao(ctx, o, Y_CHAO + 4, 3);
   sombra(ctx, X + 40 * ESC + treme, Y_CHAO + 8, 292 * abre * forma, 9, .42 * forma * (1 - clamp(sobe / 60)));   // sombra de contato: separa a sola da areia
-  // poeira: o casco afundando, o pé largo pousando (abre para os lados), a pisada firme do fim
+  // poeira do casco afundando, na frente
   poeira(ctx, X + 10, Y_CHAO + 6, (t - T0 - .14) / .75, 11, { escala: 2.4, alfa: .78, abre: .8, n: 8 });
   poeira(ctx, X + 50, Y_CHAO + 4, (t - T0 - .34) / .8, 23, { escala: 2.0, alfa: .6 });
-  poeira(ctx, X - 230, Y_CHAO + 2, (t - pousa) / .7, 31, { escala: 1.8, alfa: .62, abre: 1.5 });
-  poeira(ctx, X + 370, Y_CHAO + 2, (t - pousa) / .7, 37, { escala: 1.8, alfa: .62, abre: 1.5 });
-  poeira(ctx, X - 250, Y_CHAO + 2, (t - firme) / .6, 41, { escala: 1.5, alfa: .5, abre: 1.5, cor: [238, 150, 84] });
-  poeira(ctx, X + 400, Y_CHAO + 2, (t - firme) / .6, 47, { escala: 1.5, alfa: .5, abre: 1.5, cor: [238, 150, 84] });
   if (calor > .25) ondasDeCalor(ctx, [[X - 270, Y_CHAO - 30], [X + 380, Y_CHAO - 40], [X - 60, Y_CHAO + 150], [X + 230, Y_CHAO + 130], [150, Y_CHAO + 70], [790, Y_CHAO + 190], [X + 90, Y_CHAO - 24], [640, Y_CHAO + 60]], t, `rgba(255,240,205,${.85 * suave(calor, .25, .8)})`, 1.5);
   ctx.restore();
   // as duas setas do "abrem", junto do pé, uma em cada ponta da almofada
-  setasAbre(ctx, X + 40 * ESC, 1068, lerp(296, 332, clamp((abre - 1) / .28)), t, suave(t, abrem - .02, abrem + .1) * (1 - suave(t, mas - .12, mas + .04)), 1.25);
+  setasAbre(ctx, X + 40 * ESC, 1056, lerp(296, 332, clamp((abre - 1) / .28)), t, suave(t, abrem - .02, abrem + .1) * (1 - suave(t, mas - .12, mas + .04)), 1.25);
   termometro(ctx, 166, 296, nivel, t, suave(t, mas - .05, mas + .2), 1.5);
 }
 /* Por cima da legenda: neste plano, nada. */

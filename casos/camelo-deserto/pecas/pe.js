@@ -26,7 +26,7 @@ export function peDePerto(ctx, o) {
     // sola: a camada de baixo, mais escura, que cresce quando a sola engrossa
     if (grosso > 0) { const hs = alt * .3 * grosso; ctx.save(); const m = new Path2D(); m.rect(cx - 230, yB - hs, 460, hs + 4); ctx.clip(m);
       almofada(ctx, cx - 205, cx + 205, yB, alt, { luz: mistura('#B77A45', '#8E1A0D', o.queima || 0), base: mistura('#9C6233', '#7A150A', o.queima || 0), sombra: mistura('#7A4720', '#5E0F07', o.queima || 0), brilho: 'rgba(255,255,255,0)', contorno: mistura('#6A3A12', '#5E0F07', o.queima || 0) }, { frente: .66, ponta: .32, traco: 4.5 });
-      ctx.restore(); ctx.strokeStyle = mistura('#6A3A12', '#5E0F07', o.queima || 0); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx - 203, yB - hs); ctx.quadraticCurveTo(cx, yB - hs - 5, cx + 203, yB - hs); ctx.stroke(); }
+      ctx.restore(); ctx.strokeStyle = mistura('#6A3A12', '#5E0F07', o.queima || 0); ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(cx - 203, yB - hs); ctx.quadraticCurveTo(cx, yB - hs - 5, cx + 203, yB - hs); ctx.stroke(); }
     // rugas da almofada
     ctx.strokeStyle = mistura('#D7883F', '#8E1A0D', o.queima || 0, .55); ctx.lineWidth = 3; ctx.lineCap = 'round';
     for (const [rx, ry, rl] of [[-120, .5, 60], [-20, .42, 80], [90, .46, 54]]) { ctx.beginPath(); ctx.moveTo(cx + rx, yB - alt * ry); ctx.quadraticCurveTo(cx + rx + rl * .5, yB - alt * ry + 9, cx + rx + rl, yB - alt * ry - 2); ctx.stroke(); }

@@ -104,7 +104,8 @@ export function tempestade(ctx, t, forca) {
   ctx.save();
   ctx.fillStyle = linear(ctx, 0, 0, 0, H, [[0, `rgba(170,150,105,${.34 * forca})`], [.35, `rgba(205,176,120,${.42 * forca})`], [.7, `rgba(214,184,128,${.5 * forca})`], [1, `rgba(214,184,128,${.6 * forca})`]]); ctx.fillRect(-200, -200, W + 400, H + 400);
   for (let i = 0; i < 13; i++) { const vel = 760 + acaso(i * 2.9) * 520, x = W + 600 - ((t * vel + acaso(i * 5.1) * 2400) % 2400), y = 380 + acaso(i * 8.3) * 1150, r = 200 + acaso(i * 1.7) * 190;   // rajadas
-    ctx.fillStyle = radial(ctx, x, y, 0, r, [[0, `rgba(226,198,142,${.5 * forca})`], [.6, `rgba(222,196,145,${.26 * forca})`], [1, 'rgba(222,196,145,0)']]); ctx.beginPath(); ctx.ellipse(x, y, r * 1.9, r * .5, -.04, 0, 7); ctx.fill(); }
+    ctx.save(); ctx.translate(x, y); ctx.rotate(-.04); ctx.scale(1.9, .5);                                  // o degradê é achatado junto com a mancha: some por igual em toda a borda
+    ctx.fillStyle = radial(ctx, 0, 0, 0, r, [[0, `rgba(226,198,142,${.5 * forca})`], [.6, `rgba(222,196,145,${.26 * forca})`], [1, 'rgba(222,196,145,0)']]); ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); ctx.restore(); }
   ctx.lineCap = 'round';
   for (let i = 0; i < 170; i++) { const vel = 1700 + acaso(i * 1.3) * 1700, larg = 1600, x = W + 240 - ((t * vel + acaso(i * 9.1) * larg) % larg), y = 120 + acaso(i * 4.7) * 1560 + ((t * vel * .09) % 60), L = 40 + acaso(i * 6.1) * 110;
     ctx.strokeStyle = i % 3 ? `rgba(255,246,222,${.62 * forca})` : `rgba(140,96,44,${.6 * forca})`; ctx.lineWidth = i % 3 ? 3.4 : 2.8;
