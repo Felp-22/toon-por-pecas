@@ -77,3 +77,4 @@ O método serve para qualquer vídeo curto animado em 3D estilizado, de qualquer
 - [I-19] Render e conferência no PC do Felipe; vídeo montado assim que os takes abrem sem erro, com a lista de defeitos conhecidos.
 - [I-20] Tudo o que desenha roda no PC (placa de vídeo); na nuvem só edição e análise.
 - [I-21] Vídeo completo entregue montado assim que todos os takes abrem sem erro, com a lista de defeitos conhecidos; mudanças de ambiente na fase B passam por aviso aos papéis que o usam.
+- [I-23] `render.mjs` aceita `inicio=` para renderizar um trecho de uma página longa (tempo do quadro = inicio + f/fps).

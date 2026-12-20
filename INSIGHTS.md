@@ -377,3 +377,15 @@ Formato de cada entrada: feedback do Felipe nas palavras dele, o que foi entregu
 **Regra nova:** para encurtar o caminho crítico: lotes menores na fase B (no máximo 6 a 8 takes por subagente, mais subagentes em paralelo); Câmera começa direto das fichas e dos ambientes, sem esperar a Atuação; no máximo 2 rodadas de quadros de teste por subagente antes de entregar; fase B só começa depois que as correções de ambiente da fase A fecharem.
 
 **Verificação:** o orquestrador registra o horário de início e fim de cada subagente e compara com esta tabela no próximo caso.
+
+## I-23 — Filme longo num mundo só precisa renderizar por trecho
+
+**Situação** [caso: ouro-enterrado]: o vídeo inteiro é uma página com uma linha do tempo só (um mundo, câmera por plano). O `render.mjs` sempre começava em 0 s, então para entregar só um trecho para aprovação, ou para dividir um filme de 77 s em pedaços, era preciso renderizar tudo desde o começo.
+
+**Autoanálise**
+- Os takes curtos do primeiro caso começavam todos em 0 s; o problema só aparece quando o tempo da página é o tempo do filme.
+- Renderizar do zero toda vez gasta a fila do PC sem necessidade.
+
+**Regra nova:** `render.mjs` aceita `inicio=` (segundos): o quadro f pede o tempo `inicio + f/fps`. Sem `inicio`, nada muda para os casos antigos.
+
+**Verificação:** `node nucleo/render.mjs pagina=... inicio=10 duracao=2` gera um vídeo de 2 s cujo primeiro quadro é igual ao `quadro.mjs t=10`.
