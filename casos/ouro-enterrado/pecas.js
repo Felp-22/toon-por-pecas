@@ -253,7 +253,21 @@ export function pessoa(tipo = 'homem') {
   const bE = new Tube(mat(P.camisa), 14, 12), bD = new Tube(mat(P.camisa), 14, 12), pE = new Tube(mat(P.calca), 14, 12), pD = new Tube(mat(P.calca), 14, 12);
   [bE, bD, pE, pD].forEach(t => root.add(t.mesh));
   const ombros = [-1, 1].map(s => grp(tronco, [s * 0.22, TL - 0.1, 0]));
-  const mao = (s) => { const g = grp(root); sph(0.062, P.pele, { parent: g, scl: [0.9, 1, 0.8] }); sph(0.025, P.pele, { parent: g, pos: [-s * 0.045, 0.02, 0.03] }); return g; };
+  /* mão cartum: palma, 3 dedos de 2 falanges e polegar; g.fechar(c) dobra os dedos (0 aberta, 1 punho) */
+  const mao = (s) => {
+    const g = grp(root);
+    torus(0.05, 0.016, P.camisa, { parent: g, pos: [0, 0.035, 0], rot: [Math.PI / 2, 0, 0] }); /* punho da manga */
+    sph(0.056, P.pele, { parent: g, pos: [0, -0.035, 0], scl: [1, 0.95, 0.62] });
+    const dedos = [-0.032, 0, 0.032].map((dx, i) => {
+      const k1 = grp(g, [dx, -0.075, 0.004]); const L = i === 1 ? 0.034 : 0.028;
+      capsule(0.0145, L, P.pele, { parent: k1, pos: [0, -L / 2, 0], out: false });
+      const k2 = grp(k1, [0, -L, 0]); capsule(0.0135, L * 0.8, P.pele, { parent: k2, pos: [0, -L * 0.4, 0], out: false });
+      return [k1, k2];
+    });
+    const pol = grp(g, [-s * 0.045, -0.03, 0.022]); capsule(0.015, 0.03, P.pele, { parent: pol, pos: [0, -0.018, 0], out: false }); pol.rotation.set(-0.5, 0, s * 0.7);
+    g.fechar = (c) => { dedos.forEach(([k1, k2], i) => { k1.rotation.x = -c * 1.25; k2.rotation.x = -c * 1.4; k1.rotation.z = (i - 1) * 0.12 * (1 - c); }); pol.rotation.x = -0.5 - c * 0.7; };
+    g.fechar(0.4); return g;
+  };
   const maoE = mao(1), maoD = mao(-1);
   const pe = () => { const g = grp(root); const c = capsule(0.06, 0.13, P.sapato, { parent: g, pos: [0, 0.02, 0.05], rot: [Math.PI / 2, 0, 0] }); c.scale.set(1.05, 1, 0.75); sph(0.03, P.sapato, { parent: g, pos: [0, 0.06, 0.16], out: false }); return g; };
   const peE = pe(), peD = pe();
@@ -280,7 +294,7 @@ export function pessoa(tipo = 'homem') {
     /* braços: direito primeiro (segura a pá), depois o esquerdo pode pegar no cabo */
     const braco = (tb, m, s, alvo, rot) => {
       const a = local(ombros[s > 0 ? 1 : 0]); const r = ik2(a, alvo, A1, A2, V(s * 0.6, -0.3, -1).add(V(0, p.pole, 0)));
-      tb.update([a, r.mid, r.fim], u => 0.072 - u * 0.018); m.position.copy(r.fim);
+      tb.update([a, r.mid, r.fim], u => 0.07 - u * 0.022 + 0.012 * Math.exp(-((u - 0.82) ** 2) / 0.01)); m.position.copy(r.fim);
       const dir = r.fim.clone().sub(r.mid).normalize(); m.quaternion.setFromUnitVectors(V(0, -1, 0), dir); m.rotateY(rot[1]); m.rotateX(rot[0]); m.rotateZ(rot[2]);
     };
     braco(bD, maoD, -1, V(...p.mD), p.rD);
@@ -293,6 +307,8 @@ export function pessoa(tipo = 'homem') {
     if (p.caboE != null && ch.ferramenta) { root.updateMatrixWorld(true); alvoE = root.worldToLocal(ch.ferramenta.localToWorld(ch.ferramenta.cabo(p.caboE))); }
     if (p.poteE && ch.pote) { root.updateMatrixWorld(true); }
     braco(bE, maoE, 1, alvoE, p.rE);
+    /* dedos: segurando algo fecha, solta abre (dE/dD sobrescrevem) */
+    maoD.fechar(p.dD ?? (ch.ferramenta && p.paDir ? 0.85 : 0.35)); maoE.fechar(p.dE ?? (p.caboE != null ? 0.85 : 0.35));
   };
   ch.pose({});
   return ch;

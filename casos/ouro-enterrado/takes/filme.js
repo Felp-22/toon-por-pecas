@@ -138,7 +138,7 @@ const PLANOS = [
       semTorroes(); viz.root.visible = true;
       const u = clamp((t - 13.05) / 0.45), apoia = ease((t - 13.35) / 0.25);
       viz.pose({ x: 7.15, y: lerp(-0.75, 0, easeOut(u)), z: -1.4, ry: -Math.PI / 2, bend: 0.22 * apoia,
-        mE: [lerp(0.3, 0.3, apoia), lerp(0.5, 1.36, apoia), lerp(0.06, 0.55, apoia)], mD: [lerp(-0.3, -0.32, apoia), lerp(0.5, 1.36, apoia), lerp(0.06, 0.55, apoia)], rE: [1.2 * apoia, 0, 0], rD: [1.2 * apoia, 0, 0],
+        mE: [lerp(0.3, 0.3, apoia), lerp(0.5, 1.45, apoia), lerp(0.06, 0.5, apoia)], mD: [lerp(-0.3, -0.32, apoia), lerp(0.5, 1.45, apoia), lerp(0.06, 0.5, apoia)], rE: [1.5 * apoia, 0, 0], rD: [1.5 * apoia, 0, 0], dE: 0.35 + 0.25 * apoia, dD: 0.35 + 0.25 * apoia,
         head: [0.05, 0.15, 0], sobr: 0.4, pupila: [0.4, -0.2] });
       h.pose({ x: -1.8, y: -0.45, z: -3.4, ry: 0.5, ...pazada((t % 0.55) / 0.55) });
     } },
@@ -146,7 +146,7 @@ const PLANOS = [
     acao(t) {
       viz.root.visible = true;
       const fala = t > 15.06 && t < 16.12 ? clamp(0.25 + 0.75 * Math.abs(Math.sin((t - 15.06) * 11))) : 0;
-      viz.pose({ x: 7.15, z: -1.4, ry: -Math.PI / 2, bend: 0.22, mE: [0.3, 1.36, 0.55], mD: [-0.32, 1.36, 0.55], rE: [1.2, 0, 0], rD: [1.2, 0, 0],
+      viz.pose({ x: 7.15, z: -1.4, ry: -Math.PI / 2, bend: 0.22, mE: [0.3, 1.45, 0.5], mD: [-0.32, 1.45, 0.5], rE: [1.5, 0, 0], rD: [1.5, 0, 0], dE: 0.6, dD: 0.6,
         head: [0.0, 0.35, 0.18 * Math.min(1, (t - 15) * 4)], sobr: 1.0, pupila: [0.9, 0.1], boca: fala });
     } },
 ];

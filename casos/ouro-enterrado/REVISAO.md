@@ -41,4 +41,5 @@ Arquivo: `saida/trecho/trecho.mp4` (1080x1920, 30 qps, 16,3 s, voz + 20 efeitos 
 ## Ainda abaixo da referência
 
 - Braços e pernas são tubos simples; a referência tem mãos com dedos e mais expressão no rosto.
+  - Depois do envio (pedido do Orquestrador, sem render novo): mãos com 3 dedos e polegar que fecham ao segurar a pá e abrem ao dar de ombros, punho de manga e manga mais cheia perto do pulso; mãos do vizinho agora apoiadas em cima do muro. Quadros de teste: `saida/teste/maos_zoom.jpg` e `viz_maos.jpg`. Entra no próximo render.
 - Pouca animação secundária (roupa, barba) e o homem anda pouco entre os planos.
