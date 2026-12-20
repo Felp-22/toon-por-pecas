@@ -19,7 +19,7 @@ function seta(ctx, x, y, dir, esc = 1) {
   ctx.beginPath(); ctx.moveTo(-34, -9); ctx.lineTo(8, -9); ctx.lineTo(8, -24); ctx.lineTo(40, 0); ctx.lineTo(8, 24); ctx.lineTo(8, 9); ctx.lineTo(-34, 9); ctx.closePath();
   ctx.lineJoin = 'round'; ctx.lineWidth = 12; ctx.strokeStyle = '#000'; ctx.stroke(); ctx.fillStyle = '#fff'; ctx.fill(); ctx.restore();
 }
-export function setasAbre(ctx, x, y, meia, t, alfa) { if (alfa <= 0) return; const vai = Math.sin(t * 9) * 7 + 8; ctx.save(); ctx.globalAlpha = alfa; seta(ctx, x - meia - vai, y, -1); seta(ctx, x + meia + vai, y, 1); ctx.restore(); }
+export function setasAbre(ctx, x, y, meia, t, alfa, esc = 1) { if (alfa <= 0) return; const vai = Math.sin(t * 9) * 7 + 8; ctx.save(); ctx.globalAlpha = alfa; seta(ctx, x - meia - vai, y, -1, esc); seta(ctx, x + meia + vai, y, 1, esc); ctx.restore(); }
 export function titulo(ctx, partes, x, y, tam, alfa) {
   if (alfa <= 0) return; ctx.save(); ctx.globalAlpha = alfa; ctx.font = `800 ${tam}px Poppins`; ctx.wordSpacing = `${tam * .2}px`;
   const esp = tam * .5, l0 = ctx.measureText(partes[0]).width, l1 = ctx.measureText(partes[1]).width, x0 = x - (l0 + esp + l1) / 2;

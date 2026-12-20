@@ -15,32 +15,41 @@ export function peDePerto(ctx, o) {
   osso(ctx, x - 250, -140, x - 56, ya - 30, 40, 44, { ...OSSO_LONGE, traco: 3 });
   ctx.strokeStyle = 'rgba(200,60,60,.55)'; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - 228, -100); ctx.lineTo(x - 82, ya - 80); ctx.stroke();
   osso(ctx, x - 175, -140, x - 4, ya - 14, 52, 60, t3);
-  if (f < 1) { // casco pequeno
-    const kf = clamp(f / .75);                                       // o casco cresce e alarga à vista enquanto dá lugar ao pé largo
-    ctx.save(); ctx.globalAlpha = 1 - kf * kf; ctx.translate(x, ya); ctx.scale(1 + kf * 1.5, 1 + kf * .12);
-    osso(ctx, 0, 20, 12, 84, 28, 24, t3);
-    massa(ctx, [[-44, 70], [56, 64], [88, 152], [-66, 152]], { ...CASCO, traco: 3 }, { giroBrilho: .1 });
-    ctx.restore();
-  }
-  if (f > 0) { // pé largo
-    const e = mola(f), cx = x + 40;
-    const pal = misturaPal(ALMOFADA, QUEIMADO, o.queima || 0);
-    ctx.save(); ctx.globalAlpha = Math.min(1, f * 2.5); ctx.translate(cx, yB - (o.sobe || 0)); ctx.scale(e * abre, e); ctx.translate(-cx, -yB);
+  // do casco ao pé largo, à vista e sem fusão: a almofada cresce de baixo do casco, os dedos se esticam a partir da junta e o casco encolhe e corre para a ponta, onde vira a unha
+  const g = clamp((f - .08) / .84), gs = g * g * (3 - 2 * g), cx = lerp(x + 10, x + 40, gs), pal = misturaPal(ALMOFADA, QUEIMADO, o.queima || 0);
+  const sx = lerp(.2, 1, mola(f)) * abre, sy = lerp(.24, 1, mola(f)), yPe = yB - (o.sobe || 0);
+  const pt = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
+  if (f > .03) {
+    ctx.save(); ctx.translate(cx, yPe); ctx.scale(sx, sy); ctx.translate(-cx, -yB);
     if (o.queima > 0) { ctx.fillStyle = radial(ctx, cx, yB, 20, 330, [[0, `rgba(255,90,30,${.5 * o.queima})`], [1, 'rgba(255,90,30,0)']]); ctx.beginPath(); ctx.ellipse(cx, yB, 330, 120, 0, 0, 7); ctx.fill(); }
-    almofada(ctx, cx - 205, cx + 205, yB, alt, { ...pal, traco: 3 }, { frente: .7, ponta: .34, traco: 3 });
+    almofada(ctx, cx - 205, cx + 205, yB, alt, { ...pal, contorno: mistura('#6A3A12', '#5E0F07', o.queima || 0), traco: 4.5 }, { frente: .66, ponta: .32, traco: 4.5 });
+    // sola: a camada de baixo, mais escura, que cresce quando a sola engrossa
+    if (grosso > 0) { const hs = alt * .3 * grosso; ctx.save(); const m = new Path2D(); m.rect(cx - 230, yB - hs, 460, hs + 4); ctx.clip(m);
+      almofada(ctx, cx - 205, cx + 205, yB, alt, { luz: mistura('#B77A45', '#8E1A0D', o.queima || 0), base: mistura('#9C6233', '#7A150A', o.queima || 0), sombra: mistura('#7A4720', '#5E0F07', o.queima || 0), brilho: 'rgba(255,255,255,0)', contorno: mistura('#6A3A12', '#5E0F07', o.queima || 0) }, { frente: .66, ponta: .32, traco: 4.5 });
+      ctx.restore(); ctx.strokeStyle = mistura('#6A3A12', '#5E0F07', o.queima || 0); ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx - 203, yB - hs); ctx.quadraticCurveTo(cx, yB - hs - 5, cx + 203, yB - hs); ctx.stroke(); }
     // rugas da almofada
     ctx.strokeStyle = mistura('#D7883F', '#8E1A0D', o.queima || 0, .55); ctx.lineWidth = 3; ctx.lineCap = 'round';
-    for (const [rx, ry, rl] of [[-120, .34, 60], [-20, .22, 80], [90, .3, 54]]) { ctx.beginPath(); ctx.moveTo(cx + rx, yB - alt * ry); ctx.quadraticCurveTo(cx + rx + rl * .5, yB - alt * ry + 9, cx + rx + rl, yB - alt * ry - 2); ctx.stroke(); }
+    for (const [rx, ry, rl] of [[-120, .5, 60], [-20, .42, 80], [90, .46, 54]]) { ctx.beginPath(); ctx.moveTo(cx + rx, yB - alt * ry); ctx.quadraticCurveTo(cx + rx + rl * .5, yB - alt * ry + 9, cx + rx + rl, yB - alt * ry - 2); ctx.stroke(); }
     ctx.restore();
-    // ossos dos dedos (dois dedos, um atrás do outro) e unha
-    ctx.save(); ctx.globalAlpha = Math.min(1, f * 2.5); ctx.translate(x, ya); ctx.scale(e, e);
-    const dedo = (dx, dy, pal2) => { osso(ctx, dx + 6, dy + 26, dx + 96, dy + 80, 27, 22, pal2); osso(ctx, dx + 106, dy + 88, dx + 170, dy + 124, 20, 16, pal2); osso(ctx, dx + 180, dy + 130, dx + 214, dy + 150, 14, 11, pal2); };
-    dedo(26, -22, { ...OSSO_LONGE, traco: 3 }); dedo(0, 0, t3);
-    ctx.save(); ctx.translate(232 + (abre - 1) * 100, 166); ctx.rotate(.55); massa(ctx, [[-34, -6], [-8, -26], [28, -14], [38, 12], [10, 28], [-26, 20]], { ...CASCO, traco: 3 }, { giroBrilho: 0 }); ctx.restore();
-    ctx.restore();
-    ctx.save(); ctx.globalAlpha = Math.min(1, f * 2.5) * .34; ctx.translate(cx, yB - (o.sobe || 0)); ctx.scale(e * abre, e); ctx.translate(-cx, -yB);
-    almofada(ctx, cx - 205, cx + 205, yB, alt * .8, { ...pal, contorno: 'rgba(0,0,0,0)' }, { frente: .78, ponta: .4, traco: 1 }); ctx.restore();
   }
+  // ossos dos dedos: no casco é um osso só, curto e em pé; no pé largo são dois dedos de três ossos, deitados para a frente
+  ctx.save(); ctx.translate(x, ya); ctx.rotate((o.dedos || 0) * gs);
+  const dedo = (dx, dy, pal2) => {
+    const b1 = pt([12, 84], [96, 80], gs); osso(ctx, dx + lerp(0, 6, gs), dy + lerp(20, 26, gs), dx + b1[0], dy + b1[1], lerp(28, 27, gs), lerp(24, 22, gs), pal2);
+    if (gs > .12) { const k = Math.min(1, gs * 1.6), a2 = pt(b1, [106, 88], gs), b2 = pt(b1, [170, 124], gs), a3 = pt(b2, [180, 130], gs), b3 = pt(b2, [214, 150], gs);
+      osso(ctx, dx + a2[0], dy + a2[1], dx + b2[0], dy + b2[1], 20 * k, 16 * k, pal2); if (gs > .4) osso(ctx, dx + a3[0], dy + a3[1], dx + b3[0], dy + b3[1], 14 * k, 11 * k, pal2); }
+  };
+  if (gs > .12) dedo(26 * gs, -22 * gs, { ...OSSO_LONGE, traco: 3 });
+  dedo(0, 0, t3);
+  ctx.restore();
+  if (f > .03) { // véu claro por cima dos dedos: eles ficam dentro da almofada
+    ctx.save(); ctx.globalAlpha = .3 * gs; ctx.translate(cx, yPe); ctx.scale(sx, sy); ctx.translate(-cx, -yB);
+    almofada(ctx, cx - 205, cx + 205, yB, alt * .8, { ...pal, contorno: 'rgba(0,0,0,0)' }, { frente: .74, ponta: .4, traco: 1 }); ctx.restore(); }
+  { // casco que vira unha: mesma peça escura, sempre opaca, por cima de tudo
+    const C = [[-52, -40], [-2, -43], [48, -46], [80, 42], [2, 42], [-74, 42]], U = [[-34, -6], [-8, -26], [28, -14], [38, 12], [10, 28], [-26, 20]];
+    const c = pt([8, 110], [232 + (abre - 1) * 100, 166], gs);
+    ctx.save(); ctx.translate(x, ya); ctx.rotate((o.dedos || 0) * gs); ctx.translate(c[0], c[1]); ctx.rotate(.55 * gs);
+    massa(ctx, C.map((p, i) => pt(p, U[i], gs)), { ...CASCO, traco: 3 }, { giroBrilho: lerp(.1, 0, gs) }); ctx.restore(); }
   no(ctx, x, ya, 64, 54, t3);
   ctx.strokeStyle = 'rgba(133,114,80,.5)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x - 6, ya + 2, 40, .5, 2.2); ctx.stroke();
   return { ya, alt };
