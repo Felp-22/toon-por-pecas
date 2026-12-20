@@ -20,21 +20,22 @@ O método só tinha casos em 3D. Este vídeo pede desenho 2D chapado com sombrea
 
 ## Antes e depois
 
-O trecho passou por três versões. Entre uma e outra, um revisor que não fez o vídeo assistiu aos quadros sem ver a versão anterior e escreveu um parecer. Isso segue a regra do método: ninguém revisa o próprio trabalho.
+O trecho passou por quatro versões. Entre uma e outra, um revisor que não fez o vídeo assistiu aos quadros sem ver a versão anterior e escreveu um parecer. Isso segue a regra do método: ninguém revisa o próprio trabalho.
 
-| | Antes (versão 1) | Depois (versão 3) |
+| | Antes (versão 1) | Depois (versão 4) |
 |---|---|---|
 | Arquivo | `docs/trecho_antes.mp4` (540x960, 1,5 MB) | `docs/trecho_depois.mp4` (540x960) |
 | Casco vira pé largo | fusão de 0,1 s, fora da palavra | mudança à vista em meio segundo, na palavra "largos": o casco vira a unha |
 | Areia quente | mancha que sobe como cortina; faixa estreita no plano aberto | a areia muda de cor no lugar; igual nos dois planos |
 | Pé enquanto o chão esquenta | parado | dedos mexem e o pé dá levantadinhas antes de queimar |
 | Sola grossa | sem contorno, some na areia | camada escura com contorno e sombra de contato |
+| Poeira do pouso | passava na frente do pé e lavava a unha | sai pelos lados, por trás do pé |
 | "Ergue o corpo" | sobe 105 pontos, sem mostrar o problema antes | barriga em brasa perto do chão, depois sobe 193 pontos |
 | Termômetro no plano aberto | solto, verde sobre areia laranja | ligado ao lombo por um fio |
-| Tempestade | véu fraco | paredão de poeira que entra pela direita e cobre a tela |
+| Tempestade | véu fraco | paredão de poeira que entra pela direita e cobre a tela, com rajadas de borda macia |
 | Área segura | título alto demais, ponta do pé no limite | tudo medido dentro (ver `REVISAO.md` na pasta do trabalho) |
 
-Quadros lado a lado: `docs/antes_depois.jpg` (em cima a versão 1, embaixo a versão 3).
+Quadros lado a lado: `docs/antes_depois.jpg` (em cima a versão 1, embaixo a versão 4).
 
 ## Efeito nos próximos vídeos
 
@@ -44,6 +45,7 @@ Quadros lado a lado: `docs/antes_depois.jpg` (em cima a versão 1, embaixo a ver
 4. **Mudança de forma sem fusão.** Uma peça vira outra à vista, com peças opacas. Fusão curta parece defeito.
 5. **O ponto do zoom fica do lado em que a peça encosta no limite.** No plano de perto, o zoom com ponto no meio empurrava a ponta do pé para fora da área segura.
 6. **Sinal gráfico preso ao que ele mede.** Termômetro solto no canto deixa dúvida; um fio até o corpo resolve.
+7. **Poeira e fumaça passam por trás da peça que conta a história.** Na frente, apagam o contorno e a peça parece defeito. E mancha esticada leva o degradê junto (escala no desenho inteiro), senão sobra uma borda reta.
 
 ## O que não mudou e por quê
 
