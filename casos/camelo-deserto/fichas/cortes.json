@@ -1,0 +1,57 @@
+{
+  "fps": 30,
+  "largura": 1080,
+  "altura": 1920,
+  "duracaoTrecho": 17.3,
+  "fimDaFala": 16.9,
+  "obs": "Tempos no relógio da NOSSA narração (narracao/palavras.json). A coluna 'original' é o tempo do mesmo plano no vídeo de referência.",
+  "takes": [
+    {
+      "id": "t01",
+      "de": 0.0,
+      "ate": 5.76,
+      "original": "0,00 a 6,43",
+      "frases": [
+        1,
+        2,
+        3
+      ],
+      "resumo": "plano aberto: o bicho atarracado anda, os pés afundam, ele atola"
+    },
+    {
+      "id": "t02",
+      "de": 5.76,
+      "ate": 12.6,
+      "original": "6,43 a 12,67",
+      "frases": [
+        4,
+        5,
+        6
+      ],
+      "resumo": "perto do pé: casco afunda, vira pé largo que abre; areia quente queima; a sola engrossa"
+    },
+    {
+      "id": "t03",
+      "de": 12.6,
+      "ate": 17.3,
+      "original": "12,67 a 16,5",
+      "frases": [
+        7,
+        8
+      ],
+      "resumo": "plano aberto: pescoço e pernas longas erguem o corpo, o calor baixa; chega a tempestade"
+    }
+  ],
+  "som": {
+    "obs": "No original, de 0 a 15 s só há voz; o primeiro efeito é o vento da tempestade, que entra na palavra da tempestade e fica uns 15 dB abaixo da voz.",
+    "vozDb": 0.5,
+    "vento": {
+      "arquivo": "som/vento_tempestade.mp3",
+      "entra": 15.6,
+      "doArquivo": 1.7,
+      "sobe": 0.45,
+      "db": -11,
+      "obs": "o arquivo começa baixo e cresce; no trecho usamos a partir de 1,7 s (a rajada), para o vento já chegar com força na palavra TEMPESTADE"
+    }
+  }
+}
