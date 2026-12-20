@@ -1,0 +1,10 @@
+[
+  {"nome": "vento_tempestade", "segundos": 9, "influencia": 0.5,
+   "pedido": "Desert sandstorm, strong wind gusts blowing sand, whooshing bursts that rise and fall, no music, no voices",
+   "original": "16,4 a 25,0 s: vento em rajadas (única faixa fora a voz nesse trecho), cerca de 15 a 18 dB abaixo da voz",
+   "nosso": "entra no fim da frase 8 (tempestade de areia) e segue até o fim da frase 12"},
+  {"nome": "vento_final", "segundos": 5, "influencia": 0.5,
+   "pedido": "Soft steady desert wind ambience, gentle airy hiss, calm, no music, no voices",
+   "original": "70,0 a 74,2 s: chiado de vento baixo e contínuo sob o fecho, cerca de 25 dB abaixo da voz",
+   "nosso": "mesmo instante (70,0 a 74,2 s); só será gerado para o vídeo inteiro"}
+]
