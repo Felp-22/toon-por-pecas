@@ -1,0 +1,13 @@
+# Termos deste caso. Não podem aparecer no método sem a marca [caso: segredo-jiraiya].
+jiraiya
+pain
+yahiko
+nagato
+fukasaku
+shima
+naruto
+kakashi
+rinnegan
+akatsuki
+sapo
+icha icha
