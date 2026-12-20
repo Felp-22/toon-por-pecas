@@ -1,0 +1,14 @@
+# Termos deste caso. Não podem aparecer no método sem a marca [caso: ouro-enterrado].
+ouro
+pote
+quintal
+bode
+toupeira
+vizinho
+turbante
+figueira
+poço
+Imã
+Abu Hanifa
+diabo
+Cicero
