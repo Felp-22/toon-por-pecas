@@ -67,15 +67,15 @@ const D = {
     for (const [k, x, y, s] of [[1, 190, 520, 0.62], [4, 540, 430, 0.62], [3, 890, 520, 0.62], [2, 210, 820, 0.7], [5, 870, 820, 0.7]]) put(c, x, y, s, g => P.painBusto(g, P.SEIS[k], { nuvem: false }));
     put(c, 540, 860, 0.95, g => P.painBusto(g, 'deva', { nx: 260, ny: 520, ns: 1.3 })); c.restore(); },
   // 4 · "a mensagem final": costas do Fukasaku; os números aparecem enquanto a frase fala do código
-  4: (c, tl, T) => { P.fundo(c, 'noite', T, { chuva: 0.8 }); c.save(); respira(c, tl, dur(3), 1.04, 900); put(c, 540, 790, 1.08, k => { P.costasSapo(k); codigo(k, (tl - 0.05) / 1.1); }); c.restore(); },
+  4: (c, tl, T) => { P.fundo(c, 'noite', T, { chuva: 0.8 }); c.save(); respira(c, tl, dur(3), 1.04, 900); put(c, 540, 790, 1.08, k => { P.costasSapo(k); codigo(k, (tl - 0.05) / 1.0); }); c.restore(); },
   // 5 · "o verdadeiro não estava ali": roda dos seis com o "?" no centro; em "ali" o disco cai e o "?" fica amarelo
-  5: (c, tl, T) => { P.fundo(c, 'inimigo', T); c.save(); treme(c, tl, 0.88, 16, 0.28);
-    roda(c, 540, 740, 300, 108, -0.2 + tl * 0.45, k => pop(tl, k * 0.06));
+  5: (c, tl, T) => { P.fundo(c, 'inimigo', T); c.save(); treme(c, tl, 4.53 - PLANOS[4].ini, 16, 0.28);
+    roda(c, 540, 740, 300, 108, -0.2 + tl * 0.45, k => pop(tl, k * 0.02));
     const ali = 4.53 - PLANOS[4].ini, x = tl - ali;
     const r = 120 * sai(tl / 0.3) * (1 + 0.15 * Math.max(0, 1 - Math.abs(x) / 0.15));
     if (r > 1) P.discoPergunta(c, 540, 740, r, x > 0 ? '#ffd84a' : '#ffffff', x < 0.12);
     if (x > 0 && x < 0.4) { c.beginPath(); c.arc(540, 740, 120 + x * 900, 0, 7); c.lineWidth = 16 * (1 - x / 0.4); c.strokeStyle = '#ffd84a'; c.stroke(); }
-    c.restore(); brilhos(c, tl, 0.6, [[660, 620, 1.2], [430, 880, 0.8]]); clarao(c, tl, ali, 0.4, 0.16); },
+    c.restore(); brilhos(c, tl, 0.6, [[660, 620, 1.2], [430, 880, 0.8]]); },
   // 6 · "O primeiro rosto": Pain Deva em close grande, desce 40 px
   6: (c, tl, T) => { P.fundo(c, 'noite', T); c.save(); put(c, 540, 600 + 40 * sai(tl / 0.35), 1.72, k => P.painBusto(k, 'deva', { nx: 200, ny: 470, ns: 1.25 })); c.restore(); },
   // 7 · "que confunde ele": Jiraiya surpreso em close, Fukasaku no ombro
@@ -105,19 +105,19 @@ const D = {
     put(c, 310, 760, 0.95, k => P.yahikoBusto(k, { expr: 'serio' })); put(c, 770, 760, 0.95, k => P.nagatoBusto(k)); c.restore(); },
   // 16 · "E, de algum jeito": Jiraiya fora do modo sábio, com as duas marcas vermelhas fixas do rosto (não são lágrimas)
   16: (c, tl, T) => { P.fundo(c, 'ouro', T); c.save(); respira(c, tl, dur(15), 1.05); put(c, 540, 730, 1.28, k => P.jiraiya(k, { sabio: false, expr: 'sorriso' })); c.restore(); },
-  // 17 · "cada um dos homens": pares de Rinnegan, duas fileiras por batida (e13, e14, e15)
-  17: (c, tl, T) => { P.fundo(c, 'inimigo', T); const t = [0.0, 0.30, 0.45];
-    for (let r = 0; r < 6; r++) { const s = pop(tl, t[r >> 1] + (r & 1) * 0.05); if (s <= 0) continue; const y = 330 + r * 146;
-      for (const x of [300, 780]) { c.save(); c.translate(x, y); c.scale(s, s); P.rinneganGrande(c, 0, 0, 280, 96); c.restore(); } } },
+  // 17 · "cada um dos homens": pares de Rinnegan, duas fileiras por batida, rápidas como no original (e13, e14, e15)
+  17: (c, tl, T) => { P.fundo(c, 'inimigo', T); const t = [0.0, 0.15, 0.30];
+    for (let r = 0; r < 6; r++) { const s = pop(tl, t[r >> 1] + (r & 1) * 0.05); if (s <= 0) continue; const y = 320 + r * 146;
+      for (const x of [300, 780]) { c.save(); c.translate(x, y); c.scale(s, s); P.rinneganGrande(c, 0, 0, 320, 104); c.restore(); } } },
   // 18 · "na frente dele": os seis medalhões em duas fileiras sobre a cidade, andando devagar
-  18: (c, tl, T) => { P.fundo(c, 'noite', T); c.save(); const dx = -30 + 60 * suave(tl / dur(17));
-    [[230, 580], [540, 580], [850, 580], [230, 960], [540, 960], [850, 960]].forEach(([x, y], k) => P.medalhao(c, x + dx * (y > 700 ? -1 : 1), y + Math.sin(T * 3 + k) * 5, 128, P.SEIS[k])); c.restore(); },
+  18: (c, tl, T) => { P.fundo(c, 'noite', T); c.save(); const dx = -10 + 20 * suave(tl / dur(17));
+    [[230, 570], [540, 570], [850, 570], [230, 950], [540, 950], [850, 950]].forEach(([x, y], k) => P.medalhao(c, x + dx * (y > 700 ? -1 : 1), y + Math.sin(T * 3 + k) * 5, 148, P.SEIS[k])); c.restore(); },
   // 19 · "esses": um Rinnegan enorme com uma falha de imagem
   19: (c, tl, T) => { P.fundo(c, 'inimigo', T); c.save(); camera(c, 1.1 - 0.1 * sai(tl / 0.2), 540, 760); P.rinneganGrande(c, 540, 760, 955, 420); c.restore();
     const x = tl; if (x < 0.18) { c.save(); c.globalAlpha = 0.7; c.fillStyle = '#f5871e'; c.fillRect(70, 700 + x * 300, 955, 22); c.fillStyle = '#ffffff'; c.fillRect(140, 760 - x * 200, 600, 8); c.restore(); } },
   // 20 · "mesmos olhos": três faixas, cada uma com os olhos de um corpo, entrando uma a uma (e17, e18, e19)
   20: (c, tl, T) => { P.fundo(c, 'inimigo', T);
-    [[0.23, 300, 1, 'deva'], [0.45, 570, -1, 'animal'], [0.69, 840, 1, 'naraka']].forEach(([t0, y, lado, tipo]) => { const p = sai((tl - t0 + 0.12) / 0.12); if (p <= 0) return; faixaOlhos(c, y, 250, tipo, lado * (1 - p) * 1100); }); },
+    [[0.0, 300, 1, 'deva'], [0.12, 570, -1, 'animal'], [0.24, 840, 1, 'naraka']].forEach(([t0, y, lado, tipo]) => { const p = sai((tl - t0 + 0.12) / 0.12); if (p <= 0) return; faixaOlhos(c, y, 250, tipo, lado * (1 - p) * 1100); }); },
 };
 
 /* ---------- plaquinha do topo: etiqueta colorida sobre caixa preta com borda dourada ---------- */
