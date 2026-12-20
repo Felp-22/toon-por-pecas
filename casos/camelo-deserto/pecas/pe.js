@@ -48,6 +48,7 @@ export function peDePerto(ctx, o) {
   { // casco que vira unha: mesma peça escura, sempre opaca, por cima de tudo
     const C = [[-52, -40], [-2, -43], [48, -46], [80, 42], [2, 42], [-74, 42]], U = [[-34, -6], [-8, -26], [28, -14], [38, 12], [10, 28], [-26, 20]];
     const c = pt([8, 110], [232 + (abre - 1) * 100, 166], gs);
+    if (gs >= 1) c[1] = Math.min(c[1], yB - 31 - ya);                 // pé largo pronto: a unha apoia na areia, nunca entra nela (nem quando a almofada amassa)
     ctx.save(); ctx.translate(x, ya); ctx.rotate((o.dedos || 0) * gs); ctx.translate(c[0], c[1]); ctx.rotate(.55 * gs);
     massa(ctx, C.map((p, i) => pt(p, U[i], gs)), { ...CASCO, traco: 3 }, { giroBrilho: lerp(.1, 0, gs) }); ctx.restore(); }
   no(ctx, x, ya, 64, 54, t3);
