@@ -19,15 +19,16 @@ export function t01(ctx, t, D) {
   dunas(ctx, o); chao(ctx, o);
   sombra(ctx, X, Y_PES + 8, 400, 34, .3);
   const a = animal(ctx, { x: X, y: Y_PES, s: S, perna: 1, pescoco: 'saindo', pe: 'casco', fase, passo, ergue: lerp(44, 74, luta), afunda, t,
-    agacha: Math.max(0, afunda - 8) + 30 * suave(t, 4.0, 5.4), inclina: .04 * suave(t, 3.9, 5.3) + .014 * Math.sin(t * 8.5) * suave(t, 4.0, 4.8), balanco: lerp(4, 7, luta) });
+    agacha: Math.max(0, afunda - 8) + 30 * suave(t, 4.0, 5.4) - 13 * suave(t, 4.85, 5.0) * Math.pow(Math.max(0, Math.sin((t - 4.9) * 9)), 2),   // atolado, ainda tenta sair e cai de volta
+    inclina: .04 * suave(t, 3.9, 5.3) + .014 * Math.sin(t * 8.5) * suave(t, 4.0, 4.8), balanco: lerp(4, 7, luta) });
   chao(ctx, o, Y_PES + 5, 4);                                       // areia da frente: esconde o que afundou
   sombra(ctx, X, Y_PES + 16, 400, 22, .18 * suave(t, 2.0, 3.6));
   a.pernas.forEach((p, i) => {                                       // poeira de cada pisada e da areia remexida
     const u = ((fase + p.df) % 1 + 1) % 1, px = X + (p.hx + passo * (.5 - u / .6)) * S;
     poeira(ctx, px, Y_PES + 4, u / .55, Math.floor(fase + p.df) * 13 + i * 5, { escala: p.longe ? .7 : .95, alfa: .5 });
     if (afunda > 3) { const m = suave(afunda, 3, 70), mx = X + (p.hx + 6) * S;                                   // a areia amontoa em volta de cada perna
-      ctx.fillStyle = linear(ctx, 0, Y_PES - 30 * m, 0, Y_PES + 14, [[0, '#F6DC9C'], [1, '#E4BC6C']]); ctx.beginPath(); ctx.ellipse(mx, Y_PES + 12, (64 + 50 * m) * S, (16 + 30 * m) * S, 0, Math.PI, 0); ctx.fill();
-      ctx.strokeStyle = 'rgba(160,110,45,.45)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(mx, Y_PES + 12, (64 + 50 * m) * S, (16 + 30 * m) * S, 0, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
+      ctx.fillStyle = linear(ctx, 0, Y_PES - 30 * m, 0, Y_PES + 14, [[0, '#F6DC9C'], [1, '#E4BC6C']]); ctx.beginPath(); ctx.ellipse(mx, Y_PES + 12, (58 + 34 * m) * S, (16 + 30 * m) * S, 0, Math.PI, 0); ctx.fill();
+      ctx.strokeStyle = 'rgba(160,110,45,.45)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(mx, Y_PES + 12, (58 + 34 * m) * S, (16 + 30 * m) * S, 0, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
       poeira(ctx, X + p.hx * S, Y_PES + 2, (t * 1.5 + i * .31) % 1, Math.floor(t * 1.5 + i * .31) * 7 + i * 3, { escala: 1.3, alfa: .8 * suave(t, 1.9, 2.5), abre: .8, n: 8 }); }
   });
   ctx.restore();
