@@ -58,7 +58,7 @@ const D = {
   // 1 · "O Jiraiya viu": Jiraiya no modo sábio, sapos nos ombros, cidade com chuva
   1: (c, tl, T) => { P.fundo(c, 'noite', T); c.save(); respira(c, tl, dur(0), 1.04);
     put(c, 190, 1010, 0.95, k => P.sapoOmbro(k, false, { corpo: true })); put(c, 880, 1010, 0.95, k => P.sapoOmbro(k, true, { corpo: true }));
-    put(c, 540, 770, 1.12, k => P.jiraiya(k, { sabio: true })); c.restore(); clarao(c, tl, 0, 0.7, 0.2); },
+    put(c, 540, 770, 1.12, k => P.jiraiya(k, { sabio: true })); c.restore(); },
   // 2 · "seis rostos": seis medalhões em 2 colunas de 3
   2: (c, tl, T) => { P.fundo(c, 'inimigo', T); c.save(); treme(c, tl, 0.02, 10);
     [[310, 500], [760, 500], [310, 760], [760, 760], [310, 1020], [760, 1020]].forEach(([x, y], k) => { const s = pop(tl, 0.03 * k); if (s > 0) { c.save(); c.translate(x, y + Math.sin(T * 2.4 + k) * 5); c.scale(s, s); P.medalhao(c, 0, 0, 125, P.SEIS[k]); c.restore(); } }); c.restore(); },

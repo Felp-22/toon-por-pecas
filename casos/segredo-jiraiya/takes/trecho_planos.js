@@ -3,7 +3,7 @@
 export const DUR = 15.75;
 const T = (txt, nome, ini) => ({ txt, nome, ini });
 export const PLANOS = [
-  { n: 1, ini: 0.00, orig: 0.00, gatilho: 'O Jiraiya', tarja: T('O MESTRE', 'JIRAIYA', 0.10), efeitos: [['e01', 0.00]] },
+  { n: 1, ini: 0.00, orig: 0.00, gatilho: 'O Jiraiya', tarja: T('O MESTRE', 'JIRAIYA', 0.00), efeitos: [['e01', 0.00]] },
   { n: 2, ini: 1.00, orig: 1.00, gatilho: 'seis rostos', entrada: { tipo: 'desliza', d: 0.2, lado: 1 }, tarja: T('SEIS CAMINHOS', 'PAIN', 1.22), efeitos: [['e02', 1.02], ['e03', 1.22]] },
   { n: 3, ini: 1.75, orig: 1.75, gatilho: 'do Pain', efeitos: [['e04', 1.78]] },
   { n: 4, ini: 2.33, orig: 2.25, gatilho: 'a mensagem', entrada: { tipo: 'fusao', d: 0.2 }, efeitos: [] },
