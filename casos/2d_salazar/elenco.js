@@ -56,3 +56,4 @@ export const DITADORES = [
   ['SALAZAR', SALAZAR],
   ['KIM JONG-IL', { seed: 512, pele: '#e8b892', cabelo: 'cachos', corCabelo: '#1e1a18', roupa: 'jaqueta', corRoupa: '#6a6a5a', oculos: true, humor: 'neutra' }],
 ];
+export { figurante } from './pessoa.js';

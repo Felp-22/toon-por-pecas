@@ -72,7 +72,8 @@ function cabeca(c, o, a, r) {
   const g = c.createRadialGradient(x - 30, y - 40, 20, x, y, RX * 1.15); g.addColorStop(0, 'rgba(255,240,220,0.18)'); g.addColorStop(1, 'rgba(110,50,30,0.22)'); c.fillStyle = g; c.fillRect(x - RX, y - RY, RX * 2, RY * 2);
   /* barba por fazer: pontilhado */
   const rr = rng(o.seed * 7 + 1);
-  for (let i = 0; i < (o.barba ? 0 : 55); i++) { const ang = 0.25 + rr() * (Math.PI - 0.5), d = 0.62 + rr() * 0.36; const px = x + Math.cos(ang) * RX * d * 0.92, py = y + 52 + Math.sin(ang) * RY * d * 0.55; c.fillStyle = `rgba(70,45,35,${0.25 + rr() * 0.35})`; elipse(c, px, py, 1.6 + rr() * 2, 1.6 + rr() * 2); c.fill(); }
+  const fem = o.roupa === 'vestido' || o.cabelo === 'longo' || o.cabelo === 'lenco';
+  for (let i = 0; i < (o.barba || fem || o.semBarba ? 0 : 30); i++) { const ang = 0.25 + rr() * (Math.PI - 0.5), d = 0.62 + rr() * 0.36; const px = x + Math.cos(ang) * RX * d * 0.92, py = y + 52 + Math.sin(ang) * RY * d * 0.55; c.fillStyle = `rgba(70,45,35,${0.25 + rr() * 0.35})`; elipse(c, px, py, 1.6 + rr() * 2, 1.6 + rr() * 2); c.fill(); }
   /* barba cheia */
   if (o.barba) { c.fillStyle = o.corBarba || '#77736c'; c.beginPath(); c.moveTo(x - RX, y + 5); c.quadraticCurveTo(x - RX + 10, y + RY + 10, x, y + RY + 18); c.quadraticCurveTo(x + RX - 10, y + RY + 10, x + RX, y + 5); c.lineTo(x + RX, y + RY); c.lineTo(x - RX, y + RY); c.closePath(); c.fill();
     c.fillStyle = pele; elipse(c, x, y + 58, 34, 20); c.fill();
