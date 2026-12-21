@@ -1,6 +1,6 @@
-# Render final do Stálin 2D: espera 01:00 (janela de render 01:00-08:00), pega vaga só no comando pesado.
+﻿# Render final do Stálin 2D: espera 01:00 (janela de render 01:00-08:00), pega vaga só no comando pesado.
 $ErrorActionPreference = 'Stop'
-$proj = 'C:\Trabalho\producao-nullnuclear\tp-2d-stalin\stalin2d'
+$proj = 'C:\Trabalho\producao-nullnuclear\2d_stalin'
 $trab = 'C:\Trabalho\producao-nullnuclear\trabalho\2d_stalin'
 $ent  = 'C:\Trabalho\producao-nullnuclear\entrega\2d'
 $log  = "$trab\noite.log"

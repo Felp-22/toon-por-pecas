@@ -229,9 +229,12 @@ function quartoVazio(t, luz = 1) {
 }
 // número grande de horário (3:00)
 function relogioDigital(x, y, s, txt) { escalaEm(x, y, s, () => texto(txt, x, y, { size: 150, fonte: 'Anton', cor: '#fff', contorno: 16 })); }
-// botão de seguir (rosa) e seta, para o fecho
-function botaoSeguir(x, y, t) {
-  const pul = 1 + .06 * Math.max(0, Math.sin(t * Math.PI * 2 / .8));
-  escalaEm(x, y, pul, () => { P(); rr(x - 230 + 6, y - 66 + 10, 460, 132, 66); encher('rgba(0,0,0,.35)'); P(); rr(x - 230, y - 66, 460, 132, 66); fs('#FE2C55', 6); texto('+ SEGUIR', x, y + 4, { size: 74, fonte: 'Anton', cor: '#fff', esp: 2, sombra: false }); });
+// fecho (CTA) igual ao plano 38 do Vargas (Orquestrador 21/12): botão de seguir, seta e carta-mistério
+function botaoSeguir(x, y, s, k, t) {
+  if (k <= 0) return; escalaEm(x, y, eBack(clamp(k)) * s * (1 + .04 * Math.sin(t * 6)), () => {
+    P(); rr(x - 250 + 8, y - 70 + 12, 500, 140, 70); encher('rgba(0,0,0,.4)'); P(); rr(x - 250, y - 70, 500, 140, 70); fs('#FE2C55', 7);
+    P(); ell(x - 165, y, 40, 40); encher('#fff'); P(); ctx.rect(x - 165 - 22, y - 6, 44, 12); ctx.rect(x - 165 - 6, y - 22, 12, 44); encher('#FE2C55');
+    texto('SEGUIR', x + 40, y + 4, { size: 76, fonte: 'Anton', cor: '#fff', sombra: false, esp: 4 }); });
 }
-function setaBaixo(x, y, t) { const b = Math.sin(t * 6) * 16; ctx.save(); ctx.translate(x, y + b); P(); poly([[-34, -80], [34, -80], [34, 0], [80, 0], [0, 80], [-80, 0], [-34, 0]]); fs(OURO, 8); ctx.restore(); }
+function setaBaixo(x, y, s, t, k = 1) { if (k <= 0) return; const dy = Math.sin(t * 7) * 18; alfa(clamp(k * 2), () => { ctx.save(); ctx.translate(x, y + dy); ctx.scale(s, s); P(); poly([[-40, -120], [40, -120], [40, 0], [90, 0], [0, 100], [-90, 0], [-40, 0]]); fs(OURO, 8); ctx.restore(); }); }
+function cartaMisterio(x, y, t) { ctx.save(); ctx.translate(x, y); P(); rr(-117, -178, 250, 372, 26); encher('rgba(0,0,0,.4)'); P(); rr(-125, -186, 250, 372, 26); fs('#2A0D0B', 6); texto('?', 0, 10, { size: 220, fonte: 'Anton', cor: OURO, sombra: false }); P(); rr(-135, -196, 270, 392, 32); contorno(12, OURO); ctx.restore(); }

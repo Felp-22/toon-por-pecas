@@ -426,19 +426,19 @@ PLANOS.push(
     },
     frente(t, p, pl) { faixaTitulo('QUEM MAIS OUVIU?', 540, 1200, seg(t, wt(pl, 31, 'ouviu') - .1, wt(pl, 31, 'ouviu') + .2), '#B8202C'); },
   },
-  { // 38 — fecho (CTA): segue pra ver o próximo; seta e botão de seguir até o último quadro
+  { // 38 — CTA: SEGUE PRA VER O PRÓXIMO, seta e botão de seguir até o último quadro (igual ao plano 38 do Vargas)
     de: [32, 0], fimFixo: FIM_VIDEO, trans: 'chicote', tarja: ['', 'PRÓXIMO VÍDEO'], tarjaSemNome: true, chave: ['SEGUE', 'PRÓXIMO'], vinheta: .55,
-    cam: [[0, 0, 30, 1.06, -.02], ['fim', 0, -10, 1.0, .01]],
-    sons: p => [['pop', .2, .5], ['pop', .55, .45]],
+    cam: [[0, 0, 20, 1.04, -.02], ['fim', 0, -10, 1.0, .01]],
+    sons: p => [['pop', .15, .5], ['pop', .45, .45]],
     desenha(t, p, pl) {
-      camada(.15, () => { raiosG(540, 900, t * .15, 18, '#86170F', '#9E2216'); brilho(540, 900, 720, 'rgba(255,120,60,1)', .35); });
-      camada(.6, () => escalaEm(540, 900, .8, () => carrossel(t + 10, 0, 900, 380)), 9);
+      camada(.15, () => { raiosG(540, 820, t * .15, 18, '#86170F', '#9E2216'); brilho(540, 820, 720, 'rgba(255,120,60,1)', .35); });
+      camada(.6, () => escalaEm(540, 800, .7, () => carrossel(t + 4, 0, 800, 380)), 7);
+      camada(1, () => escalaEm(540, 800, .75 * pulo(t, .05, .4), () => cartaMisterio(540, 800, t)));
     },
     frente(t, p, pl) {
-      escalaEm(540, 470, pulo(t, .1, .35), () => texto('SEGUE PRA VER', 540, 470, { size: 120, fonte: 'Anton', cor: '#fff', contorno: 16 }));
-      escalaEm(540, 620, pulo(t, .22, .35), () => texto('O PRÓXIMO', 540, 620, { size: 160, fonte: 'Anton', cor: LARANJA, contorno: 18 }));
-      if (t > .35) setaBaixo(540, 800, t);
-      escalaEm(540, 980, pulo(t, .45, .35), () => botaoSeguir(540, 980, t));
+      escalaEm(540, 450, pulo(t, .1, .35), () => placaN(540, 450, 860, [['SEGUE PRA VER', 76, true, '#fff'], ['O PRÓXIMO', 76, true, OURO]]));
+      setaBaixo(540, 1020, .8, t, seg(t, .3, .5));
+      botaoSeguir(540, 1160, .9, seg(t, .35, .7), t);
     },
   },
 );

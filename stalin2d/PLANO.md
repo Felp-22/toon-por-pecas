@@ -41,4 +41,4 @@ Voz aprovada (r8 + cauda do CTA), não regravada. O plano começa 0,12 s antes d
 | 35 | 55.58–57.24 | De manhã, o quarto dele está vazio. | aberto: de manhã, o quarto do vizinho vazio | zoom | DE MANHÃ |
 | 36 | 57.24–59.34 | E você fica acordado, pensando. | perto: você sentado na cama, acordado, pensando | corte | ACORDADO |
 | 37 | 59.34–61.33 | Quem mais ouviu você rir? | detalhe: o retrato; olhos acendem; quem mais ouviu? | flash | QUEM MAIS OUVIU? |
-| 38 | 61.33–64.03 | Segue o perfil pra não perder o próximo. | fecho (CTA): segue pra ver o próximo; seta e botão de seguir até o último quadro | chicote | PRÓXIMO VÍDEO |
+| 38 | 61.33–64.03 | Segue o perfil pra não perder o próximo. | CTA: SEGUE PRA VER O PRÓXIMO, seta e botão de seguir até o último quadro (igual ao plano 38 do Vargas) | chicote | PRÓXIMO VÍDEO |
