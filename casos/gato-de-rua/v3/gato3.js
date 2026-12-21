@@ -50,7 +50,7 @@ vec3 pintar(vec3 r, vec4 t, float s, inout float rug){
   /* linha da boca: some quando abre */
   if(r.z>.05){ float X=q.x; float y0=uL.x+uL.z*X*X+uL.w*X; float w=uL.y; float ond=-.006*abs(sin(clamp(X/w,-1.,1.)*3.1416)); float d=max(abs(q.y-y0-ond)-.0019*(1.-.6*abs(X)/w),abs(X)-w); float fi=max(abs(X)-.0016,max(q.y+.052,y0-q.y)); d=min(d,fi); c=mix(c,hx(0x3a1a20),bd(d)*(1.-smoothstep(.0,.22,uAb))); }
   if(t.y>.5){ if(s>.0015) c=rosa*mix(1.,.72,smoothstep(.0,.02,s)); else if(r.z>.1) { c=hx(0xd8606e); } }
-  else if(r.z>.04) { float b=smoothstep(.0006,.0018,s); c=mix(c,mix(hx(0x7a1c2c),hx(0x2c070f),smoothstep(.002,.028,s)),b); }
+  else if(r.z>.04) { float b=smoothstep(.0026,.0034,s); c=mix(c,mix(hx(0x7a1c2c),hx(0x2c070f),smoothstep(.002,.028,s)),b); }
   c=mix(c,preto*.8,smoothstep(.45,.55,t.x)); c=mix(c,hx(0xe79a45),smoothstep(.45,.55,t.w));
   return c; }`;
 const R0 = { ab: 0, larg: .034, curva: 0, incl: 0, orE: [0, 0, 0], orD: [0, 0, 0], sobE: [0, 0], sobD: [0, 0], boch: 0, bico: 0 };
@@ -71,7 +71,7 @@ function cabeca(p) {
     P.push(cap([0, -.01, 0], [0, .126, -.004], .062, .013, { m, achZ: .5, k: .022, tag: tg })); }
   for (const [L, k] of [[1, 'orE'], [-1, 'orD']]) { const [rx, ry, rz] = p[k]; const m = mat([L * .092, .082, -.008], [-.12 + rx, L * (.18 + ry), -L * (.34 + rz)]);
     P.push(cap([0, .016, .036], [0, .098, .017], .037, .006, { m, achZ: .5, k: .008, sub: 1 })); if (L > 0) P.push(eli([.05, .083, 0], [.034, .0135, .05], { m, k: .005, sub: 1, rot: [0, 0, .55] })); }
-  if (ab > .015) { const h = .004 + .034 * ab; P.push(boca([p.bico * .0, YB - h * .86, .12], [p.larg * (1 - .12 * ab), h, .062], p.curva, p.incl, { k: .006, sub: 1 })); }
+  if (ab > .015) { const h = .004 + .034 * ab; P.push(boca([p.bico * .0, YB - h * .86, .12], [p.larg * (1 - .12 * ab), h, .062], p.curva, p.incl, { k: .009, sub: 1 })); }
   return P;
 }
 const simples = (cor, o = {}) => new THREE.MeshPhysicalMaterial({ color: cor, roughness: .5, ...o });
