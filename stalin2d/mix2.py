@@ -79,6 +79,11 @@ mus = np.tile(trilha_bruta, (rep, 1))[:N]
 mr, _ = janelas(mus); mus *= 10 ** ((V + ALVO_TRILHA - 10 * np.log10(np.mean(10 ** (mr / 10)))) / 20)
 duck = media(np.where(fala, -3.0, 0.0), 20); mus *= envelope(duck)
 fi, fo = int(.4 * SR), int(.8 * SR); mus[:fi] *= np.linspace(0, 1, fi)[:, None]; mus[-fo:] *= np.linspace(1, 0, fo)[:, None]
+# Stálin 2D: no gancho a roleta gira só com o som da roleta; a trilha entra na trava (TRILHA_DE em segundos)
+import os as _os
+_de = float(_os.environ.get('TRILHA_DE', '0'))
+if _de > 0:
+    i0 = int(_de * SR); mus[:i0] = 0; mus[i0:i0 + fi] *= np.linspace(0, 1, fi)[:, None]
 
 def grava(x, arq): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', arq], input=x.astype(np.float32).tobytes(), check=True)
 def lufs(arq, extra=''):
