@@ -1,0 +1,3 @@
+#!/bin/sh
+# fotos isoladas em 3 processos: sh fotos.sh prefixo "t1 t2 t3" "t4 t5 t6" ...
+p=$1;shift;i=0;for g in "$@";do i=$((i+1));node foto.mjs saida/$p$i.jpg 600 3 $g & [ $((i%3)) = 0 ]&&wait;done;wait
