@@ -72,7 +72,7 @@ md = ['# Auditoria: heroi_salazar_2d.mp4 (Salazar, só 2D, ESTILO_V6)', '',
       '## Narração → ação', *linhas, '',
       '## Área segura (números do motor)',
       '- Palco 0,91 (x 70–1025, y 250–1110 na tela); legenda centro x 478, y 1440, tamanho ≤ 88, largura ≤ 780; tarja y 280; zoom máx. 1,1.',
-      f"- Legendas medidas: {' '.join(leg)}", '- CTA: placa "SEGUE PRA VER O PRÓXIMO", seta e botão "+ SEGUIR" (centro y≈1010 na tela) do 1º ao último quadro do plano 37.', '',
+      f"- Legendas medidas: {' '.join(leg)}", '- CTA: placa "SEGUE PRA VER O PRÓXIMO", seta e botão "+ SEGUIR" (cópia do painel do plano 38 do Vargas; botão centro y≈1056 na tela) no plano 37, da entrada (0,35 s) ao último quadro.', '',
       '## Som', *[f'- {l}' for l in med[:3]], '- Efeitos alvo 16 dB abaixo da voz (nunca menos de 10 dB em janela de 100 ms); ambiente 32 dB abaixo; trilha ≈31 dB abaixo. Só sons já existentes (pasta sons/ do motor).', '',
       '## Picote (Shared/voz/medir_picote.py)', f'- Voz sozinha (com tempos.json): {nt(pv)}', f'- MP4 final (--mix): {nt(pm)}', '',
       'Detalhe por efeito: saida/mix.wav.medicao.txt · conferência: saida/conferencia.json']

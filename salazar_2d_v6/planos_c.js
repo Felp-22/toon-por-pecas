@@ -1,8 +1,17 @@
 'use strict';
 // Salazar (Portugal): planos 25–37 (sem dormir, Tarrafal, esposa, 36 anos, a cadeira, a licença até 1970, a pergunta, o CTA)
 function cruzes(y, n, sem, t, k = 1) { const r = aleat(sem); for (let i = 0; i < n; i++) { const kk = clamp(k * n - i); if (kk <= 0) break; const x = 90 + (i % 8) * 128 + (r() - .5) * 30, yy = y + Math.floor(i / 8) * 110 + (r() - .5) * 16, s = .55 + Math.floor(i / 8) * .12; ctx.save(); ctx.globalAlpha = kk; ctx.translate(x, yy); ctx.scale(s, s); P(); rr(-12, -150, 24, 150, 4); fs('#6A4A2E', 5); P(); rr(-50, -120, 100, 22, 4); fs('#6A4A2E', 5); ctx.restore(); } }
-function setaBaixo(x, y, s, t) { const b = Math.sin(t * 7) * 16; ctx.save(); ctx.translate(x, y + b); ctx.scale(s, s); P(); poly([[-40, -120], [40, -120], [40, 0], [90, 0], [0, 100], [-90, 0], [-40, 0]]); fs(LARANJA, 10); ctx.restore(); }
-function botaoSeguir(x, y, s, t, k = 1) { const pulsa = 1 + Math.max(0, Math.sin(t * 5)) * .05; escalaEm(x, y, s * pulsa * eBack(clamp(k)), () => { P(); rr(x - 230 + 8, y - 70 + 10, 460, 140, 70); encher('rgba(0,0,0,.4)'); P(); rr(x - 230, y - 70, 460, 140, 70); fs('#E8344A', 8); texto('+ SEGUIR', x, y + 4, { size: 78, fonte: 'Anton', cor: '#fff', sombra: false }); }); }
+
+// CTA: cópia do painel do plano 38 do Vargas (2d_vargas/pecas_vargas.js), igual nos 3 vídeos
+// botão de seguir do CTA
+function botaoSeguir(x, y, s, k, t) {
+  if (k <= 0) return; escalaEm(x, y, eBack(clamp(k)) * s * (1 + .04 * Math.sin(t * 6)), () => {
+    P(); rr(x - 250 + 8, y - 70 + 12, 500, 140, 70); encher('rgba(0,0,0,.4)'); P(); rr(x - 250, y - 70, 500, 140, 70); fs('#FE2C55', 7);
+    P(); ell(x - 165, y, 40, 40); encher('#fff'); P(); ctx.rect(x - 165 - 22, y - 6, 44, 12); ctx.rect(x - 165 - 6, y - 22, 12, 44); encher('#FE2C55');
+    texto('SEGUIR', x + 40, y + 4, { size: 76, fonte: 'Anton', cor: '#fff', sombra: false, esp: 4 }); });
+}
+function setaBaixo(x, y, s, t, k = 1) { if (k <= 0) return; const dy = Math.sin(t * 7) * 18; alfa(clamp(k * 2), () => { ctx.save(); ctx.translate(x, y + dy); ctx.scale(s, s); P(); poly([[-40, -120], [40, -120], [40, 0], [90, 0], [0, 100], [-90, 0], [-40, 0]]); fs(OURO, 8); ctx.restore(); }); }
+function cartaMisterio(x, y, t) { ctx.save(); ctx.translate(x, y); P(); rr(-117, -178, 250, 372, 26); encher('rgba(0,0,0,.4)'); P(); rr(-125, -186, 250, 372, 26); fs('#2A0D0B', 6); texto('?', 0, 10, { size: 220, fonte: 'Anton', cor: OURO, sombra: false }); P(); rr(-135, -196, 270, 392, 32); contorno(12, OURO); ctx.restore(); }
 
 PLANOS.push(
   { // 25 — perto: não deixam você dormir; o relógio corre, o guarda bate na grade
@@ -133,17 +142,19 @@ PLANOS.push(
     },
     frente(t, p, pl) { interrogacao(850, 560, t, wA(pl, 21, 'sobreviveria?'), 1); interrogacao(230, 640, t, wA(pl, 21, 'sobreviveria?') + .15, .7); },
   },
-  { // 37 — CTA: segue o perfil (seta e botão seguir na área segura até o último quadro)
+  { // 37 — CTA: SEGUE PRA VER O PRÓXIMO, seta e botão de seguir até o último quadro (dentro da área segura)
     de: [22, 0], fimFixo: TEMPOS.duracao, trans: 'chicote', tarja: ['', 'PRÓXIMO VÍDEO'], tarjaSemNome: true, chave: ['SEGUE', 'PRÓXIMO'], vinheta: .55,
-    cam: [[0, 0, 30, 1.06, -.02], ['fim', 0, -10, 1.0, .01]],
-    sons: p => [['pop', .2, .5], ['pop', .55, .45]],
+    cam: [[0, 0, 20, 1.04, -.02], ['fim', 0, -10, 1.0, .01]],
+    sons: p => [['pop', .15, .5], ['pop', .45, .45]],
     desenha(t, p, pl) {
-      camada(.15, () => { raiosG(540, 900, t * .15, 18, '#86170F', '#9E2216'); brilho(540, 900, 720, 'rgba(255,120,60,1)', .35); });
+      camada(.15, () => { raiosG(540, 820, t * .15, 18, '#86170F', '#9E2216'); brilho(540, 820, 720, 'rgba(255,120,60,1)', .35); });
+      camada(.6, () => escalaEm(540, 800, .7, () => carrossel(t + 4, 0, 800, 380)), 7);
+      camada(1, () => escalaEm(540, 800, .75 * pulo(t, .05, .4), () => cartaMisterio(540, 800, t)));
     },
     frente(t, p, pl) {
-      escalaEm(540, 520, pulo(t, .1, .35), () => placaN(540, 520, 860, [['SEGUE PRA VER', 84, true, '#fff'], ['O PRÓXIMO', 96, true, OURO]]));
-      setaBaixo(540, 830, 1.1, t);
-      botaoSeguir(540, 1090, 1.2, t, seg(t, .3, .6));
+      escalaEm(540, 450, pulo(t, .1, .35), () => placaN(540, 450, 860, [['SEGUE PRA VER', 76, true, '#fff'], ['O PRÓXIMO', 76, true, OURO]]));
+      setaBaixo(540, 1020, .8, t, seg(t, .3, .5));
+      botaoSeguir(540, 1160, .9, seg(t, .35, .7), t);
     },
   },
 );
