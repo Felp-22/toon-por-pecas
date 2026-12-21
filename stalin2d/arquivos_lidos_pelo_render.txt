@@ -1,0 +1,15 @@
+file:///C:/Trabalho/producao-nullnuclear/tp-2d-stalin/stalin2d/index.html?escala=0.5
+file:///C:/Trabalho/producao-nullnuclear/tp-2d-stalin/stalin2d/tempos.js
+file:///C:/Trabalho/producao-nullnuclear/tp-2d-stalin/stalin2d/motor.js
+file:///C:/Trabalho/producao-nullnuclear/tp-2d-stalin/stalin2d/personagens.js
+file:///C:/Trabalho/producao-nullnuclear/tp-2d-stalin/stalin2d/elenco.js
+file:///C:/Trabalho/producao-nullnuclear/tp-2d-stalin/stalin2d/cenarios.js
+file:///C:/Trabalho/producao-nullnuclear/tp-2d-stalin/stalin2d/cenas.js
+file:///C:/Trabalho/producao-nullnuclear/tp-2d-stalin/stalin2d/ajudantes.js
+file:///C:/Trabalho/producao-nullnuclear/tp-2d-stalin/stalin2d/filmagem.js
+file:///C:/Trabalho/producao-nullnuclear/tp-2d-stalin/stalin2d/pecas_marcos.js
+file:///C:/Trabalho/producao-nullnuclear/tp-2d-stalin/stalin2d/pecas_pinochet.js
+file:///C:/Trabalho/producao-nullnuclear/tp-2d-stalin/stalin2d/pecas_stalin.js
+file:///C:/Trabalho/producao-nullnuclear/tp-2d-stalin/stalin2d/planos_stalin.js
+file:///C:/Trabalho/producao-nullnuclear/tp-2d-stalin/stalin2d/fonts/Oswald.ttf
+file:///C:/Trabalho/producao-nullnuclear/tp-2d-stalin/stalin2d/fonts/Anton.ttf

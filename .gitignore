@@ -6,3 +6,8 @@ node_modules
 casos/*/referencia/
 casos/*/saida/
 casos/*/docs/*_t0[2-9]*.jpg
+
+stalin2d/previas/
+*.wav
+*.png
+package-lock.json

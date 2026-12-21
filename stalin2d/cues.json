@@ -1,0 +1,788 @@
+{
+ "cues": [
+  {
+   "nome": "st_roleta",
+   "t": 0.02,
+   "vol": 0.65,
+   "dur": 4.546666666666667,
+   "amb": false
+  },
+  {
+   "nome": "impacto",
+   "t": 4.567,
+   "vol": 0.7,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "flash",
+   "t": 4.96,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_boom",
+   "t": 5.1,
+   "vol": 0.8,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "vupt",
+   "t": 7.32,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_patio_vento",
+   "t": 7.46,
+   "vol": 0.5,
+   "dur": 2.93,
+   "amb": true
+  },
+  {
+   "nome": "pop",
+   "t": 8.47,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_cozinha_sala",
+   "t": 10.14,
+   "vol": 0.4,
+   "dur": 1.67,
+   "amb": true
+  },
+  {
+   "nome": "passos",
+   "t": 10.24,
+   "vol": 0.4,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "vupt",
+   "t": 11.42,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_cozinha_sala",
+   "t": 11.56,
+   "vol": 0.35,
+   "dur": 1.59,
+   "amb": true
+  },
+  {
+   "nome": "pop",
+   "t": 11.76,
+   "vol": 0.4,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "pop",
+   "t": 12.01,
+   "vol": 0.4,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "pop",
+   "t": 12.26,
+   "vol": 0.4,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "vupt",
+   "t": 12.76,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_cozinha_sala",
+   "t": 12.9,
+   "vol": 0.35,
+   "dur": 1.49,
+   "amb": true
+  },
+  {
+   "nome": "st_drone",
+   "t": 14.14,
+   "vol": 0.4,
+   "dur": 1.29,
+   "amb": true
+  },
+  {
+   "nome": "flash",
+   "t": 15.04,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "carimbo",
+   "t": 15.23,
+   "vol": 0.6,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "papel",
+   "t": 16.58,
+   "vol": 0.4,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_aplausos",
+   "t": 17.6,
+   "vol": 0.45,
+   "dur": 0.9400000000000013,
+   "amb": false
+  },
+  {
+   "nome": "vupt",
+   "t": 18.4,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_patio_vento",
+   "t": 18.54,
+   "vol": 0.45,
+   "dur": 1.49,
+   "amb": true
+  },
+  {
+   "nome": "st_motor",
+   "t": 18.64,
+   "vol": 0.35,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_salao_gente",
+   "t": 19.78,
+   "vol": 0.45,
+   "dur": 1.53,
+   "amb": true
+  },
+  {
+   "nome": "vupt",
+   "t": 20.92,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_salao_eco",
+   "t": 21.06,
+   "vol": 0.4,
+   "dur": 2.41,
+   "amb": true
+  },
+  {
+   "nome": "impacto",
+   "t": 21.62,
+   "vol": 0.55,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "flash",
+   "t": 23.08,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_salao_gente",
+   "t": 23.22,
+   "vol": 0.35,
+   "dur": 1.53,
+   "amb": true
+  },
+  {
+   "nome": "madeira",
+   "t": 23.27,
+   "vol": 0.35,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_aplausos",
+   "t": 23.9,
+   "vol": 0.7,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "vupt",
+   "t": 24.36,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_aplausos",
+   "t": 24.5,
+   "vol": 0.6,
+   "dur": 2.3400000000000007,
+   "amb": false
+  },
+  {
+   "nome": "relogio",
+   "t": 24.5,
+   "vol": 0.35,
+   "dur": 2.39,
+   "amb": true
+  },
+  {
+   "nome": "pop",
+   "t": 25.22,
+   "vol": 0.4,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "pop",
+   "t": 26.1,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_aplausos",
+   "t": 26.64,
+   "vol": 0.55,
+   "dur": 1.4399999999999984,
+   "amb": false
+  },
+  {
+   "nome": "st_coracao",
+   "t": 26.64,
+   "vol": 0.4,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "vupt",
+   "t": 27.74,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_aplausos",
+   "t": 27.88,
+   "vol": 0.55,
+   "dur": 2.4800000000000013,
+   "amb": false
+  },
+  {
+   "nome": "vupt",
+   "t": 30.02,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_aplausos",
+   "t": 30.16,
+   "vol": 0.5,
+   "dur": 0.8400000000000005,
+   "amb": false
+  },
+  {
+   "nome": "st_rangido",
+   "t": 30.9,
+   "vol": 0.6,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "impacto",
+   "t": 30.95,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_salao_gente",
+   "t": 31.42,
+   "vol": 0.3,
+   "dur": 1.67,
+   "amb": true
+  },
+  {
+   "nome": "madeira",
+   "t": 31.62,
+   "vol": 0.4,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "flash",
+   "t": 32.7,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_noite",
+   "t": 32.84,
+   "vol": 0.45,
+   "dur": 1.75,
+   "amb": true
+  },
+  {
+   "nome": "st_carro",
+   "t": 33.18,
+   "vol": 0.6,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_noite",
+   "t": 34.34,
+   "vol": 0.35,
+   "dur": 1.35,
+   "amb": true
+  },
+  {
+   "nome": "porta",
+   "t": 34.39,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "passos",
+   "t": 34.64,
+   "vol": 0.4,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "vupt",
+   "t": 35.3,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_tesoura",
+   "t": 36.68,
+   "vol": 0.6,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_tesoura",
+   "t": 37.79,
+   "vol": 0.4,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "vupt",
+   "t": 38.22,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_salao_lampadas",
+   "t": 38.36,
+   "vol": 0.4,
+   "dur": 1.59,
+   "amb": true
+  },
+  {
+   "nome": "vupt",
+   "t": 39.56,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_cozinha_sala",
+   "t": 39.7,
+   "vol": 0.4,
+   "dur": 3.09,
+   "amb": true
+  },
+  {
+   "nome": "cochicho",
+   "t": 40.88,
+   "vol": 0.45,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "pop",
+   "t": 42.78,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_impacto_silencio",
+   "t": 43.28,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "flash",
+   "t": 43.88,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_cozinha_tensao",
+   "t": 44.02,
+   "vol": 0.45,
+   "dur": 1.67,
+   "amb": true
+  },
+  {
+   "nome": "relogio",
+   "t": 44.02,
+   "vol": 0.3,
+   "dur": 1.67,
+   "amb": true
+  },
+  {
+   "nome": "vupt",
+   "t": 45.3,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_noite",
+   "t": 45.44,
+   "vol": 0.4,
+   "dur": 2.15,
+   "amb": true
+  },
+  {
+   "nome": "relogio",
+   "t": 45.44,
+   "vol": 0.3,
+   "dur": 2.15,
+   "amb": true
+  },
+  {
+   "nome": "st_noite",
+   "t": 47.34,
+   "vol": 0.35,
+   "dur": 1.97,
+   "amb": true
+  },
+  {
+   "nome": "vupt",
+   "t": 48.92,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "relogio",
+   "t": 49.06,
+   "vol": 0.5,
+   "dur": 1.25,
+   "amb": true
+  },
+  {
+   "nome": "sino",
+   "t": 49.16,
+   "vol": 0.35,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_carro",
+   "t": 50.06,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "flash",
+   "t": 51.62,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_botas",
+   "t": 51.76,
+   "vol": 0.7,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "vupt",
+   "t": 52.74,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_botas",
+   "t": 52.88,
+   "vol": 0.55,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_coracao",
+   "t": 53.08,
+   "vol": 0.45,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_batidas",
+   "t": 54.5,
+   "vol": 0.8,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "vupt",
+   "t": 55.32,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_patio_cidade",
+   "t": 55.46,
+   "vol": 0.4,
+   "dur": 1.91,
+   "amb": true
+  },
+  {
+   "nome": "st_cozinha_lampada",
+   "t": 57.12,
+   "vol": 0.35,
+   "dur": 2.35,
+   "amb": true
+  },
+  {
+   "nome": "st_coracao",
+   "t": 57.32,
+   "vol": 0.35,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "flash",
+   "t": 59.08,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "st_drone",
+   "t": 59.22,
+   "vol": 0.5,
+   "dur": 2.23,
+   "amb": true
+  },
+  {
+   "nome": "impacto",
+   "t": 60.2,
+   "vol": 0.45,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "vupt",
+   "t": 61.065,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "pop",
+   "t": 61.405,
+   "vol": 0.5,
+   "dur": null,
+   "amb": false
+  },
+  {
+   "nome": "pop",
+   "t": 61.755,
+   "vol": 0.45,
+   "dur": null,
+   "amb": false
+  }
+ ],
+ "planos": [
+  {
+   "ini": 0,
+   "fim": 5.1
+  },
+  {
+   "ini": 5.1,
+   "fim": 7.46
+  },
+  {
+   "ini": 7.46,
+   "fim": 10.14
+  },
+  {
+   "ini": 10.14,
+   "fim": 11.56
+  },
+  {
+   "ini": 11.56,
+   "fim": 12.9
+  },
+  {
+   "ini": 12.9,
+   "fim": 14.14
+  },
+  {
+   "ini": 14.14,
+   "fim": 15.18
+  },
+  {
+   "ini": 15.18,
+   "fim": 17.6
+  },
+  {
+   "ini": 17.6,
+   "fim": 18.54
+  },
+  {
+   "ini": 18.54,
+   "fim": 19.78
+  },
+  {
+   "ini": 19.78,
+   "fim": 21.06
+  },
+  {
+   "ini": 21.06,
+   "fim": 23.22
+  },
+  {
+   "ini": 23.22,
+   "fim": 24.5
+  },
+  {
+   "ini": 24.5,
+   "fim": 26.64
+  },
+  {
+   "ini": 26.64,
+   "fim": 27.88
+  },
+  {
+   "ini": 27.88,
+   "fim": 30.16
+  },
+  {
+   "ini": 30.16,
+   "fim": 31.42
+  },
+  {
+   "ini": 31.42,
+   "fim": 32.84
+  },
+  {
+   "ini": 32.84,
+   "fim": 34.34
+  },
+  {
+   "ini": 34.34,
+   "fim": 35.44
+  },
+  {
+   "ini": 35.44,
+   "fim": 37.74
+  },
+  {
+   "ini": 37.74,
+   "fim": 38.36
+  },
+  {
+   "ini": 38.36,
+   "fim": 39.7
+  },
+  {
+   "ini": 39.7,
+   "fim": 42.54
+  },
+  {
+   "ini": 42.54,
+   "fim": 43.28
+  },
+  {
+   "ini": 43.28,
+   "fim": 44.02
+  },
+  {
+   "ini": 44.02,
+   "fim": 45.44
+  },
+  {
+   "ini": 45.44,
+   "fim": 47.34
+  },
+  {
+   "ini": 47.34,
+   "fim": 49.06
+  },
+  {
+   "ini": 49.06,
+   "fim": 50.06
+  },
+  {
+   "ini": 50.06,
+   "fim": 51.76
+  },
+  {
+   "ini": 51.76,
+   "fim": 52.88
+  },
+  {
+   "ini": 52.88,
+   "fim": 54.4
+  },
+  {
+   "ini": 54.4,
+   "fim": 55.46
+  },
+  {
+   "ini": 55.46,
+   "fim": 57.12
+  },
+  {
+   "ini": 57.12,
+   "fim": 59.22
+  },
+  {
+   "ini": 59.22,
+   "fim": 61.205
+  },
+  {
+   "ini": 61.205,
+   "fim": 64.033
+  }
+ ]
+}
