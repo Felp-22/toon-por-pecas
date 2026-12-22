@@ -69,3 +69,4 @@ export const lavatorio=()=>guarda('lav',()=>{const x=tela(1240,2080);x.fillStyle
   return x.canvas})
 export const lavDesf=(b=8)=>guarda('lavd'+b,()=>{const x=tela(1240,2080);x.filter=`blur(${b}px)`;x.drawImage(lavatorio(),0,0);x.filter='none';return x.canvas})
 export function dente(x,s=1,o={}){x.save();x.scale(s,s);forma(x,[[-17,-20],[-8,-15],[0,-19],[9,-15],[17,-20],[21,-6],[16,8],[13,30],[7,38],[3,16],[-2,12],[-6,18],[-9,36],[-15,28],[-17,8],[-21,-6]],{cor:linear(x,-18,-20,18,34,'#fffdf0','#efe2bd','#c9a878'),lw:2.6,dentro:x=>{mancha(x,-8,-10,7,6,'#ffffff',.9);mancha(x,9,34,9,12,'#a3171c',.95);mancha(x,-12,32,9,12,'#a3171c',.95);if(o.carie)mancha(x,8,-12,6,5,'#4a2f1a',.8)}});x.restore()}
+export function denteAceso(x){forma(x,[[-17,-20],[-8,-15],[0,-19],[9,-15],[17,-20],[21,-6],[16,8],[13,30],[7,38],[3,16],[-2,12],[-6,18],[-9,36],[-15,28],[-17,8],[-21,-6]],{cor:linear(x,-18,-20,18,34,'#e2ffb8','#8fe85a','#3f9a2c'),linha:'#1d4a18',lw:2})}

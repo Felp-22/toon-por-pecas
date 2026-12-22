@@ -1,0 +1,2 @@
+// Roda com as mesmas permissões do render: ler a referência tem de falhar.
+import fs from 'node:fs';const R='C:/Trabalho/producao-historia-bizarra/';for(const p of['referencia_2112/7717812599592635670/7717812599592635670.mp4','referencia/7719667328815959318.mp4','toon-por-pecas/casos/mary-tifoide/estilo.js']){try{fs.readFileSync(R+p);console.log('ABRIU',p)}catch(e){console.log('negado',e.code,p)}}

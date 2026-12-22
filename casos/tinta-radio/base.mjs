@@ -48,14 +48,14 @@ export function amostra(P,n=16,k=.5){const o=[];const g=i=>P[cl(i,0,P.length-1)]
 export function contorno(Q,w){const L=[],R=[];Q.forEach((p,i)=>{const a=Q[Math.max(0,i-1)],b=Q[Math.min(Q.length-1,i+1)];const dx=b[0]-a[0],dy=b[1]-a[1],m=Math.hypot(dx,dy)||1;L.push([p[0]-dy/m*w[i],p[1]+dx/m*w[i]]);R.push([p[0]+dy/m*w[i],p[1]-dx/m*w[i]])});return L.concat(R.reverse())}
 export function poli(x,P){x.beginPath();P.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath()}
 // membro ou dedo: eixo com largura variável e ponta redonda
-export function membro(x,P,larg,{cor,linha=INK,lw=4,dentro,ponta=true,k=.5,aberto=false,ini=false}={}){
+export function membro(x,P,larg,{cor,linha=INK,lw=4,dentro,ponta=true,k=.5,aberto=false,ini=false,costura=false}={}){
   const Q=amostra(P,12,k),n=Q.length;const w=Q.map((_,i)=>{const u=i/(n-1)*(larg.length-1),j=Math.min(larg.length-2,Math.floor(u));return lerp(larg[j],larg[j+1],suave(u-j))})
   const L=[],R=[];Q.forEach((p,i)=>{const a=Q[Math.max(0,i-1)],b=Q[Math.min(n-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],m=Math.hypot(dx,dy)||1;L.push([p[0]-dy/m*w[i],p[1]+dx/m*w[i]]);R.push([p[0]+dy/m*w[i],p[1]-dx/m*w[i]])})
   const e=Q[n-1],ang=Math.atan2(e[1]-Q[n-2][1],e[0]-Q[n-2][0]),we=w[n-1]
-  const a0=Math.atan2(Q[1][1]-Q[0][1],Q[1][0]-Q[0][0]);const via=()=>{if(ini)x.arc(Q[0][0],Q[0][1],w[0],a0-Math.PI/2,a0+Math.PI/2,true);L.forEach((p,i)=>i||ini?x.lineTo(...p):x.moveTo(...p));if(ponta)x.arc(e[0],e[1],we,ang+Math.PI/2,ang-Math.PI/2,true);R.slice().reverse().forEach(p=>x.lineTo(...p))}
+  const a0=Math.atan2(Q[1][1]-Q[0][1],Q[1][0]-Q[0][0]);const via=(tr)=>{const ini_=ini&&!(tr&&(aberto||costura));if(ini_)x.arc(Q[0][0],Q[0][1],w[0],a0-Math.PI/2,a0+Math.PI/2,true);L.forEach((p,i)=>i||ini_?x.lineTo(...p):x.moveTo(...p));if(ponta)x.arc(e[0],e[1],we,ang+Math.PI/2,ang-Math.PI/2,true);R.slice().reverse().forEach(p=>x.lineTo(...p))}
   x.beginPath();via();x.closePath();if(cor){x.fillStyle=cor;x.fill()}
   if(dentro){x.save();x.clip();dentro(x,Q,w,L,R);x.restore()}
-  if(lw&&linha){x.beginPath();via();if(!aberto)x.closePath();x.strokeStyle=linha;x.lineWidth=lw;x.stroke()}
+  if(lw&&linha){x.beginPath();via(true);if(!aberto&&!costura)x.closePath();x.strokeStyle=linha;x.lineWidth=lw;x.stroke();if(costura){x.save();x.globalAlpha*=.4;x.beginPath();x.arc(Q[0][0],Q[0][1],w[0],a0-Math.PI/2,a0+Math.PI/2,true);x.lineWidth=lw*.7;x.stroke();x.restore()}}
   return{Q,w,L,R,ang,e}}
 export const elipse=(x,cx,cy,rx,ry,r=0)=>{x.beginPath();x.ellipse(cx,cy,Math.max(.01,rx),Math.max(.01,ry),r,0,7)}
 export function mancha(x,cx,cy,rx,ry,cor,a=1,r=0){x.save();x.translate(cx,cy);x.rotate(r);x.scale(rx,ry);const g=x.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,rgba(cor,a));g.addColorStop(.55,rgba(cor,a*.45));g.addColorStop(1,rgba(cor,0));x.fillStyle=g;x.beginPath();x.arc(0,0,1,0,7);x.fill();x.restore()}

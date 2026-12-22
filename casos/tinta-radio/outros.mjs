@@ -26,8 +26,8 @@ export function perfil(x,e={},op={}){const C=op.pele||PELE,o=e.open||0,q=e.bico|
   pincelada(x,[[93,42],[86,48],[88,58],[95,59]],C.linha,2.6,.2,.3);x.save();x.translate(102,57);x.rotate(-.1);elipse(x,0,0,5,2);x.fillStyle='#4a1a14';x.fill();x.restore()
   // olho de perfil
   const top=lerp(-15,7,lid),a=[34,2],f=[69,-1];if(lid<.95){x.save();x.beginPath();curva(x,[a,[46,top*.8],[60,top],[f[0],f[1]-2],[f[0]+1,5],[54,8]],true);x.clip();x.fillStyle='#f6ede0';x.fillRect(20,-20,60,40);x.save();x.translate(63+(e.look?.[0]||0)*3,-1+(e.look?.[1]||0)*5);x.scale(.55,1);elipse(x,0,0,11.5,12.5);x.fillStyle=radial(x,0,3,1,12,'#c99a4e','#7a5326','#23130b');x.fill();elipse(x,1,0,5,5.6);x.fillStyle='#0d0706';x.fill();x.restore();elipse(x,61,-5,2,2.8);x.fillStyle='#fff';x.fill();x.fillStyle=linear(x,0,top,0,top+12,'rgba(60,24,20,.6)','rgba(60,24,20,0)');x.fillRect(20,top-2,60,16);x.restore()}
-  pincelada(x,[a,[46,lerp(top*.8,6,lid)],[60,top],[72,lerp(-3,7,lid)]],'#1f0e0a',5,.2,.6);for(const[u,l]of[[58,8],[65,11],[71,12]])pincelada(x,[[u,lerp(top,7,lid)],[u+l*.7,lerp(top-2,10,lid)],[u+l,lerp(top-8,9,lid)]],'#1f0e0a',2.4,.8,.05)
-  pincelada(x,[[38,-12],[52,lerp(-24,-10,lid)],[68,-10]],rgba(C.linha,.5),2,.1,.1);pincelada(x,[[32,-28-br],[52,-41-br],[78,-34-br]],'#3f2216',7,.1,.6)
+  pincelada(x,[a,[46,lerp(top*.8,6,lid)],[60,top],[72,lerp(-3,7,lid)]],'#1f0e0a',4.4,.2,.6);for(const[u,l]of[[66,9],[71,11]]){const y=lerp(-6,6.5,lid);pincelada(x,[[u,y],[u+l*.6,y+lerp(-3,3.5,lid)],[u+l,y+lerp(-9,2.5,lid)]],'#1f0e0a',2.6,.9,.05)}
+  pincelada(x,[[38,-12],[52,lerp(-24,-10,lid)],[68,-10]],rgba(C.linha,.5),2,.1,.1);pincelada(x,[[32,-28-br],[52,-41-br],[78,-34-br]],'#3f2216',6.4,.08,.3)
   // orelha e cabelo puxado
   const H=[[72,-88],[44,-72],[18,-46],[2,-10],[-6,30],[-22,58],[-46,80],[-96,84],[-138,40],[-150,-40],[-124,-118],[-70,-172],[0,-184],[56,-158],[84,-118]]
   forma(x,[[-26,22],[-8,10],[2,26],[-4,48],[-18,64],[-30,54]],{cor:C.base,linha:C.linha,lw:3,dentro:x=>mancha(x,-14,38,9,16,C.sombra,.8)})
@@ -89,4 +89,4 @@ export function chefeCorpo(x,o={}){const T={c:'#7a6a4e',b:'#584a37',e:'#2f271f'}
   traco(x,[[d,470],[36+d,512],[62+d*.6,500]],'#7c5a1f',6);traco(x,[[d,470],[36+d,512],[62+d*.6,500]],'#e9c468',2.8)
   for(const l of[-1,1])forma(x,[[l*52+d,190,1],[l*104+d*.6,214],[l*132,300],[l*96,330,1],[l*120,366,1],[l*52+d*.6,560,1],[l*66+d,330]],{cor:l<0?linear(x,-130,200,-50,500,T.c,T.b):linear(x,50,200,130,500,T.b,T.e),lw:4})
   forma(x,[[d-6,206],[d-46,186],[d-50,228],[d-6,218]],{cor:'#26384a',lw:3.4});forma(x,[[d+6,206],[d+46,186],[d+50,228],[d+6,218]],{cor:'#1a2734',lw:3.4});forma(x,[[d-9,202],[d+9,202],[d+9,222],[d-9,222]],{cor:'#31485e',lw:3})}
-export const ROUPA_CHEFE={blusa:'#584a37',blusaL:'#7a6a4e',blusaS:'#2f271f',gola:'#f1ebe0'};export{PC}
+export const ROUPA_CHEFE={blusa:'#5d4e3a',blusaL:'#75654b',blusaS:'#40362a',gola:'#f1ebe0'};export{PC}

@@ -23,12 +23,16 @@ export function braco(x,O,E,Wr,o={}){const R=o.roupa||ROUPA,C=o.pele||PELE,g=o.g
   const u=o.punho??.42,m=[lerp(E[0],Wr[0],u),lerp(E[1],Wr[1],u)]
   const n=(a,b)=>{const d=[b[0]-a[0],b[1]-a[1]],q=Math.hypot(...d)||1;return[-d[1]/q,d[0]/q]}
   const N=n(E,Wr),gr=(a,b,w,c1,c2,c3)=>{const M=[(a[0]+b[0])/2,(a[1]+b[1])/2],k=n(a,b),z=(k[0]*-.6+k[1]*-.8)>0?1:-1;return linear(x,M[0]+k[0]*w*z,M[1]+k[1]*w*z,M[0]-k[0]*w*z,M[1]-k[1]*w*z,c1,[.4,c2],[1,c3])}
+  const am=[lerp(O[0],E[0],.5),lerp(O[1],E[1],.5)]
+  // um só degradê para a manga inteira: a emenda do cotovelo some
+  const cx=(O[0]+E[0]+m[0])/3,cy=(O[1]+E[1]+m[1])/3,ex=Math.max(90,(Math.max(O[0],E[0],m[0])-Math.min(O[0],E[0],m[0]))/2+30),ey=Math.max(90,(Math.max(O[1],E[1],m[1])-Math.min(O[1],E[1],m[1]))/2+30)
+  const GG=linear(x,cx-ex*.6,cy-ey*.8,cx+ex*.6,cy+ey*.8,cl_,[.45,cor],[1,R.blusaS]),dobras=(us,l)=>(x,Q,w,L,Rr)=>{for(const f of us){const i=Math.floor(f*(Q.length-1)),A=(l?Rr:L)[i];pincelada(x,[A,[lerp(A[0],Q[i][0],.7)+3,lerp(A[1],Q[i][1],.7)+7],Q[Math.min(Q.length-1,i+3)]],rgba(R.blusaS,.6),5,.6,.05)}}
+  membro(x,[O,am,E],[52*g,50*g,41*g],{ini:true,costura:true,cor:GG,lw:4,dentro:dobras([.35,.6,.82],0)})
   // antebraço de pele por baixo do punho
   membro(x,[E,m,Wr],[26*g,27*g,20*g,16.5*g],{cor:gr(E,Wr,26*g,C.claro,C.base,C.sombra),linha:C.linha,lw:3.6,ponta:false,aberto:true})
-  const am=[lerp(O[0],E[0],.5),lerp(O[1],E[1],.5)]
-  if(o.junto){membro(x,[O,am,E,m],[50*g,50*g,42*g,34*g],{cor:gr(O,E,50*g,cl_,cor,R.blusaS),lw:4,ponta:false,ini:true})}
-  else{membro(x,[O,am,E],[52*g,50*g,40*g],{ini:true,cor:gr(O,E,50*g,cl_,cor,R.blusaS),lw:4,dentro:(x,Q,w,L,Rr)=>{for(const f of[.3,.55,.8]){const i=Math.floor(f*(Q.length-1));pincelada(x,[L[i],[Q[i][0]+6,Q[i][1]+8],Q[Math.min(Q.length-1,i+3)]],rgba(R.blusaS,.65),5,.6,.05)}}})
-    membro(x,[[lerp(E[0],O[0],.1),lerp(E[1],O[1],.1)],E,m],[40*g,42*g,35*g],{cor:gr(E,m,42*g,cl_,cor,R.blusaS),lw:4,ponta:false,aberto:true,dentro:(x,Q,w,L,Rr)=>{for(const f of[.35,.6]){const i=Math.floor(f*(Q.length-1));pincelada(x,[Rr[i],Q[i],L[Math.max(0,i-4)]],rgba(R.blusaS,.55),4.5,.5,.05)}}})}
+  const meio=[lerp(E[0],m[0],.5),lerp(E[1],m[1],.5)]
+  membro(x,[E,meio,m],[41*g,40*g,35*g],{ini:true,cor:GG,lw:4,ponta:false,aberto:true,dentro:dobras([.12,.45,.7],1)})
+  {const v1=[O[0]-E[0],O[1]-E[1]],v2=[m[0]-E[0],m[1]-E[1]],a1=Math.hypot(...v1)||1,a2=Math.hypot(...v2)||1,b=[v1[0]/a1+v2[0]/a2,v1[1]/a1+v2[1]/a2],bm=Math.hypot(...b);if(bm>.3){const q=[b[0]/bm,b[1]/bm];pincelada(x,[[E[0]+q[0]*44*g,E[1]+q[1]*44*g],[E[0]+q[0]*14*g,E[1]+q[1]*14*g],[E[0]-q[0]*12*g+q[1]*8,E[1]-q[1]*12*g-q[0]*8]],rgba(INK,.75),5,.8,.05)}}
   // punho dobrado
   const a=m,b=[lerp(m[0],Wr[0],.16),lerp(m[1],Wr[1],.16)],w1=37*g,w2=34*g
   forma(x,[[a[0]+N[0]*w1,a[1]+N[1]*w1],[b[0]+N[0]*w2,b[1]+N[1]*w2],[b[0]-N[0]*w2,b[1]-N[1]*w2],[a[0]-N[0]*w1,a[1]-N[1]*w1]].map(p=>[...p,1]),{cor:gr(a,b,w1,'#fffaf0',R.gola,'#a89c8c'),lw:3.6})}
@@ -56,14 +60,14 @@ export function maoPincel(x,o={}){const C=o.pele||PELE,a=o.ang??.62,av=o.avanco?
 export function maoAberta(x,o={}){const C=o.pele||PELE,k=o.abre??1,f=o.fecha??0,l=o.lado??1;x.save();x.scale(l,1)
   const D=[[-37,-78,-.34,62,12],[-13,-90,-.11,74,13],[12,-90,.1,70,13],[36,-78,.32,54,11]]
   forma(x,[[-20,0,1],[-30,-22],[-47,-56],[-47,-84],[-14,-98],[14,-98],[44,-86],[46,-52],[34,-20],[22,0,1]],{semFecho:true,cor:radial(x,-6,-56,8,74,C.claro,C.base,C.sombra),linha:C.linha,lw:3.2,dentro:x=>{mancha(x,-30,-36,20,30,C.rubor,.22);mancha(x,28,-40,18,30,C.rubor,.22)}})
-  const T=[[-6,-30],[-34,-38],[-62,-56],[-78-8*k,-80],[-86-14*k,-104]];dedo(x,T,[20,19,15.5,12.5,10],C,{dobra:[.72]});x.save();x.beginPath();curva(x,[[-24,-4],[-32,-22],[-44,-36],[-44,-60],[-44,-84],[-10,-88],[30,-80],[34,-30],[18,-4]]);x.clip();x.fillStyle=radial(x,-6,-56,8,74,C.claro,C.base,C.sombra);x.fillRect(-80,-120,160,120);mancha(x,28,-40,18,30,C.rubor,.22);x.restore();mancha(x,-44,-50,15,17,C.base,.95)
+  const T=[[-6,-30],[-34,-38],[-62,-56],[-78-8*k,-80],[-86-14*k,-104]];dedo(x,T,[20,19,15.5,12.5,10],C,{dobra:[.72]});x.save();x.beginPath();curva(x,[[-17,-5],[-26,-22],[-42,-40],[-44,-60],[-44,-84],[-10,-88],[30,-80],[34,-30],[18,-4]]);x.clip();x.fillStyle=radial(x,-6,-56,8,74,C.claro,C.base,C.sombra);x.fillRect(-80,-120,160,120);mancha(x,28,-40,18,30,C.rubor,.22);x.restore();mancha(x,-44,-50,15,17,C.base,.95)
   for(const[X,Y,a,L,w]of D){const A=a*(.35+.75*k),d=u=>[X+Math.sin(A)*L*u,Y+8-Math.cos(A)*L*u*(1-f*.45)];dedo(x,[d(0),d(.5),d(1.02)],[w+1,w,w-1.5],C,{dobra:[.34,.68]})}
   x.fillStyle=C.base;for(const[X,Y]of D){mancha(x,X,Y+8,13,12,C.base,.9)}
   pincelada(x,[[-38,-66],[-10,-62],[12,-74],[30,-78]],rgba(C.fundo,.45),2.6);pincelada(x,[[-40,-56],[-10,-46],[24,-50],[42,-56]],rgba(C.fundo,.45),2.6);pincelada(x,[[-36,-64],[-14,-50],[-12,-22],[-18,-8]],rgba(C.fundo,.5),2.8);x.restore()}
 // punho fechado em volta de uma corrente vertical. Origem = centro do punho; pulso para baixo-direita
 export function maoPuxa(x,o={}){const C=o.pele||PELE
-  forma(x,[[2,84,1],[-10,46],[-8,-40],[14,-56],[40,-48],[56,-22],[59,14],[52,50],[42,78,1]],{semFecho:true,cor:linear(x,-10,-40,60,50,C.base,[.5,C.base],[1,C.sombra]),linha:C.linha,lw:3.2})
-  const Y=[-38,-15,8,29];Y.forEach((y,i)=>dedo(x,[[44-i*2,y-2],[16,y-9],[-16+i*2,y-5],[-25+i*2.5,y+3],[-13+i*2,y+9]],[12,12.5,12,11,8.5].map(v=>v*(1-i*.05)),C,{dobra:[.3]}))
+  forma(x,[[4,86],[-9,46],[-8,-40],[14,-56],[40,-48],[56,-22],[59,14],[52,50],[40,82]],{semFecho:true,cor:linear(x,-10,-40,60,50,C.base,[.5,C.base],[1,C.sombra]),linha:C.linha,lw:3.2})
+  const Y=[-38,-15,8,29];Y.forEach((y,i)=>dedo(x,[[(i?44:34)-i*2,y+(i?-2:1)],[16,y-9+(i?0:1)],[-16+i*2,y-5],[-25+i*2.5,y+3],[-13+i*2,y+9]],[12,12.5,12,11,8.5].map(v=>v*(1-i*.05)),C,{dobra:[.3]}))
   {x.save();x.beginPath();curva(x,[[-6,-40],[14,-54],[40,-46],[54,-22],[57,14],[50,50],[42,78],[2,84],[-10,46]]);x.clip();for(const y of[-42,-19,4,25])mancha(x,46,y,22,17,C.base,1);x.restore()}
   dedo(x,[[34,38],[14,18],[-6,2],[-20,-14]],[15,14,12,9.5],C,{unha:1,vira:0,dobra:[.55]});mancha(x,34,38,16,14,C.base,.9)}
 // mão segurando lenço contra o rosto. Origem = centro dos nós dos dedos; pulso para baixo
@@ -73,4 +77,6 @@ export function maoLenco(x,o={}){const C=o.pele||PELE
   for(const[X,L,a]of[[-26,46,-.2],[-7,56,-.06],[13,54,.08],[31,42,.22]])dedo(x,[[X,8],[X+Math.sin(a)*L*.55,-L*.5],[X+Math.sin(a)*L*.7,-L]],[11.5,11.5,9.8],C,{unha:1,dobra:[.45]})
   for(const X of[-24,-6,13,29])mancha(x,X,8,12,11,C.base,.95)
   dedo(x,[[-26,48],[-46,28],[-56,4]],[14,12.5,10],C,{unha:1});mancha(x,-26,46,14,12,C.base,.9)}
+// quanto girar uma mão desenhada 'para cima' para continuar a linha do antebraço
+export const segue=(E,w,k=.85)=>Math.atan2(w[0]-E[0],-(w[1]-E[1]))*k
 export function grau(x,dx,dy,fn,r=0,s=1){x.save();x.translate(dx,dy);x.rotate(r);x.scale(Math.abs(s),s<0?-s:s);if(s<0)x.scale(-1,1);fn(x);x.restore()}

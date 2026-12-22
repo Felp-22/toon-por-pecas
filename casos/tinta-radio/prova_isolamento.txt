@@ -1,0 +1,5 @@
+(node:18144) SecurityWarning: The flag --allow-addons must be used with extreme caution. It could invalidate the permission model.
+(Use `node --trace-warnings ...` to show where the warning was created)
+negado ERR_ACCESS_DENIED referencia_2112/7717812599592635670/7717812599592635670.mp4
+negado ERR_ACCESS_DENIED referencia/7719667328815959318.mp4
+negado ERR_ACCESS_DENIED toon-por-pecas/casos/mary-tifoide/estilo.js
