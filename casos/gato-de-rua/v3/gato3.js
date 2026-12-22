@@ -9,9 +9,11 @@ export function misturar(a, b, u) { const o = { ...a, pel: l3(a.pel, b.pel, u), 
 /* perna de dois ossos: devolve o joelho */
 export function junta(a, b, l1, l2, polo) { const d = b.clone().sub(a); let L = d.length(); const m = (l1 + l2) * .995; if (L > m) { b = a.clone().addScaledVector(d, m / L); d.copy(b).sub(a); L = m; } d.normalize(); const x = (L * L + l1 * l1 - l2 * l2) / (2 * L), h = Math.sqrt(Math.max(0, l1 * l1 - x * x)); const p = polo.clone().addScaledVector(d, -polo.dot(d)).normalize(); return [a.clone().addScaledVector(d, x).addScaledVector(p, h), b]; }
 const V = (a) => v(...a);
-function corpo(p) {
+export function corpo(p) {
   const P = [], pel = V(p.pel), pei = V(p.pei), cab = V(p.cab), s = p.s, rs = p.resp || 0; const meio = pel.clone().lerp(pei, .5).add(v(0, p.lomba * (1 - s * .4), -p.lomba * s * 1.4)); const eixo = pei.clone().sub(pel).normalize();
   const dorso = eixo.clone().cross(v(1, 0, 0)), gi = -Math.atan2(eixo.y, eixo.z); P.push(eli([pel.x, pel.y, pel.z], [.06, .06, .066], { k: .04, rot: [gi, 0, 0] }), cap(pel, meio, .052, .046 + rs * .003, { k: .04, zref: dorso }), cap(meio, pei, .046 + rs * .003, .058, { k: .04, zref: dorso }), eli([pei.x, pei.y, pei.z], [.062 + rs * .003, .068, .066 + rs * .003], { k: .035, rot: [gi, 0, 0] }));
+  /* barriga de quem jantou sete vezes: 0 = magro (some dentro do corpo) */
+  { const g = p.gordo || 0, bz = lerp(0, .035, s) * g; P.push(eli([meio.x + (p.bx || 0) * g, Math.max(lerp(meio.y, s > .5 ? .15 : .165, g) + (p.by || 0) * g, 0), meio.z + bz], [.03 + .15 * g, .03 + .125 * g, .03 + lerp(.165, .13, s) * g], { k: .05, rot: [0, 0, 0] })); }
   const nuca = pei.clone().lerp(cab, .28).add(v(0, .01, -.008)); P.push(cap(pei, nuca, .05, .04, { k: .04 }), cap(nuca, cab, .04, .042, { k: .03 }));
   /* tufo do peito: pontas grandes, uma forma só */
   for (const [x, c, i] of [[0, .072, .026], [.024, .05, .016], [-.026, .056, .018]]) P.push(cap([pei.x + x * .8, pei.y + .035, pei.z + .034], [pei.x + x * 1.5, pei.y + .02 - c, pei.z + .05 + i], .03, .004, { k: .022 }));

@@ -27,13 +27,13 @@ const chinelo = (p) => { const P = []; const lv = (L) => L < 0 ? (p.bate || 0) *
 const R0 = { ab: 0, larg: .05, curva: 0, incl: 0, sobE: [0, 0], sobD: [0, 0], boch: 0, big: 0, bico: 0 };
 const YB = -.072;
 /* cabeça em medidas próprias, centro no meio do crânio */
-function cabeca(p) { p = { ...R0, ...p }; const ab = p.ab, P = []; const bo = p.boch;
-  P.push(eli([0, .035, -.01], [.118, .125, .122], { k: .04 }), eli([.055, -.055, .018], [.082 + bo * .014, .07 - ab * .004, .092], { k: .06 }), eli([-.055, -.055, .018], [.082 + bo * .014, .07 - ab * .004, .092], { k: .06 }), eli([0, -.112 - ab * .088, .052], [.068, .038, .062], { k: .04 }), eli([0, -.10 - ab * .04, .015], [.07, .04 + ab * .04, .055], { k: .04 }), cap([0, -.1, -.02], [0, -.22 - ab * .07, -.03 - ab * .03], .072, .082, { k: .04 }));
+function cabeca(p) { p = { ...R0, ...p }; const ab = p.ab, P = []; const bo = p.boch, jw = p.jow ?? 1;
+  P.push(eli([0, .035, -.01], [.118, .125, .122], { k: .04 }), eli([.055 * jw, -.055, .018], [(.082 + bo * .014) * jw, .07 - ab * .004, .092], { k: .06 }), eli([-.055 * jw, -.055, .018], [(.082 + bo * .014) * jw, .07 - ab * .004, .092], { k: .06 }), eli([0, -.112 - ab * .088, .052], [.068, .038, .062], { k: .04 }), eli([0, -.10 - ab * .04, .015], [.07, .04 + ab * .04, .055], { k: .04 }), cap([0, -.1, -.02], [0, -.22 - ab * .07, -.03 - ab * .03], .072, .082, { k: .04 }));
   for (const L of [1, -1]) P.push(eli([L * .122, .0, -.012], [.018, .036, .026], { k: .012, rot: [0, L * .4, 0] }));
-  P.push(eli([0, -.012, .134], [.034, .03, .036], { k: .022, tag: [0, 1, 0, 0] }));
+  const nz = p.nar ?? 1; P.push(eli([0, -.012, .134 - .012 * (1 - nz)], [.034 * nz, .03 * nz, .036 * nz], { k: .022, tag: [0, 1, 0, 0] }));
   /* bigode: duas asas gordas */
-  const bg = p.big; for (const L of [1, -1]) { P.push(cap([L * .014, -.05 + ab * .006, .125], [L * .062, -.062 + ab * .008 + bg * .012, .104], .0225, .021, { k: .012, tag: [1, 0, 0, 0] }), cap([L * .062, -.062 + ab * .008 + bg * .012, .104], [L * .108, -.052 + ab * .004 + bg * .034, .07], .0205, .004, { k: .012, tag: [1, 0, 0, 0] })); }
-  for (const [L, k] of [[1, 'sobE'], [-1, 'sobD']]) { const [y, r] = p[k]; const cX = L * .05, cY = .088 + y, dx = .032 * Math.cos(r), dy = .032 * Math.sin(r); const pt = (X, Y) => [X, Y, -.01 + .122 * Math.sqrt(Math.max(.05, 1 - (X / .118) ** 2 - ((Y - .035) / .125) ** 2)) + .008]; P.push(cap(pt(cX - L * dx, cY - dy), pt(cX + L * dx, cY + dy), .0155, .0095, { k: .005, tag: [1, 0, 0, 0] })); }
+  const bg = p.big; if (!p.semBig) for (const L of [1, -1]) { P.push(cap([L * .014, -.05 + ab * .006, .125], [L * .062, -.062 + ab * .008 + bg * .012, .104], .0225, .021, { k: .012, tag: [1, 0, 0, 0] }), cap([L * .062, -.062 + ab * .008 + bg * .012, .104], [L * .108, -.052 + ab * .004 + bg * .034, .07], .0205, .004, { k: .012, tag: [1, 0, 0, 0] })); }
+  for (const [L, k] of [[1, 'sobE'], [-1, 'sobD']]) { const [y, r] = p[k]; const cX = L * .05, cY = .088 + y, dx = .032 * Math.cos(r), dy = .032 * Math.sin(r); const pt = (X, Y) => [X, Y, -.01 + .122 * Math.sqrt(Math.max(.05, 1 - (X / .118) ** 2 - ((Y - .035) / .125) ** 2)) + .008]; P.push(cap(pt(cX - L * dx, cY - dy), pt(cX + L * dx, cY + dy), .0155 * (p.sobG ?? 1), .0095 * (p.sobG ?? 1), { k: .005, tag: [1, 0, 0, 0] })); }
   if (ab > .015) { const h = .004 + .036 * ab; P.push(boca([0, YB - h * .8, .1], [p.larg * (1 - .1 * ab), h, .07], p.curva, p.incl, { k: .012, sub: 1 })); } return P; }
 const PINTA_ZE = `uniform float uRub;
 vec3 pintar(vec3 r, vec4 t, float s, inout float rug){ vec3 pel=hx(0xd18a56), c=pel; vec2 q=r.xy; if(r.z>.0){ float bl=1.-smoothstep(.02,.055,length((q-vec2(sign(q.x)*.075,-.035))/vec2(1.,.85))); c=mix(c,hx(0xc9553a),bl*(.45+.5*uRub)); }
@@ -69,3 +69,5 @@ export class Ze extends THREE.Group {
     const r = { ...R0, ...p.rosto }; this.cara.atualizar(r); this.uR.uRub.value = p.rubor || 0; this.oE.pose(p.olhos.E); this.oD.pose(p.olhos.D); this.lingua.visible = r.ab > .14; this.dentes.visible = r.ab > .34; this.dentes.position.set(0, YB - .006, .092); this.dentes.scale.set(.7, r.larg / .06, .7); this.lingua.scale.set(r.larg * .62, .011 + r.ab * .004, .04); this.lingua.position.set(0, YB - (.004 + .036 * r.ab) * 1.3, .062);
     this.mE = braco(c, 1).w; this.mD = braco(c, -1).w; if (p.vassoura) { this.vass.visible = true; const m = this.mD.clone().multiply(mat([0, .075, .03], p.vassoura)); m.decompose(this.vass.position, this.vass.quaternion, this.vass.scale); } else this.vass.visible = false; }
 }
+
+export { tronco, braco, camisa, bracos, pernas, bermuda, chinelo, cabeca as cabecaGente, YB as YBG };
