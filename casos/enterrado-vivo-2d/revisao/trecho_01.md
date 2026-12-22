@@ -57,3 +57,6 @@ O servidor do render só enxerga a pasta `toon-por-pecas`; `referencia` fica for
 
 ## Como foi conferido
 Folhas a 4, 6 e 15 quadros por segundo, checagem automática dos 585 quadros (nenhum preto, nenhum solto) e linhas da área segura por cima de 7 instantes.
+
+## Depois da entrega (só em quadros de teste, ainda sem vídeo e sem nota nova)
+Melhorado: sombra diagonal e escura no fundo da cova, lua do mesmo lado da luz, degradê na roupa, dedos e ombros que atuam, boca pela letra nas falas do homem. Folhas em `previa\luz`.
