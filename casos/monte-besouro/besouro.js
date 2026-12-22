@@ -166,7 +166,7 @@ export function criarBesouro() {
   // olhos
   const branco = new THREE.MeshPhysicalMaterial({ color: '#f4f4f0', roughness: .25, clearcoat: 1, clearcoatRoughness: .08, envMapIntensity: .5 });
   const olhos = [1, -1].map(s => {
-    const g = new THREE.Group(); g.position.set(.120, .072, s * .232); cabeca.add(g); const R = .138;
+    const g = new THREE.Group(); g.position.set(.120, .080, s * .236); cabeca.add(g); const R = .160;
     const o = new THREE.Mesh(new THREE.SphereGeometry(R, 40, 30), branco); o.castShadow = true; g.add(o);
     const olhar = new THREE.Group(); g.add(olhar);
     const calota = (a, k, c, ru) => { const m = new THREE.Mesh(new THREE.SphereGeometry(R * k, 36, 14, 0, Math.PI * 2, 0, a).rotateZ(-Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: c, roughness: ru, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: .4 })); olhar.add(m); return m; };
@@ -195,7 +195,7 @@ export function criarBesouro() {
     const asp = e.aspera || 0, cha = e.chato || 0, ced = e.cede || 0; vestir(asp);
     corpo.position.set(e.x, e.y + ALTURA + e.sobe, e.z || 0); corpo.rotation.set(e.rola || 0, e.giro || 0, e.inclina || 0, 'YZX');
     cabeca.rotation.set(0, e.cabY || 0, e.cabZ || 0); const g = e.grossa;
-    torax.scale.set(1 + .05 * g + .10 * cha, (1 + .28 * g) * (1 - .26 * cha) * (1 - .20 * ced), (1 + .66 * g) * (1 - .22 * cha) * (1 + .05 * ced)); torax.position.y = .02 + .075 * g; barriga.scale.set((1 + .345 * g) * (1 + .16 * cha) * (1 + .075 * (e.virado || 0)), (1 + .52 * g) * (1 - .16 * cha) * (1 - .28 * ced), (1 + 1.21 * g) * (1 - .27 * cha)); barriga.position.y = .06 * g - .15 * (e.virado || 0); cabeca.scale.set(1 + .08 * g, 1 + .08 * g, (1 + .12 * g) * (1 - .06 * cha)); cabeca.position.x = .62 + .03 * g + .035 * cha;
+    torax.scale.set(1 + .05 * g + .10 * cha, (1 + .28 * g) * (1 - .08 * cha) * (1 - .20 * ced), (1 + .66 * g) * (1 - .22 * cha) * (1 + .05 * ced)); torax.position.y = .02 + .075 * g; barriga.scale.set((1 + .345 * g) * (1 + .16 * cha) * (1 + .075 * (e.virado || 0)), (1 + .52 * g) * (1 - .16 * cha) * (1 - .28 * ced), (1 + 1.21 * g) * (1 - .27 * cha)); barriga.position.y = .06 * g - .15 * (e.virado || 0); cabeca.scale.set(1 + .08 * g, 1 + .08 * g, (1 + .12 * g) * (1 - .06 * cha)); cabeca.position.x = .62 + .03 * g + .035 * cha;
     // cascas
     const w = lerp(lerp(FINA.W, GROSSA.W, g), FERRO.W, cha) * (1 + .07 * ced), h = lerp(lerp(FINA.H, GROSSA.H, g), FERRO.H, cha) * (1 - .30 * ced) * (1 - .14 * (e.virado || 0)), L = lerp(lerp(FINA.L, GROSSA.L, g), FERRO.L, cha) * (1 + .03 * ced), T = lerp(FINA.T, GROSSA.T, g);
     for (const m of metades) {
