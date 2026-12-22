@@ -178,7 +178,7 @@ export function criarBesouro() {
     }
     camadas.forEach((c, i) => {
       const q = e.camadas[i]; c.g.visible = q.v; if (!q.v) return;
-      const k = (i + 1) / 3, wi = lerp(FINA.W, GROSSA.W, k), hi = lerp(FINA.H, GROSSA.H, k), Li = lerp(FINA.L, GROSSA.L, k);
+      const k = (i + 1) / 3 * (.04 + .96 * (q.k ?? 1)), wi = lerp(FINA.W, GROSSA.W, k), hi = lerp(FINA.H, GROSSA.H, k), Li = lerp(FINA.L, GROSSA.L, k);
       for (const m of c.h) m.forma({ W: wi, H: hi, L: Li, T: .07, borda: 1.62 - .07 * (i + 1) * (1 - g), laminas: 3, creme: .0, caixa: lerp(2.2, 2.75, k) });
       c.g.position.set(.12, q.a * .30, 0); c.g.rotation.z = -q.a * .50; c.h.forEach(m => m.mesh.position.set(-.12, 0, 0));
     });
