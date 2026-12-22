@@ -1,12 +1,12 @@
-# Junta as partes da narração exatamente como saíram (sem cortar, acelerar nem pôr pausa) e mede os tempos reais de cada frase e palavra.
+# Lê a narração exatamente como saiu (sem cortar, acelerar nem pôr pausa) e mede os tempos reais de cada frase e palavra.
 # Gera voz_final.wav, palavras.txt (palavra|início|fim), encaixe.json (frases), tempo.json (mapa tempo novo -> tempo das cenas)
 # e relatorio_voz.md. Uso (dentro de narracao/): python -I ../montar_voz.py
 import json, subprocess, numpy as np, soundfile as sf
 SR = 44100
 audio, palavras, encaixe, off = [], [], [], 0.0
-for i in (1, 2):
-    al = json.load(open(f'nassif_parte{i}_alinhamento.json', encoding='utf8'))
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'nassif_parte{i}.mp3', '-ac', '1', '-ar', str(SR), '_tmp_in.wav'], check=True)
+for nome in ('nassif_inteiro',):
+    al = json.load(open(f'{nome}_alinhamento.json', encoding='utf8'))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{nome}.mp3', '-ac', '1', '-ar', str(SR), '_tmp_in.wav'], check=True)
     y, _ = sf.read('_tmp_in.wav'); audio.append(y)
     txt, ch = al['texto'], al['alinhamento']['characters']; a0, b0 = al['alinhamento']['character_start_times_seconds'], al['alinhamento']['character_end_times_seconds']
     assert ''.join(ch) == txt
