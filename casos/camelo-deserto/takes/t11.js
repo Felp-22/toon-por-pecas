@@ -90,7 +90,7 @@ export function t11(ctx, t, D, F) {
   ctx.restore();
   // contador de litros, medidor de água e "10 min"
   const aparece = rampa(t, bebe.a, bebe.a + .22), n = Math.min(100, 5 + 5 * Math.floor(enche * 19 + .001)), cheio = suave(t, litros.a, litros.a + .12);
-  medidor(ctx, 136, 296, lerp(.1, 1, enche), 'agua', t, 1, 1.18);
+  medidor(ctx, 136, 296, lerp(lerp(.33, .1, suave(t, F.de, Math.min(F.de + .5, agua.a))), 1, enche), 'agua', t, 1, 1.18);   // abre no nível do plano 10 (um terço), cai ao vermelho antes de "água" e enche ao beber
   if (aparece > 0) { const pulo = 1 + .16 * Math.sin(Math.PI * rampa(t, litros.a, litros.a + .3)) + .03 * Math.sin(enche * 19 * Math.PI * 2) * (1 - cheio);
     ctx.save(); ctx.translate(210, 404); ctx.scale(mola(aparece) * pulo, mola(aparece) * pulo); textoContornado(ctx, `${n} L`, 0, 0, 150, cheio > .5 ? '#FFE500' : '#FFFFFF', { alinha: 'left', contorno: .2 }); ctx.restore(); }
   const min = rampa(t, dez.a, dez.a + .22);

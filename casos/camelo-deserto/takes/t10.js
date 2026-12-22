@@ -12,7 +12,7 @@ const OBJ = [{ tipo: 'tufo', x: 1440, y: 1130, s: .8, semente: 2 }, { tipo: 'tuf
 /* Quantos ciclos de passo faltam para parar (negativo antes, zero depois): anda de t0 até s0 e freia até s1. */
 function ciclos(t, t0, s0, s1, v) { const f = k => { const u = rampa(k, s0, s1); return v * (Math.min(k, s0) - t0 + (s1 - s0) * (u - u * u * u + u * u * u * u / 2)); }; return f(t) - f(s1); }
 
-/* Sol no mesmo jeito do sol dos outros planos (brilho macio): disco claro sem contorno, clarão e raios discretos. */
+/* O sol é o MESMO dos outros planos (ceu() com sol e raiosDe). Aqui só um reforço por cima: clarão amarelo macio que pulsa, sem disco. */
 function solForte(ctx, x, y, r, t, forca) {
   ctx.save(); ctx.translate(x, y);
   const pulso = 1 + .05 * Math.sin(t * 9) * forca, R = r * (1.45 + .4 * forca) * (1 + .04 * Math.sin(t * 6) * forca);   // nada passa de 1,92 r
@@ -61,7 +61,7 @@ export function t10(ctx, t, D, F) {
   const tarde = suave(u, .62, 1);
   const zoom = lerp(1, 1.03, suave(t, F.de, F.ate)), PX = X + 60;
   ctx.save(); camera(ctx, zoom, PX, Y_PES);
-  ceu(ctx, { ...o, sol: [sx, sy], raiosDe: [sx, sy], raioDe: .45, raios: .6 * (1 - tarde) });
+  ceu(ctx, { ...o, sol: [sx, sy], raiosDe: [sx, sy], raioDe: .9, raios: .7 * (1 - tarde) });
   if (tarde > 0) { ctx.fillStyle = linear(ctx, 0, 180, 0, HZ, [[0, `rgba(255,150,70,0)`], [1, `rgba(255,140,50,${.7 * tarde})`]]); ctx.fillRect(-200, -200, 1500, HZ + 200); }
   nuvem(ctx, 900 - (t - F.de) * 12, 330, 1.0); nuvem(ctx, 520 - (t - F.de) * 9, 545, .6);
   solForte(ctx, sx, sy, 64, t, .45 + .35 * quenteK);
@@ -87,7 +87,7 @@ export function t10(ctx, t, D, F) {
   for (const [cor, lw] of [['#1E1410', 12], ['#fff', 5]]) { ctx.strokeStyle = cor; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(166, 650); ctx.quadraticCurveTo(170, (650 + yL) / 2, xL, yL); ctx.stroke(); }
   ctx.fillStyle = '#1E1410'; ctx.beginPath(); ctx.arc(xL, yL, 13, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(xL, yL, 7.5, 0, 7); ctx.fill(); ctx.restore();
   termometro(ctx, 166, 296, nivel, t, 1, 1.5);
-  medidor(ctx, 318, 296, .94, 'agua', t, 1, 1.18);
+  medidor(ctx, 318, 296, .33, 'agua', t, 1, 1.18);                       // um terço, parado: ele não gasta água suando (não é "encheu")
   certo(ctx, 392, 392, 30, (t - guarda.a - .1) / .3);
   semSuor(ctx, 452, 716, 66, (t - lutar.a) / .3, 1 - suave(t, deixe.a - .1, deixe.a + .15));
 }

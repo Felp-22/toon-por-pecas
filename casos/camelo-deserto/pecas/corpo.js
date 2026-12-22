@@ -14,7 +14,9 @@ export function gorduraNoCorpo(ctx, saida, k, cresce = 1, t = 0, pal = GORDURA) 
   if (cresce <= 0 || !saida.corpo) return;
   const pts = CAPA.map((p, i) => { const q = CORCOVA[i], mexe = (1 - k) * 5; return [lerp(p[0], q[0], k) + Math.sin(t * 3 + i * 1.7) * mexe, lerp(p[1], q[1], k) + Math.cos(t * 2.6 + i * 2.3) * mexe]; });
   ctx.save(); ctx.setTransform(saida.corpo); ctx.translate(0, lerp(120, 0, k)); ctx.scale(lerp(.25, 1, cresce), lerp(.2, 1, cresce)); ctx.translate(0, -lerp(120, 0, k));
-  ctx.globalAlpha *= clamp(cresce * 3); massa(ctx, pts, pal, { giroBrilho: -.2 });
+  ctx.globalAlpha *= clamp(cresce * 3); massa(ctx, pts, pal, { brilho: false });
+  { let x0 = 1e9, y0 = 1e9, x1 = -1e9; for (const [x, y] of pts) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); }   // brilho macio por dentro, sem risco (o brilho oval da massa saía com contorno e parecia uma tampa)
+    const bx = lerp(x0, x1, .38), by = y0 + (x1 - x0) * .2, br = (x1 - x0) * .3; ctx.save(); curva(ctx, pts); ctx.clip(); ctx.fillStyle = radial(ctx, bx, by, 0, br, [[0, 'rgba(255,255,236,.6)'], [1, 'rgba(255,255,236,0)']]); ctx.fillRect(bx - br, by - br, br * 2, br * 2); ctx.restore(); }
   if (k < .6) { ctx.globalAlpha *= 1 - k / .6; ctx.strokeStyle = 'rgba(170,120,20,.55)'; ctx.lineWidth = 4; ctx.lineCap = 'round';                // dobras da capa
     for (const [x, y, r] of [[-200, 40, 70], [-20, 90, 90], [170, 30, 70], [-110, -90, 60], [80, -100, 64]]) { ctx.beginPath(); ctx.arc(x, y, r, .5, 2.3); ctx.stroke(); } }
   ctx.restore();
