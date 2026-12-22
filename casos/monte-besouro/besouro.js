@@ -43,9 +43,9 @@ export class MeiaCasca {
     comUV(this.m); this.mesh = new THREE.Mesh(this.m.geo, mat || verniz()); this.mesh.castShadow = this.mesh.receiveShadow = true; this.mesh.frustumCulled = false;
   }
   /* W,H,L = meia largura, altura, comprimento; T = espessura; xf = frente; borda = ângulo da borda lateral */
-  forma({ W, H, L, T, xf = .12, borda = 1.62, dentes = 0, creme = 0, laminas = 3, claro = 1, caixa = N_PERFIL, aspera = 0, trinca = 0 }) {
+  forma({ W, H, L, T, xf = .12, borda = 1.62, dentes = 0, creme = 0, laminas = 3, claro = 1, caixa = N_PERFIL, aspera = 0, trinca = 0, aba = 0 }) {
     const mp = this.mesh.material, tx = trinca > .02 ? TRINCAS[Math.min(2, Math.floor(trinca * 2.99))] : BRANCO; if (mp.map !== tx) mp.map = tx;
-    const chave = [W, H, L, T, xf, borda, dentes, creme, laminas, claro, caixa, aspera].map(v => v.toFixed(4)).join(); if (chave === this.k) return; this.k = chave;
+    const chave = [W, H, L, T, xf, borda, dentes, creme, laminas, claro, caixa, aspera, aba].map(v => v.toFixed(4)).join(); if (chave === this.k) return; this.k = chave;
     const { m, lado } = this; const c = { r: 0, g: 0, b: 0 };
     if (aspera > 0 && !this.cal) { this.cal = new Float32Array(NU * NV); this.cz = new Float32Array(NU * NV * 3); for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) { const q = i / (NU - 1), u = q < .82 ? q * 1.06 : .8692 + (1 - .8692) * Math.sin((q - .82) / .18 * Math.PI / 2), pf = perfil(S0 + (1 - S0) * u), an = Math.pow(j / (NV - 1), 1.7) * 1.62, X = u * 1.9, Y = an * .72 * (.12 + .88 * pf) + (1 - pf) * .5, h = calombo(X * 6.4 + 20 * lado, Y * 6.4 + 50), k = i * NV + j; this.cal[k] = h + .38 * calombo(X * 14 + 9, Y * 14 + 20 * lado) + .10 * (fbm(X * 17, Y * 17) - .5); this.cz.set(cinza(X + 3 * lado, Y * 1.4, h), k * 3); } }
     const A = .084 * dentes, B = .42 * dentes;
@@ -73,7 +73,7 @@ export class MeiaCasca {
         m.p(1, i, j, xi, Math.min(yi, y * (1 - T * .5) + .0), zi, ESCURO.r, ESCURO.g, ESCURO.b);
         if (j === 0) for (let w = 0; w < 13; w++) { const kw = w / 12, par = Math.floor(kw * laminas * 2 + .001) % 2, l = par ? LAMINA : DENTE; const y1 = Math.min(yi, y * (1 - T * .5));
           m.p(2, i, w, lerp(x, xi, kw), lerp(y, y1, kw), lerp(z, z, kw), l.r * (creme * .75 + .25), l.g * (creme * .75 + .25), l.b * (creme * .75 + .25)); }
-        if (j === NV - 1) for (let w = 0; w < 7; w++) { const kw = w / 6, l0 = w % 3 === 1 ? LAMINA : CREME, l = ka ? l0.clone().lerp(CZ1, .72 * ka) : l0; m.p(3, i, w, lerp(x, xi, kw * .30), y - T * .26 * kw * Math.min(1, p * 1.4), lerp(z, zi, kw * .28), l.r * .62, l.g * .58, l.b * .50); }
+        if (j === NV - 1) for (let w = 0; w < 7; w++) { const kw = w / 6, l0 = w % 3 === 1 ? LAMINA : CREME, l = ka ? l0.clone().lerp(CZ1, .72 * ka) : l0; m.p(3, i, w, lerp(x, xi, kw * .30), y - T * .26 * kw * Math.min(1, p * 1.4), lerp(z, zi, kw * .28), lerp(l.r * .62, MARROM.r * 1.5, aba), lerp(l.g * .58, MARROM.g * 1.5, aba), lerp(l.b * .50, MARROM.b * 1.5, aba)); }
         if (i === 0) for (let w = 0; w < 7; w++) { const kw = w / 6, l0 = w % 3 === 2 ? LAMINA : CREME, l = ka ? l0.clone().lerp(CZ1, .55 * ka) : l0; m.p(4, w, j, lerp(x, xi, kw), lerp(y, Math.min(yi, y * (1 - T * .5)), kw), lerp(z, zi, kw), l.r, l.g, l.b); }
       }
     }
@@ -193,11 +193,11 @@ export function criarBesouro() {
     const asp = e.aspera || 0, cha = e.chato || 0, ced = e.cede || 0; vestir(asp);
     corpo.position.set(e.x, e.y + ALTURA + e.sobe, e.z || 0); corpo.rotation.set(e.rola || 0, e.giro || 0, e.inclina || 0, 'YZX');
     cabeca.rotation.set(0, e.cabY || 0, e.cabZ || 0); const g = e.grossa;
-    torax.scale.set(1 + .05 * g + .10 * cha, (1 + .28 * g) * (1 - .10 * cha) * (1 - .20 * ced), (1 + .66 * g) * (1 - .22 * cha) * (1 + .05 * ced)); torax.position.y = .02 + .075 * g; barriga.scale.set((1 + .345 * g) * (1 + .16 * cha), (1 + .52 * g) * (1 - .16 * cha) * (1 - .28 * ced), (1 + 1.21 * g) * (1 - .27 * cha)); barriga.position.y = .06 * g; cabeca.scale.set(1 + .15 * g, 1 + .15 * g, (1 + .26 * g) * (1 - .10 * cha)); cabeca.position.x = .62 + .03 * g + .035 * cha;
+    torax.scale.set(1 + .05 * g + .10 * cha, (1 + .28 * g) * (1 - .10 * cha) * (1 - .20 * ced), (1 + .66 * g) * (1 - .22 * cha) * (1 + .05 * ced)); torax.position.y = .02 + .075 * g; barriga.scale.set((1 + .345 * g) * (1 + .16 * cha), (1 + .52 * g) * (1 - .16 * cha) * (1 - .28 * ced), (1 + 1.21 * g) * (1 - .27 * cha)); barriga.position.y = .06 * g - .15 * (e.virado || 0); cabeca.scale.set(1 + .15 * g, 1 + .15 * g, (1 + .26 * g) * (1 - .10 * cha)); cabeca.position.x = .62 + .03 * g + .035 * cha;
     // cascas
-    const w = lerp(lerp(FINA.W, GROSSA.W, g), FERRO.W, cha) * (1 + .07 * ced), h = lerp(lerp(FINA.H, GROSSA.H, g), FERRO.H, cha) * (1 - .30 * ced), L = lerp(lerp(FINA.L, GROSSA.L, g), FERRO.L, cha) * (1 + .03 * ced), T = lerp(FINA.T, GROSSA.T, g);
+    const w = lerp(lerp(FINA.W, GROSSA.W, g), FERRO.W, cha) * (1 + .07 * ced), h = lerp(lerp(FINA.H, GROSSA.H, g), FERRO.H, cha) * (1 - .30 * ced) * (1 - .14 * (e.virado || 0)), L = lerp(lerp(FINA.L, GROSSA.L, g), FERRO.L, cha) * (1 + .03 * ced), T = lerp(FINA.T, GROSSA.T, g);
     for (const m of metades) {
-      m.c.forma({ W: w, H: h, L, T, dentes: e.dentes, creme: e.creme, laminas: 3, caixa: lerp(2.2, 2.75, g) + .5 * cha, aspera: asp, trinca: e.trinca || 0 });
+      m.c.forma({ W: w, H: h, L, T, dentes: e.dentes, creme: e.creme, laminas: 3, caixa: lerp(2.2, 2.75, g) + .5 * cha, aspera: asp, trinca: e.trinca || 0, aba: Math.round((e.virado || 0) * 8) / 8 });
       const ab = e.abre; m.g.position.set(.12 + (e.vao ? -.02 * Math.min(1, e.vao * 6) : 0), h * .55 * (ab > 0 ? 1 : 0), m.s * (e.vao + .05 * ab));
       const rc = (e.racha || 0) + .10 * ced * (e.solta ?? 0); if (rc > 0) { m.g.position.y += w * Math.sin(rc); m.g.position.z += m.s * w * (1 - Math.cos(rc)); }
       m.g.rotation.set(-m.s * ab * .42 + m.s * rc, m.s * ab * .50, -ab * .30, 'YZX'); m.c.mesh.position.set(-.12, ab > 0 ? -h * .55 : 0, 0);
@@ -224,14 +224,14 @@ export function criarBesouro() {
     // pernas
     corpo.updateMatrixWorld(true); const inv = 1 / (raiz.scale.y || 1);
     for (const p of pernas) {
-      const hx = [.40, .10, -.34][p.i], hz = [.22, .30, .30][p.i] * (1 + .12 * g), h0 = V(hx, -.09, p.lado * hz); h0.applyEuler(corpo.rotation).add(corpo.position);
+      const hx = [.40, .10, -.34][p.i], hz = [.22, .30, .30][p.i] * (1 + .12 * g), h0 = V(hx, -.09 - (p.i ? .15 : 0) * (e.virado || 0), p.lado * hz); h0.applyEuler(corpo.rotation).add(corpo.position);
       const casa = V([.66, .12, -.72][p.i], 0, p.lado * [.50, .74, .66][p.i] * (1 + .58 * g)), passo = e.passo || .34, off = ((p.i + (p.lado > 0 ? 0 : 1)) % 2) * .5;
       const s = e.dist / passo + off, n = Math.floor(s), f = s - n, k = suave(.55, 1, f);
       const cg = Math.cos(e.giro || 0), sg = Math.sin(e.giro || 0);
       const chao = V(e.x + casa.x + (n + k - s) * passo + .25 * passo, .012 + (e.alto || .10) * Math.sin(k * Math.PI), (e.z || 0) + casa.z);
       if (e.giro) { const dx = chao.x - e.x, dz = casa.z; chao.x = e.x + dx * cg + dz * sg; chao.z = (e.z || 0) - dx * sg + dz * cg; }
       const w2 = e.tempo * 13 + p.i * 2.1 + p.lado, pd = e.pende || 0, ar = V(lerp([.62, .06, -.62][p.i], [.50, .06, -.50][p.i], pd) + .10 * Math.sin(w2) * (1 - .55 * pd), lerp(-.50, -.76, pd) + .07 * Math.cos(w2) * (1 - .6 * pd), p.lado * lerp([.42, .56, .52][p.i], [.40, .50, .46][p.i], pd)).applyEuler(corpo.rotation).add(corpo.position);
-      const enc = e.encolhe || 0; if (enc > 0) { const jt = V([.60, .10, -.34][p.i] , -.175 - .02 * p.i, p.lado * [.10, .13, .10][p.i]).applyEuler(corpo.rotation).add(corpo.position); ar.lerp(jt, enc); }
+      const enc = e.encolhe || 0; if (enc > 0) { const jt = V([.60, .10, -.34][p.i] , -.175 - .02 * p.i - (p.i ? .16 : 0) * (e.virado || 0), p.lado * [.10, .13, .10][p.i]).applyEuler(corpo.rotation).add(corpo.position); ar.lerp(jt, enc); }
       const pe = chao.lerp(ar, e.ar || 0); if (e.mao && p.i === 0 && p.lado === e.mao.lado) pe.lerp(V(e.mao.x, e.mao.y, e.mao.z).applyEuler(corpo.rotation).add(corpo.position), e.mao.k);
       const cima = V([.25, 0, -.25][p.i], 1, p.lado * .9); if (e.mao && p.i === 0 && p.lado === e.mao.lado) cima.lerp(V(.25, -.35, p.lado), e.mao.k); cima.applyEuler(corpo.rotation);
       p.pose(h0, pe, cima);
