@@ -1,0 +1,168 @@
+{
+ "trilha_rel": -21,
+ "silencios_trilha": [
+  [
+   33.06,
+   33.66
+  ],
+  [
+   58.72,
+   59.12
+  ]
+ ],
+ "efeitos": [
+  {
+   "arq": "ambiente_subaquatico",
+   "t": 0,
+   "rel": -23,
+   "dur": 10.68,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "casco_metal",
+   "t": 0.3,
+   "rel": -17
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 2.3,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "bolhas",
+   "t": 6.16,
+   "rel": -17
+  },
+  {
+   "arq": "onda_tempestade",
+   "t": 14.48,
+   "rel": -16
+  },
+  {
+   "arq": "raspao_rocha",
+   "t": 17.46,
+   "rel": -17
+  },
+  {
+   "arq": "mergulho",
+   "t": 20.48,
+   "rel": -17
+  },
+  {
+   "arq": "bolhas",
+   "t": 21.28,
+   "rel": -17
+  },
+  {
+   "arq": "ambiente_subaquatico",
+   "t": 20.48,
+   "rel": -23,
+   "dur": 30.68,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "casco_metal",
+   "t": 24.16,
+   "rel": -17
+  },
+  {
+   "arq": "gota_caverna",
+   "t": 28.14,
+   "rel": -17
+  },
+  {
+   "arq": "tique_taque",
+   "t": 29.76,
+   "rel": -20,
+   "dur": 2.2,
+   "sai": 0.3
+  },
+  {
+   "arq": "clique_lanterna",
+   "t": 32.96,
+   "rel": -17
+  },
+  {
+   "arq": "nado_lento",
+   "t": 34.72,
+   "rel": -20,
+   "dur": 2.4,
+   "sai": 0.4
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 37.12,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "respiracao_capacete",
+   "t": 41.3,
+   "rel": -17
+  },
+  {
+   "arq": "respiracao_capacete",
+   "t": 44.2,
+   "rel": -17
+  },
+  {
+   "arq": "bolhas",
+   "t": 42.8,
+   "rel": -17
+  },
+  {
+   "arq": "carimbo",
+   "t": 49.56,
+   "rel": -17
+  },
+  {
+   "arq": "casco_metal",
+   "t": 51.66,
+   "rel": -17
+  },
+  {
+   "arq": "tique_taque",
+   "t": 51.76,
+   "rel": -20,
+   "dur": 3.6,
+   "sai": 0.4
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 59.12,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "ambiente_mata",
+   "t": 62.56,
+   "rel": -25,
+   "dur": 3.4,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "passos_terra",
+   "t": 62.86,
+   "rel": -20,
+   "dur": 1.8,
+   "sai": 0.3
+  },
+  {
+   "arq": "carimbo",
+   "t": 71.24,
+   "rel": -18
+  },
+  {
+   "arq": "ambiente_subaquatico",
+   "t": 73.14,
+   "rel": -24,
+   "dur": 2.86,
+   "entra": 0.3,
+   "sai": 0.4
+  }
+ ]
+}
