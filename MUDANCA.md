@@ -54,3 +54,9 @@ Vídeos maiores ficam só no PC, fora do git: `casos/pescador-cenote/saida/trech
 - **O quê:** vídeo novo da continuação, com o mesmo mundo e personagens (importa `pecas.js`, `graficos.js` e `estilo.js` da parte 1); as cenas saem direto dos tempos da narração. Na parte 1 saiu o cabo-guia laranja.
 - **Por quê:** roteiro aprovado pelo Orquestrador, com fonte em cada fato; o texto final não fala em cabo.
 - **Próximos vídeos:** uma continuação pode ser feita só com um `filme.js` novo, sem redesenhar o mundo.
+
+## 22/12: parte 2, imagem refeita
+
+- **Antes:** quase toda na mesma gruta escura, com o mundo 3D. **Depois:** 35 planos desenhados em tela cheia (`takes/filme.js`): closes, mapa, pensamentos, mãos, vista de cima, túnel. Mesma voz e mesmo som. A versão anterior fica em `takes/filme_v1.js`.
+- **Por quê:** o Orquestrador achou a imagem repetitiva e escura.
+- **Próximos vídeos:** cena parada em um lugar pede planos fechados e recursos novos a cada 3 a 5 s.
