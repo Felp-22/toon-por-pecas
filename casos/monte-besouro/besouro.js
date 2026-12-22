@@ -3,9 +3,9 @@ import * as THREE from 'three';
 import { Malha, clamp, lerp, suave, fbm, ruido, cor } from './util.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
-const MARROM = cor('#3a2105'), ESCURO = cor('#1d0f04'), OLIVA = cor('#443a0e'), CREME = cor('#ead9a6'), LAMINA = cor('#7a6c38'), PERNA = cor('#87501a');
+const MARROM = cor('#4a2c09'), ESCURO = cor('#1d0f04'), OLIVA = cor('#443a0e'), CREME = cor('#ead9a6'), LAMINA = cor('#7a6c38'), PERNA = cor('#87501a');
 
-export const verniz = (o = {}) => new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .48, clearcoat: 1, clearcoatRoughness: .10, envMapIntensity: .34, side: THREE.DoubleSide, ...o });
+export const verniz = (o = {}) => new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .48, clearcoat: 1, clearcoatRoughness: .17, envMapIntensity: .34, side: THREE.DoubleSide, ...o });
 
 /* perfil da casca ao longo do comprimento: frente truncada, traseira arredondada */
 const N_PERFIL = 2.2;
@@ -32,7 +32,7 @@ export class MeiaCasca {
   forma({ W, H, L, T, xf = .12, borda = 1.62, dentes = 0, creme = 0, laminas = 3, claro = 1, caixa = N_PERFIL }) {
     const chave = [W, H, L, T, xf, borda, dentes, creme, laminas, claro, caixa].map(v => v.toFixed(4)).join(); if (chave === this.k) return; this.k = chave;
     const { m, lado } = this; const c = { r: 0, g: 0, b: 0 };
-    const A = .066 * dentes, B = .42 * dentes;
+    const A = .084 * dentes, B = .42 * dentes;
     for (let i = 0; i < NU; i++) {
       const q = i / (NU - 1), u = q < .82 ? q * 1.06 : .8692 + (1 - .8692) * Math.sin((q - .82) / .18 * Math.PI / 2); // mais pontos no fim curvo
       const th = Math.PI * 2 * (u - .055) / .80 * NT / 1.0, jan = suave(.035, .09, u) * (1 - suave(.84, .875, u));
@@ -46,7 +46,7 @@ export class MeiaCasca {
         const sulco = 1 - vinco * .055 * suave(.0, .10, d) * (1 - suave(.16, .52, d)) + dentes * jan * .020 * (1 - suave(0, .30, d)) * (1 - vinco);
         // borda lateral desce reta, para uma casca vestir a outra sem atravessar
         const cf = Math.cos(f), sf = Math.sin(f), canto = .17 * sf * sf * Math.pow(1 - uu, 3); x -= canto; const y = H * pH * cf * sulco, z = W * p * sf * sulco;
-        madeira(c, x, Math.abs(f) + lado * .3 + 2, claro * (1 - .28 * suave(.95, 1.6, Math.abs(f))));
+        madeira(c, x, Math.abs(f) + lado * .3 + 2, claro * (1 - .74 * suave(.45, 1.45, Math.abs(f))));
         const kc = creme * (1 - suave(.07, .20, d * Math.max(p, .3) * W / .7)) * suave(0, .03, u) , kv = vinco * suave(.08, .14, d) * (1 - suave(.22, .48, d)) * .45;
         const em = lerp(.40 + .60 * suave(.004, .020, d), .30 + .70 * suave(.006, .026, d), dentes);
         const r = em * lerp(c.r * (1 - kv), CREME.r, kc), g = em * lerp(c.g * (1 - kv), CREME.g, kc), b = em * lerp(c.b * (1 - kv), CREME.b, kc);
@@ -83,8 +83,8 @@ function bola(rx, ry, rz, e = 2.25, fr = 0) {
   for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
     const a = i / (nu - 1) * Math.PI, f = j / (nv - 1) * Math.PI * 2 - Math.PI, k = 2 / e;
     const x = rx * sg(Math.cos(a), k), s = Math.pow(Math.sin(a), k), y = ry * s * sg(Math.cos(f), 1), z = rz * s * sg(Math.sin(f), 1) * (1 + fr * x / rx);
-    madeira(c, x + 3, f, 1); const q = suave(-ry * .25, -ry * .7, y);
-    m.p(0, i, j, x, y, z, lerp(c.r, OLIVA.r, q), lerp(c.g, OLIVA.g, q), lerp(c.b, OLIVA.b, q));
+    madeira(c, x + 3, f, 1); const q = suave(-ry * .25, -ry * .7, y), es = 1 - .62 * suave(.5, 1.6, Math.abs(f));
+    m.p(0, i, j, x, y, z, lerp(c.r * es, OLIVA.r * .6, q), lerp(c.g * es, OLIVA.g * .6, q), lerp(c.b * es, OLIVA.b * .6, q));
   }
   m.pronto(); return m.geo;
 }
@@ -129,7 +129,7 @@ function asa() { // asa de trás: membrana com nervuras
 }
 
 export const FINA = { W: .455, H: .475, L: 1.27, T: .035 };
-export const GROSSA = { W: .83, H: .69, L: 1.62, T: .15 };
+export const GROSSA = { W: .93, H: .70, L: 1.62, T: .15 };
 export const ALTURA = .40; // altura do corpo em pé
 
 export function criarBesouro() {
@@ -167,7 +167,7 @@ export function criarBesouro() {
   function pose(e) {
     corpo.position.set(e.x, e.y + ALTURA + e.sobe, e.z || 0); corpo.rotation.set(e.rola || 0, e.giro || 0, e.inclina || 0, 'YZX');
     cabeca.rotation.set(0, e.cabY || 0, e.cabZ || 0); const g = e.grossa;
-    torax.scale.set(1 + .05 * g, 1 + .52 * g, 1 + .52 * g); cabeca.scale.setScalar(1 + .15 * g); cabeca.position.x = .62 + .03 * g;
+    torax.scale.set(1 + .05 * g, 1 + .28 * g, 1 + .66 * g); torax.position.y = .02 + .075 * g; barriga.scale.set(1, 1 + .52 * g, 1 + .85 * g); barriga.position.y = .06 * g; cabeca.scale.set(1 + .15 * g, 1 + .15 * g, 1 + .26 * g); cabeca.position.x = .62 + .03 * g;
     // cascas
     const w = lerp(FINA.W, GROSSA.W, g), h = lerp(FINA.H, GROSSA.H, g), L = lerp(FINA.L, GROSSA.L, g), T = lerp(FINA.T, GROSSA.T, g);
     for (const m of metades) {
@@ -188,7 +188,7 @@ export function criarBesouro() {
       o.palp.rotation.set(0, -o.s * .75, lerp(-1.75, .78 + (e.susto || 0) * .35, aberto), 'YZX');
     }
     for (const a of antenas) for (let k = 0; k < nA; k++) {
-      const q = (k + .5) / nA, o = e.ant || 0, b = q * 1.0, y = .03 + .22 * Math.sin(q * 1.6) * (1 + o) - .10 * q * q, z = a.s * (.055 + .34 * q * (1 + .25 * o) + .035 * Math.sin(e.tempo * 5 + q * 3 + a.s) * q), xx = .25 + b * .78;
+      const q = (k + .5) / nA, o = e.ant || 0, b = q * 1.0, y = .03 + .22 * Math.sin(q * 1.6) * (1 + o) - .10 * q * q, z = a.s * (.055 + .34 * q * (1 + .25 * o) + .035 * Math.sin(e.tempo * 5 + q * 3 + a.s) * q), xx = .25 + b * .64;
       P.set(xx, y + .03 * Math.sin(e.tempo * 6.3 + q * 2.6 + a.s * 2) * q, z); const r = lerp(.0175, .0125, q); S.set(.031, r, r);
       Q.setFromUnitVectors(V(1, 0, 0), V(.78, .22 * 1.6 * Math.cos(q * 1.6) - .2 * q, a.s * .34).normalize()); M4.compose(P, Q, S); a.inst.setMatrixAt(k, M4);
     }
@@ -198,7 +198,7 @@ export function criarBesouro() {
     corpo.updateMatrixWorld(true); const inv = 1 / (raiz.scale.y || 1);
     for (const p of pernas) {
       const hx = [.40, .10, -.34][p.i], hz = [.22, .30, .30][p.i] * (1 + .12 * g), h0 = V(hx, -.09, p.lado * hz); h0.applyEuler(corpo.rotation).add(corpo.position);
-      const casa = V([.66, .12, -.72][p.i], 0, p.lado * [.50, .74, .66][p.i] * (1 + .40 * g)), passo = .34, off = ((p.i + (p.lado > 0 ? 0 : 1)) % 2) * .5;
+      const casa = V([.66, .12, -.72][p.i], 0, p.lado * [.50, .74, .66][p.i] * (1 + .58 * g)), passo = .34, off = ((p.i + (p.lado > 0 ? 0 : 1)) % 2) * .5;
       const s = e.dist / passo + off, n = Math.floor(s), f = s - n, k = suave(.55, 1, f);
       const cg = Math.cos(e.giro || 0), sg = Math.sin(e.giro || 0);
       const chao = V(e.x + casa.x + (n + k - s) * passo + .25 * passo, .012 + .10 * Math.sin(k * Math.PI), (e.z || 0) + casa.z);

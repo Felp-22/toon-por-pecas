@@ -42,13 +42,13 @@ for (const [l, s] of [[sol, 2048], [abo, 1024]]) { l.castShadow = true; l.shadow
 const K = (t, giro, alt, dist, ax, ay, az, fov, rolo = 0, sobe = 0) => ({ t, giro, alt, dist, ax, ay, az, fov, rolo, sobe });
 const CAM = [
   K(0, 24, -22, 8.4, 0, -.10, 0, 44), K(.45, 34, -4, 7.4, 0, -.1, 0, 44), K(T.pousa - .10, 42, 11, 6.8, 0, .25, 0, 44), K(T.pousa + .16, 40, 12, 6.8, .05, .05, 0, 42),
-  K(T.pousa + .85, 37, 9, 9.0, 0, .75, 0, 42), K(T.esmaga - .06, 33, 11, 9.0, .1, .60, 0, 42), K(T.esmaga + .22, 30, 21, 7.8, 0, .10, 0, 42), K(REB1 - .06, 31, 18, 6.6, 0, .15, 0, 42),
+  K(T.pousa + .85, 37, 9, 9.0, 0, .75, 0, 42), K(T.esmaga - .06, 33, 11, 9.0, .1, .60, 0, 42), K(T.esmaga + .22, 30, 21, 9.6, 0, .10, 0, 42), K(REB1 - .06, 31, 18, 8.6, 0, .15, 0, 42),
   K(REB1 + .50, 4, 7, 5.9, -.10, .72, 0, 40), K(T.engrossa + .1, 2, 6, 7.0, -.24, .85, 0, 40), K(T.c2 + .1, -14, 7, 6.8, -.28, .85, 0, 40), K(T.comp - .16, -18, 6, 6.4, -.28, .80, 0, 40),
-  K(T.c3 - .02, 27, 5, 7.2, -.16, .86, 0, 40), K(T.agora - .30, 33, 4, 6.6, -.16, .74, 0, 40),
-  K(T.agora + .30, 6, 6, 10.4, .46, 1.62, 0, 42), K(T.bico, 11, 6, 9.8, .38, 1.55, 0, 42), K(T.quica + .35, 16, 7, 9.4, .30, 1.50, 0, 42),
+  K(T.c3 - .02, 27, 5, 8.3, -.22, .86, 0, 40), K(T.agora - .30, 33, 4, 7.6, -.20, .74, 0, 40),
+  K(T.agora + .30, 6, 6, 10.4, .34, 1.62, 0, 42), K(T.bico, 11, 6, 9.8, .30, 1.55, 0, 42), K(T.quica + .35, 16, 7, 9.4, .24, 1.50, 0, 42),
   K(T.mas + .22, 34, 9, 7.9, -.42, .95, 0, 42), K(T.asas, 41, 9, 7.6, -.44, .98, 0, 42), K(T.levanta + .30, 26, 17, 6.8, -.30, .85, 0, 42), K(T.entao2 - .02, 18, 24, 5.0, -.05, .62, 0, 42),
   K(T.capas + .02, -8, 80, 6.8, .0, .55, 0, 40, 58, .075), K(T.fecham - .1, 0, 86, 6.4, .0, .55, 0, 40, 82, .075), K(T.travam + .15, 0, 86, 6.2, -.02, .55, 0, 40, 96, .072), K(T.quebra - .02, 0, 85, 6.5, .0, .55, 0, 40, 103, .055),
-  K(T.quebra + .52, 48, 20, 6.4, -.12, .62, 0, 42, 0), K(DUR, 56, 15, 5.7, -.10, .68, 0, 42, 0)];
+  K(T.quebra + .52, 48, 20, 7.0, -.22, .62, 0, 42, 0), K(DUR, 54, 14, 6.4, -.22, .68, 0, 42, 0)];
 const campo = (n) => trilha(CAM.map(k => [k.t, k[n]]));
 const cam = Object.fromEntries(['giro', 'alt', 'dist', 'ax', 'ay', 'az', 'fov', 'rolo', 'sobe'].map(n => [n, campo(n)]));
 
@@ -87,7 +87,7 @@ function montar(t) {
   /* emenda de quebra-cabeça */
   const dentes = suave(T.capas + .02, T.fecham - .22, t);
   const vao = t < T.entao2 ? 0 : .185 * suave(T.entao2 + .10, T.capas + .04, t) * lerp(1, .42, suave(T.fecham - .05, T.travam - .20, t)) * (1 - cai(T.travam - .16, T.travam, t));
-  const creme = suave(T.capas - .1, T.capas + .2, t) * (1 - .72 * suave(T.travam + .05, T.travam + .35, t)) * (1 - suave(T.quebra - .30, T.quebra - .02, t));
+  const creme = suave(T.capas - .1, T.capas + .2, t) * (1 - .45 * suave(T.travam + .05, T.travam + .35, t)) * (1 - suave(T.quebra - .30, T.quebra - .02, t));
   let pisca = 0; for (const p of pisc) pisca = Math.max(pisca, 1 - Math.min(1, Math.abs(t - p - .05) / .085)); pisca = suave(.05, .75, pisca);
   if (tau > T.esmaga && t < REB1) pisca = 0;
   const triste = suave(T.levanta + .2, T.levanta + .4, t) * (1 - suave(T.capas, T.fecham, t)); pisca = Math.max(pisca, .38 * triste);
@@ -106,7 +106,7 @@ function montar(t) {
   passaro.g.visible = t > T.agora - .35 && t < T.mas + .25;
   if (passaro.g.visible) {
     const chega = 1 - suave(T.agora - .35, T.agora + .12, t), foge = suave(T.quica + .42, T.mas + .12, t);
-    const alvoB = V(-.36, TOPO, 0), angP = -Math.PI / 2 - .22, HP = [alvoB.x - Math.cos(angP) * (BICO + .45), alvoB.y - Math.sin(angP) * (BICO + .45)];
+    const alvoB = V(-.36, TOPO, 0), angP = -Math.PI / 2 - .22, HP = [alvoB.x - Math.cos(angP) * (BICO + .55), alvoB.y - Math.sin(angP) * (BICO + .55)];
     const bic = (q, rec) => { const a = cai(q - .15, q, t), r = suave(q + .05, q + rec + .03, t); return a * (1 - r); };
     const p1 = bic(T.bica, .20), p2 = bic(T.bico, .20), p3 = bic(T.quica, .16), p = Math.max(p1, p2, p3); const tonto = t > T.quica ? pancada(t, T.quica + .16, .5) * .5 : 0;
     const H0 = [.55, 3.45], armado = suave(T.agora + .1, T.agora + .4, t);
@@ -126,7 +126,7 @@ function montar(t) {
   const pos = V(alvo.x + Math.sin(gi) * Math.cos(al) * D, alvo.y + Math.sin(al) * D, alvo.z + Math.cos(gi) * Math.cos(al) * D); pos.y = Math.max(pos.y, .28);
   const frente = alvo.clone().sub(pos).normalize(), cima = al > 1.2 ? V(-Math.sin(gi), 0, -Math.cos(gi)) : V(0, 1, 0); const u0 = cima.clone().addScaledVector(frente, -cima.dot(frente)).normalize(); u0.applyAxisAngle(frente, ro);
   sBes = x;
-  return { pos, alvo, up: u0, fov: cam.fov(t), lente: .030 * D / 6 * (1 - .8 * az), dx: .035, dy: .045 + cam.sobe(t), x, y: alturaQ, az };
+  return { pos, alvo, up: u0, fov: cam.fov(t), lente: .017 * D / 6 * (1 - .8 * az), dx: .035, dy: .045 + cam.sobe(t), x, y: alturaQ, az };
 }
 function luzes(a, b, c, d, e) {
   sol.intensity = 2.5 * (1 - .72 * sombraCarro);
@@ -134,7 +134,7 @@ function luzes(a, b, c, d, e) {
   const ph = c * 6.2832, s = Math.sqrt(d) * .92, h = Math.sqrt(1 - s * s); abo.target.position.set(e.x, e.y, 0); abo.position.set(e.x + Math.cos(ph) * s * 30, e.y + h * 30, Math.sin(ph) * s * 30);
   const q = passaro.g.visible || carro.g.visible ? 11 : 4.2; for (const [l, k] of [[sol, 1.25], [abo, 1]]) { const sc = l.shadow.camera; if (sc.right !== q * k) { sc.left = -q * k; sc.right = q * k; sc.top = q * k; sc.bottom = -q * k; sc.updateProjectionMatrix(); } l.target.updateMatrixWorld(); }
 }
-const efeitos = (t) => ({ vhs: suave(REB0 - .02, REB0 + .06, t) * (1 - suave(REB1 - .06, REB1 + .06, t)), vin: 1 - .8 * suave(T.entao2 + .3, T.capas, t) * (1 - suave(T.quebra, T.quebra + .3, t)), obt: t > REB0 - .02 && t < REB1 + .04 ? .22 : Math.abs(t - T.esmaga) < .3 ? .6 : 1, am: Math.abs(t - T.esmaga) < .3 || t < T.pousa + .1 ? 1.6 : 1, exp: 1.28 });
+const efeitos = (t) => ({ vhs: suave(REB0 - .02, REB0 + .06, t) * (1 - suave(REB1 - .06, REB1 + .06, t)), vin: 1 - .8 * suave(T.entao2 + .3, T.capas, t) * (1 - suave(T.quebra, T.quebra + .3, t)), obt: t > REB0 - .02 && t < REB1 + .04 ? .22 : Math.abs(t - T.esmaga) < .3 ? .35 : 1, am: Math.abs(t - T.esmaga) < .3 || t < T.pousa + .1 ? 1.6 : 1, exp: 1.28 });
 const letras = await sobrepor(w, { ...T, REB0, REB1 });
 const cena = { scene, montar, luzes, efeitos, sobrepor: letras };
 window.frame = (t) => palco.quadro(cena, t).toDataURL('image/jpeg', .95);

@@ -5,6 +5,7 @@ import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 
 const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
 
+const fr = (x) => x - Math.floor(x);
 export function criarPalco() {
   const P = new URLSearchParams(location.search);
   const W = +(P.get('w') || 540), H = +(P.get('h') || 960), N = +(P.get('n') || 20);
@@ -50,16 +51,16 @@ export function criarPalco() {
     renderer.setRenderTarget(soma); renderer.setClearColor(0, 0); renderer.clear();
     renderer.autoClear = true;
     for (let i = 0; i < amostras; i++) {
-      const dt = ((i + 0.5) / amostras - 0.5) * obturador / fps;
+      const dt = (fr((i + .5) * .61803399) - 0.5) * obturador / fps;
       const c = cena.montar(Math.max(0, t + dt));
-      const a = halton(i + 1, 2), b = halton(i + 1, 3), e = halton(i + 1, 5), g = halton(i + 1, 7);
+      const a = halton(i + 1, 2), b = halton(i + 1, 3), e = (i + .5) / amostras, g = fr(i * .38196601);
       camera.fov = c.fov; camera.up.copy(c.up);
       base.copy(c.pos); dir.copy(c.alvo).sub(c.pos).normalize(); lado.crossVectors(dir, c.up).normalize(); up.crossVectors(lado, dir);
       const r = c.lente * Math.sqrt(e), th = g * Math.PI * 2;
       camera.position.copy(base).addScaledVector(lado, r * Math.cos(th)).addScaledVector(up, r * Math.sin(th));
       camera.lookAt(c.alvo);
       camera.setViewOffset(W, H, a - 0.5 + W * c.dx, b - 0.5 + H * c.dy, W, H); camera.updateProjectionMatrix();
-      cena.luzes(halton(i + 1, 11), halton(i + 1, 13), e, g, c);
+      cena.luzes(fr(i * .75487767), fr(i * .56984029), fr(i * .38196601 + .37), fr((i + .5) * .61803399 + .21), c);
       renderer.setRenderTarget(amostra); renderer.render(cena.scene, camera);
       renderer.autoClear = false; renderer.setRenderTarget(soma); qSoma.render(renderer); renderer.autoClear = true;
     }
