@@ -8,16 +8,16 @@
 |---|---|---|
 |0,00|Quarto, à noite|Grace puxa a corrente. Estalo em 1,30 s e o quarto apaga. Cabelo, boca, mão e roupa brilham.|
 |2,32|Mãos e rosto|Ela olha as próprias mãos acesas e sorri.|
-|3,20|Espelho, por cima do ombro|O reflexo vira caveira em 4,43 s, na palavra "matando".|
+|3,20|Espelho, por cima do ombro|O reflexo vira caveira em 4,43 s, na palavra "matando", e a câmera avança até ela tomar a tela.|
 |5,45|Fábrica por fora, à noite|Entra a batida. 1917, Orange, Nova Jersey. As moças saem do turno acesas.|
 |6,33|Oficina|As moças levam o pincel à boca, cada uma no seu tempo.|
 |7,33|Grace na bancada|Pinta e levanta os olhos ao ouvir o nome.|
 |9,35|Mostrador de cima|O pincel segue o traço do 3 e do 4. A luz apaga em 10,85 s e só os números ficam.|
-|12,20|Perfil|O pincel chega desfiado, ela afina a ponta na boca e ele sai afiado. O verde se espalha pelos lábios.|
+|12,20|Close da Grace|O pincel chega desfiado, ela afina a ponta na boca e ele sai afiado. O verde se espalha pelos lábios.|
 |13,60|Cadinho|O pincel mergulha em 13,90 s. Um pingo cai em 14,47 s.|
 |14,60|Mostrador bem de perto|O número 8 aparece sob a ponta.|
 |15,32|Chefe e Grace|Ele prova a tinta, fica com a boca verde e fala. O óculos brilha no fim.|
-|17,50|Lavatório|Grace doente aperta o lenço contra o queixo. Um dente cai da boca em 18,50 s.|
+|17,50|Lavatório|Grace doente aperta o lenço contra o queixo. Um dente cai da boca em 18,30 s.|
 |18,74|Palma com lenço, vista por ela, de cima|Um dente cai em 19,12 s, outro em 19,56 s. A luz cai e eles acendem, como ela no começo.|
 
 ## Fatos e fontes

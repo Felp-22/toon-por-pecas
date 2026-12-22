@@ -46,7 +46,7 @@ const dedo=(x,P,w,C,o={})=>{const r=membro(x,P,w,{cor:o.cor||linear(x,Math.min(.
 export function pincelObjeto(x,tinta=0,cor='#c9ff7a',L=250,desf=0){ // ponta em 0,0; cabo para cima
   forma(x,[[-4.5,-54],[4.5,-54],[3.4,-L+18],[0,-L],[-3.4,-L+18]],{cor:linear(x,-5,0,5,0,'#d58a4a','#a4572a','#5e2b16'),lw:2.6})
   forma(x,[[-6,-58,1],[6,-58,1],[6.6,-30,1],[-6.6,-30,1]],{cor:linear(x,-7,0,7,0,'#f4efe0','#b9b2a4','#6e6a66'),lw:2.6});traco(x,[[-6,-50],[6,-50]],'#6e6a66',1.6);traco(x,[[-6,-38],[6,-38]],'#6e6a66',1.6)
-  if(desf>.05){for(const[k,l]of[[-1,1],[-.55,1.06],[-.15,.96],[.3,1.08],[.7,1],[1.05,.9]]){const e=[k*17*desf,-31+31*l];pincelada(x,[[k*5,-32],[k*8,-18],e],k*l>.2?'#6b3a22':'#3a1a10',5,.9,.15);if(tinta)pincelada(x,[[lerp(k*8,e[0],.35),lerp(-18,e[1],.35)],[lerp(k*8,e[0],.7),lerp(-18,e[1],.7)],e],cor,4.4,.7,.2)}return}
+  if(desf>.05){forma(x,[[-6.4,-31,1],[6.4,-31,1],[9,-20],[7,-13],[-7,-13],[-9,-20]],{cor:'#4a2414',lw:2.2});for(const[k,l]of[[-1,.94],[-.6,1.08],[-.2,.95],[.22,1.1],[.62,.97],[1,1.05]]){const e=[k*15*desf,-31+30*l],m=[k*9,-17];pincelada(x,[[k*5,-30],m,e],'#24100a',8,.95,.12);pincelada(x,[[k*5,-30],m,e],'#5e2e1a',4.6,.95,.12);if(tinta)pincelada(x,[[lerp(m[0],e[0],.15),lerp(m[1],e[1],.15)],[lerp(m[0],e[0],.6),lerp(m[1],e[1],.6)],e],cor,5.4,.75,.15)}return}
   forma(x,[[-6.4,-31,1],[6.4,-31,1],[6.6,-18],[0,0,1],[-6.6,-18]],{cor:linear(x,-6,0,6,0,'#6b3a22','#2f150c'),lw:2.4});if(tinta){forma(x,[[-6.4,-18],[6.4,-18],[4.2,-8],[0,0,1],[-4.2,-8]],{cor:cor,lw:1.6,linha:'#4e8a2a'})}}
 // pinça segurando pincel. Origem = ponto da pinça; mão se estende para +x. ang = inclinação do pincel
 export function maoPincel(x,o={}){const C=o.pele||PELE,a=o.ang??.62,av=o.avanco??74,uc=o.corUnha

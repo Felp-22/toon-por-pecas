@@ -69,6 +69,8 @@ export function costelas(x,v=1){const c1=mix('#ece4c4','#8fe85a',.25*v),c2=mix('
 export const CHEFE={larg:[88,99,102,108,112,104,70],ys:[-92,-40,-4,36,82,118,148],queixo:158,olho:23,olhoL:10,olhoA:10.5,iris:'#4d6472',iris2:'#8fb0bb',nariz:1.8,boca:19,labio:'#a4584c',labio2:'#c07a68',cilio:0,sobr:'#6e6258',sobrL:11}
 const PC={claro:'#fbd9bd',base:'#eab793',sombra:'#bd7a5a',fundo:'#8c4a38',rubor:'#d9604c',linha:'#43211a'}
 export function chefeCabeca(x,e,op={}){const f={yaw:0,pitch:0,lid:0,look:[0,0],brow:0,worry:0,smile:0,open:0,wide:0,...e},P=K.projetor(f),s=Math.sin(rad(f.yaw)),Lz=op.luz??-1,G={c:'#b9ae9f',b:'#83786c',e:'#4a4038'}
+  // pescoço atrás da papada
+  forma(x,[[-58,120,1],[-62,214,1],[62,214,1],[58,120,1]],{cor:linear(x,-60,0,60,0,PC.sombra,PC.base,PC.fundo),linha:PC.linha,lw:3.2,dentro:x=>mancha(x,0,190,70,30,PC.fundo,.7)})
   // papada
   forma(x,[[-96+s*24,96],[-84+s*26,164],[-40+s*30,192],[34+s*30,192],[84+s*24,160],[98+s*20,96]],{cor:linear(x,Lz*90,100,-Lz*90,190,PC.base,PC.sombra,PC.fundo),linha:PC.linha,lw:3.6})
   for(const l of[-1,1]){const a=P(l*96,0,1.04);if(a[0]*l>58)forma(x,[[a[0]-l*22,-66],[a[0]+l*10,-52],[a[0]+l*16,-6],[a[0]+l*8,44],[a[0]-l*20,56]],{cor:linear(x,a[0]-20,0,a[0]+20,0,l<0?G.c:G.b,l<0?G.b:G.e),lw:3.6,dentro:x=>{for(let i=0;i<9;i++)pincelada(x,[[a[0]-l*20+l*i*4,-60],[a[0]-l*10+l*i*3,0],[a[0]-l*16+l*i*3,52]],rgba(i%2?G.c:G.e,.55),3)}})

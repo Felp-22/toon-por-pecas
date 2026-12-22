@@ -7,4 +7,6 @@
 - Música e efeitos: os que este agente já tinha gerado para a Mary. O estalo, o pingo e o toque dos dentes são recortes da virada de caixa; nada é sintetizado.
 - Fonte da legenda: Barlow Condensed, licença livre (fontes/OFL.txt).
 - Isolamento: o render roda com node --permission e só lê esta pasta e as bibliotecas. prova_isolamento.txt mostra a leitura da referência sendo negada.
-- Render e prévia só depois da 01:00, por uma vaga.
+- Render e prévia depois da 01:00, por uma vaga, com render.py (recado de 22/12).
+- Entregue em 22/12: teste_2112/trecho_tinta_radio.mp4, lado_a_lado.mp4 e folha.jpg. Notas em REVISAO.md.
+- Parei com quatro notas entre 7 e 7,5 porque as últimas rodadas renderam um décimo cada. O próximo ganho depende do gosto do Felipe.
