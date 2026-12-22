@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import './luzdifusa.js';
 import { criarPalco } from './palco.js';
-import { criarBesouro, GROSSA, FINA, ALTURA } from './besouro.js';
+import { criarBesouro, GROSSA, FINA, ALTURA, clarear } from './besouro.js';
 import { criarMundo, criarMoitas, criarCarro, criarGosma, ambiente, RODA } from './mundo.js';
 import { criarPassaro, BICO } from './passaro.js';
 import { clamp, lerp, suave, mais, reta, cai, volta, trilha, cor } from './util.js';
@@ -20,7 +20,7 @@ export const MARCOS = { ...T, REB0, REB1 };
 const mundoT = (t) => t < REB0 ? t : t < REB1 ? lerp(REB0, VOLTA_A, mais((t - REB0) / (REB1 - REB0))) : VOLTA_A + (t - REB1);
 
 const palco = criarPalco(), { renderer } = palco;
-const scene = new THREE.Scene(); scene.environment = ambiente(renderer); scene.environmentIntensity = .55; scene.fog = new THREE.Fog('#b4c6c2', 34, 230);
+const scene = new THREE.Scene(); const ambN = ambiente(renderer), ambT = ambiente(renderer, true); scene.environment = ambN; scene.environmentIntensity = .55; scene.fog = new THREE.Fog('#b4c6c2', 34, 230);
 const mundo = criarMundo(); scene.add(mundo.g);
 const moitas = criarMoitas(); scene.add(moitas);
 const besouro = criarBesouro(); scene.add(besouro.raiz);
@@ -42,9 +42,9 @@ for (const [l, s] of [[sol, 2048], [abo, 1024]]) { l.castShadow = true; l.shadow
 const K = (t, giro, alt, dist, ax, ay, az, fov, rolo = 0, sobe = 0) => ({ t, giro, alt, dist, ax, ay, az, fov, rolo, sobe });
 const CAM = [
   K(0, 24, -22, 8.4, 0, -.10, 0, 44), K(.45, 34, -4, 7.4, 0, -.1, 0, 44), K(T.pousa - .10, 42, 11, 6.8, 0, .25, 0, 44), K(T.pousa + .16, 40, 12, 6.8, .05, .05, 0, 42),
-  K(T.pousa + .85, 37, 9, 9.0, 0, .75, 0, 42), K(T.esmaga - .06, 33, 11, 9.0, .1, .60, 0, 42), K(T.esmaga + .22, 30, 21, 9.6, 0, .10, 0, 42), K(REB1 - .06, 31, 18, 8.6, 0, .15, 0, 42),
+  K(T.pousa + .85, 37, 9, 9.0, 0, .75, 0, 42), K(T.esmaga - .06, 33, 11, 9.0, .1, .60, 0, 42), K(T.esmaga + .22, 30, 25, 11.4, 0, .10, 0, 42), K(REB1 - .06, 31, 21, 9.8, 0, .15, 0, 42),
   K(REB1 + .50, 4, 7, 5.9, -.10, .72, 0, 40), K(T.engrossa + .1, 2, 6, 7.0, -.24, .85, 0, 40), K(T.c2 + .1, -14, 7, 6.8, -.28, .85, 0, 40), K(T.comp - .16, -18, 6, 6.4, -.28, .80, 0, 40),
-  K(T.c3 - .02, 27, 5, 8.3, -.22, .86, 0, 40), K(T.agora - .30, 33, 4, 7.6, -.20, .74, 0, 40),
+  K(T.c3 - .02, 27, 5, 9.0, -.14, .86, 0, 40), K(T.agora - .30, 33, 4, 8.4, -.12, .74, 0, 40),
   K(T.agora + .30, 6, 6, 10.4, .34, 1.62, 0, 42), K(T.bico, 11, 6, 9.8, .30, 1.55, 0, 42), K(T.quica + .35, 16, 7, 9.4, .24, 1.50, 0, 42),
   K(T.mas + .22, 34, 9, 7.9, -.42, .95, 0, 42), K(T.asas, 41, 9, 7.6, -.44, .98, 0, 42), K(T.levanta + .30, 26, 17, 6.8, -.30, .85, 0, 42), K(T.entao2 - .02, 18, 24, 5.0, -.05, .62, 0, 42),
   K(T.capas + .02, -8, 80, 6.8, .0, .55, 0, 40, 58, .075), K(T.fecham - .1, 0, 86, 6.4, .0, .55, 0, 40, 82, .075), K(T.travam + .15, 0, 86, 6.2, -.02, .55, 0, 40, 96, .072), K(T.quebra - .02, 0, 85, 6.5, .0, .55, 0, 40, 103, .055),
@@ -117,7 +117,7 @@ function montar(t) {
   setas.forEach((s, i) => { s.visible = false; if (s1 > .01 && i < 3) { s.visible = true; s.scale.setScalar(Math.max(.01, s1) * .85); s.position.set(x - .78 + i * .34, 1.30 - .07 * Math.sin(t * 9) - i * .05 - .45 * (.88 - b2), .85); s.rotation.set(0, cam.giro(t) * Math.PI / 180, 0); }
     else if (s2 > .01) { s.visible = true; const l = i < 3 ? 1 : -1, n = i % 3; s.scale.setScalar(Math.max(.01, s2) * .62); s.position.set(x - .26 - n * .44, 1.35, l * (.20 + vao * .9 + .05 * Math.sin(t * 9))); s.rotation.set(-Math.PI / 2, 0, l > 0 ? Math.PI * 0 : Math.PI, 'XYZ'); if (l > 0) s.rotation.set(-Math.PI / 2, 0, Math.PI); else s.rotation.set(-Math.PI / 2, 0, 0); } });
   /* estúdio */
-  const az = suave(T.entao2 + .20, T.capas + .02, t) * (1 - suave(T.quebra + .02, T.quebra + .30, t)); estudio.visible = az > .002; estudio.material.uniforms.a.value = az; estudio.position.x = x;
+  const az = suave(T.entao2 + .20, T.capas + .02, t) * (1 - suave(T.quebra + .02, T.quebra + .30, t)); estudio.visible = az > .002; estudio.material.uniforms.a.value = az; estudio.position.x = x; clarear(1 + .20 * az); scene.environment = az > .35 ? ambT : ambN;
   moitas.visible = tau < T.pousa && t < REB0;
   /* câmera */
   const gi = cam.giro(t) * Math.PI / 180, al = cam.alt(t) * Math.PI / 180, D = cam.dist(t), ro = cam.rolo(t) * Math.PI / 180;

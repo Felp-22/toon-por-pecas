@@ -3,9 +3,10 @@ import * as THREE from 'three';
 import { Malha, clamp, lerp, suave, fbm, ruido, cor } from './util.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
-const MARROM = cor('#4a2c09'), ESCURO = cor('#1d0f04'), OLIVA = cor('#443a0e'), CREME = cor('#ead9a6'), LAMINA = cor('#7a6c38'), PERNA = cor('#87501a');
+const MARROM = cor('#4a2c09'), ESCURO = cor('#1d0f04'), OLIVA = cor('#443a0e'), CREME = cor('#d2c293'), LAMINA = cor('#7a6c38'), PERNA = cor('#87501a');
 
-export const verniz = (o = {}) => new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .48, clearcoat: 1, clearcoatRoughness: .17, envMapIntensity: .34, side: THREE.DoubleSide, ...o });
+const VERNIZES = []; export const clarear = (k) => { for (const m of VERNIZES) m.color.setScalar(k); };
+export const verniz = (o = {}) => { const m = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .48, clearcoat: 1, clearcoatRoughness: .17, envMapIntensity: .34, side: THREE.DoubleSide, ...o }); VERNIZES.push(m); return m; };
 
 /* perfil da casca ao longo do comprimento: frente truncada, traseira arredondada */
 const N_PERFIL = 2.2;
@@ -48,7 +49,7 @@ export class MeiaCasca {
         const cf = Math.cos(f), sf = Math.sin(f), canto = .17 * sf * sf * Math.pow(1 - uu, 3); x -= canto; const y = H * pH * cf * sulco, z = W * p * sf * sulco;
         madeira(c, x, Math.abs(f) + lado * .3 + 2, claro * (1 - .74 * suave(.45, 1.45, Math.abs(f))));
         const kc = creme * (1 - suave(.07, .20, d * Math.max(p, .3) * W / .7)) * suave(0, .03, u) , kv = vinco * suave(.08, .14, d) * (1 - suave(.22, .48, d)) * .45;
-        const em = lerp(.40 + .60 * suave(.004, .020, d), .30 + .70 * suave(.006, .026, d), dentes);
+        const em = lerp(.40 + .60 * suave(.004, .020, d), .30 + .70 * suave(.004, .015, d), dentes);
         const r = em * lerp(c.r * (1 - kv), CREME.r, kc), g = em * lerp(c.g * (1 - kv), CREME.g, kc), b = em * lerp(c.b * (1 - kv), CREME.b, kc);
         m.p(0, i, j, x, y, z, r, g, b);
         const pi = perfil(S0 + (1 - S0) * uu * (1 - T * .4)), piH = perfil(S0 + (1 - S0) * uu * (1 - T * .4), caixa), ki = 1 - T / Math.max(H * .9, .01);
@@ -136,7 +137,7 @@ export function criarBesouro() {
   const raiz = new THREE.Group(), corpo = new THREE.Group(); raiz.add(corpo);
   const mat = verniz(), add = (geo, x, y, z, pai = corpo) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; pai.add(m); return m; };
   const barriga = add(miolo(), 0, 0, 0);
-  const torax = add(bola(.38, .275, .45, 2.7, -.18), .235, .02, 0);
+  const torax = add(bola(.38, .30, .45, 2.3, -.10), .235, .02, 0);
   const cabeca = new THREE.Group(); cabeca.position.set(.62, -.03, 0); corpo.add(cabeca); add(bola(.27, .185, .36, 2.5, -.20), .04, 0, 0, cabeca);
   // boca
   for (const s of [1, -1]) { const b = new THREE.Mesh(new THREE.ConeGeometry(.024, .10, 10), new THREE.MeshPhysicalMaterial({ color: '#1c0d05', roughness: .35, clearcoat: 1 })); b.position.set(.30, -.085, s * .045); b.rotation.z = -Math.PI / 2 - .25; b.rotation.y = s * .45; b.castShadow = true; cabeca.add(b); }
@@ -188,7 +189,7 @@ export function criarBesouro() {
       o.palp.rotation.set(0, -o.s * .75, lerp(-1.75, .78 + (e.susto || 0) * .35, aberto), 'YZX');
     }
     for (const a of antenas) for (let k = 0; k < nA; k++) {
-      const q = (k + .5) / nA, o = e.ant || 0, b = q * 1.0, y = .03 + .22 * Math.sin(q * 1.6) * (1 + o) - .10 * q * q, z = a.s * (.055 + .34 * q * (1 + .25 * o) + .035 * Math.sin(e.tempo * 5 + q * 3 + a.s) * q), xx = .25 + b * .64;
+      const q = (k + .5) / nA, o = e.ant || 0, b = q * (1 - .20 * clamp(o)), y = .03 + .22 * Math.sin(q * 1.6) * (1 + o) - .10 * q * q, z = a.s * (.055 + .34 * q * (1 + .25 * o) + .035 * Math.sin(e.tempo * 5 + q * 3 + a.s) * q), xx = .25 + b * .64;
       P.set(xx, y + .03 * Math.sin(e.tempo * 6.3 + q * 2.6 + a.s * 2) * q, z); const r = lerp(.0175, .0125, q); S.set(.031, r, r);
       Q.setFromUnitVectors(V(1, 0, 0), V(.78, .22 * 1.6 * Math.cos(q * 1.6) - .2 * q, a.s * .34).normalize()); M4.compose(P, Q, S); a.inst.setMatrixAt(k, M4);
     }

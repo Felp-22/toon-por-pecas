@@ -61,7 +61,7 @@ function tronco(r, h, base, seed) { // tronco com pé alargado e casca em sulcos
   g.computeVertexNormals(); return g;
 }
 function copa(seed) { // disco de folhagem com gomos
-  const g = new THREE.SphereGeometry(1, 64, 30), p = g.attributes.position, c = new Float32Array(p.count * 3), k1 = cor('#386417'), k2 = cor('#0f260a'), k = cor('#000');
+  const g = new THREE.SphereGeometry(1, 64, 30), p = g.attributes.position, c = new Float32Array(p.count * 3), k1 = cor('#335c15'), k2 = cor('#0f260a'), k = cor('#000');
   for (let i = 0; i < p.count; i++) { let x = p.getX(i), y = p.getY(i), z = p.getZ(i); const a = Math.atan2(z, x), gomo = Math.abs(Math.sin(a * 4.5 + seed + y * 1.5)) * .5 + Math.abs(Math.sin(a * 7.5 + seed * 2 - y * 3)) * .3 + Math.abs(Math.sin(y * 5 + a * 2 + seed)) * .25, n = .80 + .34 * gomo; x *= n; z *= n; y *= (y > 0 ? 1 : .55) * (1 + .2 * (fbm(x * 4 + seed, z * 4) - .5)); p.setXYZ(i, x, y, z); k.lerpColors(k2, k1, clamp(y * .55 + .15 + .55 * gomo * .9 + (fbm(x * 5, z * 5 + seed) - .5) * .5)); c.set([k.r, k.g, k.b], i * 3); }
   g.setAttribute('color', new THREE.BufferAttribute(c, 3)); g.computeVertexNormals(); return g;
 }
@@ -94,13 +94,14 @@ export function criarMundo() {
   const casca = (h) => new THREE.MeshStandardMaterial({ color: h, roughness: .95 });
   const troncos = [[casca('#3a2819'), 24], [casca('#50351f'), 30], [casca('#75695a'), 50]]; const copas = [];
   troncos.forEach(([mat, n], t) => { for (let i = 0; i < n; i++) {
-    const z = zf - [9, 14, 20][t] - r() * [5, 14, 26][t], esp = [7.0, 4.4, 3.4][t], x = (i - n / 2) * esp + (r() - .5) * esp * .8, R = [.92, .40, .55][t] * (.75 + r() * .6), h = [34, 24, 30][t] * (.9 + r() * .3);
+    const z = zf - [9, 14, 20][t] - r() * [5, 14, 26][t], esp = [7.0, 4.4, 3.4][t], x = (i - n / 2) * esp + (r() - .5) * esp * .8, R = [.68, .36, .50][t] * (.75 + r() * .6), h = [34, 24, 30][t] * (.9 + r() * .3);
     if (t === 0 && r() < .25) continue;
     const m = new THREE.Mesh(tronco(R, h, t === 0 ? .75 : .35, r() * 9), mat); m.position.set(x, 0, z); m.rotation.set((r() - .5) * .04, r() * 6, (r() - .5) * .05); m.castShadow = t === 0; m.receiveShadow = true; g.add(m);
     if (t === 1) for (let k = 0; k < 5; k++) copas.push([x + (r() - .5) * 2, h * (.40 + k * .135), z + (r() - .5) * 2, (4.4 - k * .55) * (.8 + r() * .4), 1.0 + r() * .35]);
     else for (let k = 0; k < 4; k++) copas.push([x + (r() - .5) * 7, h * (.52 + k * .13) + r() * 2, z + (r() - .5) * 5, 3.8 + r() * 2.6, 1.7 + r() * 1.3]);
   } });
   for (let i = 0; i < 78; i++) { const x = (i - 39) * 2.1 + (r() - .5) * 2, z = zf - (i % 2 ? 13 + r() * 18 : 30 + r() * 24), h = 8 + r() * 9; const m = new THREE.Mesh(tronco(.22 + r() * .14, h, .3, r() * 9), troncos[2][0]); m.position.set(x, 0, z); g.add(m); for (let k = 0; k < 5; k++) copas.push([x + (r() - .5) * 1.2, h * (.42 + k * .14 + r() * .08), z + (r() - .5), (2.6 - k * .38) * (.6 + r() * .7), .55 + r() * .75]); }
+  for (let i = 0; i < 120; i++) { const z = zf - 11 - (i % 3) * 8 - r() * 6; copas.push([(i / 120 - .5) * 104 + (r() - .5) * 5, 6.6 + (i % 3) * 2.2 + r() * 5.5, z, 2.8 + r() * 2.2, .9 + r() * .8]); }
   const mc = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .75, envMapIntensity: .5 });
   for (let v = 0; v < 4; v++) { const meus = copas.filter((_, i) => i % 4 === v); f = (i) => { const c = meus[i]; P.set(c[0], c[1], c[2]); E.set(0, r() * 6.28, (r() - .5) * .15); S.set(c[3], c[4], c[3]); const l = .75 + r() * .45; kk.setRGB(l, l, l * .95); }; f.cor = kk; inst(copa(v * 2.7), mc, meus.length, f, false); }
   // sombra das copas no asfalto do fundo: manchas largas
@@ -127,6 +128,7 @@ export function criarCarro() {
   s.lineTo(-26 - 4.0, 2.4); s.absarc(-26, RODA, 4.0, Math.PI + .2, -.2, true); s.lineTo(-4.0, 2.4); s.absarc(0, RODA, 4.0, Math.PI + .2, -.2, true); s.closePath();
   const LARG = 15, corpo = new THREE.ExtrudeGeometry(s, { depth: LARG, bevelEnabled: true, bevelSize: .5, bevelThickness: .5, bevelSegments: 4, curveSegments: 24 }); M(corpo, verm, 0, 0, -LARG - .1);
   M(new THREE.BoxGeometry(38, .6, LARG - 2), preto, -13, 2.7, -LARG / 2);
+  M(new THREE.BoxGeometry(17.4, 3.4, .5), preto, -13, 4.7, .48); M(new THREE.BoxGeometry(2.2, 3.6, .5), preto, 5.2, 3.9, .3);
   M(new THREE.BoxGeometry(1.4, 1.9, LARG + .6), preto, 6.4, 3.0, -LARG / 2); // para-choque
   M(new THREE.BoxGeometry(.3, 1.3, 7), preto, 6.75, 5.0, -LARG / 2); M(new THREE.BoxGeometry(.2, 1.2, 4.2), new THREE.MeshStandardMaterial({ color: '#e9e9e4', roughness: .5 }), 7.15, 3.1, -LARG / 2);
   for (const z of [-1.2, -LARG + 1.0]) { const f = M(new THREE.SphereGeometry(1, 24, 16), new THREE.MeshPhysicalMaterial({ color: '#fbf6e2', emissive: '#fff2c8', emissiveIntensity: .35, roughness: .1, clearcoat: 1 }), 6.25, 5.2, z); f.scale.set(.7, .75, 1.35); }
@@ -149,24 +151,25 @@ export function criarCarro() {
 /* ---- gosma do esmagamento: função do tempo desde o contato, então rebobina sozinha ---- */
 export function criarGosma() {
   const g = new THREE.Group(), r = semente(8), mat = new THREE.MeshPhysicalMaterial({ color: '#a9c61a', roughness: .3, clearcoat: .9, clearcoatRoughness: .15, envMapIntensity: .5 }), n = 58;
-  const disco = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 28, 14), mat, n + 1), gotas = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 14, 10), mat, n); disco.receiveShadow = gotas.castShadow = true; disco.frustumCulled = gotas.frustumCulled = false; g.add(disco, gotas);
-  const alvo = []; for (let i = 0; i < n; i++) { const a = r() * 6.283, d = 1.3 + Math.pow(r(), 1.1) * 5.2; alvo.push({ x: Math.cos(a) * d, z: Math.sin(a) * d * .9, t: .16 + d * .055 + r() * .16, h: .5 + r() * 1.7, s: i < 10 ? .17 + r() * .11 : (.05 + Math.pow(r(), 2.2) * .16) * (1 + d * .08), e: .65 + r() * .5 }); }
+  const disco = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 28, 14), mat, n + 4), gotas = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 14, 10), mat, n); disco.receiveShadow = gotas.castShadow = true; disco.frustumCulled = gotas.frustumCulled = false; g.add(disco, gotas);
+  const alvo = []; for (let i = 0; i < n; i++) { const a = r() * 6.283, d = 1.3 + Math.pow(r(), 1.1) * 5.2; alvo.push({ x: Math.cos(a) * d, z: Math.sin(a) * d * .9, t: .16 + d * .055 + r() * .16, h: .5 + r() * 1.7, s: i < 17 ? .19 + r() * .15 : (.05 + Math.pow(r(), 2.2) * .16) * (1 + d * .08), e: .65 + r() * .5 }); }
   const M = new THREE.Matrix4(), P = new THREE.Vector3(), Q = new THREE.Quaternion(), S = new THREE.Vector3();
   return { g, pose(t, x) {
     g.visible = t > 0; if (t <= 0) return; g.position.set(x, 0, 0);
     alvo.forEach((a, i) => { const k = t / a.t, voo = k < 1; const e = voo ? 0 : Math.min(1, (t - a.t) / .06);
       P.set(a.x, .008, a.z); S.set(a.s * (.2 + .8 * e), .016 * e + 1e-5, a.s * a.e * (.2 + .8 * e)); M.compose(P, Q, S); disco.setMatrixAt(i, M);
       const s = voo ? Math.max(.022, a.s * .34) : 1e-5; P.set(a.x * (.32 + .68 * k), .16 + a.h * 4 * k * (1 - k) * .55, a.z * (.32 + .68 * k)); S.set(s, s * 1.5, s); M.compose(P, Q, S); gotas.setMatrixAt(i, M); });
-    const k = suave(0, .12, t); P.set(-.14, .006, 0); S.set(1.28 * k + 1e-5, .012, .72 * k + 1e-5); M.compose(P, Q, S); disco.setMatrixAt(n, M);
+    const k = suave(0, .12, t); P.set(-.14, .006, 0); S.set(1.28 * k + 1e-5, .012, .72 * k + 1e-5); M.compose(P, Q, S); disco.setMatrixAt(n, M); [[-.62, .10, .34, .5], [-.30, -.16, .26, -.7], [.28, .06, .18, 1.1]].forEach((q, i) => { P.set(q[0], .108, q[1]); S.set(q[2] * k + 1e-5, .02, .022); M.compose(P, new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), q[3]), S); disco.setMatrixAt(n + 1 + i, M); });
     disco.instanceMatrix.needsUpdate = gotas.instanceMatrix.needsUpdate = true; } };
 }
 
 /* ---- ambiente de reflexo: céu, mata e janelas de luz ---- */
-export function ambiente(renderer) {
+export function ambiente(renderer, topo = false) {
   const s = new THREE.Scene(), g = new THREE.SphereGeometry(20, 32, 24), c = new Float32Array(g.attributes.position.count * 3), k = cor('#000'), cima = cor('#a8a48f'), meio = cor('#6e6a4a'), baixo = cor('#4e4636');
   for (let i = 0; i < g.attributes.position.count; i++) { const y = g.attributes.position.getY(i) / 20; k.copy(meio).lerp(cima, suave(.05, .6, y)).lerp(baixo, suave(.0, -.25, y)); c.set([k.r, k.g, k.b], i * 3); }
   g.setAttribute('color', new THREE.BufferAttribute(c, 3)); s.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
   const luz = (x, y, z, w, h, f) => { const m = new THREE.Mesh(new THREE.CircleGeometry(.5, 24).scale(w, h, 1), new THREE.MeshBasicMaterial({ color: new THREE.Color(f, f, f * .96), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
   luz(-6, 13, 7, 4.8, 3.0, 24); luz(0, 9, -15, 18, 2.2, 1.6); luz(9, 10, 8, 3.0, 2.0, 7);
+  if (topo) { luz(1.5, 16, -3.4, 1.7, 1.3, 34); luz(1.5, 16, 3.4, 1.7, 1.3, 34); }
   const p = new THREE.PMREMGenerator(renderer), t = p.fromScene(s, .01).texture; return t;
 }
