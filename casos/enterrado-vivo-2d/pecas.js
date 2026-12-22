@@ -17,7 +17,7 @@ function olho(lado, e) {
   const h = Math.max(0, e.open) * 17, X = S.X, d = lado;
   // bolsa
   S.X.globalAlpha = .5; f(elip(0, 13, 25, 11), COR.peleS, 0); S.X.globalAlpha = 1;
-  if (e.open < .14) { lin(P(`M${-26},2 Q0,12 26,0`), 5.5); lin(P('M-20,14 Q0,22 20,12'), 2.4); return; }
+  if (e.open < .14) { if (e.s > .5) { lin(P('M-27,7 Q0,-17 27,7'), 6); lin(P('M-20,17 Q0,7 20,17 M24,2 l10,-7 M25,9 l11,1'), 2.6); return; } lin(P(`M${-26},2 Q0,12 26,0`), 5.5); lin(P('M-20,14 Q0,22 20,12'), 2.4); return; }
   const p = P(`M${(-27 * d).toFixed(1)},3 C${(-13 * d).toFixed(1)},${(-h * 1.25).toFixed(1)} ${(14 * d).toFixed(1)},${(-h * 1.3).toFixed(1)} ${(27 * d).toFixed(1)},-1 C${(14 * d).toFixed(1)},${(h * .72 + 2).toFixed(1)} ${(-13 * d).toFixed(1)},${(h * .8 + 2).toFixed(1)} ${(-27 * d).toFixed(1)},3Z`);
   f(p, '#fbf6e9', 0);
   dentro(p, () => { const x = e.gx * 10, y = e.gy * 7 - 1; f(elip(x, y, 11.5), '#8a6a2c', 2.6); f(elip(x, y, 5.6), T, 0); f(elip(x - 4, y - 4, 2.6), '#fff', 0); grav(null, [-28, -24, 28, -2], .7, 6, li(0, -h * .95, 0, -h * .3, .55)); });
@@ -52,7 +52,7 @@ export function cabeca(e, luz = -1) {
     f(CRANIO, COR.pele, 0);
     dentro(CRANIO, () => {
       X.globalAlpha = .38; f(elip(-62 + F(16), 44, 30, 20), COR.rubor, 0); f(elip(62 + F(16), 44, 30, 20), COR.rubor, 0); X.globalAlpha = 1;
-      f(elip(38 + F(14), -100, 26, 11, .35), '#fbdcbd', 0);
+      X.globalAlpha = .5; f('M-120,-140 L-30,-140 C-70,-100 -74,-40 -64,10 C-60,60 -50,100 -10,146 L-120,146Z', '#cf8f66', 0); X.globalAlpha = 1; f(elip(38 + F(14), -100 - (e.pit || 0) * 6, 26, 11, .35), '#fbdcbd', 0);
       grav(null, [-114, -138, 0, 142], .75, 8.5, (a, b) => .85 * (1 - (a + 113 - Math.abs(b) * .06) / 46)); grav(null, [-110, 70, 110, 144], .75, 8.5, li(0, 146, 0, 112, .7));
       grav(null, [50, -138, 114, 142], .75, 8.5, li(118, 0, 88, 0, .45));
       const r = rnd(5); X.fillStyle = 'rgba(90,40,20,.5)'; for (let i = 0; i < 46; i++) { const a = r() * 6.3, q = 24 + r() * 34; X.beginPath(); X.arc(F(20) + Math.cos(a) * q * 1.25, 90 + Math.sin(a) * q, 1.5, 0, 7); X.fill(); }
@@ -60,6 +60,7 @@ export function cabeca(e, luz = -1) {
     lin(CRANIO, 5.5);
     for (const d of [-1, 1]) em(F(-5) * 1, 0, 0, [d * (1 - .06 * y * d), 1], () => { f(SUICA, COR.cabelo, 4.5); grav(SUICA, [-130, -70, -50, 126], 1.25, 9, (a, b) => .28 + .35 * ss(-90, -122, a), COR.cabeloE); grav(SUICA, [-130, -70, -50, 126], 1.05, 9, d === luz ? li(-128, 0, -84, 0, .8) : li(-128, 0, -108, 0, .5)); });
   });
+  const pt = e.pit || 0; X.save(); X.translate(0, -pt * 15);
   // testa
   const u = clamp(e.bY / 20); for (let i = 0; i < 3; i++) lin(P(`M${-40 + F(14) + i * 3},${-76 - i * 11 - u * 4} Q${F(16)},${-83 - i * 11 - u * 7} ${40 + F(14) - i * 4},${-75 - i * 11 - u * 4}`), 2.4, '#8d5334');
   if (e.bA > .5) lin(P(`M${-7 + F(20)},-52 q-3,-10 -1,-19 M${8 + F(20)},-52 q3,-10 1,-19`), 2.8);
@@ -69,10 +70,11 @@ export function cabeca(e, luz = -1) {
     const b = P(`M${x1},${yy + ai + 7} C${x1 + d * 3},${yy + ai - 10} ${x2},${yy - 15 + ae * .1} ${x3},${yy + ae + 6} C${x2 + d * 6},${yy - 2} ${x2 - d * 12},${yy + ai * .4 + 5} ${x1},${yy + ai + 7}Z`); f(b, COR.cabeloE, 3.4);
   }
   // nariz e sulcos
-  const nx = F(38); lin(P(`M${nx * .6 + (y >= 0 ? 12 : -12)},-14 Q${nx * .8 + (y >= 0 ? 15 : -15)},4 ${nx + (y >= 0 ? 19 : -19)},14`), 3.4);
+  const nx = F(38); X.translate(0, -pt * 7); lin(P(`M${nx * .6 + (y >= 0 ? 12 : -12)},-14 Q${nx * .8 + (y >= 0 ? 15 : -15)},4 ${nx + (y >= 0 ? 19 : -19)},14`), 3.4);
   const sm = clamp(Math.abs(e.s)), mw = e.w; lin(P(`M${nx * .7 - 38},40 Q${F(24) - mw - 18},${54 - e.s * 4} ${F(24) - mw - 15},${84 - e.s * 12} M${nx * .7 + 38},40 Q${F(24) + mw + 18},${54 - e.s * 4} ${F(24) + mw + 15},${84 - e.s * 12}`), 2.6 + sm);
   em(F(25), 84, 0, 1, () => boca(e));
   em(nx, 30, 0, 1, () => { const n = 'M-17,-20 C-40,-16 -44,16 -22,21 C-10,33 12,33 23,21 C44,16 40,-16 18,-20 C8,-25 -8,-25 -17,-20Z'; f(n, '#eba582', 0); grav(n, [-44, -26, 44, 34], .75, 7.5, li(0, 36, 0, 8, .75)); grav(n, [-44, -26, 0, 34], .75, 7.5, li(-44, 0, -20, 0, .6)); lin('M-17,-18 C-40,-16 -44,16 -22,21 C-10,33 12,33 23,21 C44,16 40,-16 18,-18', 4.2); lin('M-15,20 q5,-8 11,-1 M6,20 q6,-7 11,0', 3.4); f(elip(9, -9, 7, 5, -.4), '#fbd3b6', 0); });
+  X.restore(); if (e.terra) { const q = rnd(31); for (let i = 0; i < 17; i++) { const a = -2.7 + q() * 2.3, k = .82 + q() * .2; if (i / 17 < e.terra) seixo(Math.cos(a) * 100 * k, -20 + Math.sin(a) * 112 * k, 5 + q() * 10, i + 40, '#8a5640', '#472519'); } for (const [x, y, r] of [[-104, 30, 8], [112, 60, 9], [-112, 84, 7], [108, -10, 7]]) if (e.terra > .5) seixo(x, y, r, x + 200, '#8a5640', '#472519'); }
   if (e.suor > .02) GOTAS.forEach((g, i) => { const k = clamp(e.suor * 1.6 - i * .12); if (k <= 0) return; const d = ((e.t || 0) * .16 + i * .37) % 1, yy = g[1] + d * 22; em(g[0] + F(12), yy, 0, k * g[2] * 1.1, () => { f('M0,-15 C5,-5 8,0 8,6 C8,14 -8,14 -8,6 C-8,0 -5,-5 0,-15Z', COR.suor, 3); lin('M-3,6 q1,4 4,4', 2, '#fff'); }); });
 }
 /* ---------- corpo (0,0 = meio do assento) ---------- */
@@ -93,17 +95,27 @@ export function correia(x1, y1, x2, y2, h, k = 1, arco = 0) { // k = quanto já 
   if (k <= 0) return; const xx = lerp(x1, x2, k), yy = lerp(y1, y2, k), m = (x1 + xx) / 2, a = arco * k; const p = P(`M${x1},${y1 - h / 2} Q${m.toFixed(1)},${((y1 + yy) / 2 - h / 2 + a).toFixed(1)} ${xx.toFixed(1)},${(yy - h / 2).toFixed(1)} L${xx.toFixed(1)},${(yy + h / 2).toFixed(1)} Q${m.toFixed(1)},${((y1 + yy) / 2 + h / 2 + a).toFixed(1)} ${x1},${y1 + h / 2}Z`);
   f(p, COR.couro, 4.8); grav(p, [Math.min(x1, xx), y1 - h, Math.max(x1, xx), y1 + h + a], .75, 8, li(0, y1 + h * .7 + a, 0, y1, .7)); lin(P(`M${x1 + 4},${y1 - h * .28} Q${m.toFixed(1)},${((y1 + yy) / 2 - h * .28 + a).toFixed(1)} ${(xx - 4).toFixed(1)},${(yy - h * .28).toFixed(1)}`), 2, '#a56a45');
 }
+// entrada da correia: k 0..1; voa de (dx,dy), estala no lugar e assenta
+export function entra(k, dx, dy, rot, fn) { if (k <= 0) return; const u = clamp(k / .62), v = clamp((k - .62) / .38), q = Math.pow(1 - u, 1.6), e = 1 + .55 * q - .07 * Math.sin(v * 3.14); em(dx * q, dy * q, rot * q, [e, 1 + .9 * q - .1 * Math.sin(v * 3.14)], fn); }
 export function fivela(x, y, s, k) { if (k > 0) em(x, y, 0, s * k, () => { f(rect(-17, -21, 34, 42, 6), COR.metal, 4.4); f(rect(-8, -11, 16, 22, 3), COR.couro, 3.4); lin('M-8,0 H20', 5, '#eef2f3'); lin('M-8,0 H20', 1.6); }); }
+const MANGA = 'M112,-186 C164,-180 188,-140 206,-74 C218,-40 220,-20 214,2 L158,4 C150,-24 146,-54 134,-88Z';
 export function braco(d, c = 1) { em(0, 0, 0, [d, 1], () => {
-  const m = 'M112,-186 C164,-180 188,-140 206,-74 C218,-40 220,-20 214,2 L158,4 C150,-24 146,-54 134,-88Z'; f(m, COR.paleto, 5.5); xadrez(m, 0, .12); grav(m, [110, -190, 222, 6], .75, 9, d < 0 ? li(222, 0, 172, 0, .8) : li(134, 0, 166, 0, .7)); lin('M150,-40 q16,8 30,2 M152,-64 q12,4 20,0', 3);
-  f('M160,-2 L212,-4 L210,12 L162,13Z', COR.camisa, 4); em(187, 30, 0, 1, () => mao(1)); if (c > 0) { correia(150, 4, 222, 2, 24, c, 5); fivela(187, 6, .72, ss(.75, 1, c)); } }); }
+  const m = MANGA; f(m, COR.paleto, 5.5); xadrez(m, 0, .12); grav(m, [110, -190, 222, 6], .75, 9, d < 0 ? li(222, 0, 172, 0, .8) : li(134, 0, 166, 0, .7)); lin('M150,-40 q16,8 30,2 M152,-64 q12,4 20,0', 3);
+  f('M160,-2 L212,-4 L210,12 L162,13Z', COR.camisa, 4); em(187, 30, 0, 1, () => mao(1));
+  entra(c, 150, -40, .9, () => { f('M148,-12 C146,2 146,10 150,22 L152,64 L222,64 L225,22 C229,8 228,-2 224,-14 C204,-2 168,-1 148,-12Z M160,18 L162,46 L212,46 L214,18 C200,25 176,25 160,18Z', null, 0); const p = 'M145,-14 C142,0 143,10 148,17 C172,27 204,27 226,15 C231,4 230,-6 226,-17 C202,-5 168,-4 145,-14Z'; f(p, COR.couro, 4.8); grav(p, [142, -18, 232, 28], .75, 8, li(0, 28, 0, 2, .7)); lin('M150,-7 C172,2 202,1 222,-9', 2, '#a56a45'); for (const x of [150, 221]) lin(P(`M${x},14 L${x},52`), 13); for (const x of [150, 221]) lin(P(`M${x},16 L${x},50`), 6.5, COR.couro); fivela(187, 5, .74, 1); }); }); }
+/* correia do peito: presa ao encosto por trás, contorna braços e tronco */
+export function correiaPeito(c) { if (c <= 0) return; const X = S.X, corpo = new Path2D(); corpo.addPath(P(TRONCO)); corpo.addPath(P(MANGA)); corpo.addPath(P(MANGA), new DOMMatrix([-1, 0, 0, 1, 0, 0]));
+  const faixa = 'M-236,-92 C-150,-52 150,-52 236,-92 L240,-46 C150,-6 -150,-6 -240,-46Z';
+  if (c > .6) dentro(corpo, () => { grav('M-240,-50 C-150,-8 150,-8 240,-50 L240,-14 C150,22 -150,22 -240,-14Z', [-240, -50, 240, 24], .75, 8, li(0, 22, 0, -40, -.1), T, 1); grav('M-240,-46 C-150,-6 150,-6 240,-46 L240,-22 C150,16 -150,16 -240,-22Z', [-240, -46, 240, 20], .75, 8, .55); lin('M-120,-6 q8,18 2,34 M-96,-2 q6,14 0,26 M118,-6 q-8,18 -2,34 M94,-2 q-6,14 0,26', 3); });
+  const des = () => { f(faixa, COR.couro, 5); grav(faixa, [-242, -92, 242, 0], .75, 8, (x, y) => .75 * ss(-46, -12, y + Math.abs(x) * .13) + .7 * ss(140, 205, Math.abs(x))); lin('M-232,-82 C-150,-44 150,-44 232,-82', 2.4, '#a56a45'); lin('M-232,-56 C-150,-17 150,-17 232,-56', 1.8, '#a56a45'); };
+  entra(c, 0, -420, .5, () => { if (c > .6) { dentro(corpo, des); X.save(); X.clip(corpo); X.restore(); lin(P('M-207,-78 L-212,-34 M207,-78 L212,-34'), 6); } else des(); fivela(4, -38, 1.25, 1); }); }
 const PERNA = 'M-140,48 C-146,-14 -110,-32 -74,-32 C-34,-32 -4,-12 -8,46 C-6,120 -14,190 -20,254 L-116,254 C-124,190 -134,120 -140,48Z';
 export function perna(d, c = 1, sujo = 0) { em(0, 0, 0, [d, 1], () => {
   em(-68, 296, .06, 1, () => { const s = 'M-44,-34 C-54,-4 -60,24 -50,36 C-30,46 30,46 50,36 C60,24 54,-4 44,-34Z'; f('M-38,-50 h76 v24 h-76Z', COR.camisa, 4); f(s, COR.sapato, 5); f('M-40,-6 C-52,18 -52,34 -46,36 C-28,45 28,45 46,36 C52,34 52,18 40,-6 C20,-18 -20,-18 -40,-6Z', COR.sapatoC, 4); lin('M-20,-30 L16,-24 M-18,-21 L18,-15 M16,-30 L-18,-23', 3.4, '#f4ead0'); grav(s, [-60, -36, 60, 46], .75, 8, li(d > 0 ? -58 : 58, 0, d > 0 ? -18 : 18, 0, .8)); f('M-52,34 C-30,44 30,44 52,34 L52,44 C30,54 -30,54 -52,44Z', '#2b1a14', 3.6); });
   f(PERNA, COR.calca, 5.5); xadrezPerna(); grav(PERNA, [-146, -34, 0, 256], .75, 9.5, d > 0 ? li(-148, 0, -96, 0, .85) : li(0, 0, -46, 0, .8)); grav(PERNA, [-146, -34, 0, 90], .75, 9.5, (x, y) => .55 * (1 - Math.abs(y - 66) / 26)); lin('M-128,60 C-104,82 -44,82 -18,58', 3.8); lin('M-70,96 C-72,150 -70,200 -69,244', 2.4, '#125658');
   f('M-120,236 L-16,236 L-18,262 L-118,262Z', COR.calca, 4.6);
-  if (sujo > 0) { const r = rnd(d * 7 + 20); for (let i = 0; i < 26; i++) { const x = -124 + r() * 104, y = -20 + r() * 200, q = 4 + r() * 8; if (r() < sujo) f(elip(x, y, q, q * .8), r() > .5 ? COR.monteE : COR.monte, 2.4); } }
-  if (c > 0) { correia(-134, 196, -4, 194, 34, c, 9); fivela(-68, 204, .95, ss(.75, 1, c)); } });
+  if (sujo > 0) { const r = rnd(d * 7 + 20); for (let i = 0; i < 26; i++) { const x = -124 + r() * 104, y = -20 + r() * 200, q = 4 + r() * 8; if (r() < sujo) { if (r() > .4) seixo(x, y, q * .9, i + d * 9, r() > .5 ? '#8a5640' : '#6b3d2c', '#3a1d14'); else { S.X.globalAlpha = .5; f(P(`M${x - q * 1.6},${y} q${q},${-q * 1.3} ${q * 2.2},${-q * .3} q${q * 1.2},${q * .8} ${-q * .4},${q * 1.3} q${-q * 1.4},${q * .5} ${-q * 1.8},${-q}Z`), '#6b3d2c', 0); S.X.globalAlpha = 1; } } } }
+  entra(c, -150, 150, -.8, () => { const p = 'M-214,176 L-172,176 C-140,188 -60,190 -10,176 C-5,190 -6,204 -11,214 C-60,228 -140,226 -172,214 L-214,214Z'; f(p, COR.couro, 5); grav(p, [-216, 174, -4, 230], .75, 8, (x, y) => .75 * ss(196, 222, y) + .5 * ss(-128, -150, x) * ss(-176, -160, x)); lin('M-208,184 L-172,184 C-140,196 -60,198 -14,185', 2, '#a56a45'); lin('M-170,178 L-170,213', 3.4); fivela(-68, 206, 1, 1); }); });
   function xadrezPerna() { dentro(PERNA, () => { S.X.globalAlpha = .22; for (let x = -150; x < 0; x += 30) lin(poli([[x, -40], [x + 12, 260]], false), 3, COR.xadrez); for (let y = -30; y < 260; y += 34) lin(poli([[-150, y], [0, y + 5]], false), 3, COR.xadrez); S.X.globalAlpha = 1; }); } }
 /* ---------- cadeira ---------- */
 function tabua(x, y, w, h, vert = 1, r = 5) { const p = rect(x, y, w, h, r); f(p, COR.mad, 5); vert ? grav(p, [x, y, x + w, y + h], .75, 9, li(x, 0, x + w * .5, 0, .65)) : grav(p, [x, y, x + w, y + h], .75, 9, li(0, y + h, 0, y + h * .4, .65)); dentro(p, () => { const q = rnd(x * 3 + y | 0); for (let i = 0; i < 3; i++) { const a = q(); vert ? lin(P(`M${x + w * (.3 + a * .6)},${y + h * q()} q4,${h * .12} 0,${h * .25}`), 1.8, COR.madE) : lin(P(`M${x + w * q() * .8},${y + h * (.2 + a * .6)} q${w * .1},4 ${w * .2},0`), 1.8, COR.madE); } vert ? lin(poli([[x + w - 6, y + 8], [x + w - 6, y + h - 8]], false), 2.4, COR.madC) : lin(poli([[x + 8, y + 6], [x + w - 8, y + 6]], false), 2.4, COR.madC); }); }
@@ -116,7 +128,8 @@ export function sentado(p) {
   encosto(); frenteCadeira(); bracosCadeira();
   em(0, p.bob || 0, 0, 1, () => { tronco(); }); const mx = p.mexe || 0; em(mx, 0, mx * .004, 1, () => perna(1, p.peD ?? 1, p.sujo || 0)); em(-mx * .7, 0, 0, 1, () => perna(-1, p.peE ?? 1, p.sujo || 0));
   em(0, (p.bob || 0) * .5, 0, 1, () => { braco(-1, p.punho ?? 1); braco(1, p.punho ?? 1); });
-  const c = p.peito ?? 1; if (c > 0) { correia(-186, -58, 186, -58, 42, c, 26); fivela(4, -46, 1.15, ss(.8, 1, c)); }
+  correiaPeito(p.peito ?? 1);
+  if (p.terra) { const q = rnd(8); for (let i = 0; i < 22; i++) { const d = q() < .5 ? -1 : 1, u = q(); if (i / 22 < p.terra) seixo(d * lerp(74, 186, u), lerp(-196, -128, u * u) + q() * 12, 5 + q() * 9, i, '#8a5640', '#472519'); } }
   cabecaNoCorpo(p);
 }
 export function cabecaNoCorpo(p) { em(0, p.bob || 0, 0, 1, () => { gola(); em((p.dx || 0), -196, p.tilt || 0, 1, () => { S.X.save(); S.X.translate(0, -122); cabeca(p.exp); S.X.restore(); }); }); }
@@ -154,13 +167,13 @@ const arv = {}; export function cipreste(x, y, w, h, c, e, s = 1) { const k = s 
 export function grade(y, h, x0, x1, cor = '#4c4a45') { for (let x = x0; x < x1; x += 46) { f(rect(x - 5, y - h, 10, h), cor, 2.8); f(P(`M${x - 11},${y - h + 2} L${x},${y - h - 30} L${x + 11},${y - h + 2}Z`), cor, 2.8); } for (const q of [.82, .16]) f(rect(x0, y - h * q - 7, x1 - x0, 14), cor, 3); }
 /* ---------- coleira ---------- */
 export function coleira(giro, abre) { // giro = rotação no plano; abre = achatamento da elipse
-  em(0, 0, giro, 1, () => { const a = Math.max(.16, Math.abs(abre)), e = P(`M-78,0 A78,${78 * a} 0 1 1 78,0 A78,${78 * a} 0 1 1 -78,0`); lin(e, 27 * Math.pow(S.z, 0)); lin(e, 18, '#8d0f1e'); const g = P(`M-78,0 A78,${78 * a} 0 0 0 78,0`); lin(g, 28); lin(g, 19.5, COR.vermelho); lin(P(`M-66,${26 * a} A78,${78 * a} 0 0 0 10,${74 * a}`), 3.4, '#ff8b86'); em(30, 74 * a + 24, giro * -.6, 1, () => { lin('M0,-18 v10', 5); f(elip(0, 8, 19), COR.ouro, 4.6); lin('M-5,2 c-5,2 -5,10 0,12 M4,2 v12', 2.8, '#7d5410'); f(elip(-6, 1, 4), '#fff0b8', 0); }); f(rect(-90, -13 + 0, 26, 28, 4), COR.metal, 4); });
+  em(0, 0, giro, 1, () => { const a = Math.max(.16, Math.abs(abre)), e = P(`M-78,0 A78,${78 * a} 0 1 1 78,0 A78,${78 * a} 0 1 1 -78,0`); lin(e, 27 * Math.pow(S.z, 0)); lin(e, 18, '#8d0f1e'); const g = P(`M-78,0 A78,${78 * a} 0 0 0 78,0`); lin(g, 28); lin(g, 19.5, COR.vermelho); lin(P(`M-66,${26 * a} A78,${78 * a} 0 0 0 10,${74 * a}`), 3.4, '#ff8b86'); em(30, 72 * a + 33, giro * -.6, 1, () => { lin('M0,-36 v30', 7); lin('M0,-34 v24', 2.6, COR.metal); f(elip(0, 8, 19), COR.ouro, 4.6); lin('M-5,2 c-5,2 -5,10 0,12 M4,2 v12', 2.8, '#7d5410'); f(elip(-6, 1, 4), '#fff0b8', 0); }); f(rect(-90, -13 + 0, 26, 28, 4), COR.metal, 4); });
 }
 /* ---------- cachorro caramelo ---------- */
 function pata(x, y, a1, a2, l1, l2, g, cor, esc) { const X = S.X, kx = x + Math.sin(a1) * l1, ky = y + Math.cos(a1) * l1, px = kx + Math.sin(a2) * l2, py = ky + Math.cos(a2) * l2; const n = (xa, ya, xb, yb, r) => { const d = Math.hypot(xb - xa, yb - ya) || 1; return [-(yb - ya) / d * r, (xb - xa) / d * r]; }; const A = n(x, y, kx, ky, g), B = n(x, y, px, py, g * .62), C = n(kx, ky, px, py, g * .5);
   const p = P(`M${x + A[0]},${y + A[1]} Q${kx + B[0]},${ky + B[1]} ${px + C[0]},${py + C[1]} L${px - C[0]},${py - C[1]} Q${kx - B[0]},${ky - B[1]} ${x - A[0]},${y - A[1]}Z`); const pe = P(`M${px - g * .6},${py - 6} C${px - g * .9},${py + 18} ${px - 4},${py + 19} ${px + g * .9},${py + 16} C${px + g * 1.5},${py + 8} ${px + g},${py - 8} ${px + g * .5},${py - 9}Z`); f(pe, '#f6ead2', 4.6); lin(P(`M${px + g * .5},${py + 15} q1,-7 4,-9 M${px + g * .05},${py + 16} q1,-7 4,-9`), 2.4); f(p, cor, 0); lin(P(`M${x + A[0]},${y + A[1]} Q${kx + B[0]},${ky + B[1]} ${px + C[0]},${py + C[1]} L${px - C[0]},${py - C[1]} Q${kx - B[0]},${ky - B[1]} ${x - A[0]},${y - A[1]}`), 5); grav(p, [Math.min(x, kx, px) - g, y, Math.max(x, kx, px) + g, py], .75, 8.5, esc); }
 export function cao(t, susto = 0, semColeira = false) {
-  const c = '#d58b42', e = '#b36c2c', an = t * 13, q = (f0, a) => Math.sin(an + f0) * a * (1 - susto) + susto * a * .9 * Math.sign(Math.cos(f0) + .2); const bob = Math.sin(an * 2) * 3 * (1 - susto);
+  const c = '#d58b42', e = '#b36c2c', an = t * 13, q = (f0, a) => Math.sin(an + f0) * a * (1 - susto) + susto * (Math.sin(t * 46 + f0 * 2.2) * .75 + (f0 > 3 ? .35 : -.35)); const bob = Math.sin(an * 2) * 3 * (1 - susto);
   em(0, bob, 0, 1, () => {
     pata(-112, -20, q(1.4, .42) - .1, q(1.0, .5) - .15, 96, 92, 30, e, .55); pata(116, -10, q(4.6, .45), q(4.2, .5) - .12, 88, 92, 26, e, .55);
     em(-164, -88, Math.sin(t * 22) * .22 - .3 - susto * .5, 1, () => { const r = 'M8,14 C-30,-6 -66,-52 -58,-112 C-56,-126 -40,-126 -36,-112 C-34,-72 -10,-40 22,-22Z'; f(r, c, 5); grav(r, [-68, -126, 24, 16], .75, 9, li(-60, 0, -20, 0, .6)); f('M-58,-104 C-56,-128 -40,-128 -36,-110 C-42,-102 -50,-100 -58,-104Z', '#f6ead2', 3.6); });
@@ -192,6 +205,6 @@ export function medidor(v, trinca = 0) { // v 0..10; meia-lua com cinco rostos
   const z = new Path2D(); z.arc(0, 0, 122, -a(.8), 0); z.arc(0, 0, 104, 0, -a(.8), true); z.closePath(); f(z, COR.vermelho, 0); for (let i = 0; i <= 20; i++) { const q = a(i / 20), r = i % 2 ? 112 : 106; lin(poli([[Math.cos(q) * 121, -Math.sin(q) * 121], [Math.cos(q) * r, -Math.sin(q) * r]], false), 3); }
   CARAS.forEach(([n, s], i) => { if (i === at) return; cara(i, n, s, .125, .5); }); 
   const px = Math.cos(ang) * 62, py = -Math.sin(ang) * 62, nx = Math.sin(ang) * 6, ny = Math.cos(ang) * 6; f(poli([[nx, ny], [px, py], [-nx, -ny]]), COR.vermelho, 2.6); f(elip(0, 0, 11), T, 0); f(elip(0, 0, 4.5), COR.ouro, 0); cara(at, CARAS[at][0], CARAS[at][1], .205, 1);
-  if (trinca) lin('M58,-58 L10,-90 M58,-58 L-30,-40 M58,-58 L96,-100 M58,-58 L122,-40 M58,-58 L70,2 M58,-58 L30,2 M58,-58 L48,-120', 2.4 * trinca, '#fff');
+  if (trinca) lin('M8,-104 L-34,-120 M8,-104 L-60,-74 L-84,-80 M8,-104 L-22,-52 L-14,-22 M8,-104 L44,-122 M8,-104 L34,-70 L30,-44 M8,-104 L66,-88 L80,-96', 2.4 * trinca, '#fff');
   function cara(i, n, s, e, al) { const q = Math.PI * (1 - (.1 + i * .2)), x = Math.cos(q) * 82, y = -Math.sin(q) * 80 + 2, R = e * 148; f(elip(x, y, R), i === at && v >= 7.5 ? '#f7d5cd' : '#e9ddc0', 0); dentro(elip(x, y, R), () => { S.X.globalAlpha = al; em(x, y + 1, 0, e * 1.12, () => { S.mini = 1; S.z = .34; cabeca({ ...EXP[n], suor: s > .5 ? s : 0 }); S.mini = 0; }); S.X.globalAlpha = 1; }); lin(elip(x, y, R), i === at ? 5 : 2.6, i === at && v >= 7.5 ? COR.vermelho : T); }
 }
