@@ -1,3 +1,28 @@
+# MUDANÇA: branch `ainda-vivo/caso-mergulhador-60h`
+
+## O que mudou
+
+- **Caso novo `casos/mergulhador-60h`** (parte 1) e **`casos/mergulhador-60h-p2`** (parte 2): Harrison Okene, 60 horas no fundo do mar. Roteiro com fontes (`ROTEIRO.md`), cenas em canvas 2D (`takes/filme.js`), tempos da narração, efeitos (`som.py`) e scripts de voz, quadros e final.
+- O núcleo não mudou. Os casos reaproveitam `casos/pescador-cenote/graficos.js`, `estilo.js` e `folha.py`.
+
+## Por quê
+
+Próximo caso real do perfil de referência, para 24 e 25/12 às 08:48.
+
+## Trechos de vídeo (só no PC, fora do git)
+
+- `C:\Trabalho\producao-ainda-vivo\toon-por-pecas\casos\mergulhador-60h\saida\final.mp4` (94 s)
+- `C:\Trabalho\producao-ainda-vivo\toon-por-pecas\casos\mergulhador-60h-p2\saida\final.mp4` (76 s)
+
+Não há antes e depois: são cenas novas, sem mudança em cenas antigas.
+
+## Efeito nos próximos vídeos
+
+- História no mar já tem peças prontas em `filme.js`: barco, destroço, mergulhador, sino, câmara de descompressão, monitor de câmera e pessoas.
+- Sons de onda, casco e respiração no capacete podem ser reaproveitados sem gasto novo (os mp3 ficam no PC).
+
+---
+
 # MUDANÇA: branch `ainda-vivo/caso-pescador-cenote`
 
 ## O que mudou
