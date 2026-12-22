@@ -1,0 +1,8 @@
+# Termos deste caso. Não podem aparecer no método sem a marca [caso: frigideira-risadinha].
+frigideira
+fogão
+risadinha
+cerâmica
+carvalho
+Caio
+Bia
