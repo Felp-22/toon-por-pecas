@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf8"><style>body{margin:0}</style><canvas id=c></canvas><script type="module">
+import {S,em,f,rect} from './traco.js'; import * as K from './pecas.js';
+const q=new URLSearchParams(location.search),W=+q.get('w'),H=+q.get('h'); c.width=W;c.height=H; const X=S.X=c.getContext('2d'); const e=W/1600;
+window.frame=t=>{ X.setTransform(1,0,0,1,0,0); X.fillStyle='#d9cdb4';X.fillRect(0,0,W,H); S.z=1; em(0,0,0,e,()=>{ S.z=1;
+ if(t<1){ const n=Object.keys(K.EXP); n.forEach((k,i)=>em(270+(i%3)*530,300+(i/3|0)*560,0,1.75,()=>{S.z=1.75;K.cabeca({...K.EXP[k],t:.3})})); }
+ else if(t<2){ em(420,620,0,1,()=>{K.sombraCadeira(-40,20);K.sentado({exp:K.EXP.deboche,tilt:.06})}); em(1150,560,0,1,()=>K.emPe({exp:K.EXP.deboche,tilt:-.05})); }
+ else { em(400,420,0,1,()=>K.cao(.1)); em(1100,420,0,1,()=>K.cao(.1,1,true)); em(250,900,0,1.3,()=>K.relogio(.17,2)); em(620,960,0,1.3,()=>K.medidor(4)); em(1050,960,0,1.3,()=>K.medidor(10,1)); em(1400,900,0,1,()=>K.coleira(.3,.35)); em(1400,650,0,.8,()=>K.paDespeja(1)); em(800,700,0,1,()=>K.lapide(0,0,150,190,1)); em(960,700,0,1,()=>K.lapide(0,0,120,190,2));}
+ }); return c.toDataURL('image/jpeg',.92)}; document.fonts.ready.then(()=>window.READY=true);
+</script>
