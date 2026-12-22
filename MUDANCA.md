@@ -43,3 +43,13 @@ Depois: `const queda = (t) => t < QM ? herm(33, -26, 4.6, -30, QM, t) : ...` (fr
 
 Antes: `const CAM = [K(0, 24, -22, 8.4, ...), ...]` por ato, com chicote para esconder o corte.
 Depois: `const [x, y, larg, alt, giro, inclinação] = alvoCam(t)` e a distância sai da conta.
+
+## Versão final (22/12/2026, 17:22)
+
+| O que mudou | Por quê | Efeito nos próximos vídeos |
+|---|---|---|
+| Base é a versão 5, aprovada; a rodada seguinte foi descartada | aprovação do cliente encerra a busca por nota | congelar a versão aprovada antes de mexer |
+| Descida do carvalho segue a mesma curva da subida, com o corpo virado para baixo | ele flutuava 0,2 s | descer é a subida ao contrário |
+| O pneu do final fica 0,95 atrás do bicho | o bicho sumia na cena mais importante | quem é o assunto fica na frente do que pesa |
+| Vídeo inteiro conferido em miniatura antes de renderizar | uma versão saiu com meio segundo de tela preta | vale para todo render |
+
