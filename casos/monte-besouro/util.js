@@ -11,6 +11,8 @@ const hash = (x, y) => { let h = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 
 export const ruido = (x, y) => { const i = Math.floor(x), j = Math.floor(y); let f = x - i, g = y - j; f = f * f * (3 - 2 * f); g = g * g * (3 - 2 * g);
   return lerp(lerp(hash(i, j), hash(i + 1, j), f), lerp(hash(i, j + 1), hash(i + 1, j + 1), f), g); };
 export const fbm = (x, y) => ruido(x, y) * .55 + ruido(x * 2.1 + 7, y * 2.1 + 3) * .3 + ruido(x * 4.3 + 1, y * 4.3 + 9) * .15;
+/* calombos: distância à bolinha mais próxima de uma grade sorteada (0 a 1, com alturas diferentes) */
+export const calombo = (x, y) => { const i = Math.floor(x), j = Math.floor(y); let m = 0; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) { const p = i + a, q = j + b, px = p + .5 + (hash(p, q) - .5) * .8, py = q + .5 + (hash(p + 57, q + 13) - .5) * .8, R = .34 + .36 * hash(p + 5, q + 91), d = Math.hypot(x - px, y - py) / R; if (d < 1) m = Math.max(m, (1 - d * d) * (1 - d * d) * (.45 + .55 * hash(p + 31, q + 7))); } return m; };
 export const cor = (h) => new THREE.Color(h);
 /* trilha de valores: [[t, v], ...] com passagem suave */
 export const trilha = (ks) => (t) => { if (t <= ks[0][0]) return ks[0][1]; for (let i = 1; i < ks.length; i++) if (t < ks[i][0]) return lerp(ks[i - 1][1], ks[i][1], mais((t - ks[i - 1][0]) / (ks[i][0] - ks[i - 1][0]))); return ks[ks.length - 1][1]; };

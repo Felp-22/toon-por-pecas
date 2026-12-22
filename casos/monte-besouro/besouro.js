@@ -1,12 +1,25 @@
 /* Besouro montado por peças. Frente = +x, cima = +y. A origem fica na junção do tórax com a casca, na altura da borda da casca. */
 import * as THREE from 'three';
-import { Malha, clamp, lerp, suave, fbm, ruido, cor } from './util.js';
+import { Malha, clamp, lerp, suave, fbm, ruido, calombo, cor } from './util.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
-const DENTE = cor('#91825a'), MARROM = cor('#4a2c09'), ESCURO = cor('#1d0f04'), OLIVA = cor('#443a0e'), CREME = cor('#d2c293'), LAMINA = cor('#7a6c38'), PERNA = cor('#87501a');
+const DENTE = cor('#91825a'), MARROM = cor('#4a2c09'), ESCURO = cor('#1d0f04'), OLIVA = cor('#443a0e'),  VENTRE = cor("#8c7244"), CREME = cor('#d2c293'), LAMINA = cor('#7a6c38'), PERNA = cor('#87501a');
+
+const CZ1 = cor('#5a574b'), CZ2 = cor('#a19d8b'), CZ3 = cor('#2b2620'), CZP = cor('#7c7667'), CZA = cor('#4c463c'), CZT = cor('#4d4338');
+const cinza = (x, f, h, claro = 1) => { const n = fbm(x * 5 + 3, f * 4 + 9), m = fbm(x * 17 + 40, f * 13), k = clamp(.10 + (n - .35) * .95 + h * .62 + (m - .5) * .55), e = suave(.42, .16, n + h * .3) * .65; return [0, 1, 2].map(i => claro * lerp(lerp(CZ1.getComponent(i), CZ2.getComponent(i), k), CZ3.getComponent(i), e)); };
+if (!THREE.Color.prototype.getComponent) THREE.Color.prototype.getComponent = function (i) { return i === 0 ? this.r : i === 1 ? this.g : this.b; };
+/* a aspereza anda de trás para a frente: a = quanto já andou, p = lugar no corpo (0 atrás, 1 na cara) */
+const avanca = (a, p) => suave(0, .30, a * 1.30 - p);
+
+/* mapa de rachaduras (branco com riscos em zigue-zague) e grão de couro para a casca áspera */
+const telaDe = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); return c; };
+const TRINCAS = [.35, .7, 1].map(k => { const c = telaDe(1024, 512, (x, W, H) => { x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); let q = 7; const r = () => (q = (q * 16807) % 2147483647) / 2147483647; x.lineJoin = 'miter'; for (let i = 0; i < 6; i++) { const u0 = (.13 + i * .142) * W, L = (.30 + .38 * r()) * H * k, n = 9, p = [[u0, 0]]; for (let j = 1; j <= n; j++) p.push([u0 + (r() - .5) * 62 + j * (r() - .5) * 9, L * j / n]); const risco = (p, l) => { for (const [cor, e] of [['#d8b98a', 9], ['#070301', 0]]) for (let j = 0; j < p.length - 1; j++) { x.strokeStyle = cor; x.lineWidth = (l + e * .9) * (1 - .85 * j / p.length) + 1.2; x.beginPath(); x.moveTo(...p[j]); x.lineTo(...p[j + 1]); x.stroke(); } }; for (const j of [3, 5, 6]) { const s = r() < .5 ? -1 : 1; risco([p[j], [p[j][0] + s * (22 + 20 * r()), p[j][1] + 12 + 16 * r()], [p[j][0] + s * (40 + 34 * r()), p[j][1] + 20 + 40 * r()]], 6); } risco(p, 15); } }); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 8; return t; });
+const GRAO = (() => { const N = 512, c = telaDe(N, N, (x) => { const im = x.createImageData(N, N); for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const v = 90 + 150 * (calombo(i / 9, j / 9) * .7 + .5 * (ruido(i / 4, j / 4) - .3)), k = (j * N + i) * 4; im.data[k] = im.data[k + 1] = im.data[k + 2] = v; im.data[k + 3] = 255; } x.putImageData(im, 0, 0); }); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(5, 3); t.anisotropy = 8; return t; })();
+const BRANCO = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); BRANCO.colorSpace = THREE.SRGBColorSpace; BRANCO.needsUpdate = true;
+const comUV = (m) => { const uv = new Float32Array(m.pos.length / 3 * 2); m.g.forEach((g, n) => { for (let i = 0; i < g.nu; i++) for (let j = 0; j < g.nv; j++) { const k = (g.ini + i * g.nv + j) * 2; uv[k] = i / (g.nu - 1); uv[k + 1] = n === 0 ? Math.pow(j / (g.nv - 1), 1.7) : .99; } }); m.geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); };
 
 const VERNIZES = []; export const clarear = (k) => { for (const m of VERNIZES) m.color.setScalar(k); };
-export const verniz = (o = {}) => { const m = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .48, clearcoat: 1, clearcoatRoughness: .17, envMapIntensity: .34, side: THREE.DoubleSide, ...o }); VERNIZES.push(m); return m; };
+export const verniz = (o = {}) => { const m = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .48, clearcoat: 1, clearcoatRoughness: .17, envMapIntensity: .34, side: THREE.DoubleSide, map: BRANCO, bumpMap: GRAO, bumpScale: 0, ...o }); VERNIZES.push(m); return m; };
 
 /* perfil da casca ao longo do comprimento: frente truncada, traseira arredondada */
 const N_PERFIL = 2.2;
@@ -21,18 +34,20 @@ function madeira(out, x, f, claro = 1) {
 }
 
 /* ---- uma metade da casca (lado = +1 ou -1). dentes: 0 = emenda reta, 1 = recorte de quebra-cabeça ---- */
-const NU = 210, NV = 34, NT = 6;
+const NU = 300, NV = 44, NT = 6;
 export class MeiaCasca {
   constructor(lado, mat) {
     this.lado = lado; this.k = '';
     const inv = lado < 0;
     this.m = new Malha([{ nu: NU, nv: NV, inv }, { nu: NU, nv: NV, inv: !inv }, { nu: NU, nv: 13, inv: !inv }, { nu: NU, nv: 7, inv }, { nu: 7, nv: NV, inv }]);
-    this.mesh = new THREE.Mesh(this.m.geo, mat || verniz()); this.mesh.castShadow = this.mesh.receiveShadow = true; this.mesh.frustumCulled = false;
+    comUV(this.m); this.mesh = new THREE.Mesh(this.m.geo, mat || verniz()); this.mesh.castShadow = this.mesh.receiveShadow = true; this.mesh.frustumCulled = false;
   }
   /* W,H,L = meia largura, altura, comprimento; T = espessura; xf = frente; borda = ângulo da borda lateral */
-  forma({ W, H, L, T, xf = .12, borda = 1.62, dentes = 0, creme = 0, laminas = 3, claro = 1, caixa = N_PERFIL }) {
-    const chave = [W, H, L, T, xf, borda, dentes, creme, laminas, claro, caixa].map(v => v.toFixed(4)).join(); if (chave === this.k) return; this.k = chave;
+  forma({ W, H, L, T, xf = .12, borda = 1.62, dentes = 0, creme = 0, laminas = 3, claro = 1, caixa = N_PERFIL, aspera = 0, trinca = 0 }) {
+    const mp = this.mesh.material, tx = trinca > .02 ? TRINCAS[Math.min(2, Math.floor(trinca * 2.99))] : BRANCO; if (mp.map !== tx) mp.map = tx;
+    const chave = [W, H, L, T, xf, borda, dentes, creme, laminas, claro, caixa, aspera].map(v => v.toFixed(4)).join(); if (chave === this.k) return; this.k = chave;
     const { m, lado } = this; const c = { r: 0, g: 0, b: 0 };
+    if (aspera > 0 && !this.cal) { this.cal = new Float32Array(NU * NV); this.cz = new Float32Array(NU * NV * 3); for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) { const q = i / (NU - 1), u = q < .82 ? q * 1.06 : .8692 + (1 - .8692) * Math.sin((q - .82) / .18 * Math.PI / 2), pf = perfil(S0 + (1 - S0) * u), an = Math.pow(j / (NV - 1), 1.7) * 1.62, X = u * 1.9, Y = an * .72 * (.12 + .88 * pf) + (1 - pf) * .5, h = calombo(X * 6.4 + 20 * lado, Y * 6.4 + 50), k = i * NV + j; this.cal[k] = h + .38 * calombo(X * 14 + 9, Y * 14 + 20 * lado) + .10 * (fbm(X * 17, Y * 17) - .5); this.cz.set(cinza(X + 3 * lado, Y * 1.4, h), k * 3); } }
     const A = .084 * dentes, B = .42 * dentes;
     for (let i = 0; i < NU; i++) {
       const q = i / (NU - 1), u = q < .82 ? q * 1.06 : .8692 + (1 - .8692) * Math.sin((q - .82) / .18 * Math.PI / 2); // mais pontos no fim curvo
@@ -46,8 +61,9 @@ export class MeiaCasca {
         const fe = Math.asin(clamp(ez / (W * Math.max(p, .25)), -.9, .9)), f = lerp(fe, lado * borda, vv), d = Math.abs(f - fe);
         const sulco = 1 - vinco * .055 * suave(.0, .10, d) * (1 - suave(.16, .52, d)) + dentes * jan * .020 * (1 - suave(0, .30, d)) * (1 - vinco);
         // borda lateral desce reta, para uma casca vestir a outra sem atravessar
-        const cf = Math.cos(f), sf = Math.sin(f), canto = .17 * sf * sf * Math.pow(1 - uu, 3); x -= canto; const y = H * pH * cf * sulco, z = W * p * sf * sulco;
+        const cf = Math.cos(f), sf = Math.sin(f), canto = .17 * sf * sf * Math.pow(1 - uu, 3); x -= canto; const ka = aspera > 0 ? avanca(aspera, .62 * (1 - u)) : 0, ko = i * NV + j, inch = ka ? 1 + ka * .135 * this.cal[ko] * suave(.02, .16, d) * (1 - suave(.93, 1, u)) * (1 - .75 * suave(.75, 1, v)) : 1; const y = H * pH * cf * sulco * inch, z = W * p * sf * sulco * inch;
         madeira(c, x, Math.abs(f) + lado * .3 + 2, claro * (1 - .74 * suave(.45, 1.45, Math.abs(f))));
+        if (ka) { const cl = 1 - .62 * suave(.75, 1.5, Math.abs(f)); c.r = lerp(c.r, this.cz[ko * 3] * cl, ka); c.g = lerp(c.g, this.cz[ko * 3 + 1] * cl, ka); c.b = lerp(c.b, this.cz[ko * 3 + 2] * cl, ka); }
         const kc = creme * (1 - suave(.07, .20, d * Math.max(p, .3) * W / .7)) * suave(0, .03, u) , kv = vinco * suave(.08, .14, d) * (1 - suave(.22, .48, d)) * .45;
         const em = lerp(.40 + .60 * suave(.004, .020, d), .30 + .70 * suave(.004, .015, d), dentes);
         const r = em * lerp(c.r * (1 - kv), DENTE.r, kc), g = em * lerp(c.g * (1 - kv), DENTE.g, kc), b = em * lerp(c.b * (1 - kv), DENTE.b, kc);
@@ -57,8 +73,8 @@ export class MeiaCasca {
         m.p(1, i, j, xi, Math.min(yi, y * (1 - T * .5) + .0), zi, ESCURO.r, ESCURO.g, ESCURO.b);
         if (j === 0) for (let w = 0; w < 13; w++) { const kw = w / 12, par = Math.floor(kw * laminas * 2 + .001) % 2, l = par ? LAMINA : DENTE; const y1 = Math.min(yi, y * (1 - T * .5));
           m.p(2, i, w, lerp(x, xi, kw), lerp(y, y1, kw), lerp(z, z, kw), l.r * (creme * .75 + .25), l.g * (creme * .75 + .25), l.b * (creme * .75 + .25)); }
-        if (j === NV - 1) for (let w = 0; w < 7; w++) { const kw = w / 6, l = w % 3 === 1 ? LAMINA : CREME; m.p(3, i, w, lerp(x, xi, kw * .5), y - T * .55 * kw * Math.min(1, p * 1.4), lerp(z, zi, kw * .45), l.r, l.g, l.b); }
-        if (i === 0) for (let w = 0; w < 7; w++) { const kw = w / 6, l = w % 3 === 2 ? LAMINA : CREME; m.p(4, w, j, lerp(x, xi, kw), lerp(y, Math.min(yi, y * (1 - T * .5)), kw), lerp(z, zi, kw), l.r, l.g, l.b); }
+        if (j === NV - 1) for (let w = 0; w < 7; w++) { const kw = w / 6, l0 = w % 3 === 1 ? LAMINA : CREME, l = ka ? l0.clone().lerp(CZ1, .72 * ka) : l0; m.p(3, i, w, lerp(x, xi, kw * .5), y - T * .55 * kw * Math.min(1, p * 1.4), lerp(z, zi, kw * .45), l.r, l.g, l.b); }
+        if (i === 0) for (let w = 0; w < 7; w++) { const kw = w / 6, l0 = w % 3 === 2 ? LAMINA : CREME, l = ka ? l0.clone().lerp(CZ1, .55 * ka) : l0; m.p(4, w, j, lerp(x, xi, kw), lerp(y, Math.min(yi, y * (1 - T * .5)), kw), lerp(z, zi, kw), l.r, l.g, l.b); }
       }
     }
     m.pronto();
@@ -71,23 +87,26 @@ function miolo() {
   for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
     const u = (1 - Math.cos(i / (nu - 1) * Math.PI)) / 2, f = j / (nv - 1) * Math.PI * 2 - Math.PI, p = perfil(.06 + .94 * u) * (i === 0 ? 0 : 1), cima = Math.cos(f) > 0;
     const x = .10 - 1.17 * u, y = p * Math.cos(f) * (cima ? .37 : .19), z = p * Math.sin(f) * .385;
-    madeira(c, x, f, 1.12); const an = .5 + .5 * Math.cos(u * Math.PI * 14), k = suave(.02, -.10, y), e = 1 - .22 * an * suave(.1, .3, u);
-    m.p(0, i, j, x, y, z, lerp(c.r * e, OLIVA.r * 1.2, k), lerp(c.g * e, OLIVA.g * 1.2, k), lerp(c.b * e, OLIVA.b * 1.2, k));
+    madeira(c, x, f, 1.12); const an = .5 + .5 * Math.cos(u * Math.PI * 14), k = suave(.02, -.10, y), e = 1 - .50 * Math.pow(an, 5) * suave(.06, .2, u) * suave(.98, .85, u);
+    m.p(0, i, j, x, y, z, lerp(c.r * e, VENTRE.r * e, k), lerp(c.g * e, VENTRE.g * e, k), lerp(c.b * e, VENTRE.b * e, k));
   }
-  m.pronto(); return m.geo;
+  comUV(m); m.pronto(); return m.geo;
 }
 
 /* bola achatada com madeira e barriga oliva */
-function bola(rx, ry, rz, e = 2.25, fr = 0) {
-  const nu = 40, nv = 56, m = new Malha([{ nu, nv, inv: false }]), c = {};
+function bola(rx, ry, rz, e = 2.25, fr = 0, aondeX = 0) {
+  const nu = 54, nv = 72, m = new Malha([{ nu, nv, inv: false }]), c = {};
   const sg = (v, k) => Math.sign(v) * Math.pow(Math.abs(v), k);
   for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
     const a = i / (nu - 1) * Math.PI, f = j / (nv - 1) * Math.PI * 2 - Math.PI, k = 2 / e;
     const x = rx * sg(Math.cos(a), k), s = Math.pow(Math.sin(a), k), y = ry * s * sg(Math.cos(f), 1), z = rz * s * sg(Math.sin(f), 1) * (1 + fr * x / rx);
     madeira(c, x + 3, f, 1); const q = suave(-ry * .25, -ry * .7, y), es = 1 - .62 * suave(.5, 1.6, Math.abs(f));
-    m.p(0, i, j, x, y, z, lerp(c.r * es, OLIVA.r * .6, q), lerp(c.g * es, OLIVA.g * .6, q), lerp(c.b * es, OLIVA.b * .6, q));
+    m.p(0, i, j, x, y, z, lerp(c.r * es, VENTRE.r * .42, q), lerp(c.g * es, VENTRE.g * .40, q), lerp(c.b * es, VENTRE.b * .38, q));
   }
-  m.pronto(); return m.geo;
+  comUV(m); m.pronto(); const p0 = m.pos.slice(), c0 = m.cor.slice(), p1 = p0.slice(), c1 = c0.slice(), lug = new Float32Array(nu * nv);
+  for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const k = i * nv + j, x = p0[k * 3], y = p0[k * 3 + 1], z = p0[k * 3 + 2], f = Math.atan2(z / rz, y / ry); const h = calombo(x * 7 + 30, f * 3.2 + 40) + .3 * calombo(x * 16 + 3, f * 7 + 9); const w = 1 + .085 * h * suave(0, .3, 1 - Math.abs(x / rx)) * suave(-.6, .1, y / ry); p1[k * 3 + 1] = y * w; p1[k * 3 + 2] = z * w; const q = cinza(x * 1.3 + 7, f, h, .72 * (1 - .55 * suave(.7, 1.7, Math.abs(f)))); c1.set([q[0] * 1.02, q[1] * .94, q[2] * .86], k * 3); lug[k] = clamp((x + aondeX + 1.6) / 2.6); }
+  let feito = 0; m.geo.userData.aspera = (a) => { if (a === feito) return; feito = a; for (let k = 0; k < lug.length; k++) { const q = avanca(a, lug[k] * .95); for (let i = 0; i < 3; i++) { m.pos[k * 3 + i] = lerp(p0[k * 3 + i], p1[k * 3 + i], q); m.cor[k * 3 + i] = lerp(c0[k * 3 + i], c1[k * 3 + i], q); } } m.pronto(); };
+  return m.geo;
 }
 
 const pele = () => new THREE.MeshPhysicalMaterial({ color: PERNA, roughness: .42, clearcoat: .8, clearcoatRoughness: .25, envMapIntensity: .6 });
@@ -131,14 +150,15 @@ function asa() { // asa de trás: membrana com nervuras
 
 export const FINA = { W: .455, H: .475, L: 1.27, T: .035 };
 export const GROSSA = { W: .93, H: .70, L: 1.62, T: .15 };
+export const FERRO = { W: .70, H: .58, L: 1.98, T: .15 };
 export const ALTURA = .40; // altura do corpo em pé
 
 export function criarBesouro() {
   const raiz = new THREE.Group(), corpo = new THREE.Group(); raiz.add(corpo);
   const mat = verniz(), add = (geo, x, y, z, pai = corpo) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; pai.add(m); return m; };
-  const barriga = add(miolo(), 0, 0, 0);
-  const torax = add(bola(.38, .30, .45, 2.3, -.10), .235, .02, 0);
-  const cabeca = new THREE.Group(); cabeca.position.set(.62, -.03, 0); corpo.add(cabeca); add(bola(.27, .185, .36, 2.5, -.20), .04, 0, 0, cabeca);
+  const barriga = add(miolo(), 0, 0, 0); barriga.material = verniz({ clearcoat: .45, clearcoatRoughness: .35, roughness: .6 });
+  const torax = add(bola(.38, .30, .45, 2.3, -.10, .235), .235, .02, 0);
+  const cabeca = new THREE.Group(); cabeca.position.set(.62, -.03, 0); corpo.add(cabeca); const cranio = add(bola(.27, .185, .36, 2.5, -.20, .66), .04, 0, 0, cabeca);
   // boca
   for (const s of [1, -1]) { const b = new THREE.Mesh(new THREE.ConeGeometry(.024, .10, 10), new THREE.MeshPhysicalMaterial({ color: '#1c0d05', roughness: .35, clearcoat: 1 })); b.position.set(.30, -.085, s * .045); b.rotation.z = -Math.PI / 2 - .25; b.rotation.y = s * .45; b.castShadow = true; cabeca.add(b); }
   // olhos
@@ -163,19 +183,23 @@ export function criarBesouro() {
   const camadas = [0, 1, 2].map(() => { const g = new THREE.Group(), h = [1, -1].map(s => { const c = new MeiaCasca(s); g.add(c.mesh); return c; }); corpo.add(g); return { g, h }; });
   const asas = [1, -1].map(s => { const a = asa(), g = new THREE.Group(); a.scale.z = s; g.add(a); g.position.set(-.05, .46, s * .14); corpo.add(g); return { g, s }; });
   const mp = pele(), pernas = []; for (const s of [1, -1]) for (let i = 0; i < 3; i++) { const p = new Perna(mp, s, i); raiz.add(p.g); pernas.push(p); }
+  const MV = [mat, ...metades.map(m => m.c.mesh.material)], palps = olhos.map(o => o.palp.children[0].material), c0 = { perna: cor(PERNA), ant: cor('#241207'), palp: cor('#2c1706') }; let vest = -1;
+  function vestir(a) { if (a === vest) return; vest = a; for (const m of MV) { m.clearcoat = 1 - .90 * a; m.clearcoatRoughness = .17 + .4 * a; m.roughness = .48 + .30 * a; m.bumpScale = 2.2 * a; } torax.geometry.userData.aspera(a); cranio.geometry.userData.aspera(a); const k = avanca(a, .45); mp.color.copy(c0.perna).lerp(CZP, k); mp.clearcoat = .8 - .65 * k; matA.color.copy(c0.ant).lerp(CZA, avanca(a, .95)); for (const p of palps) { p.color.copy(c0.palp).lerp(CZT, avanca(a, .9)); p.clearcoat = 1 - .8 * a; } }
   const M4 = new THREE.Matrix4(), S = V(), P = V(), Q = new THREE.Quaternion();
 
   /* e: estado completo do besouro num instante */
   function pose(e) {
+    const asp = e.aspera || 0, cha = e.chato || 0, ced = e.cede || 0; vestir(asp);
     corpo.position.set(e.x, e.y + ALTURA + e.sobe, e.z || 0); corpo.rotation.set(e.rola || 0, e.giro || 0, e.inclina || 0, 'YZX');
     cabeca.rotation.set(0, e.cabY || 0, e.cabZ || 0); const g = e.grossa;
-    torax.scale.set(1 + .05 * g, 1 + .28 * g, 1 + .66 * g); torax.position.y = .02 + .075 * g; barriga.scale.set(1, 1 + .52 * g, 1 + .85 * g); barriga.position.y = .06 * g; cabeca.scale.set(1 + .15 * g, 1 + .15 * g, 1 + .26 * g); cabeca.position.x = .62 + .03 * g;
+    torax.scale.set(1 + .05 * g + .10 * cha, (1 + .28 * g) * (1 - .10 * cha) * (1 - .20 * ced), (1 + .66 * g) * (1 - .22 * cha) * (1 + .05 * ced)); torax.position.y = .02 + .075 * g; barriga.scale.set((1 + .27 * g) * (1 + .20 * cha), (1 + .52 * g) * (1 - .16 * cha) * (1 - .28 * ced), (1 + 1.08 * g) * (1 - .25 * cha)); barriga.position.y = .06 * g; cabeca.scale.set(1 + .15 * g, 1 + .15 * g, (1 + .26 * g) * (1 - .10 * cha)); cabeca.position.x = .62 + .03 * g + .035 * cha;
     // cascas
-    const w = lerp(FINA.W, GROSSA.W, g), h = lerp(FINA.H, GROSSA.H, g), L = lerp(FINA.L, GROSSA.L, g), T = lerp(FINA.T, GROSSA.T, g);
+    const w = lerp(lerp(FINA.W, GROSSA.W, g), FERRO.W, cha) * (1 + .07 * ced), h = lerp(lerp(FINA.H, GROSSA.H, g), FERRO.H, cha) * (1 - .30 * ced), L = lerp(lerp(FINA.L, GROSSA.L, g), FERRO.L, cha) * (1 + .03 * ced), T = lerp(FINA.T, GROSSA.T, g);
     for (const m of metades) {
-      m.c.forma({ W: w, H: h, L, T, dentes: e.dentes, creme: e.creme, laminas: 3, caixa: lerp(2.2, 2.75, g) });
+      m.c.forma({ W: w, H: h, L, T, dentes: e.dentes, creme: e.creme, laminas: 3, caixa: lerp(2.2, 2.75, g) + .5 * cha, aspera: asp, trinca: e.trinca || 0 });
       const ab = e.abre; m.g.position.set(.12 + (e.vao ? -.02 * Math.min(1, e.vao * 6) : 0), h * .55 * (ab > 0 ? 1 : 0), m.s * (e.vao + .05 * ab));
-      m.g.rotation.set(-m.s * ab * .42, m.s * ab * .50, -ab * .30, 'YZX'); m.c.mesh.position.set(-.12, ab > 0 ? -h * .55 : 0, 0);
+      const rc = (e.racha || 0) + .10 * ced * (e.solta ?? 0); if (rc > 0) { m.g.position.y += w * Math.sin(rc); m.g.position.z += m.s * w * (1 - Math.cos(rc)); }
+      m.g.rotation.set(-m.s * ab * .42 + m.s * rc, m.s * ab * .50, -ab * .30, 'YZX'); m.c.mesh.position.set(-.12, ab > 0 ? -h * .55 : 0, 0);
     }
     camadas.forEach((c, i) => {
       const q = e.camadas[i]; c.g.visible = q.v; if (!q.v) return;
@@ -206,10 +230,11 @@ export function criarBesouro() {
       const chao = V(e.x + casa.x + (n + k - s) * passo + .25 * passo, .012 + .10 * Math.sin(k * Math.PI), (e.z || 0) + casa.z);
       if (e.giro) { const dx = chao.x - e.x, dz = casa.z; chao.x = e.x + dx * cg + dz * sg; chao.z = (e.z || 0) - dx * sg + dz * cg; }
       const w2 = e.tempo * 13 + p.i * 2.1 + p.lado, pd = e.pende || 0, ar = V(lerp([.62, .06, -.62][p.i], [.50, .06, -.50][p.i], pd) + .10 * Math.sin(w2) * (1 - .55 * pd), lerp(-.50, -.76, pd) + .07 * Math.cos(w2) * (1 - .6 * pd), p.lado * lerp([.42, .56, .52][p.i], [.40, .50, .46][p.i], pd)).applyEuler(corpo.rotation).add(corpo.position);
-      const pe = chao.lerp(ar, e.ar || 0);
-      const cima = V([.25, 0, -.25][p.i], 1, p.lado * .9).applyEuler(corpo.rotation);
+      const enc = e.encolhe || 0; if (enc > 0) { const jt = V([.60, .10, -.34][p.i] , -.175 - .02 * p.i, p.lado * [.10, .13, .10][p.i]).applyEuler(corpo.rotation).add(corpo.position); ar.lerp(jt, enc); }
+      const pe = chao.lerp(ar, e.ar || 0); if (e.mao && p.i === 0 && p.lado === e.mao.lado) pe.lerp(V(e.mao.x, e.mao.y, e.mao.z).applyEuler(corpo.rotation).add(corpo.position), e.mao.k);
+      const cima = V([.25, 0, -.25][p.i], 1, p.lado * .9); if (e.mao && p.i === 0 && p.lado === e.mao.lado) cima.lerp(V(.25, -.35, p.lado), e.mao.k); cima.applyEuler(corpo.rotation);
       p.pose(h0, pe, cima);
     }
   }
-  return { raiz, corpo, cabeca, metades, camadas, pose, mat };
+  return { raiz, corpo, vernizes: MV, cabeca, metades, camadas, pose, mat };
 }

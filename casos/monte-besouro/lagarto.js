@@ -1,0 +1,68 @@
+/* Lagarto: corpo de pele contínua (cauda, tronco, pescoço), cabeça em cunha com mandíbula, pernas de dois ossos com dedos e garras.
+   Olha para +x no próprio espaço; a origem fica no chão, debaixo dos ombros. Tudo é função do estado recebido. */
+import * as THREE from 'three';
+import { Malha, clamp, lerp, suave, fbm, ruido, calombo, semente, cor } from './util.js';
+const V = (x, y, z = 0) => new THREE.Vector3(x, y, z), up = V(0, 1, 0);
+const OL = cor('#767145'), OE = cor('#45431f'), OC = cor('#a39c68'), BA = cor('#c3bb8c'), BO = cor('#2a160f');
+const mistura = (out, a, b, k) => out.copy(a).lerp(b, k);
+export function criarLagarto() {
+  const g = new THREE.Group(), pele = () => new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .62, clearcoat: .30, clearcoatRoughness: .42, envMapIntensity: .5, side: THREE.DoubleSide });
+  const liso = (h, r = .4, cc = .6) => new THREE.MeshPhysicalMaterial({ color: h, roughness: r, clearcoat: cc, clearcoatRoughness: .15, envMapIntensity: .5 });
+  const M = (geo, mt, pai = g) => { const m = new THREE.Mesh(geo, mt); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; pai.add(m); return m; };
+  const c = cor('#000');
+  /* cor da pele: costas oliva com faixas e pintas, barriga creme. lado = 0 (cima) a pi (baixo) */
+  const tinta = (out, x, a, h = 0) => { const n = fbm(x * 1.6 + 5, a * 1.5), fx = suave(.35, .75, .5 + .5 * Math.sin(x * 4.4 + .7 * Math.sin(a * 2.2)) - .25 * (fbm(x * 3, a * 3) - .5)) * suave(1.75, .9, a); mistura(out, OL, OC, clamp((n - .35) * 1.5)); out.lerp(OE, .55 * fx + .5 * suave(.62, .72, fbm(x * 5 + 30, a * 4))); out.lerp(OC, h * .35); out.lerp(BA, suave(1.55, 2.25, a)); return out; };
+  /* ---- tronco ---- */
+  const NU = 260, NV = 72, tr = new Malha([{ nu: NU, nv: NV, inv: false }]); M(tr.geo, pele());
+  const Rw = [.02, .10, .20, .34, .60, .80, .74, .54, .30], Rh = [.02, .09, .18, .32, .46, .52, .55, .47, .26];
+  const cal = new Float32Array(NU * NV), ct = new Float32Array(NU * NV * 3); for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) { const u = i / (NU - 1), a = Math.abs(j / (NV - 1) * 6.2832 - Math.PI), h = calombo(u * 74, a * 7.5); cal[i * NV + j] = h; tinta(c, u * 9, a, h).multiplyScalar(.80 + .26 * h); ct.set([c.r, c.g, c.b], (i * NV + j) * 3); }
+  const nE = 46, esp = new THREE.InstancedMesh(new THREE.ConeGeometry(.055, .17, 8).translate(0, .07, 0), liso('#57532c', .6, .2), nE); esp.castShadow = true; esp.frustumCulled = false; g.add(esp);
+  /* ---- cabeça ---- */
+  const cab = new THREE.Group(); g.add(cab); const CL = 1.72;
+  const larg = (s) => lerp(.46, .60, suave(0, .30, s)) * (1 - .60 * suave(.32, .92, s)) * Math.sqrt(Math.max(0, 1 - Math.pow(suave(.80, 1, s), 2.2) * .999)), alto = (s) => (.36 + .10 * suave(0, .28, s) - .27 * suave(.34, .90, s)) * Math.sqrt(Math.max(0, 1 - Math.pow(suave(.84, 1, s), 2.4) * .999));
+  const casco = (cima) => { const nu = 64, nv = 48, m = new Malha([{ nu, nv, inv: !cima }]); for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const s = i / (nu - 1), f = j / (nv - 1) * Math.PI - Math.PI / 2, w = larg(s) * (cima ? 1 : .94), x = s * CL * (cima ? 1 : .955); let z = w * Math.sign(f) * Math.pow(Math.abs(Math.sin(f)), .85), y; const cf = Math.pow(Math.max(0, Math.cos(f)), .8), h = calombo(s * 11 + 3, f * 4 + 20);
+      if (cima) { y = alto(s) * cf * (1 + .05 * h) - .03 * Math.sin(s * 3.1); y += .035 * suave(.5, .9, s) * Math.exp(-Math.pow((Math.abs(f) - .55) / .3, 2)); tinta(c, s * 1.5 + 9.2, Math.abs(f) * .95, h).multiplyScalar(.86 + .22 * h); c.lerp(BO, .75 * suave(1.44, 1.56, Math.abs(f))); }
+      else { y = -.02 - (.17 + .10 * suave(.5, .05, s)) * cf * Math.sqrt(Math.max(0, 1 - Math.pow(suave(.8, 1, s), 2) * .999)) - .03 * Math.sin(s * 3.1); mistura(c, BA, OL, .55 * suave(.9, 1.4, Math.abs(f))).multiplyScalar(.88 + .2 * h); c.lerp(BO, .75 * suave(1.44, 1.56, Math.abs(f))); }
+      m.p(0, i, j, x, y, z, c.r, c.g, c.b); } m.pronto(); return m.geo; };
+  M(casco(true), pele(), cab); const mand = new THREE.Group(); cab.add(mand); M(casco(false), pele(), mand);
+  const gn = new THREE.SphereGeometry(1, 40, 32), pn = gn.attributes.position, cn = new Float32Array(pn.count * 3); for (let i = 0; i < pn.count; i++) { const an = Math.acos(clamp(pn.getY(i), -1, 1)), h = calombo(pn.getX(i) * 5 + 30, pn.getZ(i) * 5 + pn.getY(i) * 3 + 30); tinta(c, 8.6 + pn.getX(i) * .5, an, h).multiplyScalar(.82 + .24 * h); cn.set([c.r, c.g, c.b], i * 3); } gn.setAttribute('color', new THREE.BufferAttribute(cn, 3)); const nuca = M(gn, pele(), cab); nuca.scale.set(.50, .445, .515); nuca.position.set(.03, .02, 0);
+  const ceuB = new THREE.Mesh(new THREE.CircleGeometry(1, 32).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#7d3a38', roughness: .5, side: THREE.DoubleSide })); ceuB.scale.set(.72, 1, .36); ceuB.position.set(.74, -.035, 0); cab.add(ceuB); const chaoB = ceuB.clone(); chaoB.position.y = -.05; mand.add(chaoB);
+  for (const s of [1, -1]) { const n = M(new THREE.SphereGeometry(.032, 12, 8), liso('#191307', .6, .2), cab); n.position.set(CL * .925, .125, s * .115); n.scale.set(1.2, .7, .8); }
+  // olhos grandes com pálpebra
+  const RO = .235, olhos = [1, -1].map(s => { const e = new THREE.Group(); e.position.set(.60, .345, s * .345); cab.add(e); M(new THREE.SphereGeometry(RO, 36, 28), liso('#f3f2ea', .22, 1), e); const ol = new THREE.Group(); e.add(ol); const cal = (a, k, h) => { const m = new THREE.Mesh(new THREE.SphereGeometry(RO * k, 36, 14, 0, 6.2832, 0, a).rotateZ(-Math.PI / 2), liso(h, .3, 1)); ol.add(m); }; cal(.50, 1.006, '#3a2205'); cal(.445, 1.012, '#b98312'); cal(.23, 1.020, '#050403'); const b = new THREE.Mesh(new THREE.SphereGeometry(.024, 10, 8), new THREE.MeshBasicMaterial({ color: '#fff' })); b.position.set(RO * .98, .07, .05); ol.add(b);
+    const p = M(new THREE.SphereGeometry(RO * 1.10, 36, 20, 0, 6.2832, 0, Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: '#6b6638', roughness: .6, clearcoat: .3, side: THREE.DoubleSide }), e), pb = M(new THREE.SphereGeometry(RO * 1.075, 36, 20, 0, 6.2832, Math.PI / 2 - .1, Math.PI / 2 + .1), p.material, e); return { ol, p, pb, s, b }; });
+  // língua
+  const lin = new THREE.Group(); cab.add(lin); lin.position.set(1.35, -.05, 0); const ml = liso('#b04a55', .35, .8), l1 = M(new THREE.CapsuleGeometry(.045, .9, 6, 12).rotateZ(Math.PI / 2).translate(.45, 0, 0), ml, lin); l1.scale.set(1, .6, 1.2); for (const s of [1, -1]) { const p = M(new THREE.ConeGeometry(.035, .26, 10).rotateZ(-Math.PI / 2).translate(.13, 0, 0), ml, lin); p.position.set(.92, 0, s * .02); p.rotation.y = -s * .32; }
+  /* ---- pernas: músculo com anéis de escama ---- */
+  const membro = (r0, rm, r1) => { const n = 40, nv = 28, m = new Malha([{ nu: n, nv, inv: true }]); for (let i = 0; i < n; i++) for (let j = 0; j < nv; j++) { const k = i / (n - 1), a = j / (nv - 1) * 6.2832, an = Math.abs(Math.sin(k * Math.PI * 7)), r = (k < .38 ? lerp(r0, rm, suave(0, .38, k)) : lerp(rm, r1, suave(.38, 1, k))) * (.955 + .06 * an) * (i === 0 || i === n - 1 ? .55 : 1); tinta(c, k * 2 + a * .4, 1.0 + .5 * Math.sin(a), an * .7).multiplyScalar(.62 + .42 * an); m.p(0, i, j, Math.cos(a) * r, k, Math.sin(a) * r, c.r, c.g, c.b); } m.pronto(); return m.geo; };
+  const mj = pele(), esfera = (r, h = '#6f6a40') => M(new THREE.SphereGeometry(r, 24, 18), liso(h, .62, .25));
+  const pernas = [[0, 1], [0, -1], [1, 1], [1, -1]].map(([t, s]) => ({ t, s, om: esfera(t ? .33 : .29), a: M(membro(t ? .25 : .21, t ? .29 : .235, .165), mj), j: esfera(.175, '#66613a'), b: M(membro(.165, .19, .115), mj), pu: esfera(.13), pa: esfera(1, '#7d784d'), dedos: [-1.05, -.52, 0, .50, 1.0].map(an => ({ an, a: M(new THREE.CylinderGeometry(.045, .062, 1, 12).translate(0, .5, 0), mj2()), n: esfera(.050, '#7d784d'), b: M(new THREE.CylinderGeometry(.034, .046, 1, 12).translate(0, .5, 0), mj2()), u: M(new THREE.ConeGeometry(.030, .15, 10).translate(0, .06, 0), liso('#1d1710', .35, .8)) })) }));
+  function mj2() { return mj2.m ||= liso('#7d784d', .62, .25); }
+  const esticar = (o, a, b) => { const v = b.clone().sub(a), l = Math.max(1e-4, v.length()); o.position.copy(a); o.quaternion.setFromUnitVectors(up, v.multiplyScalar(1 / l)); o.scale.set(1, l, 1); };
+  const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = V(1, 1, 1), P = V(), T = V(), N = V(), Z = V();
+  /* e: { x,z,giro,dist,tempo, hx,hy,hz (nuca), cabY,cabZ,cabX, boca, lingua, pisca, tedio (pálpebra baixa), olhaY,olhaZ, curva, baixo, mao:{k,x,y,z}, cauda } */
+  function pose(e) {
+    g.position.set(e.x, 0, e.z); g.rotation.set(0, e.giro || 0, 0); g.updateMatrixWorld(true);
+    const t = e.tempo, w = e.dist * 2.1, on = (s, a) => a * Math.sin(w - s * 1.0) + (e.curva || 0) * s * s * .030, bx = e.baixo || 0, res = .015 * Math.sin(t * 3.4);
+    const H = V(e.hx ?? .72, e.hy ?? 1.02, e.hz || 0), cd = (e.cauda || 0);
+    const pts = [V(-9.3, .10, on(8.8, .55) + .5 * Math.sin(t * 1.9) + cd), V(-7.6, .12, on(7.1, .42) + .28 * Math.sin(t * 1.9 + .6) + cd * .6), V(-6.0, .22, on(5.5, .30) + .10 * Math.sin(t * 1.9 + 1.2) + cd * .25), V(-4.6, .46, on(4.1, .20)), V(-3.2, .78 + res, on(2.7, .13)), V(-1.8, .80 + res - bx * .15, on(1.3, .10)), V(-.35, .86 + res - bx * .28, 0), V(lerp(.18, H.x, .45), lerp(.92 - bx * .2, H.y, .55), H.z * .4), H];
+    const cv = new THREE.CatmullRomCurve3(pts, false, 'centripetal'), n1 = Rw.length - 1;
+    for (let i = 0; i < NU; i++) { const u = i / (NU - 1), a = u * n1, k = Math.min(n1 - 1, Math.floor(a)), f = a - k, ff = f * f * (3 - 2 * f), rw = i === 0 ? 0 : lerp(Rw[k], Rw[k + 1], ff), rh = i === 0 ? 0 : lerp(Rh[k], Rh[k + 1], ff); cv.getPoint(u, P); cv.getTangent(u, T); Z.crossVectors(T, up).normalize(); N.crossVectors(Z, T).normalize();
+      for (let j = 0; j < NV; j++) { const an = j / (NV - 1) * 6.2832 - Math.PI, cy = Math.cos(an), sz = Math.sin(an), q = i * NV + j, r = 1 + .035 * cal[q] * suave(2.3, 1.6, Math.abs(an)); const y = (cy > 0 ? cy : cy * .82) * rh * r, z = Math.sign(sz) * Math.pow(Math.abs(sz), .88) * rw * r; tr.p(0, i, j, P.x + N.x * y + Z.x * z, P.y + N.y * y + Z.y * z, P.z + N.z * y + Z.z * z, ct[q * 3], ct[q * 3 + 1], ct[q * 3 + 2]); } }
+    tr.pronto();
+    for (let i = 0; i < nE; i++) { const u = .22 + .73 * i / nE, a = u * n1, k = Math.min(n1 - 1, Math.floor(a)), f = a - k; cv.getPoint(u, P); cv.getTangent(u, T); Z.crossVectors(T, up).normalize(); N.crossVectors(Z, T).normalize(); P.addScaledVector(N, lerp(Rh[k], Rh[k + 1], f * f * (3 - 2 * f)) * .97); Q.setFromUnitVectors(up, N.clone().addScaledVector(T, -.55).normalize()); const s = lerp(.7, 1.25, suave(.2, .7, u)) * (i % 2 ? .85 : 1); S.set(s, s, s * .7); M4.compose(P, Q, S); esp.setMatrixAt(i, M4); } esp.instanceMatrix.needsUpdate = true;
+    cab.position.copy(H); cab.rotation.set(e.cabX || 0, e.cabY || 0, e.cabZ || 0, 'YZX'); mand.rotation.z = -.42 * (e.boca || 0); lin.visible = (e.lingua || 0) > .02; lin.scale.set(Math.max(.02, e.lingua || 0), 1, 1); lin.rotation.set(0, .12 * Math.sin(t * 40), -.18 + .15 * Math.sin(t * 31));
+    for (const o of olhos) { o.ol.rotation.set(0, -o.s * (1.02 - .55 * (e.olhaF ?? .5)) + (e.olhaY || 0), (e.olhaZ || 0) - .10, 'YZX'); const ab = 1 - clamp(e.pisca || 0); o.p.rotation.set(-o.s * (e.brava || 0) * .30, -o.s * .55, lerp(-.10, lerp(.80, .22, e.tedio || 0), ab), 'YZX'); o.pb.rotation.set(0, -o.s * .55, lerp(-.10, -.95, ab), 'YZX'); o.b.visible = ab > .5; }
+    /* pernas: pé preso ao chão enquanto apoia */
+    for (const p of pernas) {
+      const hz = p.t ? .50 : .52, h = p.t ? V(-3.15, .70 + res, p.s * hz + on(2.7, .13)) : V(-.30, .74 + res - bx * .25, p.s * hz), passo = 1.35, off = ((p.t + (p.s > 0 ? 0 : 1)) % 2) * .5, s = e.dist / passo + off, n = Math.floor(s), f = s - n, k = suave(.52, 1, f), casa = p.t ? [-3.05, 1.55] : [.20, 1.42];
+      const pe = V(casa[0] + (n + k - s) * passo + .25 * passo, .06 + .30 * Math.sin(k * Math.PI), p.s * casa[1]); let gm = 0; if (e.mao && p.t === 0 && p.s === e.mao.s) { gm = e.mao.k; pe.lerp(V(e.mao.x, e.mao.y, e.mao.z), gm); }
+      const tor = pe.clone().add(V(-.10, .13, 0)), l1 = p.t ? .95 : .90, l2 = p.t ? .98 : .92, d = tor.clone().sub(h); let D = d.length(); if (D > (l1 + l2) * .995) { tor.copy(h).addScaledVector(d, (l1 + l2) * .995 / D); D = (l1 + l2) * .995; } const dn = tor.clone().sub(h).normalize(), a = (l1 * l1 - l2 * l2 + D * D) / (2 * D), al = Math.sqrt(Math.max(0, l1 * l1 - a * a)), cima = V(p.t ? .55 : -.45, 1, p.s * .55), nn = cima.addScaledVector(dn, -cima.dot(dn)).normalize(), jo = h.clone().addScaledVector(dn, a).addScaledVector(nn, al);
+      p.om.position.copy(h); p.om.scale.set(1.25, 1.05, .85); esticar(p.a, h, jo); p.j.position.copy(jo); esticar(p.b, jo, tor); p.pu.position.copy(tor);
+      const fr = V(1, 0, p.s * .28).normalize(), palma = tor.clone().addScaledVector(fr, .12); palma.y = lerp(Math.max(.055, tor.y - .09), tor.y - .02, gm); p.pa.position.copy(palma); p.pa.scale.set(.19, .068, .155); p.pa.quaternion.setFromUnitVectors(V(1, 0, 0), fr);
+      const alt = f > .52 && gm < .5 ? Math.sin(k * Math.PI) : 0;
+      for (const q of p.dedos) { const an = Math.atan2(fr.z, fr.x) + q.an * .95, dir = V(Math.cos(an), 0, Math.sin(an)), L = .27 * (1 - .16 * Math.abs(q.an)), b0 = palma.clone().addScaledVector(dir, .11), b1 = b0.clone().addScaledVector(dir, L).add(V(0, .045 - .10 * alt, 0)), b2 = b1.clone().addScaledVector(dir, L * .72).add(V(0, -.065 - .10 * alt, 0)); if (gm < .5) b2.y = Math.max(b2.y, .035); esticar(q.a, b0, b1); q.n.position.copy(b1); esticar(q.b, b1, b2); q.u.position.copy(b2); q.u.quaternion.setFromUnitVectors(up, dir.clone().add(V(0, -.35, 0)).normalize()); }
+    }
+  }
+  return { g, pose, cab };
+}
