@@ -1,0 +1,185 @@
+{
+ "trilha_rel": -21,
+ "silencios_trilha": [
+  [
+   80.35,
+   80.8
+  ],
+  [
+   87.0,
+   87.6
+  ]
+ ],
+ "efeitos": [
+  {
+   "arq": "ambiente_subaquatico",
+   "t": 0,
+   "rel": -23,
+   "dur": 12.68,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "casco_metal",
+   "t": 0.3,
+   "rel": -17
+  },
+  {
+   "arq": "bolhas",
+   "t": 4.04,
+   "rel": -17
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 10.48,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "onda_tempestade",
+   "t": 18.18,
+   "rel": -16
+  },
+  {
+   "arq": "mergulho",
+   "t": 21.42,
+   "rel": -17
+  },
+  {
+   "arq": "ambiente_subaquatico",
+   "t": 21.12,
+   "rel": -23,
+   "dur": 13.36,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "casco_metal",
+   "t": 26.16,
+   "rel": -17
+  },
+  {
+   "arq": "bolhas",
+   "t": 27.16,
+   "rel": -17
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 29.26,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 32.84,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "mergulho",
+   "t": 36.68,
+   "rel": -17
+  },
+  {
+   "arq": "carimbo",
+   "t": 39.62,
+   "rel": -17
+  },
+  {
+   "arq": "respiracao_capacete",
+   "t": 43.84,
+   "rel": -17
+  },
+  {
+   "arq": "ambiente_subaquatico",
+   "t": 47.48,
+   "rel": -24,
+   "dur": 46.52,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "respiracao_capacete",
+   "t": 47.88,
+   "rel": -17
+  },
+  {
+   "arq": "respiracao_capacete",
+   "t": 51.56,
+   "rel": -17
+  },
+  {
+   "arq": "nado_lento",
+   "t": 54.4,
+   "rel": -20,
+   "dur": 3.0,
+   "sai": 0.4
+  },
+  {
+   "arq": "casco_metal",
+   "t": 58.86,
+   "rel": -17
+  },
+  {
+   "arq": "bolhas",
+   "t": 62.72,
+   "rel": -17
+  },
+  {
+   "arq": "gota_caverna",
+   "t": 65.76,
+   "rel": -17
+  },
+  {
+   "arq": "respiracao_capacete",
+   "t": 67.6,
+   "rel": -17
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 70.32,
+   "rel": -17,
+   "sai": 0.5
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 71.47,
+   "rel": -17,
+   "sai": 0.5
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 72.62,
+   "rel": -17,
+   "sai": 0.5
+  },
+  {
+   "arq": "respiracao_capacete",
+   "t": 74.66,
+   "rel": -17
+  },
+  {
+   "arq": "tique_taque",
+   "t": 82.0,
+   "rel": -20,
+   "dur": 4.4,
+   "sai": 0.3
+  },
+  {
+   "arq": "raspao_rocha",
+   "t": 87.5,
+   "rel": -20
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 87.7,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "bolhas",
+   "t": 89.36,
+   "rel": -17
+  }
+ ]
+}
