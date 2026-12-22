@@ -1,4 +1,4 @@
-# Roteiro completo | tinta com rádio (v1, espera o ok do Orquestrador)
+# Roteiro completo | tinta com rádio (aprovado pelo Orquestrador em 22/12)
 
 ## Texto da narração
 
@@ -17,6 +17,8 @@
 > No tribunal, Grace não conseguiu levantar o braço pra jurar. A empresa fez um acordo. E o caso ajudou a mudar as leis do trabalho.
 >
 > Grace viveu trinta e quatro anos. A radiação nos ossos dela vai durar mais de mil.
+>
+> Segue o perfil pra não perder o próximo.
 
 ## Cenas
 
@@ -33,7 +35,8 @@
 |Caixão|Tenda no cemitério, outubro de 1927. A tampa sobe e a luz verde bate no rosto de quem olha. O corpo não aparece.|madeira rangendo|
 |Tribunal|Grace sentada, com o colete. A mão sobe até o peito, treme e desce.|murmúrio da sala|
 |Acordo e leis|Caneta assina o acordo. Moças de outra época pintam com luvas, sem pincel na boca.|caneta no papel|
-|Fim|Grace apaga a mesma luz do começo. O quarto escurece e só o brilho dela fica. O último quadro emenda no primeiro.|corrente do abajur|
+|Fim|Grace apaga a mesma luz do começo na última frase da história. O quarto escurece e só o brilho dela fica.|corrente do abajur|
+|Chamada|Ainda no escuro, com ela acesa: "Segue o perfil pra não perder o próximo." na fala e na tela.|nenhum|
 
 ## Fatos e fontes
 

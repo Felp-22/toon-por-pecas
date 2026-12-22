@@ -1,0 +1,10 @@
+{
+ "text": "Ela apagava a luz... e continuava acesa. Esse brilho estava matando ela.\n\nEm 1917, Grace Fryer tinha dezoito anos, e pintava relógios com tinta radioativa. Pra afinar a ponta, pincel na boca... na tinta... no relógio. O chefe garantiu: não tem perigo.\n\nAnos depois, os dentes dela começaram a cair.\n\nCom a colega Mollie foi pior. O dentista encostou na mandíbula... e o osso saiu na mão dele. Ela morreu aos vinte e quatro anos. No atestado: sífilis.\n\nUm professor de Harvard avisou: a fábrica está contaminada. A empresa trocou o laudo: todas em perfeito estado.\n\nGrace levou dois anos pra achar um advogado. E abriram o caixão da Mollie. Cinco anos enterrado... e brilhava por dentro. Não era sífilis. Era a tinta.\n\nNo tribunal, Grace não conseguiu levantar o braço pra jurar. A empresa fez um acordo. E o caso ajudou a mudar as leis do trabalho.\n\nGrace viveu trinta e quatro anos. A radiação nos ossos dela vai durar mais de mil.\n\nSegue o perfil pra não perder o próximo.",
+ "model_id": "eleven_v4_turbo",
+ "language_code": "pt",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "speed": 1.0
+ }
+}
