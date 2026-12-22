@@ -320,7 +320,6 @@ export function ceuNoite() {
 export function arpaoSolto() { const g = new THREE.Group(); g.add(at(retangulo(1.05, 0.07, C.arpao, { contorno: fino }), 0, 0, 0)); g.add(at(forma([[0.5, 0.06], [0.68, 0], [0.5, -0.06]], C.valvula, { contorno: fino }), 0, 0, 0.002)); g.add(at(retangulo(0.18, 0.13, '#2b2e35', { contorno: fino, r: 0.03 }), -0.42, -0.05, 0.003)); return g; }
 export function garrafaReserva() { const g = new THREE.Group(); g.add(at(retangulo(0.62, 0.2, C.garrafa, { contorno: fino, r: 0.09 }), 0, 0, 0)); g.add(at(retangulo(0.09, 0.12, C.valvula, { contorno: finissimo }), 0.34, 0, 0.002)); g.add(at(retangulo(0.4, 0.04, '#ffffff', { contorno: false, opacidade: 0.5 }), -0.02, 0.05, 0.003)); return g; }
 export function sacoPeixes() { const g = new THREE.Group(); g.add(at(forma(suavizar([[-0.28, 0.08], [0.25, 0.1], [0.32, -0.08], [0.05, -0.16], [-0.3, -0.08]], 4), C.saco, { contorno: fino, opacidade: 0.9 }), 0, 0, 0));
-  for (let k = 0; k < 3; k++) g.add(at(forma(suavizar([[-0.1, 0], [0, 0.04], [0.1, 0], [0, -0.04]], 3), C.peixe, { contorno: finissimo }), -0.12 + k * 0.12, -0.02 + (k % 2) * 0.05, 0.002 + k * 0.001));
   for (let k = 0; k < 5; k++) g.add(at(traco([[-0.28 + k * 0.14, 0.1], [-0.22 + k * 0.12, -0.12]], { cor: '#163a2f', largura: 2 }), 0, 0, 0.006)); return g; }
 export function estaca() { const g = new THREE.Group(); g.add(at(retangulo(0.1, 0.5, '#8a6a45', { contorno: fino }), 0, 0.15, 0)); return g; }
 /* cabo-guia laranja: aparece aos poucos (u = 0..1 do comprimento) */

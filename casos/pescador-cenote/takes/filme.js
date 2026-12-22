@@ -31,6 +31,7 @@ const erasto = add(A.mergulhador(), 6.4);
 const fish = add(A.peixe(), 5.5);
 const luzE = A.luzLanterna(); erasto.userData.braco.add(luzE); luzE.position.set(0.42, 0, 0.6);
 const mae = add(A.pessoa({ vestido: '#8e3b5a', xale: '#d9a441', cabelo: '#1c1410', pele: C.pelePai }), 5.9);
+const moradores = [add(A.pessoa({ camisa: '#3b6ea5', chapeu: 'chapeu', pele: C.pele }), 5.85), add(A.pessoa({ vestido: '#2f8a6b', xale: '#f4f1e8', cabelo: '#2a1d16', pele: C.pele }), 5.83)];
 const marinhaSup = [0, 1, 2].map(i => add(A.pessoa({ mergulho: true, camisa: C.marinha, faixa: C.marinhaFaixa, chapeu: 'capacete', pele: i === 1 ? C.pelePai : C.pele }), 6.0 + i * 0.05));
 const marinhaAgua = [0, 1, 2].map(i => { const m = add(A.mergulhador({ roupa: C.marinha, faixa: C.marinhaFaixa, nadadeira: '#e9eef5', capacete: true, arpao: false, saco: false }), 6.42 + i * 0.03);
   const l = A.luzLanterna(); m.userData.braco.add(l); l.position.set(0.42, 0, 0.6); m.userData.luz = l; return m; });
@@ -104,7 +105,7 @@ function animarLodo(t) { for (const l of lodos) { const u = l.userData.d, age = 
 /* correnteza: riscos que sobem pela fissura (91,5 a 95,7) */
 const FIS = caminho(A.FISSURA.map((p, i) => [i, p[0], p[1]]));
 const riscos = []; for (let k = 0; k < 16; k++) { const r = A.risco(0.7 + rnd() * 0.6); r.userData = { f: rnd(), dx: (rnd() - 0.5) * 0.5, v: 0.55 + rnd() * 0.3 }; add(r, 6.95); riscos.push(r); }
-function animarRiscos(t) { const on = J(t, 91.6, 95.8, 0.3); for (const r of riscos) { r.visible = on > 0.01; if (!r.visible) continue; const u = r.userData, q = (u.f + (t - 91.6) * u.v * 0.6) % 1;
+function animarRiscos(t) { const on = 0 * J(t, 91.6, 95.8, 0.3); for (const r of riscos) { r.visible = on > 0.01; if (!r.visible) continue; const u = r.userData, q = (u.f + (t - 91.6) * u.v * 0.6) % 1;
   const p = FIS.pos(q * 4), a = FIS.pos(Math.max(0, q * 4 - 0.05)); r.position.set(p[0] + u.dx, p[1] - 0.5, 6.95); r.rotation.z = Math.atan2(p[1] - a[1], p[0] - a[0]) - Math.PI / 2; r.material && (r.material.opacity = 0.55 * on); } }
 /* anéis: grito (109,4 e 111,0), gota (102,65), resposta distante (113,95) */
 const aneis = [[109.4, 0], [109.8, 0], [111.0, 0], [111.35, 0], [102.65, 1], [113.95, 2], [114.4, 2]].map(([tb, tipo]) => { const a = A.anel(); a.userData = { tb, tipo }; add(a, 6.97); return a; });
@@ -127,7 +128,7 @@ const CAM = [
     [34.9, 13, -9, 32], [35.6, -3.3, 0.9, 7.5], [36.6, -3.5, 0.9, 7], [39.4, -3.7, 1.0, 6.0], [40.6, -3.8, 1.1, 4.8], [42.5, -3.8, 1.0, 5.4]],
   [[42.6, 4.6, -0.6, 13], [44.3, 4.0, -0.7, 13.5], [46.0, 3.6, -1.0, 14], [46.9, 11, -9, 28], [48.1, 23.4, -19.2, 7.5], [50.0, 24.0, -19.6, 7.0], [52.0, 26.6, -21.0, 7.5], [54.3, 27.6, -21.8, 8]],
   [[54.4, 27.6, -21.8, 8], [55.0, 13, -9, 30], [55.7, 4.9, 0.9, 9], [57.6, 4.8, 0.9, 9], [58.8, 4.4, 0.9, 9.5]],
-  [[58.75, -3.0, 1.0, 8.5], [60.6, -3.5, 1.0, 7.5], [61.9, -3.4, 1.0, 7.5], [63.0, 0.15, 1.4, 18], [64.9, 0.25, 1.4, 18]],
+  [[58.75, -3.4, 1.0, 9.5], [60.6, -3.85, 1.0, 9.0], [61.9, -3.8, 1.0, 9.0], [63.0, 0.15, 1.4, 18], [64.9, 0.25, 1.4, 18]],
   [[65.0, 4.9, 1.35, 4.2], [67.0, 4.8, 1.1, 4.6], [67.9, 4.5, 0.2, 6], [68.5, 3.6, -2.0, 7.5], ...segueG, [74.6, 29.0, -22.9, 6], [75.4, 29.9, -23.65, 4.8], [79.0, 30.2, -23.8, 4.8], [80.6, 29.9, -23.5, 5.5],
     [82.6, 29.7, -23.3, 6], [83.4, 25, -18, 18], [84.2, 11, -6, 28], [85.0, 3.8, 0.4, 9.5], [86.9, 3.6, -0.8, 9.5]],
   [[87.0, 29.2, -23.0, 6.5], [89.0, 30.6, -23.6, 6], [91.5, 31.2, -23.7, 6], ...segueG2, [95.9, 33.05, -11.3, 6], [96.6, 33.2, -10.9, 5.5], [97.4, 35, -8.6, 12], [98.6, 35.2, -8.2, 14], [99.7, 35, -3.5, 26], [101.0, 35, -3.5, 26],
@@ -139,8 +140,8 @@ function cam(t) { let c = CAM[0]; for (const s of CAM) if (t >= s.t0) c = s; con
 function escuroGeral(t) {
   if (t < 20.9) return 0; if (t < 34.3) return 0.15 + 0.18 * J(t, 21, 23.5, 0.4) + 0.2 * J(t, 26.5, 29.3, 0.4);
   if (t < 46) return 0; if (t < 54.4) return 0.22 * seg(t, 46.9, 48.1); if (t < 69.9) return 0; if (t < 83.2) return 0.25 * seg(t, 69.9, 70.4);
-  if (t < 87) return 0; if (t < 88.6) return 0.3; if (t < 89.03) return 0.3 + 0.5 * (Math.sin(t * 60) > 0 ? 1 : 0);
-  if (t < 91.4) return 0.97; if (t < 95.75) return lerp(0.97, 0.72, seg(t, 91.4, 92.0)); if (t < 96.35) return 0.74;
+  if (t < 87) return 0; if (t < 91.4) return lerp(0.3, 0.68, seg(t, 88.4, 89.4));   // visibilidade quase zero (sem falha de lanterna)
+  if (t < 95.75) return lerp(0.68, 0.45, seg(t, 91.4, 92.4)); if (t < 96.35) return 0.74;
   if (t < 112.4) return lerp(0.74, 0.5, seg(t, 96.35, 97.2)) - 0.25 * J(t, 104.6, 107.6, 0.5); return lerp(0.5, 0.88, seg(t, 112.4, 113.4));
 }
 /* céu: anoitece em 40,5 (o filho nunca subiu); amanhece com a Marinha; anoitece quando Gust volta e amanhece de novo (manhã seguinte) */
@@ -190,6 +191,8 @@ function cena(t, tv) {
   /* mãe: entra pela esquerda (59,3 a 60,6), nega com a cabeça, telefona */
   mae.visible = t >= 59.2 && t < 65; { const u = seg(t, 59.3, 60.6); mae.position.set(lerp(-8.5, -3.05, u), 0, 5.9);
     mae.userData.pose({ t, andar: u > 0 && u < 1 ? 1 : 0, dir: 1, nega: J(t, 60.7, 61.7, 0.1), telefone: seg(t, 61.9, 62.3), olhar: t > 62.8 ? [1, 0] : [0.6, -0.6], triste: t < 61.9 ? 1 : 0 }); }
+  moradores.forEach((m, i) => { m.visible = mae.visible; const u = seg(t, 59.3 + 0.25 * (i + 1), 60.6 + 0.25 * (i + 1)); const x = [-4.35, -4.8][i];
+    m.position.set(lerp(x - 5, x, u), 0, 5.85 - i * 0.02); m.userData.pose({ t: t + i, andar: u > 0 && u < 1 ? 1 : 0, dir: 1, nega: J(t, 60.8, 61.7, 0.1), olhar: [1, -0.3], triste: 0 }); });
   /* Gust na superfície: chega (62,7 a 64,0), abaixa a máscara (65,4), amarra o cabo na estaca (67,0), pula (67,9) */
   { const tj = 67.9, tau = t - tj; gustSup.visible = t >= 62.6 && t < tj + 0.38; const u = seg(t, 62.7, 64.0);
     if (tau < 0) { gustSup.position.set(lerp(11, 5.05, u), 0, 6.1); gustSup.rotation.z = 0; gustSup.userData.pose({ t, andar: u > 0 && u < 1 ? 1 : 0, dir: -1, mascara: seg(t, 65.3, 65.6), olhar: t < 65.2 ? [1, 0] : [0.8, -0.5], agacha: Math.max(J(t, 66.9, 67.5, 0.15), seg(t, 67.6, 67.9)), bracoE: 0 }); }
@@ -201,7 +204,7 @@ function cena(t, tv) {
     if (P) { const p = P.pos(t), r = rumo(P, t); let ang = r.ang, dir = r.dir, parado = r.v < 0.3, chute = clamp(0.5 + r.v / 2, 0.5, 1.8), bracoExtra = 0, semBocal = false, grita = 0;
       if (t < 68.9) { ang = lerp(-Math.PI / 2 + 0.3, r.ang, seg(t, 68.3, 68.9)); dir = 1; }
       if (t >= 75.5 && t < 83.1) { dir = 1; ang = -0.2; bracoExtra = t > 82.4 && t < 83.1 ? Math.sin(t * 12) * 0.3 : -0.5 + Math.sin(t * 0.8) * 0.2; }
-      if (t >= 91.5 && t < 95.8) { ang = Math.PI / 2 + Math.sin(t * 3.1) * 0.7; dir = 1; chute = 2; }
+      if (t >= 91.5 && t < 95.8) { ang = Math.PI / 2 + Math.sin(t * 1.4) * 0.12; dir = 1; chute = 0.9; }   // sobe nadando até o ar
       if (t >= 95.8) { const sob = seg(t, 95.75, 96.1); ang = Math.PI / 2 * (0.85 - 0.3 * J(t, 104.6, 107.6, 0.5)); dir = 1; parado = true; semBocal = t > 101.45; grita = (t > 109.38 && t < 110.4) || (t > 111.0 && t < 111.9) ? 1 : 0;
         gust.position.set(p[0], p[1] + sob * 0.0 + Math.sin(t * 1.6) * 0.04, 6.4); }
       else gust.position.set(p[0], p[1], 6.4);
@@ -209,7 +212,7 @@ function cena(t, tv) {
       /* olho arregalado quando percebe que Erasto pode estar vivo */
       gust.userData.olho.scale.setScalar(1 + 0.45 * seg(t, 105.6, 106.0));
       /* lanterna de mão: acesa no 1º mergulho e no 2º até apagar (88,6 a 89,03 pisca) */
-      const pisca = t >= 88.6 && t < 89.03 ? (Math.sin(t * 60) > 0 ? 1 : 0) : 1; luzG.visible = (t >= 69.4 && t < 85.0) || (t >= 87 && t < 89.03 && pisca);
+      luzG.visible = (t >= 69.4 && t < 85.0) || (t >= 87 && t < 95.8);
       /* lâmpada do capacete: acende na gruta (96,35) */
       lampG.visible = t >= 96.35 && !(t < 96.5 && t > 96.42); lampG.rotation.z = -0.9 + Math.sin(t * 0.6) * 0.35; } }
 
@@ -226,7 +229,6 @@ function cena(t, tv) {
     G.cracha(c, W, H, 'PESCADOR SUBMARINO · 31', 'ERASTO VALDEZ', J(t, 6.7, 9.0, 0.35), 0.17);
     { const a = P(9.55, -10.45); G.rotulo(c, W, H, 'UMA FENDA ESTREITA', a, [clamp(a[0] - W * 0.12, W * 0.3, W * 0.7), a[1] - H * 0.2], J(t, 16.99, 19.25, 0.3)); }
     /* túneis */
-    { const a = P(10.6, -10.7); G.rotulo(c, W, H, '19 M', a, [W * 0.5, H * 0.2], J(t, 19.4, 20.8, 0.25)); }
     G.titulo(c, W, H, [['VISIBILIDADE'], ['< 1 M', C.destaque]], J(t, 21.1, 23.2, 0.25), 0.16, 78);
     { const a = P(21.9, -15.6); G.rotulo(c, W, H, 'AFIADA COMO FACA', a, [W * 0.5, H * 0.2], J(t, 23.6, 25.5, 0.25)); }
     G.titulo(c, W, H, [['SEM'], ['SAÍDA', '#ff5a4a']], J(t, 27.7, 29.25, 0.2), 0.17, 120);
@@ -240,31 +242,27 @@ function cena(t, tv) {
     G.cracha(c, W, H, 'BUSCA E RESGATE', 'MARINHA DO MÉXICO', J(t, 42.8, 45.6, 0.35), 0.15);
     G.titulo(c, W, H, [['DIA'], ['6', C.destaque]], J(t, 46.1, 47.9, 0.2), 0.16, 120);
     { const a = P(A.ARPAO_CHAO[0], A.ARPAO_CHAO[1]); G.rotulo(c, W, H, 'ARPÃO', a, [a[0] - W * 0.1, H * 0.3], J(t, 48.6, 50.4, 0.25)); }
-    { const a = P(A.ARPAO_CHAO[0] + 0.5, A.ARPAO_CHAO[1] + 0.2); G.rotulo(c, W, H, '57 M', a, [W * 0.78, H * 0.22], J(t, 48.9, 50.4, 0.25)); }
     G.titulo(c, W, H, [['DEPOIS DISSO:'], ['NADA', '#ff5a4a']], J(t, 50.2, 54.2, 0.25), 0.17, 84);
     G.calendario(c, W, H, 1 + 6 * seg(t, 54.7, 56.5), J(t, 54.5, 57.4, 0.25), 0.17);
     G.carimbo(c, W, H, ['BUSCA', 'ENCERRADA'], J(t, 57.05, 58.9, 0.12), 0.36);
     /* família e Gust */
+    G.cracha(c, W, H, 'UXPANAPA · VERACRUZ', 'A PREFEITURA', J(t, 61.9, 63.2, 0.3), 0.15);
     G.cracha(c, W, H, 'MERGULHADOR DE CAVERNAS (EUA)', 'HARRY GUST', J(t, 63.3, 65.9, 0.35), 0.15);
     G.titulo(c, W, H, [['ACHAR O'], ['CORPO', C.destaque]], J(t, 66.4, 67.85, 0.2), 0.17, 104);
     G.padraoBusca(c, W, H, J(t, 69.5, 72.4, 0.25), seg(t, 69.6, 72.0), 0.2);
-    { const a = P(A.ARPAO_CHAO[0], A.ARPAO_CHAO[1]); G.rotulo(c, W, H, '57 M', a, [W * 0.72, H * 0.22], J(t, 73.0, 74.1, 0.2)); }
     { const a = P(A.GARRAFA_CHAO[0], A.GARRAFA_CHAO[1] + 0.1); G.rotulo(c, W, H, 'GARRAFA RESERVA VAZIA', a, [W * 0.5, H * 0.17], J(t, 75.35, 78.9, 0.25)); }
-    { const a = P(A.SACO_CHAO[0], A.SACO_CHAO[1] + 0.05); G.rotulo(c, W, H, 'SACO DE PEIXES', a, [W * 0.62, H * 0.3], J(t, 77.55, 80.5, 0.25)); }
+    { const a = P(A.SACO_CHAO[0], A.SACO_CHAO[1] + 0.05); G.rotulo(c, W, H, 'BOLSA PEQUENA', a, [W * 0.62, H * 0.3], J(t, 77.55, 80.5, 0.25)); }
     G.titulo(c, W, H, [['O AR ACABOU'], ['AQUI', '#ff5a4a']], J(t, 79.0, 80.55, 0.2), 0.17, 90);
-    { const a = P(A.GARRAFA_CHAO[0] + 0.3, A.GARRAFA_CHAO[1] - 0.1); G.rotulo(c, W, H, '65 M', a, [W * 0.25, H * 0.3], J(t, 79.1, 80.55, 0.2)); }
-    G.medidor(c, W, H, 'AR DE GUST', lerp(0.32, 0.2, seg(t, 80.8, 82.2)), J(t, 80.65, 82.5, 0.25), 0.18, t);
     G.titulo(c, W, H, [['NA MANHÃ'], ['SEGUINTE', C.destaque]], J(t, 85.05, 86.8, 0.25), 0.17, 96);
     G.titulo(c, W, H, [['30 MIN']], J(t, 87.1, 89.2, 0.2), 0.12, 84);
-    G.bateria(c, W, H, 'BATERIA DA LANTERNA', lerp(0.75, 0.0, seg(t, 87.3, 89.0)), J(t, 87.2, 89.4, 0.2), 0.24);
-    G.titulo(c, W, H, [['UMA CORRENTE'], ['FORTE', C.destaque]], J(t, 92.2, 95.3, 0.25), 0.17, 92);
+    G.titulo(c, W, H, [['VISIBILIDADE'], ['QUASE ZERO', C.destaque]], J(t, 89.6, 91.3, 0.2), 0.17, 88);
+    G.titulo(c, W, H, [['AR ACIMA'], ['DA CABEÇA', C.destaque]], J(t, 92.2, 95.3, 0.25), 0.17, 92);
     G.titulo(c, W, H, [['UMA GRUTA'], ['SECA', C.destaque]], J(t, 97.2, 101.0, 0.25), 0.15, 104);
     G.checklist(c, W, H, [['AR', J(t, 101.55, 103.5, 0.3)], ['ÁGUA', J(t, 102.85, 103.5, 0.3)]], 0.15);
     { const a = P(gust.position.x + 0.15, gust.position.y + 0.8); G.balao(c, W, H, '¿HAY ALGUIEN AQUÍ?', a, [W * 0.5, H * 0.24], J(t, 109.3, 110.85, 0.15));
       G.balao(c, W, H, 'TEM ALGUÉM AQUI?', a, [W * 0.5, H * 0.24], J(t, 110.95, 112.3, 0.15)); }
     G.cartaoParte(c, W, H, seg(t, 112.6, 113.0), t);
     c.restore();
-    G.preto(c, W, H, 0.9 * J(t, 89.6, 91.25, 0.25));
     desenharLegenda(c, W, H, blocos, tv, LEGENDA);
   });
 }

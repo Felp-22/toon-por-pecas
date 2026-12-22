@@ -53,7 +53,7 @@ for ev in som['efeitos']:
     x = x.copy(); x[:f_in] *= np.linspace(0, 1, f_in); x[-f_out:] *= np.linspace(1, 0, f_out)
     rel = ev.get('rel', -16); g = 10 ** ((L_fala + rel - lufs(x)) / 20); x *= g
     mm = momentaneo_max(x)   # nem o pico momentâneo pode passar de 16 dB abaixo da voz
-    if mm > L_fala - 16.3: x *= 10 ** ((L_fala - 16.3 - mm) / 20)
+    if mm > L_fala - 18.0: x *= 10 ** ((L_fala - 18.0 - mm) / 20)
     for a_, b_, db in ev.get('abaixa', []):  # abaixa o efeito num intervalo (ex.: câmera fora da água)
         i0, i1 = int((a_ - ev['t']) * SR), int((b_ - ev['t']) * SR); m = np.ones(len(x)); r = int(0.3 * SR)
         for j in range(max(0, i0 - r), min(len(x), i1 + r)): m[j] = 10 ** (db / 20) if i0 <= j < i1 else 1 - (1 - 10 ** (db / 20)) * (1 - min(abs(j - i0), abs(j - i1)) / r)
@@ -63,10 +63,19 @@ for ev in som['efeitos']:
     trecho = np.zeros(N); trecho[p0:p0 + n] = x[s0:s0 + n]; efeitos += trecho; medidas.append((ev['arq'], ev['t'], trecho[p0:p0 + n]))
 mix = voz + trilha + efeitos
 ganho = 10 ** ((-14.0 - lufs(mix)) / 20)
-sf.write('_mix.wav', mix * ganho, SR, subtype='FLOAT')
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '_mix.wav', '-af', 'alimiter=limit=0.89:attack=3:release=60:level=false', '-ar', str(SR), '-ac', '2', saida], check=True)
+def limitar(x, arq):
+    sf.write('_mix.wav', x, SR, subtype='FLOAT')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '_mix.wav', '-af', 'alimiter=limit=0.84:attack=3:release=60:level=false', '-ar', str(SR), '-ac', '2', arq], check=True)
+def lufs_arquivo(arq):   # como o player mede: estéreo, ffmpeg ebur128
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', arq, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True, encoding='utf8', errors='replace').stderr
+    return float(r.rsplit('I:', 1)[1].split('LUFS')[0])
+for _ in range(4):
+    limitar(mix * ganho, saida); I = lufs_arquivo(saida)
+    if abs(I + 14.0) <= 0.15: break
+    ganho *= 10 ** ((-14.0 - I) / 20)
+limitar(voz * ganho, '_voz.wav'); Lv_lim = lufs_arquivo('_voz.wav')
 # medição no arquivo final (mesma escala): voz e cada efeito
-final = ler(saida); Lf = lufs(final); Lv = lufs(np.concatenate([voz[int((s - ini) * SR):int((e - ini) * SR)] * ganho for s, e, *_ in json.load(open('narracao/encaixe.json', encoding='utf8')) if e > ini and s < fim]))
+final, _ = sf.read(saida); Lf = lufs_arquivo(saida); Lv = Lv_lim
 linhas = [f'# Medição do som ({ini:.1f} a {fim:.1f} s)', '', f'- Arquivo final: {Lf:.1f} LUFS integrado, pico {20*np.log10(np.max(np.abs(final))+1e-9):.1f} dBFS', f'- Voz (só trechos com fala), na escala final: {Lv:.1f} LUFS', f'- Trilha própria: {lufs(trilha*ganho):.1f} LUFS ({lufs(trilha*ganho)-Lv:.1f} dB em relação à voz)', '',
           '| Efeito | Instante (s) | Volume do efeito (LUFS) | Abaixo da voz (dB) | Pico momentâneo (LUFS) | Pico abaixo da voz (dB) |', '|---|---|---|---|---|---|']
 ok = True

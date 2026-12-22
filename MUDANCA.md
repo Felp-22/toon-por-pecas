@@ -41,3 +41,10 @@ Vídeos maiores ficam só no PC, fora do git: `casos/pescador-cenote/saida/trech
 - **Área segura:** antes, palco centrado em (540, 960) e legenda em y 0,70; depois, palco com escala 0,91 centrado em x 505, legenda centrada em (478, 1440) com largura até 780.
 - **Núcleo:** `legenda.js` ganhou `centroX` e `larguraMax` (sem elas, nada muda); `render.mjs` aceita `enc=nvenc` (placa de vídeo); `navegador.mjs` espera mais o Chrome abrir com o PC cheio.
 - **Próximos vídeos:** gravar a voz primeiro e encaixar a cena nela.
+
+## 22/12: fatos conferidos e final (parte 1)
+
+- **Antes:** "A família chamou...", "a lanterna apagou. Escuridão total.", "corrente forte o arrastou", rótulos 19 M, 57 M e 65 M. **Depois:** "A prefeitura chamou...", "quase não via nada. Visibilidade quase zero.", "viu um espaço com ar acima da cabeça", sem rótulos de metros. Motivo: o post do próprio mergulhador e as matérias não sustentavam o texto antigo.
+- **Cena:** sem lanterna apagando; três moradores no lugar da ideia de "mãe"; bolsa sem peixes.
+- `montar_voz.py` liga cada frase nova à antiga e suaviza saltos de cena. `mixar.py` acerta -14 LUFS no arquivo estéreo e mede a folga dos efeitos contra a voz já limitada.
+- Próximos vídeos: conferir os fatos antes de gravar.

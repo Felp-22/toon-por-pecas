@@ -4,7 +4,7 @@
 import json, subprocess, numpy as np, soundfile as sf
 SR = 44100
 audio, palavras, encaixe, off = [], [], [], 0.0
-for nome in ('nassif_inteiro',):
+for nome in ('nassif_final',):
     al = json.load(open(f'{nome}_alinhamento.json', encoding='utf8'))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{nome}.mp3', '-ac', '1', '-ar', str(SR), '_tmp_in.wav'], check=True)
     y, _ = sf.read('_tmp_in.wav'); audio.append(y)
@@ -26,19 +26,31 @@ voz = np.concatenate(audio); sf.write('voz_final.wav', voz, SR)
 open('palavras.txt', 'w', encoding='utf8').write(';'.join(f'{w}|{a:.3f}|{b:.3f}' for w, a, b in palavras))
 json.dump(encaixe, open('encaixe.json', 'w', encoding='utf8'), ensure_ascii=False, indent=0)
 
-# Mapa de tempo: as cenas foram desenhadas sobre a narração antiga (will_antiga/). O texto é o mesmo, palavra por palavra,
-# então cada começo e fim de frase (e cada pontuação no meio) da voz nova puxa o mesmo ponto da cena.
+# Mapa de tempo: as cenas foram desenhadas sobre a narração antiga (will_antiga/). A ligação é por frase: começo e fim de cada
+# frase nova puxam o mesmo ponto da frase antiga que ela substitui; nas frases sem mudança, as pontuações do meio também.
+velho = json.load(open('will_antiga/encaixe.json', encoding='utf8'))
 antigas = [(p.split('|')[0], float(p.split('|')[1]), float(p.split('|')[2])) for p in open('will_antiga/palavras.txt', encoding='utf8').read().split(';')]
-assert [a[0] for a in antigas] == [p[0] for p in palavras[:len(antigas)]], 'palavras não batem'
-ini_frase, n = set(), 0
-for e in encaixe: ini_frase.add(n); n += len(e[3].split())
-pontos = [(0.0, 0.0)]
-for i, ((w, a, b), (_, oa, ob)) in enumerate(zip(palavras, antigas)):
-    if i in ini_frase or (i and antigas[i - 1][0][-1] in '.,:'): pontos.append((a, oa))
-    if i + 1 in ini_frase or w[-1] in '.,:': pontos.append((b, ob))
+grupos, n = [], 0
+for v in velho: k = len(v[3].split()); grupos.append(antigas[n:n + k]); n += k
+assert len(grupos) == 39 and len(encaixe) == 39, (len(grupos), len(encaixe))
+pontos, n = [(0.0, 0.0)], 0
+for j, e in enumerate(encaixe[:-1]):                      # a última (chamada de seguir) não existia na voz antiga
+    k = len(e[3].split()); novas = palavras[n:n + k]; n += k
+    if j < 25: og = grupos[j]
+    elif j == 25: og = grupos[25] + grupos[26]            # frase nova 26 = antigas 26 e 27
+    else: og = grupos[j + 1]
+    pontos.append((novas[0][1], og[0][1]))
+    if [w[0] for w in novas] == [w[0] for w in og]:
+        for i in range(1, k):
+            if novas[i - 1][0][-1] in '.,:': pontos += [(novas[i - 1][2], og[i - 1][2]), (novas[i][1], og[i][1])]
+    pontos.append((novas[-1][2], og[-1][2]))
 limpos = [pontos[0]]
 for p in pontos[1:]:
     if p[0] - limpos[-1][0] > 0.12 and p[1] - limpos[-1][1] > 0.12: limpos.append(p)
+i = 1                                                       # salto de cena (mais de 2,5x): espalha pelo trecho anterior
+while i < len(limpos) - 1:
+    if (limpos[i + 1][1] - limpos[i][1]) / (limpos[i + 1][0] - limpos[i][0]) > 2.5: del limpos[i]; i = max(1, i - 1)
+    else: i += 1
 dur = round(palavras[-1][2] + 0.8, 2)
 u = limpos[-1]; limpos.append((dur + 5, u[1] + dur + 5 - u[0]))   # depois da última frase antiga, segue em tempo real
 json.dump({'dur': dur, 'pontos': [[round(a, 3), round(b, 3)] for a, b in limpos]}, open('tempo.json', 'w'))
