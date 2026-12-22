@@ -16,13 +16,13 @@ function pele(m, secaAteBaixo = 1) {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vRep; varying float vMy; uniform float seco,contorno,kSeco,nivel; uniform vec3 corCont;' + RUIDO)
       .replace('#include <color_fragment>', `#include <color_fragment>
         { float k=seco*kSeco; if(k>0.){ float l=dot(diffuseColor.rgb,vec3(.3,.6,.1)); vec3 q=vRep*vec3(17.,26.,19.); float r=rd(q+rd(q*.6)*2.); float racha=1.-smoothstep(.0,.055,abs(r-.5)); racha*=step(.42,rd(vRep*8.+3.)); float man=rd(vRep*9.);
-          vec3 s1=mix(vec3(.30,.38,.17),vec3(.44,.46,.25),man)*(.62+l*1.3); s1*=1.-.62*racha*smoothstep(.5,1.,k); diffuseColor.rgb=mix(diffuseColor.rgb,s1,k*.92); } }`)
+          vec3 s1=mix(vec3(.33,.38,.17),vec3(.47,.47,.25),man)*(.62+l*1.3); s1*=1.-.62*racha*smoothstep(.5,1.,k); diffuseColor.rgb=mix(diffuseColor.rgb,s1,k*.92); } }`)
       .replace('#include <opaque_fragment>', `{ float f=pow(1.-clamp(dot(normalize(vViewPosition),normal),0.,1.),2.6); outgoingLight+=corCont*contorno*f*(.35+.65*clamp(normal.y*.5+.6,0.,1.)); }\n#include <opaque_fragment>`); };
   return m;
 }
 const matPele = pele(new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .44, clearcoat: .16, clearcoatRoughness: .4 })), matCasco = pele(new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .46, clearcoat: .22, clearcoatRoughness: .35, side: THREE.DoubleSide }), .25);
 const matCasco2 = pele(new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .42, clearcoat: .16, side: THREE.DoubleSide }));
-const matBico = new THREE.MeshPhysicalMaterial({ color: '#f3b118', roughness: .30, clearcoat: .5, clearcoatRoughness: .2 });
+const matBico = new THREE.MeshPhysicalMaterial({ color: '#f3b118', emissive: '#6a4300', emissiveIntensity: .35, roughness: .30, clearcoat: .5, clearcoatRoughness: .2 });
 const matOlho = new THREE.MeshPhysicalMaterial({ roughness: .22, clearcoat: .5, clearcoatRoughness: .08 }), matBrilho = new THREE.MeshBasicMaterial({ color: '#ffffff' });
 
 /* ---- corpo em repouso: em pé, braços caídos ---- */
@@ -42,7 +42,7 @@ const fCorpo = (x, y, z) => { let t = une(dTronco1(x, y, z), dTronco2(x, y, z), 
   const k = placa(x, y, z); return t - .009 * k + .006 * k * friso(y, z); };
 const placa = (x, y, z) => suave(.02, .085, x) * suave(.280, .245, Math.abs(z) + .10 * suave(1.12, 1.40, y) + .12 * suave(.76, .60, y)) * suave(.56, .62, y) * suave(1.52, 1.44, y);
 const friso = (y, z) => { let m = 0; for (const f of [.90, 1.12, 1.31]) { const d = Math.abs(y - f - .28 * z * z) / .014; m = Math.max(m, Math.exp(-d * d)); } return m; };
-const geoCorpo = forma(fCorpo, [-.46, .02, -.74], [.36, 1.74, .74], .0145, (x, y, z, o) => { pinta(o, VERDE); mist(o, VERDE2, .6 * suave(.95, .60, y) * suave(.1, -.2, x)); const k = placa(x, y, z); mist(o, CREME, suave(.12, .88, k)); mist(o, CREMEE, .50 * k * friso(y, z)); });
+const geoCorpo = forma(fCorpo, [-.46, .02, -.74], [.36, 1.74, .74], .0120, (x, y, z, o) => { pinta(o, VERDE); mist(o, VERDE2, .6 * suave(.95, .60, y) * suave(.1, -.2, x)); const k = placa(x, y, z); mist(o, CREME, suave(.12, .88, k)); mist(o, CREMEE, .50 * k * friso(y, z)); });
 
 /* ---- cabeça: estágios de tigela (0..1) e de bico (0..1) ---- */
 const YB = (x, z) => -.040 - .035 * suave(.12, .36, x) + .30 * z * z; // linha da boca
@@ -55,14 +55,14 @@ function fCabeca(k, b) { const topo = lerp(.335, .388, suave(.25, 1, k)), corte 
 const corCabeca = (k, b) => { const topo = lerp(.335, .388, suave(.25, 1, k)); return (x, y, z, o, nx, ny) => { pinta(o, VERDE); mist(o, VERDE2, .35 * suave(.05, -.09, y)); const r = Math.hypot(x, z); if (k > 0) { const a = suave(0, .12, k) * suave(topo - .042, topo - .020, y) * suave(.225, .21, r); mist(o, ARO, Math.max(a, suave(.183, .168, r) * suave(topo - .11, topo - .09, y) * suave(.05, .2, k))); } if (y > .10 && y < .165 && nx > -.4 && x > .27) for (const s of [-1, 1]) if (Math.hypot((y - .138) / .011, (z - s * .032) / .019) < 1) mist(o, cor('#143606'), .85); }; };
 const MN = [-.27, -.16, -.30], MX = [.44, .43, .30];
 const NT = 12, NB = 7, estagios = [];
-for (let i = 0; i <= NT + NB; i++) { const k = Math.min(1, i / NT), b = Math.max(0, (i - NT) / NB), f = fCabeca(k, b), c = corCabeca(k, b), h = .0145;
+for (let i = 0; i <= NT + NB; i++) { const k = Math.min(1, i / NT), b = Math.max(0, (i - NT) / NB), f = fCabeca(k, b), c = corCabeca(k, b), h = .0102;
   // acima da linha da boca e atrás da dobradiça fica o crânio; o resto é queixo
   const cima = forma((x, y, z) => Math.max(f(x, y, z), -Math.max(y - YB(x, z), .0 - x) - .0), MN, MX, h, (x, y, z, o, nx, ny, nz) => { c(x, y, z, o, nx, ny); if (ny < -.6 && x > .05 && Math.abs(y - YB(x, z)) < .012 && f(x, y, z) < -.022) pinta(o, b > 0 ? cor('#4a3a10') : BOCA); });
   estagios.push({ cima }); }
-const fB = fCabeca(1, 0), geoQueixo = forma((x, y, z) => Math.max(fB(x, y, z), y - YB(x, z) + .004, .0 - x), [-.03, -.16, -.29], [.43, .06, .29], .0125, (x, y, z, o, nx, ny) => { pinta(o, VERDE); mist(o, VERDE2, .35); if (ny > .6 && x > .02 && Math.abs(y - YB(x, z)) < .014 && fB(x, y, z) < -.022) pinta(o, BOCA); });
+const geoQueixos = Array.from({ length: NB + 1 }, (_, i) => { const fB = fCabeca(1, i / NB); return forma((x, y, z) => Math.max(fB(x, y, z), y - YB(x, z) + .004, .0 - x), [-.03, -.16, -.29], [.43, .06, .29], .0092, (x, y, z, o, nx, ny) => { pinta(o, VERDE); mist(o, VERDE2, .35); if (ny > .6 && x > .02 && Math.abs(y - YB(x, z)) < .014 && fB(x, y, z) < -.022) pinta(o, i ? cor('#5a4a14') : BOCA); }); }), geoQueixo = geoQueixos[0];
 
 /* bico: fatias da base até a ponta */
-function geoBico(baixo) { const N = 26, M = 28, p = [], idx = []; for (let i = 0; i <= N; i++) { const u = i / N, w = (baixo ? .212 : .236) * Math.pow(1 - Math.pow(u, 1.35), .88) + .002; let x, t, q; if (!baixo) { x = .19 + .335 * u - .03 * u * u; t = .124 - .036 * u - .165 * u * u * u; q = -.012 - .035 * u - .085 * u * u; } else { x = .17 + .235 * u; t = .000 - .026 * u; q = -.112 + .035 * u * u; } if (t - q < .004) q = t - .004;
+function geoBico(baixo) { const N = 26, M = 28, p = [], idx = []; for (let i = 0; i <= N; i++) { const u = i / N, w = (baixo ? .218 : .236) * Math.pow(1 - Math.pow(u, 1.35), .88) + .002; let x, t, q; if (!baixo) { x = .19 + .335 * u - .03 * u * u; t = .124 - .036 * u - .165 * u * u * u; q = -.012 - .035 * u - .062 * u * u; } else { x = .185 + .215 * u; t = -.006 - .030 * u; q = -.140 + .055 * u * u; } if (t - q < .004) q = t - .004;
     for (let j = 0; j <= M; j++) { const a = j / M * 2 * PI, c = Math.cos(a), s = Math.sin(a), m = (t + q) / 2, h = (t - q) / 2; const sup = baixo ? (s > 0 ? .35 : 1) : (s > 0 ? 1.5 : .5), y = m + (s > 0 ? h * sup : h * s / Math.abs(s || 1) * Math.abs(s)) * (s > 0 ? s : 1) * (s > 0 ? 1 : (baixo ? 1 : .8)); p.push(x - .055 * c * c, y + (baixo ? .02 : .012) * c * c, w * c); } }
   for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const a = i * (M + 1) + j, b = a + M + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setIndex(idx); g.computeVertexNormals(); return g; }
 
@@ -83,7 +83,7 @@ function geoCasco() { // comprimento em x (1), altura em y (1), largura em z (1)
 
 /* ---- mão e pé: dedos que esticam e ganham pele ---- */
 const LEQ = [-.72, -.25, .25, .72];
-function fPata(g, pe) { const L = lerp(pe ? .045 : .040, pe ? .165 : .145, g), R0 = lerp(.030, .0235, g), R1 = lerp(.026, .0165, g), base = pe ? .105 : .075, lar = pe ? .82 : 1;
+function fPata(g, pe) { const L = lerp(pe ? .045 : .040, pe ? .175 : .165, g), R0 = lerp(.030, .0235, g), R1 = lerp(.026, .0165, g), base = pe ? .105 : .075, lar = pe ? .82 : 1;
   const pts = LEQ.map((a, i) => { const q = a * lar * lerp(.8, 1, g), l = L * (Math.abs(a) > .5 ? .84 : 1); return { q, a: [base * Math.cos(q) - .02, 0, base * Math.sin(q)], b: [(base + l) * Math.cos(q) - .02, pe ? -.004 : -.012 * g, (base + l) * Math.sin(q)] }; });
   const f = (x, y, z) => { let d = pe ? une(elip(x, y, z, [-.012, .030, 0], [.082, .066, .072]), elip(x, y, z, [.075, .004, 0], [.085, .036, .076]), .04) : une(elip(x, y, z, [.0, 0, 0], [.045, .058, .062]), elip(x, y, z, [.062, 0, 0], [.066, .034, .066]), .02);
     let m = 9; for (const p of pts) m = Math.min(m, cap(x, y, z, p.a, p.b, R0, R1)); d = une(d, m, .022);
@@ -125,13 +125,13 @@ export function criarKappa() {
     // pescoço e cabeça
     const c = e.cab, hj = V(lerp(.34, .055, r2) + pp.x + (c.x || 0), pp.y + lerp(.10, .235, r2) + (c.y || 0), pp.z * .6 + (c.z || 0)); corpo.por(2, pp, hj, F.clone().lerp(V(0, -1, 0), .4 * (1 - r2)), W);
     cab.position.copy(hj); cab.quaternion.setFromEuler(new THREE.Euler(0, c.yaw || 0, 0)).multiply(mq.setFromAxisAngle(V(1, 0, 0), c.roll || 0)).multiply(new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), c.pitch || 0));
-    const est = Math.round(clamp(e.tigela) * NT + (e.tigela >= 1 ? clamp(e.bico) * NB : 0)); cranio.geometry = estagios[est].cima; queixo.rotation.z = -(e.boca || 0);
+    const est = Math.round(clamp(e.tigela) * NT + (e.tigela >= 1 ? clamp(e.bico) * NB : 0)); cranio.geometry = estagios[est].cima; q0.geometry = geoQueixos[Math.max(0, est - NT)]; queixo.rotation.z = -(e.boca || 0);
     const kb = clamp(e.bico), kk = suave(0, 1, kb); gBC.visible = gBB.visible = kb > .01; if (kb > .01) { const o = V(.30, .045, 0), sc = lerp(.16, 1, kk); for (const g of [gBC, gBB]) { g.scale.setScalar(sc); g.position.set(o.x * (1 - sc) + .125 * (1 - kk) - .004, o.y * (1 - sc), 0); } }
     fundoBoca.visible = (e.boca || 0) > .04; lingua.visible = (e.boca || 0) > .13 && kb < .3;
     const ag = clamp(e.agua || 0); agua.visible = reflexo.visible = ag > .02; const fr = lerp(.100, .167, ag), fy = .388 - .075 + .056 * ag; agua.scale.set(fr, 1, fr); agua.position.set(0, fy, 0); agua.rotation.set(e.aguaRoll || 0, 0, e.aguaPitch || 0); reflexo.scale.set(fr * .16, .0012, fr * .46); reflexo.position.set(-fr * .34, fy + .0062, fr * .25); reflexo.rotation.set(0, .5, 0);
     for (const o of olhos) { const [oy, op] = e.olhar || [0, 0], conv = .30; const d = V(Math.cos(op) * Math.cos(conv), Math.sin(op), 0); const ang = o.s * conv * 1.75; d.set(Math.cos(op) * Math.cos(ang + oy), Math.sin(op), Math.cos(op) * Math.sin(ang + oy)); // cada olho aponta um pouco para o seu lado
       d.lerp(o.fora, .22).normalize(); o.bola.quaternion.setFromUnitVectors(eixY, d); const lado = V().crossVectors(d, eixY).normalize(), cima = V().crossVectors(lado, d), al = .1235; o.b1.position.copy(d).addScaledVector(cima, .36).addScaledVector(lado, .24).normalize().multiplyScalar(al); o.b2.position.copy(d).addScaledVector(cima, -.40).addScaledVector(lado, -.34).normalize().multiplyScalar(al + .003);
-      o.b1.visible = o.b2.visible = (e.pisca || 0) < .45; const f = o.fora, eix = V().crossVectors(eixY, f).normalize(), th = lerp(-1.32, 1.02, clamp((e.tampa || 0) + (e.pisca || 0) * (1 - (e.tampa || 0)))), qs = V(0, Math.cos(th), 0).addScaledVector(f, Math.sin(th)); o.sup.quaternion.setFromUnitVectors(eixY, qs.normalize()).premultiply(mq.setFromAxisAngle(f, -o.s * (e.bravo || 0))); const ti = -.92 + .55 * clamp(e.pisca || 0) + .30 * (e.tampaB || 0); o.inf.quaternion.setFromUnitVectors(eixY, V(0, -Math.cos(ti), 0).addScaledVector(f, Math.sin(ti)).normalize()); void eix; }
+      o.b1.visible = o.b2.visible = (e.pisca || 0) < .45; const f = o.fora, eix = V().crossVectors(eixY, f).normalize(), th = lerp(-1.32, .12, clamp(1.35 * (e.tampa || 0) + (e.pisca || 0) * (1 - 1.35 * (e.tampa || 0)))), qs = V(0, Math.cos(th), 0).addScaledVector(f, Math.sin(th)); o.sup.quaternion.setFromUnitVectors(eixY, qs.normalize()).premultiply(mq.setFromAxisAngle(f, -o.s * (e.bravo || 0))); const ti = -.92 + .84 * clamp(e.pisca || 0) + .30 * (e.tampaB || 0); o.inf.quaternion.setFromUnitVectors(eixY, V(0, -Math.cos(ti), 0).addScaledVector(f, Math.sin(ti)).normalize()); void eix; }
     // casco: grande em quatro patas, justo em pé
     const cc = V(lerp(-.16, -.155, r2), lerp(QY + .10, 1.02, r2), 0).applyQuaternion(new THREE.Quaternion()); const Cc = tr([lerp(-.02, -.150, r2), lerp(.80, .985, r2), 0]); mb.makeBasis(U, F.clone().negate(), V().crossVectors(U, F.clone().negate())); gCasco.quaternion.setFromRotationMatrix(mb); gCasco.position.copy(Cc); gCasco.scale.set(lerp(1.42, .90, r2), lerp(.47, .26, r2), lerp(1.24, .66, r2)); void cc;
     // pernas e braços

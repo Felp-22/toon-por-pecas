@@ -51,9 +51,9 @@ export function forma(f, mn, mx, h, cor) {
     if (s !== D[I(i + 1, j, k)] < 0) face(V[I(i, j - 1, k - 1)], V[I(i, j, k - 1)], V[I(i, j, k)], V[I(i, j - 1, k)], !s);
     if (s !== D[I(i, j + 1, k)] < 0) face(V[I(i - 1, j, k - 1)], V[I(i - 1, j, k)], V[I(i, j, k)], V[I(i, j, k - 1)], !s);
     if (s !== D[I(i, j, k + 1)] < 0) face(V[I(i - 1, j - 1, k)], V[I(i, j - 1, k)], V[I(i, j, k)], V[I(i - 1, j, k)], !s); }
-  const n = P.length / 3, pos = new Float32Array(P), nor = new Float32Array(n * 3), col = new Float32Array(n * 3), e = h * .5, o = [1, 1, 1];
+  const n = P.length / 3, pos = new Float32Array(P), nor = new Float32Array(n * 3), col = new Float32Array(n * 3), e = h * .35, o = [1, 1, 1];
   for (let q = 0; q < n; q++) { let x = pos[q * 3], y = pos[q * 3 + 1], z = pos[q * 3 + 2]; let gx, gy, gz, l;
-    for (let r = 0; r < 2; r++) { gx = f(x + e, y, z) - f(x - e, y, z); gy = f(x, y + e, z) - f(x, y - e, z); gz = f(x, y, z + e) - f(x, y, z - e); l = Math.hypot(gx, gy, gz) || 1; gx /= l; gy /= l; gz /= l; if (r) break; const d = clamp(f(x, y, z), -h, h); x -= gx * d; y -= gy * d; z -= gz * d; }
+    for (let r = 0; r < 4; r++) { gx = f(x + e, y, z) - f(x - e, y, z); gy = f(x, y + e, z) - f(x, y - e, z); gz = f(x, y, z + e) - f(x, y, z - e); l = Math.hypot(gx, gy, gz) || 1; gx /= l; gy /= l; gz /= l; if (r === 3) break; const d = clamp(f(x, y, z), -h, h); x -= gx * d; y -= gy * d; z -= gz * d; }
     pos[q * 3] = x; pos[q * 3 + 1] = y; pos[q * 3 + 2] = z; nor[q * 3] = gx; nor[q * 3 + 1] = gy; nor[q * 3 + 2] = gz; cor(x, y, z, o, gx, gy, gz); col[q * 3] = o[0]; col[q * 3 + 1] = o[1]; col[q * 3 + 2] = o[2]; }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setIndex(idx); return g;
 }
