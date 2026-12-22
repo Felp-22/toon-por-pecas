@@ -55,7 +55,7 @@ export function membro(x,P,larg,{cor,linha=INK,lw=4,dentro,ponta=true,k=.5,abert
   const a0=Math.atan2(Q[1][1]-Q[0][1],Q[1][0]-Q[0][0]);const via=(tr)=>{const ini_=ini&&!(tr&&(aberto||costura));if(ini_)x.arc(Q[0][0],Q[0][1],w[0],a0-Math.PI/2,a0+Math.PI/2,true);L.forEach((p,i)=>i||ini_?x.lineTo(...p):x.moveTo(...p));if(ponta)x.arc(e[0],e[1],we,ang+Math.PI/2,ang-Math.PI/2,true);R.slice().reverse().forEach(p=>x.lineTo(...p))}
   x.beginPath();via();x.closePath();if(cor){x.fillStyle=cor;x.fill()}
   if(dentro){x.save();x.clip();dentro(x,Q,w,L,R);x.restore()}
-  if(lw&&linha){x.beginPath();via(true);if(!aberto&&!costura)x.closePath();x.strokeStyle=linha;x.lineWidth=lw;x.stroke();if(costura){x.save();x.globalAlpha*=.4;x.beginPath();x.arc(Q[0][0],Q[0][1],w[0],a0-Math.PI/2,a0+Math.PI/2,true);x.lineWidth=lw*.7;x.stroke();x.restore()}}
+  if(lw&&linha){x.beginPath();via(true);if(!aberto&&!costura)x.closePath();x.strokeStyle=linha;x.lineWidth=lw;x.stroke();if(costura){const l=Q[0][0]<0?-1:1,c=l<0?-2.45:-.69;x.beginPath();x.arc(Q[0][0],Q[0][1],w[0],c-.62,c+.62);x.stroke()}}
   return{Q,w,L,R,ang,e}}
 export const elipse=(x,cx,cy,rx,ry,r=0)=>{x.beginPath();x.ellipse(cx,cy,Math.max(.01,rx),Math.max(.01,ry),r,0,7)}
 export function mancha(x,cx,cy,rx,ry,cor,a=1,r=0){x.save();x.translate(cx,cy);x.rotate(r);x.scale(rx,ry);const g=x.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,rgba(cor,a));g.addColorStop(.55,rgba(cor,a*.45));g.addColorStop(1,rgba(cor,0));x.fillStyle=g;x.beginPath();x.arc(0,0,1,0,7);x.fill();x.restore()}

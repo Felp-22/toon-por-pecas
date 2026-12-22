@@ -1,4 +1,5 @@
 // Cabeça em 2,5D: os traços ficam sobre um volume e giram com ele (yaw, pitch em graus).
+import {pincelObjeto} from './corpo.mjs'
 import {INK,lerp,cl,rad,rnd,mix,rgba,linear,radial,forma,traco,pincelada,membro,mancha,elipse,curva,amostra} from './base.mjs'
 export const PELE={claro:'#fbe0c6',base:'#f2c7a4',sombra:'#cf8f6c',fundo:'#a4614a',rubor:'#e0705c',linha:'#4a261b'}
 export const DOENTE={claro:'#eadfce',base:'#d9c3ab',sombra:'#a98a78',fundo:'#7c5c55',rubor:'#b98a80',linha:'#3b2622'}
@@ -14,7 +15,7 @@ export function orelha(x,e,C,lado=-1){const P=projetor(e),p=P(88*lado,16,1);if(p
 export function rosto(x,e0,C=PELE,R=ROSTO,op={}){
   const e={...E0,...e0},P=projetor(e),s=Math.sin(rad(e.yaw)),Lz=op.luz??-1 // lado de onde vem a luz
   const B=contornoRosto(e,R)
-  forma(x,B,{cor:linear(x,Lz*95,-60,-Lz*100,90,C.claro,[.45,C.base],[1,C.sombra]),linha:C.linha,lw:3.6,dentro:x=>{
+  forma(x,B,{cor:linear(x,Lz*95,-60,-Lz*100,90,C.claro,[.45,C.base],[1,C.sombra]),linha:op.careca?rgba(C.linha,.42):C.linha,lw:op.careca?2.8:3.6,dentro:x=>{
     if(!op.careca)mancha(x,...P(0,-55,.9),70,46,C.claro,.75)
     mancha(x,-Lz*98+s*10,40,52,120,C.fundo,.5);mancha(x,-Lz*60+s*34,140,70,34,C.fundo,.42)
     const c1=P(-42,46,.98),c2=P(42,46,.98);for(const[c,l]of[[c1,-1],[c2,1]])mancha(x,c[0],c[1],25*(1-.35*Math.max(0,l*s)),19,C.rubor,op.rubor??.42)
@@ -89,6 +90,8 @@ export function linhas(e){const P=projetor(e),s=Math.sin(rad(e.yaw)),py=Math.sin
   return{H,S,cx,py,s,P}}
 export function cabeloTras(x,e,C=CAB,op={}){const{cx,s,py}=linhas(e)
   forma(x,[[cx-108,-70],[cx-108,0],[cx-96,58],[cx-66,92],[cx,100],[cx+66,92],[cx+96,58],[cx+108,0],[cx+108,-70],[cx,-120]],{cor:C.escuro,linha:INK,lw:3.6})
+  // o pincel espetado no coque é a marca da Grace
+  if(op.marca){x.save();x.translate(cx-s*46-84,-176+py*1.3);x.rotate(1.27);x.scale(1.05,1.05);pincelObjeto(x,1,'#b8f58c',200);x.restore()}
   // coque
   const bx=cx-s*46,by=-196+py*1.3;forma(x,[[bx-48,by+16],[bx-44,by-20],[bx-10,by-42],[bx+30,by-34],[bx+50,by-4],[bx+42,by+28]],{cor:radial(x,bx-14,by-16,4,64,C.claro,C.base,C.escuro),lw:3.6,dentro:x=>{for(let i=0;i<9;i++){x.beginPath();x.ellipse(bx+4,by+8,10+i*5.4,6+i*5,-.4,Math.PI*.9,Math.PI*2.05);x.strokeStyle=rgba(i%2?C.escuro:C.claro,.55);x.lineWidth=2;x.stroke()}}})}
 const LIN=(A,u)=>{const f=u*(A.length-1),i=Math.min(A.length-2,Math.floor(f)),t=f-i,g=j=>A[cl(j,0,A.length-1)],a=g(i-1),b=g(i),c=g(i+1),d=g(i+2);return[0,1].map(k=>.5*((2*b[k])+(-a[k]+c[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t*t+(-a[k]+3*b[k]-3*c[k]+d[k])*t*t*t))}
@@ -110,8 +113,8 @@ export function cabeloFrente(x,e,C=CAB,op={}){const L=linhas(e),{H,S}=L,Lz=op.lu
   const P=L.P;for(const l of[-1,1]){const a=P(l*70,-8,1.0);if(Math.abs(a[0])<60)continue;pincelada(x,[a,[a[0]+l*7,a[1]+30],[a[0]+l*2,a[1]+62],[a[0]+l*9,a[1]+88+(op.solto||0)*30]],C.base,4.6,.6,.05);pincelada(x,[[a[0]-l*2,a[1]+4],[a[0]-l*3,a[1]+34],[a[0]+l*3,a[1]+58]],C.claro,2.6,.6,.05)}
   if(op.solto)for(const[u,d]of[[.34,-1],[.55,1],[.7,1]]){const h=LIN(H,u);pincelada(x,[h,[h[0]+d*12,h[1]+14],[h[0]+d*9,h[1]+44]],C.base,3,.6,.05)}}
 // parte acesa do cabelo, rosto e boca no escuro
-export function acesoCabeca(x,e,k=1,verde='#8dff5a'){const F=fios(e,64,3);for(const f of F){if(f.r<.22)continue;pincelada(x,f.P,rgba(f.r>.7?'#dcffb0':verde,(.35+.6*f.r)*k),2.2+f.r*2.2,.15,.1)}
-  const{H,P,cx,s,py}=linhas(e);const bx=cx-s*46,by=-196+py*1.3;for(let i=3;i<9;i++){x.beginPath();x.ellipse(bx+4,by+8,10+i*5.4,6+i*5,-.4,Math.PI*1.0,Math.PI*1.95);x.strokeStyle=rgba(verde,.55*k);x.lineWidth=2.2;x.stroke()}
+export function acesoCabeca(x,e,k=1,verde='#8dff5a',marca=true){const F=fios(e,64,3);for(const f of F){if(f.r<.22)continue;pincelada(x,f.P,rgba(f.r>.7?'#dcffb0':verde,(.35+.6*f.r)*k),2.2+f.r*2.2,.15,.1)}
+  const{H,P,cx,s,py}=linhas(e);const bx=cx-s*46,by=-196+py*1.3;x.save();x.beginPath();curva(x,[[bx-46,by+16],[bx-42,by-19],[bx-10,by-40],[bx+29,by-32],[bx+48,by-4],[bx+40,by+26]]);x.clip();for(let i=0;i<12;i++){x.beginPath();x.ellipse(bx+3,by-2,5+i*4.6,4+i*4,-.4,i*1.1,i*1.1+3.9);x.strokeStyle=rgba(i%3?verde:'#dcffb0',(.4+.03*i)*k);x.lineWidth=2.4;x.stroke()}x.restore();if(marca){x.save();x.translate(bx-84,-176+py*1.3);x.rotate(1.27);x.scale(1.05,1.05);forma(x,[[-6.4,-18],[6.4,-18],[4.2,-8],[0,0,1],[-4.2,-8]],{cor:'#d6ff9c',lw:0});x.restore()}
   if((e.lid||0)<.6)for(const l of[-1,1]){const c=P(l*24,-1,.99),X=c[0]+(e.look?.[0]||0)*7.5+s*3,Y=c[1]-1+(e.look?.[1]||0)*6,w=1-.45*Math.max(0,l*s);x.beginPath();x.ellipse(X,Y,11*w,11,0,.25,2.9);x.strokeStyle=rgba(verde,.75*k);x.lineWidth=2.6;x.stroke();elipse(x,X-4*w,Y-5,3.6*w,3.6);x.fillStyle=`rgba(240,255,225,${.95*k})`;x.fill();for(const d of[-1,1]){mancha(x,X+d*13*w,Y+1,6*w,5,'#d8ffc0',.4*k)}}
   const r=rnd(21);for(let i=0;i<70;i++){const a=-70+r()*140,y=-70+r()*205,q=P(a,y,.99);if(Math.abs(y)<16||Math.abs(q[0])>92-Math.max(0,y-60)*.45)continue;elipse(x,q[0],q[1],.8+r()*1.5,.8+r()*1.5);x.fillStyle=rgba('#c8ff8e',(.3+.6*r())*k);x.fill()}}
 export const labioAceso={labio:'#59d62e',labio2:'#c9ff7a'}

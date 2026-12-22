@@ -55,7 +55,10 @@ export function maoPincel(x,o={}){const C=o.pele||PELE,a=o.ang??.62,av=o.avanco?
   dedo(x,[[90,-34],[52,-50],[22,-40],[3,-8]],[16,14.5,12.5,10],C,{unha:1,corUnha:uc,vira:-.35,uy:-1,dobra:[.36,.42]})
   x.save();x.rotate(a);x.translate(0,av);pincelObjeto(x,o.tinta??1,o.corTinta,o.cabo);x.restore()
   dedo(x,[[122,34],[84,40],[46,32],[24,20],[3,5]],[19,17,14.5,12.5,10],C,{unha:1,corUnha:uc,uy:1.5,dobra:[.62,.67]})
-  mancha(x,112,24,24,14,C.base,.95);return{ponta:[-Math.sin(a)*av,Math.cos(a)*av]}}
+  mancha(x,112,24,24,14,C.base,.95);mancha(x,174,9,22,17,C.base,.8);return{ponta:[-Math.sin(a)*av,Math.cos(a)*av]}}
+// pincel com a ponta em 'tip': ag = ângulo do pincel na tela, r = giro da mão (antebraço segue +x girado), l=-1 espelha
+export function poseP(tip,ag,r,g,l=1,av=74){const h=[tip[0]+l*Math.sin(ag)*av*g,tip[1]-Math.cos(ag)*av*g],c=Math.cos(r),s=Math.sin(r);return{h,g,l,r,ang:ag-r,av,wr:[h[0]+l*g*(172*c-10*s),h[1]+g*(172*s+10*c)]}}
+export function maoP(x,p,o={}){x.save();x.translate(...p.h);x.scale(p.l*p.g,p.g);x.rotate(p.r);maoPincel(x,{ang:p.ang,avanco:p.av,...o});x.restore()}
 // palma aberta. Origem = pulso; dedos para cima. abre 0..1
 export function maoAberta(x,o={}){const C=o.pele||PELE,k=o.abre??1,f=o.fecha??0,l=o.lado??1;x.save();x.scale(l,1)
   const D=[[-37,-78,-.34,62,12],[-13,-90,-.11,74,13],[12,-90,.1,70,13],[36,-78,.32,54,11]]

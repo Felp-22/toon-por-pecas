@@ -15,9 +15,9 @@
 |12,20|Perfil|O pincel entra na boca e os lábios ficam verdes.|
 |13,60|Cadinho|O pincel mergulha em 13,90 s. Um pingo cai em 14,47 s.|
 |14,60|Mostrador bem de perto|O número 8 aparece sob a ponta.|
-|15,32|Chefe e Grace|Ele se inclina, abre a mão e fala. O óculos brilha no fim.|
+|15,32|Chefe e Grace|Ele prova a tinta, fica com a boca verde e fala. O óculos brilha no fim.|
 |17,50|Lavatório|Grace doente aperta o lenço contra o queixo.|
-|18,74|Palma com lenço|Um dente cai em 19,12 s, outro em 19,56 s. A luz cai e eles acendem, como ela no começo.|
+|18,74|Palma com lenço, vista por ela, de cima|Um dente cai em 19,12 s, outro em 19,56 s. A luz cai e eles acendem, como ela no começo.|
 
 ## Fatos e fontes
 |O que o vídeo diz|Fonte|
@@ -27,6 +27,7 @@
 |O pincel era afinado na boca, por orientação da empresa|[Wikipedia](https://en.wikipedia.org/wiki/Radium_Girls), [NIST](https://www.nist.gov/blogs/taking-measure/new-jerseys-radium-girls-and-nist-trained-scientist-who-came-their-aid)|
 |O gerente, Savoy, disse que não era perigoso|Fala registrada por [Kate Moore](https://www.buzzfeed.com/authorkatemoore/the-light-that-does-not-lie)|
 |Ela saiu da fábrica em 1920 e só depois perdeu dentes|[Wikipedia](https://en.wikipedia.org/wiki/Grace_Fryer), [HistoryNet](https://www.historynet.com/glow-dark-tragedy)|
+|Instrutores engoliam um pouco da tinta para mostrar que era inofensiva|[NIST](https://www.nist.gov/blogs/taking-measure/new-jerseys-radium-girls-and-nist-trained-scientist-who-came-their-aid)|
 
 ## O que é encenação
-A cena do quarto junta relatos das pintoras em geral na figura de Grace. A caveira no espelho e os dentes acesos são imagem, não registro. As fontes falam de ossos com rádio que brilhavam, não de dentes. O rosto do chefe e o das colegas são inventados.
+O chefe provando a tinta junta duas coisas documentadas: a fala do gerente e a demonstração dos instrutores. Não há registro de que tenha sido a mesma pessoa. A cena do quarto junta relatos das pintoras em geral na figura de Grace. A caveira no espelho e os dentes acesos são imagem, não registro. As fontes falam de ossos com rádio que brilhavam, não de dentes. O rosto do chefe e o das colegas são inventados.

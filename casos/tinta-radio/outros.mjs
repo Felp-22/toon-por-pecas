@@ -34,16 +34,18 @@ export function perfil(x,e={},op={}){const C=op.pele||PELE,o=e.open||0,q=e.bico|
   forma(x,H,{cor:linear(x,90,-160,-140,60,CAB.claro,[.4,CAB.base],[1,CAB.escuro]),lw:3.6,dentro:x=>{const r=rnd(5);for(let i=0;i<70;i++){const u=i/69,h=[lerp(72,-40,Math.pow(u,1.0)),lerp(-90,84,u)+Math.sin(u*3)*-14],j=.6+r()*.5;pincelada(x,[h,[h[0]-70*j,h[1]-62+u*40],[-132+r()*20,-50+u*60-r()*50]],rgba(r()>.55?CAB.claro:CAB.escuro,.3+.4*r()),2.6+r()*2,.2,.1)}
     x.filter='blur(6px)';pincelada(x,[[54,-128],[0,-140],[-60,-112]],rgba(CAB.brilho,.7),18,.05,.05);x.filter='none'}})
   forma(x,[[-120,-120],[-168,-150],[-196,-110],[-186,-60],[-148,-50]],{cor:radial(x,-160,-112,4,60,CAB.claro,CAB.base,CAB.escuro),lw:3.6,dentro:x=>{for(let i=0;i<8;i++){x.beginPath();x.ellipse(-150,-96,8+i*6,8+i*6,0,2,5);x.strokeStyle=rgba(i%2?CAB.escuro:CAB.claro,.5);x.lineWidth=2;x.stroke()}}})
+  for(const P of[[[78,-96],[92,-88],[96,-70]],[[70,-90],[80,-74],[78,-58]],[[84,-122],[98,-116],[106,-100]],[[50,-76],[56,-62],[52,-44]],[[-20,60],[-14,80],[-22,100]]])pincelada(x,P,CAB.base,3,.7,.05)
   pincelada(x,[[16,-44],[10,10],[22,52],[12,96]],CAB.base,4.6,.6,.05);pincelada(x,[[12,-30],[4,20],[12,60]],CAB.claro,2.6,.6,.05)}
 // ---------- nuca e ombros, de costas ----------
 const NUCA=[[-30,104],[-78,84],[-110,30],[-120,-46],[-102,-116],[-56,-158],[0,-170],[56,-158],[102,-116],[120,-46],[110,30],[78,84],[30,104]]
 export function mechasNuca(n,sem){const r=rnd(sem),o=[];for(let i=0;i<n;i++){const u=(i+.5)/n*2-1,a=u*2.45,bx=Math.sin(a)*122,by=-34+Math.cos(a)*138,q=r();o.push({r:q,P:[[bx,Math.min(by,100)],[bx*.86+u*8,lerp(Math.min(by,100),-140,.36)],[bx*.5,lerp(Math.min(by,100),-140,.72)],[u*34,-142]].slice(0,q>.75?3:4)})}return o}
-export function nucaAcesa(x,cor='#8dff5a'){for(const m of mechasNuca(58,12)){if(m.r<.3)continue;pincelada(x,m.P,rgba(m.r>.75?'#dcffb0':cor,.3+.5*m.r),2.2+m.r*2,.15,.1)}for(let i=3;i<9;i++){x.beginPath();x.ellipse(4,-150,10+i*6.4,8+i*9,-.12,Math.PI*1.06,Math.PI*1.94);x.strokeStyle=rgba(cor,.5);x.lineWidth=2.4;x.stroke()}}
+export function nucaAcesa(x,cor='#8dff5a'){for(const m of mechasNuca(58,12)){if(m.r<.3)continue;pincelada(x,m.P,rgba(m.r>.75?'#dcffb0':cor,.3+.5*m.r),2.2+m.r*2,.15,.1)}x.save();x.beginPath();curva(x,[[-50,-150],[-52,-194],[-20,-228],[24,-226],[52,-192],[48,-152],[24,-138],[-26,-138]]);x.clip();for(let i=0;i<14;i++){x.beginPath();x.ellipse(2,-184,5+i*4.6,4+i*4.4,.2,i*1.1,i*1.1+3.9);x.strokeStyle=rgba(i%3?cor:'#dcffb0',.4+.03*i);x.lineWidth=2.6;x.stroke()}x.restore();x.save();x.translate(88,-168);x.rotate(-1.27);x.scale(1.08,1.08);forma(x,[[-6.4,-18],[6.4,-18],[4.2,-8],[0,0,1],[-4.2,-8]],{cor:'#d6ff9c',lw:0});x.restore()}
 export function nuca(x,op={}){forma(x,[[-46,60,1],[-42,160],[-66,214],[66,214],[42,160],[46,60,1]],{cor:linear(x,-45,0,45,0,PELE.base,PELE.sombra),linha:PELE.linha,lw:3.6,dentro:x=>mancha(x,0,90,70,50,PELE.fundo,.7)})
   forma(x,[[-60,212],[-130,236],[-186,280],[-206,400],[-214,900,1],[214,900,1],[206,400],[186,280],[130,236],[60,212],[0,226]],{cor:linear(x,-200,0,200,0,B.ROUPA.blusaL,B.ROUPA.blusa,B.ROUPA.blusaS),lw:4,dentro:x=>{for(const l of[-1,1])forma(x,[[l*84,236,1],[l*114,240,1],[l*60,900,1],[l*24,900,1]],{cor:B.ROUPA.avental,lw:3});for(let i=-6;i<=6;i++)pincelada(x,[[i*26,300],[i*24,520],[i*28,860]],rgba(B.ROUPA.blusaS,.35),5,.05,.05)}})
   forma(x,[[-58,206],[-120,232],[-138,296],[-120,352],[0,366],[120,352],[138,296],[120,232],[58,206],[0,220]],{cor:linear(x,-130,0,130,0,B.ROUPA.gola,mix(B.ROUPA.gola,'#7f8a90',.45)),lw:3.8,dentro:x=>traco(x,[[-126,250],[-124,300],[-108,340],[0,352],[108,340],[124,300],[126,250]],rgba(B.ROUPA.lenco,.8),3.2)})
   // coque alto, como na vista de frente; as mechas sobem da nuca até ele
   forma(x,NUCA,{cor:linear(x,-120,-160,120,80,CAB.claro,[.4,CAB.base],[1,CAB.escuro]),lw:4,dentro:x=>{for(const m of mechasNuca(70,8))pincelada(x,m.P,rgba(m.r>.5?CAB.claro:CAB.escuro,.3+.4*m.r),3+m.r*2.4,.25,.1);x.filter='blur(7px)';pincelada(x,[[-92,-60],[-74,-120],[-30,-152]],rgba(CAB.brilho,.6),20,.05,.05);x.filter='none'}})
+  x.save();x.translate(88,-168);x.rotate(-1.27);x.scale(1.08,1.08);B.pincelObjeto(x,1,'#b8f58c',205);x.restore()
   forma(x,[[-54,-150],[-56,-196],[-22,-232],[26,-230],[56,-194],[52,-150],[24,-134],[-26,-134]],{cor:radial(x,-16,-190,6,80,CAB.claro,CAB.base,CAB.escuro),lw:4,dentro:x=>{for(let i=0;i<9;i++){x.beginPath();x.ellipse(4,-150,10+i*6.4,8+i*9,-.12,Math.PI*1.02,Math.PI*1.98);x.strokeStyle=rgba(i%2?CAB.escuro:CAB.brilho,.45);x.lineWidth=2.4;x.stroke()}}})
   for(const l of[-1,1])pincelada(x,[[l*30,100],[l*36,132],[l*28,160]],CAB.base,4,.6,.05)}
 // ---------- caveira ----------
@@ -73,20 +75,20 @@ export function chefeCabeca(x,e,op={}){const f={yaw:0,pitch:0,lid:0,look:[0,0],b
   // cocuruto
   const top=[[-96+s*8,-40],[-94-s*4,-96],[-62-s*14,-146],[-s*20,-164],[62-s*14,-146],[94-s*4,-96],[96+s*8,-40]]
   forma(x,[...top,[0,-20]],{cor:linear(x,Lz*95,-60,-Lz*100,90,PC.claro,[.45,PC.base],[1,PC.sombra]),linha:PC.linha,lw:3.6,dentro:x=>{mancha(x,Lz*34-s*10,-118,34,16,'#ffffff',.6,-.3)}})
-  const B=K.contornoRosto(f,CHEFE);x.save();x.beginPath();x.rect(-200,-48,400,400);x.clip();K.rosto(x,f,PC,CHEFE,{luz:Lz,rubor:.5,careca:1,...op});x.restore()
+  const B=K.contornoRosto(f,CHEFE);x.save();x.beginPath();x.rect(-200,-48,400,400);x.clip();K.rosto(x,f,PC,CHEFE,{luz:Lz,rubor:.5,careca:1,...op});traco(x,B.slice(0,5),PC.linha,3.6);traco(x,B.slice(-5),PC.linha,3.6);x.restore()
   for(const y of[-66,-80]){pincelada(x,[P(-34,y+4,1),P(0,y-2,1),P(34,y+4,1)],rgba(PC.fundo,.4),2.8,.05,.05)}
   // fios penteados por cima da careca
   for(let i=0;i<6;i++)pincelada(x,[[-90-s*4+i*2,-92-i*7],[-30-s*16,-142-i*3.2],[50-s*14,-138-i*4+i*2],[80-s*4,-112+i*3]],rgba(i%2?G.e:G.b,.75),3,.5,.05)
   // óculos
   const g=[-1,1].map(l=>P(l*24,1,1.06));x.lineWidth=4.2;for(const[i,l]of[[0,-1],[1,1]]){const k=1-.42*Math.max(0,l*s);x.save();x.translate(...g[i]);x.scale(k,1);elipse(x,0,0,29,27);x.fillStyle=linear(x,-20,-24,16,24,'rgba(255,255,255,.34)','rgba(255,255,255,.02)',[1,'rgba(180,220,255,.16)']);x.fill();x.strokeStyle='#7c5a1f';x.lineWidth=5;x.stroke();x.strokeStyle='#e0b658';x.lineWidth=2.2;x.stroke();x.restore()}
-  const pa=P(-9,-2,1.12),pb=P(9,-2,1.12);traco(x,[pa,P(0,-7,1.16),pb],'#b98a34',4);for(const l of[-1,1]){const a=P(l*46,-2,1.03),b=P(l*84,-4,1.02);if(l*s<.2)traco(x,[a,b],'#9a7228',3.6)}
+  const pa=P(-9,-2,1.12),pb=P(9,-2,1.12);traco(x,[pa,P(0,-7,1.16),pb],'#b98a34',4);for(const l of[-1,1]){const a=P(l*46,-2,1.03),b=P(l*96,-6,1.05);if(l*s<.2)traco(x,[a,b],'#9a7228',3.6)}
   if(op.brilhoOculos)for(const c of g){x.save();x.translate(...c);x.beginPath();x.moveTo(-20,-10);x.lineTo(-6,-22);x.lineTo(4,-22);x.lineTo(-22,4);x.closePath();x.fillStyle=`rgba(255,255,255,${.75*op.brilhoOculos})`;x.fill();x.restore()}}
 export function chefeCorpo(x,o={}){const T={c:'#7a6a4e',b:'#584a37',e:'#2f271f'},d=(o.yaw||0)*.5
   forma(x,[[-70,190],[-150,226],[-226,276],[-252,380],[-240,600],[-250,1000,1],[250,1000,1],[240,600],[252,380],[226,276],[150,226],[70,190]],{cor:linear(x,-240,200,240,700,T.c,[.35,T.b],[1,T.e]),lw:4.4,dentro:x=>{x.strokeStyle='rgba(20,14,8,.22)';x.lineWidth=2;for(let i=-14;i<15;i++){x.beginPath();x.moveTo(i*20,180);x.lineTo(i*20+10,1000);x.stroke()}for(let i=0;i<40;i++){x.beginPath();x.moveTo(-260,200+i*20);x.lineTo(260,206+i*20);x.stroke()}mancha(x,190,500,110,400,'#120c08',.5)}})
   forma(x,[[-54+d,196],[-70+d,330],[-40+d,560],[-60,1000,1],[64,1000,1],[44+d,560],[72+d,330],[54+d,196]],{cor:linear(x,-60,0,70,0,'#8d3a2c','#5d2019'),lw:4,dentro:x=>{mancha(x,20,300,60,120,'#200a08',.4)}})
-  forma(x,[[-48+d,188,1],[d,300,1],[48+d,188,1],[40+d,176],[-40+d,176]],{cor:linear(x,-40,0,40,0,'#ffffff','#c9c2ba'),lw:3.4})
+  forma(x,[[-60+d,150],[-66+d,196],[-20+d,214],[d,300,1],[20+d,214],[66+d,196],[60+d,150]],{cor:linear(x,-40,0,40,0,'#ffffff','#c9c2ba'),lw:3.4})
   for(const y of[400,460,520,590]){elipse(x,d*.8,y,7,7);x.fillStyle='#e0b658';x.fill();x.strokeStyle=INK;x.lineWidth=2.6;x.stroke()}
   traco(x,[[d,470],[36+d,512],[62+d*.6,500]],'#7c5a1f',6);traco(x,[[d,470],[36+d,512],[62+d*.6,500]],'#e9c468',2.8)
   for(const l of[-1,1])forma(x,[[l*52+d,190,1],[l*104+d*.6,214],[l*132,300],[l*96,330,1],[l*120,366,1],[l*52+d*.6,560,1],[l*66+d,330]],{cor:l<0?linear(x,-130,200,-50,500,T.c,T.b):linear(x,50,200,130,500,T.b,T.e),lw:4})
-  forma(x,[[d-6,206],[d-46,186],[d-50,228],[d-6,218]],{cor:'#26384a',lw:3.4});forma(x,[[d+6,206],[d+46,186],[d+50,228],[d+6,218]],{cor:'#1a2734',lw:3.4});forma(x,[[d-9,202],[d+9,202],[d+9,222],[d-9,222]],{cor:'#31485e',lw:3})}
+  forma(x,[[d-6,222],[d-46,204],[d-50,246],[d-6,236]],{cor:'#26384a',lw:3.4});forma(x,[[d+6,222],[d+46,204],[d+50,246],[d+6,236]],{cor:'#1a2734',lw:3.4});forma(x,[[d-9,219],[d+9,219],[d+9,240],[d-9,240]],{cor:'#31485e',lw:3})}
 export const ROUPA_CHEFE={blusa:'#5d4e3a',blusaL:'#75654b',blusaS:'#40362a',gola:'#f1ebe0'};export{PC}
