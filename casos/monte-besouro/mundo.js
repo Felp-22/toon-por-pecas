@@ -71,7 +71,7 @@ function copa(seed) { // copa lisa: discos arredondados empilhados
 const troncoCor = (g, h) => pintar(g, (k, x, y, z) => { const a = Math.atan2(z, x); k.set(h).multiplyScalar(.62 + .55 * (.5 + .5 * Math.sin(a * 9 + Math.sin(y * .7) * .6)) * (.8 + .3 * ruido(a * 5, y * .8))); });
 const solto = (g) => { const q = g.index ? g.toNonIndexed() : g; if (q.attributes.uv) q.deleteAttribute('uv'); return q; };
 function arvore(seed, pinho) { // árvore inteira numa peça só (altura 1 = 14 unidades)
-  const r = semente(seed * 31 + 5), gs = []; const tr = solto(tronco(pinho ? .32 : .46, pinho ? 5 : 9, .55, seed)); gs.push(troncoCor(tr, pinho ? '#3a2417' : '#40382f'));
+  const r = semente(seed * 31 + 5), gs = []; const tr = solto(tronco(pinho ? .32 : .46, pinho ? 5 : 9, .55, seed)); gs.push(troncoCor(tr, pinho ? '#3b2a1f' : '#46403a'));
   if (pinho) for (let n = 0; n < 8; n++) { const y = 3.2 + n * 1.35, R = 2.5 * (1 - n / 8.6), q = Math.max(3, 8 - n); for (let i = 0; i < q; i++) { const a = i / q * 6.283 + n * .7; gs.push(solto(disco(Math.cos(a) * R * .62, y + r() * .2, Math.sin(a) * R * .62, R * .50 + .12, .62, 2))); } }
   else { for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283 + r(), d = 1.5 + r() * 1.5; gs.push(solto(disco(Math.cos(a) * d, 7.4 + r() * 2.6, Math.sin(a) * d, 1.9 + r() * 1.1, .85 + r() * .35, 2))); } gs.push(solto(disco(0, 10.4, 0, 2.6, 1.2, 2))); }
   const g = mergeGeometries(gs); return g;
@@ -103,19 +103,19 @@ export function criarMundo() {
   let cx = 0, cz = 0, ce = 1; f = (i) => { if (i % 18 === 0) { cx = faixaX(); cz = zf - 1.0 - r() * 5.5; ce = .8 + r() * 1.0; } P.set(cx + (r() - .5) * .2, .05, cz); E.set(0, r() * 6.28, -.15 - r() * .75); const s = ce * (.8 + r() * .5); S.set(s, s, s); kk.setHSL(.27 + r() * .04, .60, .05 + r() * .065); }; f.cor = kk; inst(folha(1.9, .20, 1.45), mv('#ffffff'), 18 * 130, f);
   // troncos
   const casca = (h) => new THREE.MeshStandardMaterial({ color: h, roughness: .95 });
-  const troncos = [[casca('#2b1c11'), 24], [casca('#38241a'), 30], [casca('#574e44'), 50]], copas = [];
+  const troncos = [[casca('#2e221a'), 24], [casca('#3a2b21'), 30], [casca('#574e44'), 50]], copas = [];
   const mArv = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .8, envMapIntensity: .45 });
   const plantar = (pinho, n, lugar) => { for (let v = 0; v < 2; v++) { const q = Math.ceil(n / 2), m = new THREE.InstancedMesh(arvore(v + (pinho ? 3 : 9), pinho), mArv, q); for (let i = 0; i < q; i++) { const [x, z, k] = lugar(i * 2 + v); P.set(x, -.2, z); E.set(0, r() * 6.28, 0); S.set(k, k * (.9 + r() * .3), k); M4.compose(P, Q.setFromEuler(E), S); m.setMatrixAt(i, M4); const l = .8 + r() * .35; m.setColorAt(i, cor('#fff').setRGB(l, l, l)); } m.frustumCulled = false; g.add(m); } };
   /* mata dos dois lados: densa perto, em fila até o horizonte. O lado de lá fica num grupo próprio: some quando a câmera está dentro dele */
   const longe = new THREE.Group(); { const add0 = g.add.bind(g); g.add = (o) => longe.add(o); g.volta = () => { g.add = add0; g.add(longe); }; }
-  plantar(false, 230, (i) => [-78 + (i / 230) * 200 + (r() - .5) * 5, (i % 2 ? zf - 9 - r() * 34 : zf - 6 - r() * 10), 1.0 + r() * .7]); plantar(true, 90, (i) => [-78 + (i / 90) * 200 + (r() - .5) * 6, zf - 8 - r() * 22, 1.0 + r() * .7]);
+  plantar(false, 120, (i) => [-78 + (i / 120) * 200 + (r() - .5) * 5, (i % 2 ? zf - 9 - r() * 34 : zf - 6 - r() * 10), 1.0 + r() * .7]); plantar(true, 90, (i) => [-78 + (i / 90) * 200 + (r() - .5) * 6, zf - 8 - r() * 22, 1.0 + r() * .7]);
   g.volta(); plantar(false, 150, (i) => [-90 + (i / 150) * 220 + (r() - .5) * 5, 27 + r() * 34, 1.05 + r() * .7]); plantar(true, 50, (i) => [-90 + (i / 50) * 220 + (r() - .5) * 6, 30 + r() * 24, 1.1 + r() * .7]);
   plantar(false, 260, (i) => { const s = i % 2 ? 1 : -1, d = 80 + Math.pow(i / 260, 1.3) * 520; return [(i % 4 < 2 ? 1 : -1) * d + (r() - .5) * 8, s > 0 ? 24 + r() * 26 : zf - 7 - r() * 26, 1.3 + r() * .9]; }); plantar(true, 80, (i) => { const s = i % 2 ? 1 : -1, d = 84 + (i / 80) * 260; return [(i % 4 < 2 ? 1 : -1) * d, s > 0 ? 26 + r() * 20 : zf - 9 - r() * 20, 1.3 + r() * .8]; });
   /* troncos grossos na beirada, que passam grandes no fundo */
   g.add = (o) => longe.add(o); for (let i = 0; i < 26; i++) { const x = -72 + i * 7.4 + (r() - .5) * 4.4, R = 1.05 + r() * 1.05, h = 30 + r() * 8; const m = new THREE.Mesh(tronco(R, h, .85, r() * 9), i % 4 === 1 ? troncos[1][0] : troncos[0][0]); m.position.set(x, -.1, zf - 4.6 - r() * 3.4); m.receiveShadow = true; g.add(m); for (let k = 0; k < 2; k++) copas.push([x + (r() - .5) * 6, 21 + k * 5 + r() * 3, zf - 6 - r() * 5, 5 + r() * 2, 4.4 + r() * 1.5]); copas.push([x, h, zf - 6.5, 5.5, 5]); } g.add = Object.getPrototypeOf(g).add.bind(g);
   const mc = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .75, envMapIntensity: .5 });
   /* beira de cá: areia com pedrinhas sempre; mato e árvores deste lado só quando a câmera olha para cá (senão tapariam a lente) */
-  g.add(chaoPlano(2000, 40, 0, 25.1, .006, tex.areia, tex.normalTinta, 3000, .28)); g.add(chaoPlano(2000, 5, 0, zf - 2.2, .12, tex.areia, tex.normalTinta, 3000, .3)); const pds = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 2), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .85 }), 420); { const p = pds.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const n = .82 + .4 * fbm(p.getX(i) * 1.7 + 5, p.getZ(i) * 1.7 + p.getY(i) + 9); p.setXYZ(i, p.getX(i) * n, p.getY(i) * n, p.getZ(i) * n); } pds.geometry.computeVertexNormals(); }
+  g.add(chaoPlano(2000, 40, 0, 27.0, .006, tex.areia, tex.normalTinta, 3000, .28)); g.add(chaoPlano(2000, 5, 0, zf - 2.2, .12, tex.areia, tex.normalTinta, 3000, .3)); const pds = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 2), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .85 }), 420); { const p = pds.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const n = .82 + .4 * fbm(p.getX(i) * 1.7 + 5, p.getZ(i) * 1.7 + p.getY(i) + 9); p.setXYZ(i, p.getX(i) * n, p.getY(i) * n, p.getZ(i) * n); } pds.geometry.computeVertexNormals(); }
   for (let i = 0; i < 420; i++) { const s = .04 + Math.pow(r(), 3) * .20; P.set((r() - .5) * 60, .01 + s * .2, 8.5 + r() * 11); if (Math.abs(P.x) < 2.2) P.x += 3 * Math.sign(P.x || 1); E.set(r() * 3, r() * 6, 0); S.set(s, s * .6, s * .8); M4.compose(P, Q.setFromEuler(E), S); pds.setMatrixAt(i, M4); pds.setColorAt(i, cor(['#a99f87', '#8d8674', '#b59a83', '#77715f', '#c1b8a2'][r() * 5 | 0])); } pds.castShadow = pds.receiveShadow = true; g.add(pds);
   const perto = new THREE.Group();  const copas2 = []; { const add0 = g.add.bind(g); g.add = (o) => perto.add(o);
     f = () => { P.set(-60 + r() * 170, .0, 19.5 + Math.pow(r(), 1.4) * 14); E.set((r() - .5) * .5, r() * 6.28, (r() - .5) * .5); const s = .7 + r() * 1.0; S.set(s, s, s); kk.setHSL(.27 + r() * .05, .58, .07 + r() * .08); }; f.cor = kk; inst(folha(1.1, .09, .8), mv('#ffffff'), 6500, f);
@@ -143,11 +143,11 @@ let texSombra; export function sombraMole(op = .7) { if (!texSombra) { const c =
 
 /* ---- carvalho velho: tronco reto, sulcos verticais fundos, placas quebradas em degrau, líquen em faixas ----
    A frente (lado -z) é um quarto de círculo de raio RAIZ que sai do chão e vira parede: é por ali que o bicho sobe sem corte. */
-export const ROBLE = { R: 3.6, RAIZ: 2.6 };
+export const ROBLE = { R: 7.2, RAIZ: 2.6 };
 export function criarCarvalho(X, Z) { // X, Z = onde o quarto de círculo encosta no chão
-  const nu = 1100, nv = 330, H = 24, m = new Malha([{ nu, nv, inv: true }]), g = new THREE.Group(), k = cor('#000'), S0 = cor('#120d06'), P1 = cor('#544430'), P2 = cor('#94816a'), LQ = cor('#96a690'), MU = cor('#47562a'), h1 = (i) => { const s = Math.sin(i * 127.1 + 3.7) * 43758.5453; return s - Math.floor(s); }, zc = Z + ROBLE.RAIZ + ROBLE.R;
+  const nu = 1900, nv = 300, H = 26, m = new Malha([{ nu, nv, inv: true }]), g = new THREE.Group(), k = cor('#000'), S0 = cor('#120d06'), P1 = cor('#57493a'), P2 = cor('#9b8c7b'), LQ = cor('#a3b0a0'), MU = cor('#47562a'), h1 = (i) => { const s = Math.sin(i * 127.1 + 3.7) * 43758.5453; return s - Math.floor(s); }, zc = Z + ROBLE.RAIZ + ROBLE.R;
   for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
-    const a = i / (nu - 1) * 6.2832, y = Math.pow(j / (nv - 1), 1.15) * H, ci = Math.cos(a), si = Math.sin(a), per = 40, borda = clamp(Math.min(i, nu - 1 - i) / 20); const s = a / 6.2832 * per + (.16 * Math.sin(y * .55 + 2 * Math.sin(a * 3)) + .30 * (fbm(ci * 5 + 9, y * .5 + si * 4) - .5)) * borda;
+    const a = i / (nu - 1) * 6.2832, y = Math.pow(j / (nv - 1), 1.15) * H, ci = Math.cos(a), si = Math.sin(a), per = 84, borda = clamp(Math.min(i, nu - 1 - i) / 20); const s = a / 6.2832 * per + (.16 * Math.sin(y * .55 + 2 * Math.sin(a * 3)) + .30 * (fbm(ci * 5 + 9, y * .5 + si * 4) - .5)) * borda;
     const c = Math.floor(s), fx = s - c, ch = ((c % per) + per) % per, yy = y / (1.3 + 1.5 * h1(ch)) + h1(ch + 40) * 7, cy = Math.floor(yy), fy = yy - cy, lx = Math.min(fx, 1 - fx), hh = h1(ch * 13 + cy * 7), fio0 = ruido(s * 7, y * .55 + ch * 5);
     const larg = .10 + .20 * h1(ch + 9) + .10 * (ruido(s * 3, y * 1.4) - .5), sulco = suave(larg * .45, larg * 1.35, lx), corte = suave(.0, .05, fy + .05 * (fio0 - .5)) * (1 - .75 * suave(.90, 1, fy)), fio = .6 * fio0 + .4 * ruido(s * 19, y * 2.2 + ch), rel = sulco * (.45 + .55 * hh) * (.30 + .70 * corte) + .34 * (fio - .5) * sulco;
     const q = y < ROBLE.RAIZ ? ROBLE.RAIZ - Math.sqrt(Math.max(0, ROBLE.RAIZ ** 2 - (ROBLE.RAIZ - y) ** 2)) : 0, frente = suave(-.35, -.93, si), raiz = lerp(.35 + .45 * Math.max(0, Math.sin(a * 5 + 1)), 1, frente), R = ROBLE.R + q * raiz - .26 + .26 * rel;
@@ -179,7 +179,7 @@ export function criarBolota() {
 }
 
 /* ---- carro ---- */
-export const RODA = 3.3, ESC_CARRO = 1.45; // o carro é grande perto do bicho: o pneu passa da largura da tela
+export const RODA = 3.3, ESC_CARRO = 1.9; // o carro é grande perto do bicho: o pneu passa da largura da tela
 export function criarCarro() {
   const g = new THREE.Group(), verm = new THREE.MeshPhysicalMaterial({ color: '#a80f0f', roughness: .35, clearcoat: 1, clearcoatRoughness: .08 }), preto = new THREE.MeshStandardMaterial({ color: '#15161a', roughness: .7 }), vidro = new THREE.MeshPhysicalMaterial({ color: '#10161c', roughness: .08, clearcoat: 1 });
   const M = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; g.add(m); return m; };
@@ -211,7 +211,7 @@ export function criarCarro() {
   };
   const mancha = (x, z, w, d, op) => { const m = sombraMole(op); m.position.set(x, .035, z); m.scale.set(w, 1, d); g.add(m); return m; }; mancha(-13, -LARG / 2, 50, 21, .62); for (const [x, z] of [[0, 0], [-26, 0], [0, -LARG + 2.6], [-26, -LARG + 2.6]]) mancha(x, z, 6.2, 4.6, .85);
   const rodas = [[0, 0], [-26, 0], [0, -LARG + 2.6], [-26, -LARG + 2.6]].map(([x, z]) => { const p = pneu(); p.position.set(x, RODA, z); g.add(p); return p; });
-  g.scale.setScalar(ESC_CARRO); return { g, rodas, pneu, corpo: g, pose(x, sobe = 0, z = 0) { g.position.set(x, sobe, z); x /= ESC_CARRO; for (const p of rodas) p.rotation.z = -x / RODA; } };
+  return { g, rodas, pneu, corpo: g, pose(x, sobe = 0, z = 0, longe = false) { const k = longe ? .95 : ESC_CARRO; g.scale.set(k, k, longe ? .95 : 1.08); g.position.set(x, sobe, z); x /= k; for (const p of rodas) p.rotation.z = -x / RODA; } };
 }
 
 /* ---- gosma do esmagamento: função do tempo desde o contato, então rebobina sozinha ---- */
