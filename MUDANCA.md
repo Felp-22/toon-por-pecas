@@ -1,3 +1,25 @@
+# Mudança: branch maquina-absurda/caso-frigideira
+
+## O que mudou
+
+1. **Filme do caso `casos/frigideira-risadinha/`**: 17 planos, 27,05 s, numa página só, com voz única em `eleven_v4`.
+2. **Tempos num lugar só** (`estilo.js`): cortes e ações presos às palavras da voz.
+3. **Mão que segue o cabo**: `noCabo` calcula pulso, palma e dedos a partir do objeto, em qualquer posição. Antes a mão era posta à mão, plano por plano.
+4. **Conferência por número**: `window.conferir(t)` mede mão no cabo, frigideira e cabeças no filme inteiro. Achou a mão a 20 cm do cabo num plano e dentro da cabeça em outros dois, erros que passaram nas fotos.
+5. **Cozinha**: chama com degradê (antes bolinhas), piso sem vazar luz nas juntas, parede limpa, porta com vão de verdade, janela, cadeira afastada do tampo.
+6. **ARMADILHAS.md**: cinco linhas novas. Nada mudou no `nucleo/`.
+
+## Antes e depois
+
+| | Antes (preparação) | Depois |
+|---|---|---|
+| Enquadramento | bonecos encostavam nas bordas | tudo que importa dentro da área segura |
+| Pega | mão e cabo separados | 3 a 7 cm entre o centro da palma e o eixo do cabo, em todos os planos |
+| Ferro quente | vermelho chapado | base laranja e borda escura |
+| Golpe | não existia | desce ao lado do personagem e acerta só o celular (56 cm até o centro da cabeça) |
+
+---
+
 # Mudança: branch maquina-absurda/caso-bomba
 
 ## O que mudou
