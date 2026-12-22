@@ -1,20 +1,16 @@
-# Mudança | caso tinta-radio
+# Mudança | tinta com rádio, vídeo inteiro
 
-**O que entra:** um caso novo, sem alterar a Mary nem o núcleo. Trecho de 20 s em 13 planos.
+- **O que mudou:** da prévia de 20 s para o vídeo inteiro de 67 s, montado na segunda gravação da voz. 30 planos, 30 quadros por segundo.
+- **Movimento:** o tronco, o pescoço e a gola curvam como uma peça só; o ombro acompanha a mão; coque, fios e roupa chegam atrasados. Antes, cada peça girava inteira.
+- **Andar:** o pé pousa pelo calcanhar, fica parado no chão e sai pela ponta. O cenário anda na velocidade do passo.
+- **Pincel:** a ponta aberta borra o número, entra na boca, sai fina e o número seguinte fica limpo.
+- **1917:** pintado no mostrador, no lugar do letreiro.
+- **Tempo:** nada depende da taxa de quadros (`teste_fps.mjs`).
 
-**Por quê:** na Mary todos os rostos saíam do mesmo molde e de frente. Aqui os traços ficam sobre um volume e giram com ele.
+Antes, em `cena.mjs`:
 
-Antes (posição fixa na tela):
-```js
-olho(x, -40, 0); olho(x, 40, 0)
-```
-Depois (ângulo no rosto, projetado pela rotação da cabeça):
-```js
-const P=(a,y,r=1)=>[100*r*Math.sin(a+yaw), y*Math.cos(pitch)+100*r*Math.cos(a+yaw)*Math.sin(pitch)*.62]
-```
+    B.pescoco(x,e);B.tronco(x,{yaw:20});x.rotate(r);K.grace(x,e)
 
-- `base.mjs`: traço, volume, luz e brilho.
-- `cabeca.mjs`, `corpo.mjs`, `outros.mjs`: Grace, mãos por juntas, perfil, nuca, caveira e chefe.
-- `cenarios.mjs`, `cena.mjs`: cenários e os 13 planos.
-- `som.py`, `audio/ritmo.py`: mistura e pausas da fala.
-- `render.py`, `prova.mjs`: render sem acesso à referência.
+Depois, com `vivo.mjs`:
+
+    V.corpo(x,x=>{B.pescoco(x,e);B.tronco(x,{yaw:20})});V.cabeca(x,x=>K.grace(x,e))

@@ -1,5 +1,5 @@
 // Planos do vídeo completo. Cada um usa só o próprio tempo local (segundos) e marcas; a voz vai dizer quando cada um entra.
-import {tela,W,H,INK,lerp,cl,prog,suave,sai,mola,seg,rnd,rad,deriva,mix,rgba,linear,radial,forma,traco,pincelada,membro,mancha,elipse,curva,iluminar,multiplica,soma,rim,brilho,acabamento} from './base.mjs'
+import {tela,W,H,INK,lerp,cl,prog,suave,sai,mola,seg,rnd,rad,deriva,mix,rgba,linear,radial,forma,traco,pincelada,membro,mancha,elipse,curva,iluminar,multiplica,soma,rim,brilho,acabamento,borrada} from './base.mjs'
 import * as K from './cabeca.mjs';import * as B from './corpo.mjs';import * as O from './outros.mjs';import * as C from './cenarios.mjs'
 import {em,camada,poe,pisca,particulas,sombraBase,escurece,VERDE,po,MOCAS,bancada,discos,operaria} from './cena.mjs'
 import {gesto,atraso,vel,corpoVivo,ombroPara,maoDorso,dedo,junta,andarilha,veloc,CHAO,PASSO} from './vivo.mjs'
@@ -9,7 +9,7 @@ import * as D from './cenarios2.mjs'
 export const CENAS={}
 export const luz3=(L,x0,y0,x1,y1,a,b,c)=>iluminar(L,o=>{o.globalCompositeOperation='multiply';o.fillStyle=linear(o,x0,y0,x1,y1,a,b,c);o.fillRect(0,0,W,H)})
 export const zoom=(x,cx,cy,z)=>{x.translate(cx,cy);x.scale(z,z);x.translate(-cx,-cy)}
-export function sombraDe(x,L,dx,dy,b,cor,a){const s=tela();s.filter=`blur(${b}px)`;s.drawImage(L.canvas,dx,dy);s.filter='none';s.globalCompositeOperation='source-in';s.fillStyle=cor;s.fillRect(0,0,W,H);x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=a;x.drawImage(s.canvas,0,0);x.restore()}
+export function sombraDe(x,L,dx,dy,b,cor,a){const s=borrada(L.canvas,b,{cor});x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=a;x.drawImage(s,dx,dy,W,H);x.restore()}
 // tampo visto um pouco de cima, com frente
 export function mesa(x,y0,y1,o={}){const c=o.cor||['#a06c40','#c8915c','#6f4527','#2c1810'];C.madeira(x,-80,y0,1300,y1-y0,c[0],c[1],o.s||4);x.fillStyle=linear(x,0,y0,0,y0+40,'rgba(20,8,4,.4)','rgba(20,8,4,0)');x.fillRect(-80,y0,1300,40)
   C.madeira(x,-80,y1,1300,40,c[1],c[2],(o.s||4)+1);x.fillStyle='rgba(255,236,190,.3)';x.fillRect(-80,y1,1300,5);C.madeira(x,-80,y1+40,1300,900,c[2],c[3],(o.s||4)+5);x.fillStyle=linear(x,0,y1+40,0,y1+90,'rgba(10,4,2,.6)','rgba(10,4,2,0)');x.fillRect(-80,y1+40,1300,50)
@@ -51,7 +51,7 @@ CENAS.rua=[2.6,(x,t)=>{const v=veloc(),pan=t*372,sc=.71,Y=1262
     const d=iluminar(c,o=>{multiplica(o,'#7681a0');o.globalCompositeOperation='screen';mancha(o,X,y-640*s,330*s,520*s,'#4fbf3a',.36)});rim(d,-5,-6,'#ffbf72',.75,5)
     brilho(d,g=>em(g,X,y-CHAO*s,s,g=>{R.V.corpo(g,g=>po(g,i*7+3,.85));R.V.cabeca(g,g=>{K.acesoCabeca(g,R.e,.95,'#8dff5a',!!m.gr,!m.bob);K.acesoBoca(g,R.e,{...K.ROSTO,...(m.R||{})})});R.maos.forEach((w,j)=>{if(j&&op.acena){const a=op.acena(R.V);em(g,...a.w,.85,g=>B.maoAberta(g,{pele:VERDE,lado:-1,abre:.6}),a.r)}else mancha(g,w[0]+6,w[1]+42,34,48,'#9dff63',.9)})}),[6,24],.85)
     // reflexo no calçamento molhado
-    x.save();x.globalAlpha=.2;x.globalCompositeOperation='screen';x.filter='blur(7px)';x.translate(0,2*y+8);x.scale(1,-1);x.drawImage(d.canvas,0,0);x.restore();poe(x,d)}
+    x.save();x.globalAlpha=.2;x.globalCompositeOperation='screen';x.translate(0,2*y+8);x.scale(1,-1);x.drawImage(borrada(d.canvas,7),0,0,W,H);x.restore();poe(x,d)}
   x.save();x.globalCompositeOperation='screen';particulas(x,t,61,50,'#b6ff7c',{a:.6,t:1.8});x.restore();sombraBase(x,1400,.4)}]
 // ---------------------------------------------------------------- traços soltos: a ponta do pincel segue exatamente a linha
 export const glifos=(s,cx,cy,Hh,esp=1)=>{const w=Hh*.62,L=[],T=s.length*w*esp;[...s].forEach((c,i)=>{const X=cx-T/2+i*w*esp+w*(esp-1)/2;for(const l of C.DIG[c])L.push({c:i,P:l.map(p=>[X+p[0]*w*.9,cy+p[1]*Hh])})});return L}
