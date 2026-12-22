@@ -31,7 +31,11 @@ export function camelo(ctx, o, pele = 1, t = 0) {
   const xa = o.x - 330 * o.s, xb = o.x + 900 * o.s, corte = lerp(xa, xb, pele);
   tingido(ctx, c => { r = animal(c, o); gorduraNoCorpo(c, o.saida, 1, 1, t); },
     c => { if (pele <= 0) return; c.beginPath(); c.rect(-400, -400, corte + 400, H + 800); c.clip();
-      c.fillStyle = linear(c, 0, o.y - 700 * o.s, 0, o.y, [[0, '#E9C388'], [.5, '#D2A160'], [1, '#B98A4C']]); c.globalAlpha = .955; c.fillRect(-400, -400, W + 800, H + 800); }, 1, 'camelo', pele > .8 ? { cor: `rgba(92,58,24,${suave(pele, .8, 1)})`, px: 3.5 } : null);
+      c.fillStyle = linear(c, 0, o.y - 700 * o.s, 0, o.y, [[0, '#DDB272'], [.45, '#C08C4C'], [1, '#9A6B36']]); c.globalAlpha = .96; c.fillRect(-400, -400, W + 800, H + 800);
+      if (o.saida.corpo) { c.globalAlpha = 1; c.setTransform(o.saida.corpo);                                   // volume: luz no lombo e na corcova, sombra na barriga e atrás
+        c.fillStyle = radial(c, -30, -150, 10, 330, [[0, 'rgba(255,236,190,.42)'], [1, 'rgba(255,236,190,0)']]); c.fillRect(-600, -600, 1500, 1100);
+        c.fillStyle = radial(c, 0, 190, 20, 330, [[0, 'rgba(84,46,12,.46)'], [.7, 'rgba(84,46,12,.2)'], [1, 'rgba(84,46,12,0)']]); c.save(); c.translate(0, 150); c.scale(1.25, .5); c.translate(0, -190); c.fillRect(-600, -300, 1200, 900); c.restore();
+        c.fillStyle = linear(c, -380, 0, -200, 0, [[0, 'rgba(84,46,12,.34)'], [1, 'rgba(84,46,12,0)']]); c.fillRect(-600, -300, 420, 1100); } }, 1, 'camelo', pele > .8 ? { cor: `rgba(66,38,12,${suave(pele, .8, 1)})`, px: 5 } : null);
   if (pele > 0 && pele < 1) { ctx.save(); ctx.fillStyle = linear(ctx, corte - 40, 0, corte + 40, 0, [[0, 'rgba(255,255,255,0)'], [.5, 'rgba(255,250,220,.9)'], [1, 'rgba(255,255,255,0)']]); ctx.fillRect(corte - 40, o.y - 760 * o.s, 80, 800 * o.s); ctx.restore(); }
   const feito = suave(pele, .82, .97);
   if (feito > 0 && o.saida.cabeca) { ctx.save(); ctx.setTransform(o.saida.cabeca); ctx.globalAlpha *= feito;                       // rosto: olho, cílio, narina, boca, orelha

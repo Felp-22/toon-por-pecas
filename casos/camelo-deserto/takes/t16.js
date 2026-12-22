@@ -12,7 +12,7 @@ export function t16(ctx, t, D, F) {
   const voce = D(35, 'você').a, fazer = D(35, 'fazer').a, cam = D(35, 'camelo');
   const pele = suave(t, voce + .05, cam.a + .12);                       // a pele termina na palavra "camelo"
   ctx.save(); camera(ctx, lerp(1, 1.05, suave(t, F.de, F.ate)), X + 60, Y_PES);
-  fundoAberto(ctx, t, { semCapim: true });
+  fundoAberto(ctx, t, { semCapim: true, nuvem: 1 - suave(t, F.de + .2, cam.a), sombraForte: pele });   // o céu limpa para o texto do fecho; a sombra firma o camelo no chão
   camelo(ctx, bicho(t, { cabecaBaixa: .12 - .1 * suave(t, cam.a, cam.a + .3) }), pele, t);
   estrelinhas(ctx, t, (t - cam.a) / .9, [[150, 760, 46], [330, 640, 34], [640, 820, 40], [900, 600, 50], [760, 1000, 30], [250, 1050, 28]]);
   ctx.restore();
