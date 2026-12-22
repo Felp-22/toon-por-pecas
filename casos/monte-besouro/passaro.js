@@ -4,11 +4,11 @@ import { Malha, clamp, lerp, suave, fbm, ruido, cor } from './util.js';
 const V = (x, y, z = 0) => new THREE.Vector3(x, y, z), up = V(0, 1, 0);
 export const BICO = 1.12;
 /* manchas azuis em forma de pena: [posição no corpo, ângulo, meio comprimento, meia largura] */
-const PENAS = [[.40, 1.75, .045, .22], [.46, 1.95, .040, .20], [.52, 1.80, .042, .24], [.35, 1.98, .040, .20], [.57, 2.10, .034, .22], [.43, 2.30, .036, .16], [.49, 2.42, .030, .15], [.30, 1.78, .040, .22], [.71, 1.85, .020, .26], [.79, 2.15, .017, .28], [.655, 2.3, .018, .22]];
+const PENAS = [[.40, 1.75, .045, .22], [.46, 1.95, .040, .20], [.52, 1.80, .042, .24], [.35, 1.98, .040, .20], [.57, 2.10, .034, .22], [.43, 2.30, .036, .16], [.49, 2.42, .030, .15], [.30, 1.78, .040, .22], [.715, 1.95, .036, .46], [.80, 2.35, .024, .52]];
 export function criarPassaro() {
   const g = new THREE.Group(), NU = 210, NV = 108, m = new Malha([{ nu: NU, nv: NV, inv: true }]);
   const pena = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .78, envMapIntensity: .6 }), corpo = new THREE.Mesh(m.geo, pena); corpo.castShadow = corpo.receiveShadow = true; corpo.frustumCulled = false; g.add(corpo);
-  const AZ = cor('#19518c'), AE = cor('#103c70'), CI = cor('#818a7e'), BR = cor('#7c8679'), PR = cor('#14161c'), c = cor('#000'), d = cor('#000');
+  const AZ = cor('#19518c'), AE = cor('#103c70'), CI = cor('#757f73'), BR = cor('#69736a'), PR = cor('#14161c'), c = cor('#000'), d = cor('#000');
   const cab = new THREE.Group(); g.add(cab);
   const mat = (h, r = .5, cc = .4) => new THREE.MeshPhysicalMaterial({ color: h, roughness: r, clearcoat: cc, envMapIntensity: .6 });
   const A = (geo, mt, pai = cab) => { const x = new THREE.Mesh(geo, mt); x.castShadow = x.receiveShadow = true; pai.add(x); return x; };
@@ -30,15 +30,15 @@ export function criarPassaro() {
     g.position.set(e.x, e.y, 0); const H = V(e.hx, e.hy);
     const recuo = e.corpo || 0;
     const cv = new THREE.CatmullRomCurve3([V(6.9, 5.1), V(5.6, 4.45 - recuo * .06), V(4.6, 3.85 - recuo * .08), V(3.50, 3.48 - recuo * .10), V(2.62, 3.72 - recuo * .10), V(2.02, 4.22 - recuo * .06), V(lerp(1.28, H.x + .80, .5), lerp(4.36, H.y + 1.08, .5)), H, H.clone().add(V(Math.cos(e.ang) * .64, Math.sin(e.ang) * .64))], false, 'centripetal');
-    const R = [.10, .60, 1.22, 1.42, 1.02, .62, .48, .70, .05], NS = R.length - 1, UC = (NS - 1) / NS, T = new THREE.Vector3(), N = new THREE.Vector3(), P = new THREE.Vector3();
+    const R = [.10, .60, 1.22, 1.42, 1.02, .56, .42, .76, .05], NS = R.length - 1, UC = (NS - 1) / NS, T = new THREE.Vector3(), N = new THREE.Vector3(), P = new THREE.Vector3();
     for (let i = 0; i < NU; i++) {
       const u = i / (NU - 1), a = u * NS, k = Math.min(NS - 1, Math.floor(a)), f = a - k; cv.getPoint(u, P); cv.getTangent(u, T); N.set(T.y, -T.x, 0);
-      let r = i === 0 ? 0 : lerp(R[k], R[k + 1], f * f * (3 - 2 * f)); if (u > UC) { const q = (u - UC) / (1 - UC); r = .70 * Math.sqrt(Math.max(0, 1 - q * q)); }
+      let r = i === 0 ? 0 : lerp(R[k], R[k + 1], f * f * (3 - 2 * f)); if (u > UC) { const q = (u - UC) / (1 - UC); r = .76 * Math.sqrt(Math.max(0, 1 - q * q)); }
       for (let j = 0; j < NV; j++) {
         const an = j / (NV - 1) * Math.PI * 2 - Math.PI, cy = Math.cos(an), sz = Math.sin(an);
         const lin = u * 46, col = an / 6.2832 * 20 + (Math.floor(lin) % 2) * .5, fx = lin - Math.floor(lin), fy = (col - Math.floor(col) - .5) * 2, esc = u < .8 ? .016 * r * (1 - fx) * (1 - fy * fy) * (1 - suave(.7, .8, u)) : 0;
         const rr = r + esc, x = P.x + N.x * cy * rr, y = P.y + N.y * cy * rr, z = sz * rr * .93;
-        const bo = cy + .10 * (fbm(u * 5, Math.abs(sz) * 2) - .5) + lerp(.02, .22, suave(.62, .86, u)), af = Math.abs(an); let mancha = 0; for (const q of PENAS) { const du = (u - q[0]) / q[2], da = (af - q[1]) / q[3], e = du * du + da * da * (1 + .5 * du); if (e < 1.2) mancha = Math.max(mancha, 1 - suave(.80, 1.05, e)); } const azul = Math.max(suave(-.05, .07, bo), mancha * .9); const nn = .97 + .10 * (fbm(u * 14, an * 2.4) - .5) - .07 * (u < .8 ? fx * (1 - fy * fy) : 0);
+        const bo = cy + .10 * (fbm(u * 5, Math.abs(sz) * 2) - .5) + lerp(.02, .22, suave(.62, .86, u)), af = Math.abs(an); let mancha = 0; for (const q of PENAS) { const du = (u - q[0]) / q[2], da = (af - q[1]) / q[3], e = du * du + da * da * (1 + .5 * du) + .9 * (fbm(u * 46, an * 3.2) - .5); if (e < 1.2) mancha = Math.max(mancha, 1 - suave(.80, 1.05, e)); } const azul = Math.max(suave(-.05, .07, bo), mancha * .9); const nn = .97 + .10 * (fbm(u * 14, an * 2.4) - .5) - .07 * (u < .8 ? fx * (1 - fy * fy) : 0);
         c.copy(CI).lerp(BR, suave(.5, .75, u)).lerp(d.copy(AZ).lerp(AE, .35 * ruido(u * 20, an * 3)), azul); const colar = 0 * suave(.035, .015, Math.abs(u - .735 - .02 * cy)) * suave(.35, -.1, cy + .0); c.lerp(PR, colar * .55 * (1 - suave(-.2, -.75, cy))); c.multiplyScalar(nn);
         m.p(0, i, j, x, y, z, c.r, c.g, c.b);
       }

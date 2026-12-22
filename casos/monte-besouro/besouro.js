@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Malha, clamp, lerp, suave, fbm, ruido, cor } from './util.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
-const MARROM = cor('#4a2c09'), ESCURO = cor('#1d0f04'), OLIVA = cor('#443a0e'), CREME = cor('#d2c293'), LAMINA = cor('#7a6c38'), PERNA = cor('#87501a');
+const DENTE = cor('#b5a67b'), MARROM = cor('#4a2c09'), ESCURO = cor('#1d0f04'), OLIVA = cor('#443a0e'), CREME = cor('#d2c293'), LAMINA = cor('#7a6c38'), PERNA = cor('#87501a');
 
 const VERNIZES = []; export const clarear = (k) => { for (const m of VERNIZES) m.color.setScalar(k); };
 export const verniz = (o = {}) => { const m = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .48, clearcoat: 1, clearcoatRoughness: .17, envMapIntensity: .34, side: THREE.DoubleSide, ...o }); VERNIZES.push(m); return m; };
@@ -50,7 +50,7 @@ export class MeiaCasca {
         madeira(c, x, Math.abs(f) + lado * .3 + 2, claro * (1 - .74 * suave(.45, 1.45, Math.abs(f))));
         const kc = creme * (1 - suave(.07, .20, d * Math.max(p, .3) * W / .7)) * suave(0, .03, u) , kv = vinco * suave(.08, .14, d) * (1 - suave(.22, .48, d)) * .45;
         const em = lerp(.40 + .60 * suave(.004, .020, d), .30 + .70 * suave(.004, .015, d), dentes);
-        const r = em * lerp(c.r * (1 - kv), CREME.r, kc), g = em * lerp(c.g * (1 - kv), CREME.g, kc), b = em * lerp(c.b * (1 - kv), CREME.b, kc);
+        const r = em * lerp(c.r * (1 - kv), DENTE.r, kc), g = em * lerp(c.g * (1 - kv), DENTE.g, kc), b = em * lerp(c.b * (1 - kv), DENTE.b, kc);
         m.p(0, i, j, x, y, z, r, g, b);
         const pi = perfil(S0 + (1 - S0) * uu * (1 - T * .4)), piH = perfil(S0 + (1 - S0) * uu * (1 - T * .4), caixa), ki = 1 - T / Math.max(H * .9, .01);
         const xi = xf - canto - L * uu * (1 - T * .55), yi = H * piH * cf * ki * (p < .3 ? p / .3 * .3 + .7 : 1), zi = Math.min(Math.abs(W * p * sf * sulco), Math.abs(W * pi * sf) * ki) * Math.sign(sf);
@@ -112,7 +112,7 @@ class Perna {
     const n = sobe.clone().addScaledVector(dn, -sobe.dot(dn)).normalize();
     const jo = h.clone().addScaledVector(dn, a).addScaledVector(n, alt);
     this.quadril.position.copy(h); esticar(this.femur, h, jo); this.joelho.position.copy(jo); esticar(this.tibia, jo, torn);
-    const ponta = torn.clone().add(pe.clone().sub(torn));
+    const ponta = torn.clone().add(pe.clone().sub(torn).clampLength(0, .205)); // a ponta nunca se solta da canela
     for (let k = 0; k < 5; k++) { const q = (k + .3) / 5, c = this.contas[k]; c.position.lerpVectors(torn, ponta, q); c.position.y += .012 * Math.sin(q * Math.PI); const r = lerp(.0165, .011, q); c.scale.set(r * 1.7, r, r); tmp.copy(ponta).sub(torn).normalize(); c.quaternion.setFromUnitVectors(V(1, 0, 0), tmp); }
     const dir = ponta.clone().sub(torn).normalize(), l = V(-dir.z, 0, dir.x);
     this.garras.forEach((g, k) => { const s = k ? 1 : -1; g.position.copy(ponta).addScaledVector(dir, -.012); g.quaternion.setFromUnitVectors(unit, dir.clone().addScaledVector(l, s * .75).add(V(0, -.10, 0)).normalize()); });
@@ -152,7 +152,8 @@ export function criarBesouro() {
     const br = new THREE.Mesh(new THREE.SphereGeometry(.013, 12, 10), new THREE.MeshBasicMaterial({ color: '#ffffff' })); br.position.set(R * .98, .034, .026); olhar.add(br);
     const palp = new THREE.Group(); g.add(palp);
     const tampa = new THREE.Mesh(new THREE.SphereGeometry(R * 1.075, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: '#2c1706', roughness: .4, clearcoat: 1, clearcoatRoughness: .18, side: THREE.DoubleSide, envMapIntensity: .75 })); tampa.castShadow = true; palp.add(tampa);
-    return { g, olhar, palp, s };
+    const baixo = new THREE.Group(); g.add(baixo); const t2 = new THREE.Mesh(new THREE.SphereGeometry(R * 1.06, 40, 20, 0, Math.PI * 2, Math.PI / 2 - .22, Math.PI / 2 + .22), tampa.material); t2.castShadow = true; baixo.add(t2);
+    return { g, olhar, palp, baixo, s, br };
   });
   // antenas: contas em fila
   const nA = 15, matA = new THREE.MeshPhysicalMaterial({ color: '#241207', roughness: .4, clearcoat: .8, envMapIntensity: .5 });
@@ -186,7 +187,7 @@ export function criarBesouro() {
     for (const o of olhos) { o.g.scale.y = e.olhoAlt || 1;
       o.olhar.rotation.set(0, -o.s * (.92 - (e.olhaF || 0) * .5) + (e.olhaY || 0), e.olhaZ || 0, 'YZX');
       const aberto = 1 - clamp(e.pisca || 0), base = -(.62 + .0) ; // pálpebra: calota que gira de trás para a frente
-      o.palp.rotation.set(0, -o.s * .75, lerp(-1.75, .78 + (e.susto || 0) * .35, aberto), 'YZX');
+      o.palp.rotation.set(0, -o.s * .75, lerp(0, .78 + (e.susto || 0) * .35, aberto), 'YZX'); o.br.visible = aberto > .55; o.baixo.rotation.set(0, -o.s * .75, lerp(0, -1.45, aberto), 'YZX');
     }
     for (const a of antenas) for (let k = 0; k < nA; k++) {
       const q = (k + .5) / nA, o = e.ant || 0, b = q * (1 - .20 * clamp(o)), y = .03 + .22 * Math.sin(q * 1.6) * (1 + o) - .10 * q * q, z = a.s * (.055 + .34 * q * (1 + .25 * o) + .035 * Math.sin(e.tempo * 5 + q * 3 + a.s) * q), xx = .25 + b * .64;
@@ -204,7 +205,7 @@ export function criarBesouro() {
       const cg = Math.cos(e.giro || 0), sg = Math.sin(e.giro || 0);
       const chao = V(e.x + casa.x + (n + k - s) * passo + .25 * passo, .012 + .10 * Math.sin(k * Math.PI), (e.z || 0) + casa.z);
       if (e.giro) { const dx = chao.x - e.x, dz = casa.z; chao.x = e.x + dx * cg + dz * sg; chao.z = (e.z || 0) - dx * sg + dz * cg; }
-      const w2 = e.tempo * 13 + p.i * 2.1 + p.lado, ar = V([.62, .06, -.62][p.i] + .10 * Math.sin(w2), -.50 + .07 * Math.cos(w2), p.lado * [.42, .56, .52][p.i]).applyEuler(corpo.rotation).add(corpo.position);
+      const w2 = e.tempo * 13 + p.i * 2.1 + p.lado, pd = e.pende || 0, ar = V(lerp([.62, .06, -.62][p.i], [.50, .06, -.50][p.i], pd) + .10 * Math.sin(w2) * (1 - .55 * pd), lerp(-.50, -.76, pd) + .07 * Math.cos(w2) * (1 - .6 * pd), p.lado * lerp([.42, .56, .52][p.i], [.40, .50, .46][p.i], pd)).applyEuler(corpo.rotation).add(corpo.position);
       const pe = chao.lerp(ar, e.ar || 0);
       const cima = V([.25, 0, -.25][p.i], 1, p.lado * .9).applyEuler(corpo.rotation);
       p.pose(h0, pe, cima);

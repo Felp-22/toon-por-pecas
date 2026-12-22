@@ -158,7 +158,7 @@ export function criarGosma() {
     g.visible = t > 0; if (t <= 0) return; g.position.set(x, 0, 0);
     alvo.forEach((a, i) => { const k = t / a.t, voo = k < 1; const e = voo ? 0 : Math.min(1, (t - a.t) / .06);
       P.set(a.x, .008, a.z); S.set(a.s * (.2 + .8 * e), .016 * e + 1e-5, a.s * a.e * (.2 + .8 * e)); M.compose(P, Q, S); disco.setMatrixAt(i, M);
-      const s = voo ? Math.max(.022, a.s * .34) : 1e-5; P.set(a.x * (.32 + .68 * k), .16 + a.h * 4 * k * (1 - k) * .55, a.z * (.32 + .68 * k)); S.set(s, s * 1.5, s); M.compose(P, Q, S); gotas.setMatrixAt(i, M); });
+      const s = voo ? Math.max(.022, a.s * .34) : 1e-5; P.set(-.9 * (1 - k) + a.x * (.10 + .90 * k), .10 + a.h * 4 * k * (1 - k) * .55, a.z * (.10 + .90 * k)); S.set(s, s * 1.5, s); M.compose(P, Q, S); gotas.setMatrixAt(i, M); });
     const k = suave(0, .12, t); P.set(-.14, .006, 0); S.set(1.28 * k + 1e-5, .012, .72 * k + 1e-5); M.compose(P, Q, S); disco.setMatrixAt(n, M); [[-.62, .10, .34, .5], [-.30, -.16, .26, -.7], [.28, .06, .18, 1.1]].forEach((q, i) => { P.set(q[0], .108, q[1]); S.set(q[2] * k + 1e-5, .02, .022); M.compose(P, new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), q[3]), S); disco.setMatrixAt(n + 1 + i, M); });
     disco.instanceMatrix.needsUpdate = gotas.instanceMatrix.needsUpdate = true; } };
 }
