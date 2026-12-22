@@ -11,3 +11,19 @@ O main não foi alterado. O núcleo também não: tudo está em `casos/monte-bes
 | Cena sem memória: `quadro(t)` só depende do tempo | a rebobinada sai de graça e dá para renderizar em pedaços | render em paralelo |
 | Marcos lidos das palavras gravadas | o som manda no tempo | trocar a narração reajusta a cena |
 | Nunito 900 em `package.json` | mesma família de letra da referência | só para este caso |
+
+## Vídeo completo (22/12/2026)
+
+| O que mudou | Por quê | Efeito nos próximos vídeos |
+|---|---|---|
+| `cena.js` virou uma lista de atos: cada ato preenche um estado e um lugar só aplica tudo | 74 s não cabem numa função só; dá para mexer num ato sem quebrar os outros | acrescentar uma cena é escrever um ato e uma linha de câmera |
+| Troca de cena cai sempre entre dois quadros, dentro de um chicote de câmera | antes, um quadro podia misturar duas cenas | regra reaproveitável |
+| Pássaro refeito com cerca de mil penas de verdade, pescoço curto, asas abertas para voar | ponto fraco da prévia | `pena()` serve para qualquer ave |
+| Copas feitas de tufos juntos | pareciam discos | serve para qualquer mata |
+| Lagarto novo, com andar de pés presos ao chão e caminho somado em passinhos | personagem do roteiro | base para outros répteis |
+| Casca com calombos, grão de couro, rachaduras e encaixe que cede | trechos novos do roteiro | parâmetros de 0 a 1, animáveis |
+| Roda sobe em cima do bicho pela altura do dorso | nada atravessa nada | vale para qualquer coisa que passa por cima de outra |
+| Pouso com freada das asas e pernas que cedem | o pouso era brusco | |
+
+Antes: `const alturaQ = tau < T.pousa ? 33 * (1 - Math.pow(tau / T.pousa, 1.7)) : 0;` (batia no chão na velocidade máxima)
+Depois: `const queda = (t) => t < QM ? herm(33, -26, 4.6, -30, QM, t) : ...` (freia nos últimos 0,5 s)

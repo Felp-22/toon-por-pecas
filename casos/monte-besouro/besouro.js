@@ -171,13 +171,14 @@ export function criarBesouro() {
     calota(.34, 1.006, '#2a1a05', .4); calota(.295, 1.012, '#a8790f', .4); calota(.155, 1.020, '#050403', .2);
     const br = new THREE.Mesh(new THREE.SphereGeometry(.013, 12, 10), new THREE.MeshBasicMaterial({ color: '#ffffff' })); br.position.set(R * .98, .034, .026); olhar.add(br);
     const palp = new THREE.Group(); g.add(palp);
-    const tampa = new THREE.Mesh(new THREE.SphereGeometry(R * 1.075, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: '#2c1706', roughness: .4, clearcoat: 1, clearcoatRoughness: .18, side: THREE.DoubleSide, envMapIntensity: .75 })); tampa.castShadow = true; palp.add(tampa);
-    const baixo = new THREE.Group(); g.add(baixo); const t2 = new THREE.Mesh(new THREE.SphereGeometry(R * 1.06, 40, 20, 0, Math.PI * 2, Math.PI / 2 - .22, Math.PI / 2 + .22), tampa.material); t2.castShadow = true; baixo.add(t2);
+    const tampa = new THREE.Mesh(new THREE.SphereGeometry(R * 1.115, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: '#2c1706', roughness: .4, clearcoat: 1, clearcoatRoughness: .18, side: THREE.DoubleSide, envMapIntensity: .75 })); tampa.castShadow = true; palp.add(tampa);
+    const baixo = new THREE.Group(); g.add(baixo); const t2 = new THREE.Mesh(new THREE.SphereGeometry(R * 1.095, 40, 20, 0, Math.PI * 2, Math.PI / 2 - .22, Math.PI / 2 + .22), tampa.material); t2.castShadow = true; baixo.add(t2);
     return { g, olhar, palp, baixo, s, br };
   });
   // antenas: contas em fila
   const nA = 15, matA = new THREE.MeshPhysicalMaterial({ color: '#241207', roughness: .4, clearcoat: .8, envMapIntensity: .5 });
   const antenas = [1, -1].map(s => { const inst = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 10), matA, nA); inst.castShadow = true; inst.frustumCulled = false; cabeca.add(inst); return { inst, s }; });
+  for (const s of [1, -1]) { const so = new THREE.Mesh(new THREE.SphereGeometry(.034, 16, 12), matA); so.position.set(.172, .112, s * .083); so.castShadow = true; cabeca.add(so); }
   // cascas: a de verdade (duas metades) e as duas camadas que descem
   const metades = [1, -1].map(s => { const g = new THREE.Group(), c = new MeiaCasca(s); g.add(c.mesh); corpo.add(g); return { g, c, s }; });
   const camadas = [0, 1, 2].map(() => { const g = new THREE.Group(), h = [1, -1].map(s => { const c = new MeiaCasca(s); g.add(c.mesh); return c; }); corpo.add(g); return { g, h }; });
@@ -202,7 +203,7 @@ export function criarBesouro() {
       m.g.rotation.set(-m.s * ab * .42 + m.s * rc, m.s * ab * .50, -ab * .30, 'YZX'); m.c.mesh.position.set(-.12, ab > 0 ? -h * .55 : 0, 0);
     }
     camadas.forEach((c, i) => {
-      const q = e.camadas[i]; c.g.visible = q.v; if (!q.v) return;
+      const q = e.camadas[i]; c.g.visible = !!q.v; if (!q.v) return;
       const k = (i + 1) / 3 * (.04 + .96 * (q.k ?? 1)), wi = lerp(FINA.W, GROSSA.W, k), hi = lerp(FINA.H, GROSSA.H, k), Li = lerp(FINA.L, GROSSA.L, k);
       for (const m of c.h) m.forma({ W: wi, H: hi, L: Li, T: .07, borda: 1.62 - .07 * (i + 1) * (1 - g), laminas: 3, creme: .0, caixa: lerp(2.2, 2.75, k) });
       c.g.position.set(.12, q.a * .30, 0); c.g.rotation.z = -q.a * .50; c.h.forEach(m => m.mesh.position.set(-.12, 0, 0));
@@ -214,9 +215,9 @@ export function criarBesouro() {
       o.palp.rotation.set(0, -o.s * .75, lerp(0, .78 + (e.susto || 0) * .35, aberto), 'YZX'); o.br.visible = aberto > .55; o.baixo.rotation.set(0, -o.s * .75, lerp(0, -1.45, aberto), 'YZX');
     }
     for (const a of antenas) for (let k = 0; k < nA; k++) {
-      const q = (k + .5) / nA, o = e.ant || 0, b = q * (1 - .20 * clamp(o)), y = .03 + .22 * Math.sin(q * 1.6) * (1 + o) - .10 * q * q, z = a.s * (.055 + .34 * q * (1 + .25 * o) + .035 * Math.sin(e.tempo * 5 + q * 3 + a.s) * q), xx = .25 + b * .64;
+      const q = (k + .5) / nA, o = e.ant || 0, b = q * (1 - .20 * clamp(o)), y = .115 + .34 * Math.sin(q * 1.5) * (1 + .7 * o) - .10 * q * q, z = a.s * (.085 + .38 * q * (1 + .25 * o) + .035 * Math.sin(e.tempo * 5 + q * 3 + a.s) * q), xx = .175 + b * .66;
       P.set(xx, y + .03 * Math.sin(e.tempo * 6.3 + q * 2.6 + a.s * 2) * q, z); const r = lerp(.0175, .0125, q); S.set(.031, r, r);
-      Q.setFromUnitVectors(V(1, 0, 0), V(.78, .22 * 1.6 * Math.cos(q * 1.6) - .2 * q, a.s * .34).normalize()); M4.compose(P, Q, S); a.inst.setMatrixAt(k, M4);
+      Q.setFromUnitVectors(V(1, 0, 0), V(.66, .51 * Math.cos(q * 1.5) * (1 + .7 * o) - .2 * q, a.s * .38).normalize()); M4.compose(P, Q, S); a.inst.setMatrixAt(k, M4);
     }
     antenas.forEach(a => { a.inst.instanceMatrix.needsUpdate = true; });
     for (const a of asas) { const v = e.asa || 0; a.g.visible = v > .02; a.g.scale.setScalar(Math.max(.02, v)); a.g.rotation.set(-a.s * ((e.bate || 0) + .85 * v), a.s * lerp(.1, 1.12, v), -.22, 'XYZ'); }
