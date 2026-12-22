@@ -84,7 +84,7 @@ const TOPO = ALTURA + GROSSA.H;
 const carroIni = (s) => ESC_CARRO * (s < 0 ? 19 * (Math.pow(Math.max(0, 1 + s / .95), 1.45) - 1) : 29 * s + 41 * s * s);
 const tauCarro = (t) => t < REB0 ? t - T.esmaga : lerp(REB0 - T.esmaga, -.95, Math.pow(reta(REB0, REB2, t), 1.15));
 /* quanto a roda precisa subir para não entrar no bicho achatado */
-const DORSO = [[-1.85, .30], [-1.55, .52], [-1.1, .70], [-.55, .72], [-.05, .66], [.35, .52], [.80, .36]];
+const DORSO = [[-1.85, .24], [-1.55, .45], [-1.1, .62], [-.55, .64], [-.05, .58], [.35, .45], [.80, .30]];
 const sobeRoda = (dx) => { let s = 0; for (const [x, h] of DORSO) { const d = Math.abs(x - dx); if (d < RODA) s = Math.max(s, h - (RODA - Math.sqrt(RODA * RODA - d * d))); } return s; };
 const deitado = (r, W, H) => Math.sqrt(H * H * Math.cos(r) ** 2 + W * W * Math.sin(r) ** 2) - ALTURA - .05;
 
@@ -92,9 +92,9 @@ const deitado = (r, W, H) => Math.sqrt(H * H * Math.cos(r) ** 2 + W * W * Math.s
 const BX = tab(CX, 26.3), LX = BX + 2.36, VIRA0 = T.vira - .06, VIRA1 = T.vira + .46, SAI = T.vai - .28, DESV = T.embora + .30, DESV1 = DESV + .40;
 function lagartoEm(t) {
   const e = { tempo: t, x: LX, z: 0, giro: PI, dist: 0, hx: .74, hy: .66, hz: 0, cabX: 0, cabY: 0, cabZ: 0, boca: 0, lingua: 0, pisca: pisca(t, [T.fome - .2, T.procura - .3, T.mole + .1, T.morto - .1, T.pedrinha + .3, T.espera + .1, T.espera + .5, T.paciencia + .4], .10), tedio: 0, brava: 0, olhaY: 0, olhaZ: -.08, olhaF: .6, baixo: 0, rente: 1, curva: 0, cauda: .5 * Math.sin(t * 1.3), mao: null };
-  const lado = suave(VIRA1 + .02, T.procura + .15, t) * (1 - suave(T.entao3 + .10, T.pernas, t)), phi = .92 * lado, CB = BX - .30; // vai para trás do bicho, cheira, e volta para a frente dele
+  const lado = suave(VIRA1 + .02, T.procura + .15, t) * (1 - suave(30.15, 31.95, t)), phi = .92 * lado, CB = BX - .30; // vai para trás do bicho, cheira, e volta para a frente dele
   const chega = 2.2 + 8.6 * (1 - suave(T.lagarto + .26, T.fome + .32, t)) + .75 * (1 - suave(T.fome + .25, VIRA0 - .02, t));
-  let raio = 2.66 + lerp(chega - .58, 0, 0) + 0; raio = lerp(raio, 3.80, lado); raio = lerp(raio, 4.55, suave(T.entao3 + .10, T.pernas, t)); const cuK = suave(T.cutuca - .42, T.cutuca - .12, t) * (1 - suave(T.cutuca + .56, T.espera + .2, t)); raio = lerp(raio, 2.52, cuK); raio += .35 * suave(T.espera - .1, T.espera + .5, t);
+  let raio = 2.66 + lerp(chega - .58, 0, 0) + 0; raio = lerp(raio, 3.80, lado); raio = lerp(raio, 4.55, suave(T.entao3 + .10, T.pernas, t)); const cuK = suave(T.cutuca - 1.35, T.cutuca - .22, t) * (1 - suave(T.cutuca + .56, T.espera + .2, t)); raio = lerp(raio, 2.52, cuK); raio += .35 * suave(T.espera - .1, T.espera + .5, t);
   e.x = CB + raio * Math.cos(phi); e.z = raio * Math.sin(phi); e.giro = PI - phi; e.dist = -raio + phi * 3;
   const abaixa = suave(T.fome + .20, VIRA0 - .03, t) * (1 - suave(VIRA1, VIRA1 + .4, t)), ergue = suave(VIRA0, VIRA0 + .13, t) * (1 - suave(VIRA1 - .05, VIRA1 + .35, t)); e.hy += -.24 * abaixa + .42 * ergue; e.cabZ += -.03 * abaixa + .44 * ergue; e.olhaZ += .15 * ergue; e.boca += .18 * ergue;
   const ch = suave(T.barriga + .55, T.parte - .10, t) * (1 - suave(T.entao3, T.encolhe + .1, t)), fareja = pulso(t, T.procura, T.entao3, .15); e.hy += .50 * ch + .05 * fareja * Math.sin(t * 17); e.cabZ += -.42 * ch; e.hx += .10 * fareja * Math.sin(t * 5.1); e.hz += .24 * fareja * Math.sin(t * 3.7); e.lingua = pulso(t, T.fome + .02, T.fome + .26, .06);
@@ -176,7 +176,7 @@ function estado(t) {
   if (t > 54.9 && t < 60.4) { const P3 = [T.cedem + .04, T.aos + .10, T.poucos + .16], c = P3.reduce((a, q) => a + suave(q, q + .26, t) / 3, 0), so = suave(T.choque + .02, T.choque + .16, t), mola = so - .42 * Math.exp(-(t - T.choque) * 6) * Math.sin((t - T.choque - .05) * 17) * suave(T.choque, T.choque + .08, t); b.cede = 1.05 * clamp(c * (1 - mola), -.3, 1.05); b.sobe += -.085 * b.cede + .003 * Math.sin(t * 80) * pulso(t, T.cedem, T.choque, .1); b.pisca = Math.max(b.pisca, pisca(t, [55.3, ...P3.slice(0, 2), T.rachar, T.choque + .06], .09)); b.cabZ -= .05 * b.cede; const k = suave(T.encaixes + .2, T.encaixes + .5, t) * (1 - suave(T.choque - .06, T.choque + .3, t)); if (k > .01) s.setas = { tipo: 'cima', k: k * .92, y: 1.34 - .20 * c, dx: .84 }; }
   /* o pneu sobe em cima, rola devagar e passa; a roda de trás passa correndo */
   if (t > 59.9 && t < 66.5) {
-    const xr = curva([[59.9, -46], [60.3, -27], [60.7, -13], [61.05, -4.2], [61.5, -2.8], [62.5, -1.4], [63.5, -.2], [64.05, 1.7], [64.45, 9], [65.1, 32], [65.62, 57.3], [65.8, 70], [66.4, 140]])(t), l1 = sobeRoda(xr), l2 = sobeRoda(xr - EIXO), p = suave(0, .55, Math.max(l1, l2)); b.cede = p; b.sobe += -.105 * p + .004 * Math.sin(t * 60) * p; s.carroX = bx + xr; s.carroSobe = Math.max(l1, l2); s.sombra = .72 * suave(-18, -10, xr) * (1 - suave(70, 82, xr)); s.baixa = .35 + 1.5 * suave(-10, -4, xr) * (1 - suave(3, 12, xr)); b.pisca = Math.max(b.pisca, pisca(t, [60.6, 61.0, 62.9, 64.9, 65.6, 66.3]), .42 * p); b.susto = .5 * pulso(t, 60.4, 61.4, .15);
+    const xr = curva([[59.9, -46], [60.3, -27], [60.7, -13], [61.05, -4.2], [61.5, -2.8], [62.5, -1.4], [63.5, -.2], [64.05, 1.7], [64.45, 9], [65.1, 32], [65.62, 57.3], [65.8, 70], [66.4, 140]])(t), l1 = sobeRoda(xr), l2 = sobeRoda(xr - EIXO), p = suave(0, .55, Math.max(l1, l2)); b.cede = p; b.sobe += -.105 * p + .004 * Math.sin(t * 60) * p; s.carroX = bx + xr; s.carroSobe = Math.max(l1, l2); s.sombra = .72 * suave(-18, -10, xr) * (1 - suave(70, 82, xr)); s.baixa = .35 + .7 * suave(-10, -4, xr) * (1 - suave(3, 12, xr)); b.pisca = Math.max(b.pisca, pisca(t, [60.6, 61.0, 62.9, 64.9, 65.6, 66.3]), .42 * p); b.susto = .5 * pulso(t, 60.4, 61.4, .15);
     const k = suave(T.trinta + .12, T.trinta + .32, t) * (1 - suave(T.peso - .3, T.peso - .1, t)); if (k > .01) s.setas = { tipo: 'cima', k: k * 1.0, y: 1.05, dx: .62 }; s.tr = .06 * pancada(t, 61.12, .3) + .05 * pancada(t, 65.62, .3) + .004 * Math.sin(t * 60) * p;
   }
   if (t > 66) { b.pisca = Math.max(b.pisca, pisca(t, [66.9, 68.6, 69.9, T.ferro + .3, T.segue + .5, T.proximo + .1])); b.olhaF = lerp(.5, .85, suave(68.2, 69.4, t)); b.cabY -= .34 * suave(68.4, 69.6, t); b.olhaY = .10 * suave(68.4, 69.6, t); b.ant = .05 + .12 * Math.sin(t * 3.2); b.cabZ += .03; }
@@ -184,7 +184,7 @@ function estado(t) {
 }
 
 /* ---- aplica o estado e acha a câmera ---- */
-let eS = null; const lente = (t) => 42 + 19 * suave(.62, .30, Math.max(alvoCam(t)[2], alvoCam(t)[3] * 1.1)), CANTO = Array.from({ length: 8 }, () => V(0, 0, 0));
+let eS = null; const lente = (t) => 34 + 9 * suave(.62, .30, Math.max(alvoCam(t)[2], alvoCam(t)[3] * 1.1)) + 15 * suave(38.5, 39.4, t) * (1 - suave(41.2, 42.0, t)) + 10 * (1 - suave(.8, 1.6, t)) - 11 * suave(67.6, 70.2, t), CANTO = Array.from({ length: 8 }, () => V(0, 0, 0));
 function montar(t) {
   const s = estado(t); eS = s; const { b, o } = s, base = o.p.clone(), Qb = o.q; besouro.raiz.scale.set(...s.esc); besouro.raiz.position.copy(base); besouro.raiz.quaternion.copy(Qb); const yb = b.y; b.y = 0; besouro.raiz.position.y += yb; besouro.pose(b); b.y = yb;
   carro.g.visible = s.carroX !== null; if (s.carroX !== null) carro.pose(s.carroX, s.carroSobe, 0, Math.abs(s.carroX - base.x) > 60 && s.carroX < base.x); roda.visible = !!s.roda; if (s.roda) { roda.position.set(s.roda.x, s.roda.y, 0); roda.rotation.z = s.roda.g; }
@@ -192,18 +192,18 @@ function montar(t) {
   /* azul */
   const az = s.az; uAz.a.value = az; chaoAz.visible = cupula.visible = az > .003; chaoAz.position.set(base.x, .022, base.z); cupula.position.set(base.x, 0, base.z); mundo.pedras.visible = az < .5; roble.visible = t > 43.2 && t < 55.04; clarear(1 + .20 * az); scene.environment = az > .98 ? ambT : ambN;
   /* câmera: caixa do bicho -> distância e deslocamento que cumprem o alvo medido */
-  const [ax, ay, al, aa, gi, inc] = alvoCam(t), g = gi * GR, i = inc * GR, dir = V(Math.sin(g) * Math.cos(i), Math.sin(i), Math.cos(g) * Math.cos(i)), G = suave(T.engrossa, T.c3 + .1, t), mi = (k) => lerp(lerp(FINA[k], GROSSA[k], G), FERRO[k], b.chato), W = mi('W') * .98, x0 = .10 - mi('L'), x1 = .98, y0 = .10, y1 = ALTURA + mi('H') * (b.virado > .5 ? .55 : 1), f = dir.clone().negate(), dr = V().crossVectors(f, eixoY).normalize(), ci = V().crossVectors(dr, f), tan = Math.tan(lente(t) * GR / 2), asp = palco.W / palco.H;
+  const [ax, ay, al, aa, gi, inc0] = alvoCam(t), inc = window.INC ?? inc0, g = gi * GR, i = inc * GR, dir = V(Math.sin(g) * Math.cos(i), Math.sin(i), Math.cos(g) * Math.cos(i)), G = suave(T.engrossa, T.c3 + .1, t), mi = (k) => lerp(lerp(FINA[k], GROSSA[k], G), FERRO[k], b.chato), W = mi('W') * .98, x0 = .10 - mi('L'), x1 = .98, y0 = .10, y1 = ALTURA + mi('H') * (b.virado > .5 ? .55 : 1), f = dir.clone().negate(), dr = V().crossVectors(f, eixoY).normalize(), ci = V().crossVectors(dr, f), tan = Math.tan(lente(t) * GR / 2), asp = palco.W / palco.H;
   CANTO.forEach((c, n) => c.set(n & 1 ? x1 : x0, n & 2 ? y1 : y0, n & 4 ? W : -W).applyQuaternion(Qb)); const C = V((x0 + x1) / 2, (y0 + y1) / 2, 0).applyQuaternion(Qb); let D = 9, cx = 0, cy = 0; const peso = al / (al + aa * 1.78);
   for (let n = 0; n < 6; n++) { let a0 = 9, a1 = -9, b0 = 9, b1 = -9; for (const c of CANTO) { const q = c.clone().sub(C), z = D + q.dot(f), X = q.dot(dr) / z / tan / asp, Y = q.dot(ci) / z / tan; a0 = Math.min(a0, X); a1 = Math.max(a1, X); b0 = Math.min(b0, Y); b1 = Math.max(b1, Y); } const k = Math.pow((a1 - a0) / 2 / al, peso) * Math.pow((b1 - b0) / 2 / aa, 1 - peso); cx = (a0 + a1) / 2; cy = (b0 + b1) / 2; D = clamp(D * k, 2.6, 60); }
   const alvo = C.add(base); alvo.y += yb; const pos = alvo.clone().addScaledVector(dir, D); if (t < TA && t > 1.2 || t > POUSA2) pos.y = Math.max(pos.y, .34);
-  mundo.longe.visible = pos.z > -10.5;
+  mundo.longe.visible = pos.z > -19;
   const ga = g + .66; baixa.intensity = s.baixa; baixa.target.position.copy(alvo); baixa.position.copy(alvo).add(V(Math.sin(g - .5) * 10, 3.6, Math.cos(g - .5) * 10)); baixa.target.updateMatrixWorld(); s.sol = V(Math.sin(ga) * 17, 25, Math.cos(ga) * 17);
   /* setas presas ao bicho */
   setas.forEach((m, n) => { m.visible = false; const q = s.setas; if (!q) return; if (q.tipo !== 'lados') { if (n > 2) return; m.visible = true; m.scale.setScalar(Math.max(.01, q.k)); if (q.tipo === 'tampa') m.position.set(base.x - .92 + n * .34, .92 + .30 * q.a - n * .02 - .05 * Math.sin(t * 9), .45); else m.position.set(base.x - 1.02 + n * q.dx, q.y - .05 * Math.sin(t * 9), .30); m.position.z += base.z; m.rotation.set(0, g, 0); }
     else { m.visible = true; const l = n < 3 ? 1 : -1, c = n % 3; m.scale.setScalar(Math.max(.01, q.k)); m.position.set(base.x - .14 - c * .48, 1.40, l * (.17 + q.vao * .9 + .04 * Math.sin(t * 9))); m.rotation.set(-PI / 2, 0, l > 0 ? PI : 0); } });
   assento.visible = s.assento > .01; assento.material.opacity = .85 * s.assento; assento.position.set(base.x - .75, .012, base.z); assento.scale.set(2.5, 1, 1.45); { const dd = V(-.75, 0, 0).applyQuaternion(Qb); assento.position.set(base.x + dd.x, .012, base.z + dd.z); assento.rotation.set(0, 1.12 * suave(31.6, 33.9, t) * (1 - suave(37.05, 38.15, t)), 0); }
-  if (s.pergunta) { const l = s.pergunta.l; s.pergunta.p = V(l.x + Math.cos(l.giro) * 1.2, l.hy + 1.55, l.z - Math.sin(l.giro) * 1.2); }
-  return { pos, alvo: alvo.clone().add(V(0, s.tr, 0)), up: eixoY.clone(), fov: lente(t), lente: Math.min(.052 * D / 8, .13) * (1 - .75 * az), dx: .5 + cx / 2 - ax, dy: .5 - cy / 2 - ay, x: alvo.x, y: alvo.y, z: alvo.z, az, D };
+  if (s.pergunta) { const l = s.pergunta.l; const g1 = l.giro, g2 = l.giro + l.cabY; s.pergunta.p = V(l.x + Math.cos(g1) * l.hx + Math.cos(g2) * .6, l.hy + 1.45, l.z - Math.sin(g1) * l.hx - Math.sin(g2) * .6); }
+  return { pos, alvo: alvo.clone().add(V(0, s.tr, 0)), up: eixoY.clone(), fov: lente(t), lente: Math.min(.060 * D / 8, .20) * (1 - .75 * az), dx: .5 + cx / 2 - ax, dy: .5 - cy / 2 - ay, x: alvo.x, y: alvo.y, z: alvo.z, az, D };
 }
 function luzes(a, b, c, d, e) {
   const s = eS; sol.intensity = 3.35 * (1 - .72 * s.sombra); const an = a * 6.2832, r = .055 * Math.sqrt(b) * 34; sol.target.position.set(e.x, e.y, e.z); sol.position.set(e.x + s.sol.x + Math.cos(an) * r, e.y + s.sol.y, e.z + s.sol.z + Math.sin(an) * r);
@@ -211,7 +211,7 @@ function luzes(a, b, c, d, e) {
   const g = s.passaro || (s.carroX !== null && Math.abs(s.carroX - e.x) < 60) || s.lagarto || s.roda || e.D > 11 ? 12 : 5.2; for (const [l, k] of [[sol, 1.25], [abo, 1]]) { const sc = l.shadow.camera; if (sc.right !== g * k) { sc.left = -g * k; sc.right = g * k; sc.top = g * k; sc.bottom = -g * k; sc.updateProjectionMatrix(); } l.target.updateMatrixWorld(); }
 }
 const azEm = (t) => Math.max(...AZUL.map(([a, c, d, e]) => suave(a, c, t) * (1 - suave(d, e, t))));
-const efeitos = (t) => ({ vhs: suave(REB0 - .02, REB0 + .06, t) * (1 - suave(REB1 - .06, REB1 + .04, t)), vin: 1 - .8 * azEm(t), obt: t > REB0 - .02 && t < REB1 + .04 ? .22 : 1, am: t < T.pousa + .1 || (t > SOLTA - .1 && t < POUSA2 + .2) || (t > T.esmaga - .2 && t < T.esmaga + .2) || (t > 65.4 && t < 66) ? 1.6 : 1, exp: 1.22 });
+const efeitos = (t) => ({ vhs: suave(REB0 - .02, REB0 + .06, t) * (1 - suave(REB1 - .06, REB1 + .04, t)), vin: 1 - .8 * azEm(t), obt: t > REB0 - .02 && t < REB1 + .04 ? .22 : 1, am: t < T.pousa + .1 || (t > SOLTA - .1 && t < POUSA2 + .2) || (t > T.esmaga - .2 && t < T.esmaga + .2) || (t > 65.4 && t < 66) ? 1.6 : 1, exp: 1.0 });
 const letras = await sobrepor(w, { ...T, REB0, REB1, DUR });
 const proj = (p) => { const q = p.clone().project(palco.camera); return [(q.x * .5 + .5) * 1080, (.5 - q.y * .5) * 1920]; };
 const cena = { scene, montar, luzes, efeitos, sobrepor: (c, W, H, t) => letras(c, W, H, t, { pergunta: eS.pergunta && { p: proj(eS.pergunta.p), k: eS.pergunta.k } }) };
@@ -220,4 +220,7 @@ window.frame = (t) => palco.quadro(cena, t).toDataURL('image/jpeg', .95);
 window.medir = (t) => { const c = montar(t), k = palco.camera; k.fov = c.fov; k.up.copy(c.up); k.position.copy(c.pos); k.lookAt(c.alvo); k.setViewOffset(palco.W, palco.H, palco.W * c.dx, palco.H * c.dy, palco.W, palco.H); k.updateProjectionMatrix(); k.updateMatrixWorld(true); besouro.raiz.updateMatrixWorld(true); let x0 = 9, x1 = -9, y0 = 9, y1 = -9; const v = V(0, 0, 0);
   besouro.corpo.traverse(o => { if (!o.isMesh || o.isInstancedMesh || !o.visible || o.parent.visible === false) return; const p = o.geometry.attributes.position, d = Math.max(1, Math.floor(p.count / 300)); for (let i = 0; i < p.count; i += d) { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld).project(k); const X = v.x * .5 + .5, Y = .5 - v.y * .5; x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); } });
   const f = V(c.alvo.x - c.pos.x, 0, c.alvo.z - c.pos.z).normalize(), h = V(c.pos.x + f.x * 5000, c.pos.y, c.pos.z + f.z * 5000).project(k); return [x0, x1, y0, y1, .5 - h.y * .5, c.pos.y, c.D, c.pos.x, c.pos.z, c.fov, 'um'].map(q => typeof q === 'number' ? +q.toFixed(4) : q); };
+/* acha a inclinação que põe a beirada de lá da pista na altura pedida da tela */
+window.beirada = (t) => { window.medir(t); return .5 - V(eS.o.p.x, .12, -24).project(palco.camera).y * .5; };
+window.achar = (t, alvo) => { let a = -4, b = 30; for (let i = 0; i < 16; i++) { const m = (a + b) / 2; window.INC = m; if (window.beirada(t) > alvo) a = m; else b = m; } window.INC = null; return +((a + b) / 2).toFixed(2); };
 window.MARCOS = MARCOS; window.READY = true;

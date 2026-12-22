@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { clamp, lerp, suave, cai, semente, fbm, ruido, calombo, Malha, cor } from './util.js';
 
-const TELHA = 14; // unidades do mundo por repetição da textura
+const TELHA = 11.5; // unidades do mundo por repetição da textura
 function texturaAsfalto() {
   const N = 2048, r = semente(11), mk = () => { const c = document.createElement('canvas'); c.width = c.height = N; return c; };
   const ca = mk(), cb = mk(), a = ca.getContext('2d'), b = cb.getContext('2d', { willReadFrequently: true });
@@ -36,7 +36,7 @@ function texturaAsfalto() {
   // relevo também na cor (luz vindo de cima e da direita), para a pedrinha aparecer mesmo em plano rasante
   const relevo = (c2, d, f) => { const o = c2.getImageData(0, 0, N, N), q = o.data; for (let k = 0; k < q.length; k += 4) { const s = 1 + f * ((d[k] - 127.5) * .55 + (d[k + 1] - 127.5) * .85) / 127.5; q[k] *= s; q[k + 1] *= s; q[k + 2] *= s; } c2.putImageData(o, 0, 0); }; relevo(a, nA.d, .25);
   // tinta da faixa: mesma pedra, coberta de creme
-  const ct = mk(), t = ct.getContext('2d'); t.fillStyle = '#d6d4c8'; t.fillRect(0, 0, N, N); t.globalAlpha = .24; t.drawImage(ca, 0, 0); t.globalAlpha = 1;
+  const ct = mk(), t = ct.getContext('2d'); t.fillStyle = '#d9d0b6'; t.fillRect(0, 0, N, N); t.globalAlpha = .24; t.drawImage(ca, 0, 0); t.globalAlpha = 1;
   for (let i = 0; i < 260; i++) { const x = r() * N, y = r() * N, R = 8 + r() * 13; t.fillStyle = tons[r() * tons.length | 0]; t.globalAlpha = .55; t.beginPath(); t.ellipse(x, y, R, R * .75, r() * 3, 0, 7); t.fill(); }
   relevo(t, nT.d, .24);
   const cs = mk(), sx = cs.getContext('2d'); sx.fillStyle = '#a3967a'; sx.fillRect(0, 0, N, N); sx.globalAlpha = .42; sx.drawImage(ca, 0, 0); sx.globalAlpha = 1; for (let i = 0; i < 1500; i++) { const x = r() * N, y = r() * N, R = 5 + Math.pow(r(), 2) * 17; sx.fillStyle = ['#c2b79c', '#b9ab8c', '#b58f76', '#8f8671', '#cfc6ae'][r() * 5 | 0]; sx.globalAlpha = .35 + r() * .4; sx.beginPath(); sx.ellipse(x, y, R, R * (.6 + r() * .35), r() * 3, 0, 7); sx.fill(); } sx.globalAlpha = 1; relevo(sx, nT.d, .30);
@@ -71,9 +71,9 @@ function copa(seed) { // copa lisa: discos arredondados empilhados
 const troncoCor = (g, h) => pintar(g, (k, x, y, z) => { const a = Math.atan2(z, x); k.set(h).multiplyScalar(.62 + .55 * (.5 + .5 * Math.sin(a * 9 + Math.sin(y * .7) * .6)) * (.8 + .3 * ruido(a * 5, y * .8))); });
 const solto = (g) => { const q = g.index ? g.toNonIndexed() : g; if (q.attributes.uv) q.deleteAttribute('uv'); return q; };
 function arvore(seed, pinho) { // árvore inteira numa peça só (altura 1 = 14 unidades)
-  const r = semente(seed * 31 + 5), gs = []; const tr = solto(tronco(pinho ? .30 : .42, pinho ? 5 : 17, .55, seed)); gs.push(troncoCor(tr, pinho ? '#4f3a2c' : '#6a6258'));
+  const r = semente(seed * 31 + 5), gs = []; const tr = solto(tronco(pinho ? .30 : .42, pinho ? 5 : 9, .55, seed)); gs.push(troncoCor(tr, pinho ? '#4f3a2c' : '#6a6258'));
   if (pinho) for (let n = 0; n < 8; n++) { const y = 3.2 + n * 1.35, R = 2.5 * (1 - n / 8.6), q = Math.max(3, 8 - n); for (let i = 0; i < q; i++) { const a = i / q * 6.283 + n * .7; gs.push(solto(disco(Math.cos(a) * R * .62, y + r() * .2, Math.sin(a) * R * .62, R * .50 + .12, .62, 2))); } }
-  else { for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283 + r(), d = 1.2 + r() * 1.3; gs.push(solto(disco(Math.cos(a) * d, 15 + r() * 2.6, Math.sin(a) * d, 1.7 + r() * 1.0, 1.05 + r() * .45, 2))); } gs.push(solto(disco(0, 18.4, 0, 2.4, 1.4, 2))); }
+  else { for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283 + r(), d = 1.2 + r() * 1.3; gs.push(solto(disco(Math.cos(a) * d, 6.4 + r() * 2.4, Math.sin(a) * d, 1.6 + r() * .9, .85 + r() * .40, 2))); } gs.push(solto(disco(0, 9.6, 0, 2.3, 1.2, 2))); }
   const g = mergeGeometries(gs); return g;
 }
 function folha(l, w, curva) { // lâmina curvada
@@ -81,16 +81,16 @@ function folha(l, w, curva) { // lâmina curvada
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
 }
 
-export const ESTRADA = { fundo: -15 };
+export const ESTRADA = { fundo: -24 };
 export function criarMundo() {
   const g = new THREE.Group(), r = semente(23), tex = texturaAsfalto(), M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), P = new THREE.Vector3(), S = new THREE.Vector3();
   const zf = ESTRADA.fundo;
   g.add(ceu());
-  g.add(chaoPlano(2000, 62, 0, zf + 29, 0, tex.cor, tex.normal)); { const v = new THREE.Mesh(new THREE.PlaneGeometry(2400, 1200).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#b9c8c9', roughness: 1 })); v.position.y = -.35; g.add(v); }
+  g.add(chaoPlano(2000, 74, 0, zf + 35, 0, tex.cor, tex.normal)); { const v = new THREE.Mesh(new THREE.PlaneGeometry(2400, 1200).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#b9c8c9', roughness: 1 })); v.position.y = -.35; g.add(v); }
   g.add(chaoPlano(2000, 1.75, 0, 2.75, .004, tex.tinta, tex.normalTinta, 6000, .10)); g.children.at(-1).material.normalScale.set(1, 1); // faixa da borda
   const am = new THREE.Mesh(new THREE.PlaneGeometry(2000, .26).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#e3c65a', roughness: .9 })); am.position.set(0, .006, zf + 2.4); g.add(am);
   // remendos escuros no asfalto
-  for (let i = 0; i < 16; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 40).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#2e2c2a', transparent: true, opacity: .20, roughness: 1, depthWrite: false })); m.position.set(-34 + i * 4.8 + r() * 3, .005 + i * .0002, -4 - r() * 8.5); m.scale.set(2 + r() * 4, 1, .4 + r() * .8); m.receiveShadow = true; g.add(m); }
+  for (let i = 0; i < 16; i++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 40).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#2e2c2a', transparent: true, opacity: .20, roughness: 1, depthWrite: false })); m.position.set(-34 + i * 4.8 + r() * 3, .005 + i * .0002, -5 - r() * 16); m.scale.set(2 + r() * 4, 1, .4 + r() * .8); m.receiveShadow = true; g.add(m); }
   // acostamento e terra
   const areia = new THREE.Mesh(new THREE.PlaneGeometry(260, 80, 400, 30).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#7c7763', roughness: 1 })); { const p = areia.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, .10 + .25 * (fbm(p.getX(i) * .4, p.getZ(i) * .4) - .5) + (p.getZ(i) > 39 ? -.12 : 0)); areia.geometry.computeVertexNormals(); } areia.position.set(0, .02, zf - 39.75); areia.receiveShadow = true; g.add(areia);
   const terra = new THREE.Mesh(new THREE.PlaneGeometry(260, 90).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#77745a', roughness: 1 })); terra.position.set(0, .24, zf - 47.2); terra.receiveShadow = true; g.add(terra);
@@ -108,11 +108,11 @@ export function criarMundo() {
   const plantar = (pinho, n, lugar) => { for (let v = 0; v < 2; v++) { const q = Math.ceil(n / 2), m = new THREE.InstancedMesh(arvore(v + (pinho ? 3 : 9), pinho), mArv, q); for (let i = 0; i < q; i++) { const [x, z, k] = lugar(i * 2 + v); P.set(x, -.2, z); E.set(0, r() * 6.28, 0); S.set(k, k * (.9 + r() * .3), k); M4.compose(P, Q.setFromEuler(E), S); m.setMatrixAt(i, M4); const l = .8 + r() * .35; m.setColorAt(i, cor('#fff').setRGB(l, l, l)); } m.frustumCulled = false; g.add(m); } };
   /* mata dos dois lados: densa perto, em fila até o horizonte. O lado de lá fica num grupo próprio: some quando a câmera está dentro dele */
   const longe = new THREE.Group(); { const add0 = g.add.bind(g); g.add = (o) => longe.add(o); g.volta = () => { g.add = add0; g.add(longe); }; }
-  plantar(false, 62, (i) => [-78 + (i / 62) * 200 + (r() - .5) * 5, (i % 2 ? zf - 9 - r() * 34 : zf - 6 - r() * 10), 1.0 + r() * .7]); plantar(true, 26, (i) => [-2 + (i / 26) * 48 + (r() - .5) * 4, zf - 8 - r() * 22, 1.0 + r() * .7]);
+  plantar(false, 62, (i) => [-78 + (i / 62) * 200 + (r() - .5) * 5, (i % 2 ? zf - 9 - r() * 34 : zf - 6 - r() * 10), 1.0 + r() * .7]); plantar(true, 9, (i) => [8 + (i / 9) * 30 + (r() - .5) * 4, zf - 22 - r() * 16, 1.2 + r() * .6]);
   g.volta(); plantar(false, 150, (i) => [-90 + (i / 150) * 220 + (r() - .5) * 5, 27 + r() * 34, 1.05 + r() * .7]); plantar(true, 50, (i) => [-90 + (i / 50) * 220 + (r() - .5) * 6, 30 + r() * 24, 1.1 + r() * .7]);
   plantar(false, 260, (i) => { const s = i % 2 ? 1 : -1, d = 80 + Math.pow(i / 260, 1.3) * 520; return [(i % 4 < 2 ? 1 : -1) * d + (r() - .5) * 8, s > 0 ? 24 + r() * 26 : zf - 7 - r() * 26, 1.3 + r() * .9]; }); plantar(true, 80, (i) => { const s = i % 2 ? 1 : -1, d = 84 + (i / 80) * 260; return [(i % 4 < 2 ? 1 : -1) * d, s > 0 ? 26 + r() * 20 : zf - 9 - r() * 20, 1.3 + r() * .8]; });
   /* troncos grossos na beirada, que passam grandes no fundo */
-  g.add = (o) => longe.add(o); for (let i = 0; i < 17; i++) { const x = -72 + i * 11.4 + (r() - .5) * 5, R = 1.0 + r() * 1.0, h = 25 + r() * 4; if (Math.abs(x - 24.5) < 9) continue; const m = new THREE.Mesh(tronco(R, h, .85, r() * 9), i % 4 === 1 ? troncos[1][0] : troncos[0][0]); m.position.set(x, -.1, zf - 4.6 - r() * 3.4); m.receiveShadow = true; g.add(m); for (let k = 0; k < 2; k++) copas.push([x + (r() - .5) * 6, 19 + k * 4 + r() * 2, zf - 6 - r() * 5, 5 + r() * 2, 4.4 + r() * 1.5]); copas.push([x, h, zf - 6.5, 5.5, 5]); } g.add = Object.getPrototypeOf(g).add.bind(g);
+  g.add = (o) => longe.add(o); for (let i = 0; i < 17; i++) { const x = -72 + i * 11.4 + (r() - .5) * 5, R = 1.0 + r() * 1.0, h = 25 + r() * 4; if (Math.abs(x - 23) < 7) continue; const m = new THREE.Mesh(tronco(R, h, .85, r() * 9), i % 4 === 1 ? troncos[1][0] : troncos[0][0]); m.position.set(x, -.1, zf - 4.6 - r() * 3.4); m.receiveShadow = true; g.add(m); for (let k = 0; k < 2; k++) copas.push([x + (r() - .5) * 6, 11 + k * 6 + r() * 2, zf - 6 - r() * 5, 5 + r() * 2, 4.4 + r() * 1.5]); copas.push([x, h, zf - 6.5, 5.5, 5]); } g.add = Object.getPrototypeOf(g).add.bind(g);
   const mc = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .75, envMapIntensity: .5 });
   /* beira de cá: areia com pedrinhas sempre; mato e árvores deste lado só quando a câmera olha para cá (senão tapariam a lente) */
   g.add(chaoPlano(2000, 40, 0, 27.0, .006, tex.areia, tex.normalTinta, 3000, .28)); g.add(chaoPlano(2000, 5, 0, zf - 2.2, .12, tex.areia, tex.normalTinta, 3000, .3)); const pds = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 2), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .85 }), 420); { const p = pds.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const n = .82 + .4 * fbm(p.getX(i) * 1.7 + 5, p.getZ(i) * 1.7 + p.getY(i) + 9); p.setXYZ(i, p.getX(i) * n, p.getY(i) * n, p.getZ(i) * n); } pds.geometry.computeVertexNormals(); }
@@ -125,7 +125,7 @@ export function criarMundo() {
   for (let v = 0; v < 4; v++) { const meus = copas.filter((_, i) => i % 4 === v); f = (i) => { const c = meus[i]; P.set(c[0], c[1], c[2]); E.set(0, r() * 6.28, (r() - .5) * .15); S.set(c[3], c[4], c[3]); const l = .75 + r() * .45; kk.setRGB(l, l, l * .95); }; f.cor = kk; inst(copa(v * 2.7), mc, meus.length, f, false); }
   // sombra da mata: uma massa só, com borda em forma de copa e furos de sol, atrás dos bichos; e outra do lado de cá, longe deles
   const sombraMata = (z0, z1, viva) => { const W = 2048, H = 160, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), im = x.createImageData(W, H); for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const wx = i / W * 220, k = j / (H - 1), wz = k * Math.abs(z1 - z0); const borda = 1.6 + 3.0 * fbm(wx * .16 + viva, 3) + 1.1 * Math.abs(Math.sin(wx * .9 + 2 * fbm(wx * .3, viva))), d = wz - borda, furo = suave(.55, .68, fbm(wx * .55 + 9, wz * .75 + viva)); const a = suave(-.25, .45, d) * (1 - .85 * furo) * suave(0, .04, Math.min(i, W - 1 - i) / W); im.data[(j * W + i) * 4 + 3] = 255 * a; } x.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.anisotropy = 8; const ge = new THREE.PlaneGeometry(220, Math.abs(z1 - z0)).rotateX(-Math.PI / 2); if (z1 < z0) ge.rotateY(Math.PI); const m = new THREE.Mesh(ge, new THREE.MeshBasicMaterial({ color: '#0a0f18', map: t, transparent: true, opacity: .56, depthWrite: false })); m.position.set(0, .014, (z0 + z1) / 2); m.renderOrder = 1; g.add(m); };
-  sombraMata(-1.6, -15, 4); sombraMata(7.4, 19, 21);
+  sombraMata(-3.4, -24, 4); sombraMata(7.4, 19, 21);
   // pinheiros pequenos ao longe
   return { g, tex, perto, longe, pedras: pds };
 }
@@ -203,7 +203,7 @@ export function criarCarro() {
     const w = new THREE.Group(), L = 2.5, pts = [[1.42, -L / 2], [2.7, -L / 2 - .02], [3.08, -L / 2 + .10], [3.26, -L / 2 + .42], [3.3, -L / 4], [3.3, L / 4], [3.26, L / 2 - .42], [3.08, L / 2 - .10], [2.7, L / 2 + .02], [1.42, L / 2]].map(p => new THREE.Vector2(p[0], p[1]));
     const cs = document.createElement('canvas'); cs.width = 2048; cs.height = 256; { const x = cs.getContext('2d'); x.fillStyle = '#ffffff'; x.fillRect(0, 0, 2048, 256); x.strokeStyle = '#2c2c2c'; x.lineWidth = 7; for (let k = 0; k < 110; k++) { const p = k / 110 * 2048; for (const [y0, y1, s] of [[14, 116, 1], [242, 140, 1]]) { x.beginPath(); x.moveTo(p, y0); x.quadraticCurveTo(p + 8 * s, (y0 + y1) / 2, p + 20 * s, y1); x.stroke(); } } x.fillStyle = '#3a3a3a'; for (const y of [112, 128, 144]) x.fillRect(0, y - 2, 2048, 4); }
     const ts = new THREE.CanvasTexture(cs); ts.colorSpace = THREE.SRGBColorSpace; ts.wrapS = THREE.RepeatWrapping; ts.anisotropy = 16;
-    const bor = new THREE.MeshStandardMaterial({ color: '#1d2830', emissive: '#04080b', map: ts, bumpMap: ts, bumpScale: 3, roughness: .7, envMapIntensity: .8 }), t = new THREE.Mesh(new THREE.LatheGeometry(pts, 120).rotateX(Math.PI / 2), bor); t.castShadow = t.receiveShadow = true; w.add(t);
+    const bor = new THREE.MeshStandardMaterial({ color: '#141c23', emissive: '#020508', map: ts, bumpMap: ts, bumpScale: 3, roughness: .7, envMapIntensity: .8 }), t = new THREE.Mesh(new THREE.LatheGeometry(pts, 120).rotateX(Math.PI / 2), bor); t.castShadow = t.receiveShadow = true; w.add(t);
 
     const aro = new THREE.MeshStandardMaterial({ color: '#5f605a', roughness: .45, metalness: .15, envMapIntensity: .8 }); const raio = new THREE.MeshStandardMaterial({ color: '#33383b', roughness: .6 }); const disco = new THREE.Mesh(new THREE.CylinderGeometry(1.48, 1.48, 1.7, 48).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#101114', roughness: .8 })); w.add(disco);
     const an = new THREE.Mesh(new THREE.TorusGeometry(1.44, .10, 14, 64), aro); an.position.z = L / 2 - .05; w.add(an); for (let i = 0; i < 5; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(.40, 1.30, .28), raio); const a = i / 5 * 6.283; b.position.set(-Math.sin(a) * .74, Math.cos(a) * .74, .95); b.rotation.z = a; b.castShadow = true; w.add(b); }

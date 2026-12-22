@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Malha, clamp, lerp, suave, fbm, ruido, calombo, cor } from './util.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
-const DENTE = cor('#91825a'), MARROM = cor('#4a270a'), ESCURO = cor('#1d0f04'), OLIVA = cor('#443a0e'),  VENTRE = cor("#6f5838"), CREME = cor('#d2c293'), LAMINA = cor('#7a6c38'), PERNA = cor('#87501a');
+const DENTE = cor('#91825a'), MARROM = cor('#412708'), ESCURO = cor('#1d0f04'), OLIVA = cor('#443a0e'),  VENTRE = cor("#6f5838"), CREME = cor('#d2c293'), LAMINA = cor('#7a6c38'), PERNA = cor('#87501a');
 
 const CZ1 = cor('#66645d'), CZ2 = cor('#989488'), CZ3 = cor('#454540'), CZP = cor('#a39d90'), CZA = cor('#7d776c'), CZT = cor('#5a5147');
 const cinza = (x, f, h, claro = 1) => { const n = fbm(x * 5 + 3, f * 4 + 9), m = fbm(x * 17 + 40, f * 13), k = clamp(.85 * suave(.50, .60, fbm(x * 9 + 11, f * 12 + 2)) * (.6 + .8 * m) + h * .18), e = suave(.50, .30, n) * .8; return [0, 1, 2].map(i => claro * lerp(lerp(CZ1.getComponent(i), CZ2.getComponent(i), k), CZ3.getComponent(i), e)); };
@@ -159,14 +159,14 @@ export function criarBesouro() {
   const mat = verniz(), add = (geo, x, y, z, pai = corpo) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; pai.add(m); return m; };
   const barriga = add(miolo(), 0, 0, 0); barriga.material = verniz({ clearcoat: .45, clearcoatRoughness: .35, roughness: .6 });
   const torax = add(bola(.38, .30, .45, 2.3, -.10, .235), .235, .02, 0);
-  const cabeca = new THREE.Group(); cabeca.position.set(.62, -.03, 0); corpo.add(cabeca); const cranio = add(bola(.27, .170, .315, 2.4, -.30, .66), .04, 0, 0, cabeca), focinho = add(bola(.15, .088, .185, 2.3, -.22, .90), .265, -.050, 0, cabeca);
+  const cabeca = new THREE.Group(); cabeca.position.set(.62, -.03, 0); corpo.add(cabeca); const cranio = add(bola(.27, .140, .315, 2.4, -.30, .66), .04, 0, 0, cabeca), focinho = add(bola(.15, .088, .185, 2.3, -.22, .90), .265, -.050, 0, cabeca);
   { const l = new THREE.Mesh(new THREE.TorusGeometry(.155, .0075, 8, 40, 2.3).rotateZ(-1.15).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#2a1c12', roughness: .8 })); l.position.set(.262, -.078, 0); l.scale.set(1, 1, 1.12); cabeca.add(l); }
   // boca
   for (const s of [1, -1]) { const b = new THREE.Mesh(new THREE.ConeGeometry(.024, .10, 10), new THREE.MeshPhysicalMaterial({ color: '#1c0d05', roughness: .35, clearcoat: 1 })); b.position.set(.30, -.085, s * .045); b.rotation.z = -Math.PI / 2 - .25; b.rotation.y = s * .45; b.castShadow = true; cabeca.add(b); }
   // olhos
   const branco = new THREE.MeshPhysicalMaterial({ color: '#f4f4f0', roughness: .25, clearcoat: 1, clearcoatRoughness: .08, envMapIntensity: .5 });
   const olhos = [1, -1].map(s => {
-    const g = new THREE.Group(); g.position.set(.115, .085, s * .236); cabeca.add(g); const R = .156;
+    const g = new THREE.Group(); g.position.set(.120, .072, s * .232); cabeca.add(g); const R = .138;
     const o = new THREE.Mesh(new THREE.SphereGeometry(R, 40, 30), branco); o.castShadow = true; g.add(o);
     const olhar = new THREE.Group(); g.add(olhar);
     const calota = (a, k, c, ru) => { const m = new THREE.Mesh(new THREE.SphereGeometry(R * k, 36, 14, 0, Math.PI * 2, 0, a).rotateZ(-Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: c, roughness: ru, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: .4 })); olhar.add(m); return m; };
@@ -195,7 +195,7 @@ export function criarBesouro() {
     const asp = e.aspera || 0, cha = e.chato || 0, ced = e.cede || 0; vestir(asp);
     corpo.position.set(e.x, e.y + ALTURA + e.sobe, e.z || 0); corpo.rotation.set(e.rola || 0, e.giro || 0, e.inclina || 0, 'YZX');
     cabeca.rotation.set(0, e.cabY || 0, e.cabZ || 0); const g = e.grossa;
-    torax.scale.set(1 + .05 * g + .10 * cha, (1 + .28 * g) * (1 - .10 * cha) * (1 - .20 * ced), (1 + .66 * g) * (1 - .22 * cha) * (1 + .05 * ced)); torax.position.y = .02 + .075 * g; barriga.scale.set((1 + .345 * g) * (1 + .16 * cha) * (1 + .075 * (e.virado || 0)), (1 + .52 * g) * (1 - .16 * cha) * (1 - .28 * ced), (1 + 1.21 * g) * (1 - .27 * cha)); barriga.position.y = .06 * g - .15 * (e.virado || 0); cabeca.scale.set(1 + .08 * g, 1 + .08 * g, (1 + .12 * g) * (1 - .06 * cha)); cabeca.position.x = .62 + .03 * g + .035 * cha;
+    torax.scale.set(1 + .05 * g + .10 * cha, (1 + .28 * g) * (1 - .26 * cha) * (1 - .20 * ced), (1 + .66 * g) * (1 - .22 * cha) * (1 + .05 * ced)); torax.position.y = .02 + .075 * g; barriga.scale.set((1 + .345 * g) * (1 + .16 * cha) * (1 + .075 * (e.virado || 0)), (1 + .52 * g) * (1 - .16 * cha) * (1 - .28 * ced), (1 + 1.21 * g) * (1 - .27 * cha)); barriga.position.y = .06 * g - .15 * (e.virado || 0); cabeca.scale.set(1 + .08 * g, 1 + .08 * g, (1 + .12 * g) * (1 - .06 * cha)); cabeca.position.x = .62 + .03 * g + .035 * cha;
     // cascas
     const w = lerp(lerp(FINA.W, GROSSA.W, g), FERRO.W, cha) * (1 + .07 * ced), h = lerp(lerp(FINA.H, GROSSA.H, g), FERRO.H, cha) * (1 - .30 * ced) * (1 - .14 * (e.virado || 0)), L = lerp(lerp(FINA.L, GROSSA.L, g), FERRO.L, cha) * (1 + .03 * ced), T = lerp(FINA.T, GROSSA.T, g);
     for (const m of metades) {
@@ -213,7 +213,7 @@ export function criarBesouro() {
     for (const o of olhos) { o.g.scale.y = e.olhoAlt || 1;
       o.olhar.rotation.set(0, -o.s * (.92 - (e.olhaF || 0) * .5) + (e.olhaY || 0), e.olhaZ || 0, 'YZX');
       const aberto = 1 - clamp(e.pisca || 0), base = -(.62 + .0) ; // pálpebra: calota que gira de trás para a frente
-      o.palp.rotation.set(0, -o.s * .75, lerp(0, .98 + (e.susto || 0) * .25, aberto), 'YZX'); o.br.visible = aberto > .55; o.baixo.rotation.set(0, -o.s * .75, lerp(0, -1.45, aberto), 'YZX');
+      o.palp.rotation.set(o.s * .22 * aberto, -o.s * .75, lerp(0, .92 + (e.susto || 0) * .28, aberto), 'YZX'); o.br.visible = aberto > .55; o.baixo.rotation.set(0, -o.s * .75, lerp(0, -1.45, aberto), 'YZX');
     }
     for (const a of antenas) for (let k = 0; k < nA; k++) {
       const q = (k + .5) / nA, o = e.ant || 0, b = q * (1 - .20 * clamp(o)), y = -.010 + .16 * Math.sin(q * 2.0) * (.6 + 1.2 * o) - .03 * q, z = a.s * (.125 + .40 * q * (1 + .15 * o) + .035 * Math.sin(e.tempo * 5 + q * 3 + a.s) * q), xx = .300 + b * .84;
