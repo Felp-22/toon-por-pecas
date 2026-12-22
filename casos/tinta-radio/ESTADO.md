@@ -1,5 +1,7 @@
 # Estado | tinta com rádio, vídeo inteiro (22/12/2026)
 
+> **Parado em 22/12 às 12:12 por ordem do Felipe: a direção mudou.** O vídeo passa a ser contado pela música, no estilo do original, com narração. Esperar o brief da conversa principal. Esta versão narrada fica guardada, com o render em 1080 interrompido.
+
 - Pedido atual: prévia inteira de 67 s com voz e legenda, 540x960, 30 fps, até 12:20 de 22/12 (recado das 10:20). Render final em 1080x1920 só com o ok do Orquestrador.
 - Montagem: `filme.mjs` (30 planos nos tempos de `audio/palavras_completa.json`). Planos novos em `planos.mjs` e `planos2.mjs`; elenco em `elenco.mjs`; cenários em `cenarios2.mjs`; corpo que curva e passada em `vivo.mjs`; boca e pincel de perto em `perto.mjs`.
 - Voz: segunda gravação, inteira, sem corte e sem acelerar. Nada foi gravado nem gerado nesta etapa.
