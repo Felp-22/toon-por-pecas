@@ -1,0 +1,4 @@
+# Termos deste caso. Não podem aparecer no método sem a marca [caso: monte-besouro].
+besouro
+gaio-azul
+asfalto
