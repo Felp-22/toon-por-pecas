@@ -58,7 +58,7 @@ function olho(x,e,P,C,R,l,op){
     pincelada(x,inf,rgba(C.linha,.7),2,.3,.2)
   }else mancha(x,px(.5),y-1,Math.abs(w)*.5,10,C.sombra,.35)
   // pálpebra, cílios e dobra
-  const G=R.cilio;pincelada(x,[...sup,[o[0]+l*(2+3*G)*(1-.4*Math.max(0,l*s)),o[1]-3-2*G]],'#1f0e0a',4.4+1.6*G,.35,.12)
+  const G=R.cilio;pincelada(x,G||!R.homem?[...sup,[o[0]+l*(2+3*G)*(1-.4*Math.max(0,l*s)),o[1]-3-2*G]]:sup,R.homem?'#3a2018':'#1f0e0a',R.homem?3.2:4.4+1.6*G,.35,R.homem?.3:.12)
   if(G)for(const[u,c]of[[.72,5],[.88,7]]){const a=[px(u),lerp(sup[3][1],o[1],(u-.7)*2.4)-1];const d=lid>.6?1:-1;pincelada(x,[a,[a[0]+l*c*.5,a[1]+d*c*.7],[a[0]+l*c,a[1]+d*c]],'#1f0e0a',2.2,.8,.05)}
   traco(x,[[px(.1),y+top*.6-7-lid*0],[px(.5),y+lerp(-A,-6,lid)-6.5],[px(.92),y+lerp(-A*.6,-4,lid)-5]],rgba(C.linha,.5),1.9)
   // sobrancelha
