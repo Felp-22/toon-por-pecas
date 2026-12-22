@@ -57,7 +57,8 @@ export function animal(ctx, o) {
   ].map(p => ({ ...p, ...alvo(p.hx, p.df) }));
   ctx.save(); ctx.translate(o.x, o.y); ctx.scale(o.s, o.s);
   for (const p of pernas) if (p.longe) perna(ctx, p, cfg, true);
-  ctx.save(); ctx.translate(0, yC); ctx.rotate(o.inclina || 0);
+  ctx.save(); ctx.translate(0, yC); ctx.rotate(o.inclina || 0); if (o.saida) o.saida.corpo = ctx.getTransform();   // quem chama pode desenhar por cima nas medidas do corpo
+  const mg = o.magro || 0;                                         // 0 a 1: barriga encolhida e ancas murchas (fome)
   // rabo
   { const bal = Math.sin((o.t || 0) * 3) * 5, r0 = [-316, -66], r1 = [-346, -6], r2 = [-330 + bal, 66];
     const pr = u => [(1 - u) * (1 - u) * r0[0] + 2 * u * (1 - u) * r1[0] + u * u * r2[0], (1 - u) * (1 - u) * r0[1] + 2 * u * (1 - u) * r1[1] + u * u * r2[1]];
@@ -66,7 +67,7 @@ export function animal(ctx, o) {
   // pescoço
   pescocoLongo(ctx, o);                                            // 'saindo': o mesmo pescoço, sem cabeça, que sobe e sai do quadro
   // cavidade do peito
-  curva(ctx, [[-250, -112], [-100, -136], [80, -136], [230, -116], [282, -30], [250, 72], [120, 136], [-60, 150], [-220, 122], [-292, 20]]);
+  curva(ctx, [[-250, -112], [-100, -136], [80, -136], [230, -116], [282, -30], [250, 72 - 22 * mg], [120, 136 - 70 * mg], [-60, 150 - 80 * mg], [-220, 122 - 52 * mg], [-292, 20]]);
   ctx.fillStyle = radial(ctx, 0, 10, 30, 330, [[0, '#641524'], [1, '#2E060D']]); ctx.fill();
   // lâmina rosada atrás das costelas
   curva(ctx, [[-172, -58], [0, -96], [150, -72], [204, 20], [124, 100], [-40, 116], [-172, 82], [-212, 10]]);
@@ -79,11 +80,11 @@ export function animal(ctx, o) {
     const risco = (cor, lw, dx = 0) => { ctx.strokeStyle = cor; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(x0 + dx, -120); ctx.quadraticCurveTo(x0 + 30 + dx, 5, x1 + dx, yb); ctx.stroke(); };
     risco(OSSO.contorno, 15); risco(OSSO.base, 11); risco(OSSO.luz, 4, -2.5); }
   // faixa da barriga
-  curva(ctx, [[-236, 96], [-60, 130], [120, 116], [246, 52], [262, 92], [124, 162], [-60, 176], [-244, 138]]);
+  curva(ctx, [[-236, 96 - 28 * mg], [-60, 130 - 78 * mg], [120, 116 - 70 * mg], [246, 52], [262, 92 - 22 * mg], [124, 162 - 86 * mg], [-60, 176 - 96 * mg], [-244, 138 - 40 * mg]]);
   ctx.fillStyle = linear(ctx, 0, 90, 0, 178, [[0, MUSCULO.luz], [.45, MUSCULO.base], [1, MUSCULO.sombra]]); ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = MUSCULO.contorno; ctx.stroke();
-  ctx.strokeStyle = MUSCULO.brilho; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-200, 112); ctx.quadraticCurveTo(-40, 146, 200, 92); ctx.stroke();
+  ctx.strokeStyle = MUSCULO.brilho; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-200, 112 - 34 * mg); ctx.quadraticCurveTo(-40, 146 - 90 * mg, 200, 92 - 26 * mg); ctx.stroke();
   if (o.barrigaQuente > 0) { const q = o.barrigaQuente, pulso = .8 + .2 * Math.sin((o.t || 0) * 14);      // a barriga perto do chão quente fica em brasa
-    curva(ctx, [[-236, 96], [-60, 130], [120, 116], [246, 52], [262, 92], [124, 162], [-60, 176], [-244, 138]]);
+    curva(ctx, [[-236, 96 - 28 * mg], [-60, 130 - 78 * mg], [120, 116 - 70 * mg], [246, 52], [262, 92 - 22 * mg], [124, 162 - 86 * mg], [-60, 176 - 96 * mg], [-244, 138 - 40 * mg]]);
     ctx.fillStyle = linear(ctx, 0, 90, 0, 178, [[0, `rgba(255,150,40,${.25 * q})`], [1, `rgba(255,205,60,${.95 * q * pulso})`]]); ctx.fill();
     ctx.fillStyle = radial(ctx, 0, 190, 20, 380, [[0, `rgba(255,120,30,${.5 * q * pulso})`], [1, 'rgba(255,120,30,0)']]); ctx.beginPath(); ctx.ellipse(0, 190, 380, 110, 0, 0, 7); ctx.fill(); }
   // faixa das costas e espinhas das vértebras
@@ -91,11 +92,15 @@ export function animal(ctx, o) {
   ctx.fillStyle = linear(ctx, 0, -158, 0, -100, [[0, '#B91C2B'], [1, '#7C0D1A']]); ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = MUSCULO.contorno; ctx.stroke();
   for (let i = 0; i < 14; i++) { const x = -212 + i * 33, alto = 30 + Math.sin(i * .5 + .6) * 9; osso(ctx, x, -140, x - 7, -140 - alto, 6.5, 5, OSSO); }
   // garupa e ombro
+  ctx.save(); ctx.translate(-250, -40); ctx.scale(1 - .2 * mg, 1 - .14 * mg); ctx.translate(250, 40);
   massa(ctx, [[-332, -70], [-286, -136], [-214, -142], [-164, -82], [-160, 22], [-196, 98], [-256, 128], [-318, 92], [-348, 10]], MUSCULO, { fibras: 6, angulo: 1.35 });
   massa(ctx, [[-268, -96], [-214, -118], [-182, -64], [-190, 30], [-232, 72], [-272, 30], [-284, -40]], MUSCULO, { fibras: 4, angulo: 1.5 });
+  ctx.restore();
   massa(ctx, [[-306, -124], [-244, -140], [-216, -100], [-252, -62], [-304, -84]], OSSO, { brilho: false });
+  ctx.save(); ctx.translate(236, -40); ctx.scale(1 - .2 * mg, 1 - .14 * mg); ctx.translate(-236, 40);
   massa(ctx, [[166, -112], [226, -152], [288, -136], [318, -60], [302, 42], [256, 108], [200, 96], [164, 20], [150, -50]], MUSCULO, { fibras: 6, angulo: 1.7 });
   massa(ctx, [[204, -70], [262, -84], [292, -20], [272, 52], [226, 70], [196, 20]], MUSCULO, { fibras: 4, angulo: 1.6 });
+  ctx.restore();
   massa(ctx, [[226, -152], [262, -142], [250, -44], [228, -12], [206, -38], [212, -112]], OSSO, { brilho: false });
   ctx.restore();
   for (const p of pernas) if (!p.longe) perna(ctx, p, cfg, false);
@@ -122,7 +127,7 @@ function pescocoLongo(ctx, o) {
   if (sai) return;
   // cabeça
   const [hx, hy] = ponto(1);
-  ctx.save(); ctx.translate(hx - 8, hy + 6); ctx.rotate(.06 + b * .32 + vento * .1);
+  ctx.save(); ctx.translate(hx - 8, hy + 6); ctx.rotate(.06 + b * .32 + vento * .1); if (o.saida) o.saida.cabeca = ctx.getTransform();
   massa(ctx, [[-5, 30], [70, 36], [160, 36], [200, 42], [152, 56], [60, 60], [0, 60], [-22, 44]], { ...OSSO, luz: '#EFE3C6', base: '#DCCDA9' }, { brilho: false });
   massa(ctx, [[-30, -48], [40, -60], [112, -42], [186, -24], [214, 0], [202, 24], [150, 32], [60, 36], [0, 40], [-42, 8]], OSSO, { brilho: false });
   massa(ctx, [[-44, -42], [8, -64], [52, -52], [42, -22], [-10, -10], [-48, -16]], MUSCULO, { fibras: 3, angulo: .3 });
