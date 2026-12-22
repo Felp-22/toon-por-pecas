@@ -1,0 +1,6 @@
+// confere cada compasso: desenha sem erro, é igual a 30 e 60 fps, e o começo, meio e fim são imagens diferentes
+import crypto from 'node:crypto';import {createCanvas} from '@napi-rs/canvas';import {inicio,COMP} from './grade.mjs';import {quadroClipe} from './clipe.mjs'
+const [a,b]=process.argv.slice(2).map(Number),mini=c=>{const k=createCanvas(54,96),x=k.getContext('2d');x.drawImage(c,0,0,54,96);return x.getImageData(0,0,54,96).data},dif=(p,q)=>{let s=0;for(let i=0;i<p.length;i+=4)s+=Math.abs(p[i]-q[i])+Math.abs(p[i+1]-q[i+1])+Math.abs(p[i+2]-q[i+2]);return s/(p.length/4*3)}
+const solta=async()=>{globalThis.gc?.();await new Promise(r=>setImmediate(r))}
+let ruim=0;for(let n=a;n<=b;n++){const s=performance.now(),q=[];for(const u of[.06,.52,.95]){q.push(mini(quadroClipe(inicio(n)+u*COMP,{frase:false})));await solta()}const ms=(performance.now()-s)/3,f=Math.ceil(inicio(n)*30)+11,h=t=>crypto.createHash('md5').update(quadroClipe(t,{frase:false}).data()).digest('hex'),h1=h(f/30);await solta();const ig=h1===h(2*f/60),d=[dif(q[0],q[1]),dif(q[1],q[2])];await solta();if(!ig||Math.max(...d)<1.5)ruim++;console.log(`${n}: muda ${d.map(v=>v.toFixed(1)).join(' e ')} | ${ig?'igual 30/60':'DIFERENTE'} | ${ms.toFixed(0)} ms`)}
+console.log(ruim?`com problema: ${ruim}`:'tudo certo')

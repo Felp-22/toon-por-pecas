@@ -1,3 +1,14 @@
+# Estado | tinta com rádio, clipe (22/12/2026)
+
+- Direção nova: videoclipe de 40 compassos (VIDEOCLIPE.md). Texto, voz e música ainda esperam o ok do Orquestrador.
+- `grade.mjs`: única fonte de tempo (136 bpm). `clipe.mjs`: um plano por compasso. `dentro.mjs`: compassos 15 a 20. `novos.mjs`: 11, 12, 31, 32 e 36. `resto.mjs`: os outros, reaproveitando as cenas da versão narrada.
+- Frases em `textos.json`, chave `clipe`. Sem voz, cada palavra entra em meio tempo; com ela, falta ligar os tempos reais.
+- `teste_clipe.mjs`: os 40 compassos desenham, mudam do começo ao fim e saem iguais a 30 e 60 quadros por segundo.
+- Render pronto e não usado: `clipe_render.py 540|1080 [compassos]`, dentro de uma vaga. Média de 0,57 s por quadro com o PC livre.
+- Fotos: `producao-historia-bizarra/clipe_fotos`.
+
+---
+
 # Estado | tinta com rádio, vídeo inteiro (22/12/2026)
 
 > **22/12, pedido do Orquestrador:** textos da tela em `textos.json` (pt e de), roteiro em `ROTEIRO_DE.md`, sem voz gravada. O português saiu idêntico em 27 quadros comparados.

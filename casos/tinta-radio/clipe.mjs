@@ -1,4 +1,7 @@
-// O clipe: um plano por compasso. PLANO[n](x,g), com g vindo da grade.
-import {tela,acabamento} from './base.mjs';import {grade} from './grade.mjs';import {DENTRO} from './dentro.mjs';import {NOVOS} from './novos.mjs'
-export const PLANO={...DENTRO,...NOVOS}
-export function quadroClipe(t){const g=grade(t),x=tela();if(PLANO[g.n]){x.save();PLANO[g.n](x,g);x.restore()}acabamento(x,t,.5);return x.canvas}
+// O clipe: um plano por compasso. PLANO[n](x,g), com g vindo da grade. A frase entra na batida e fica parada até trocar.
+import {tela,acabamento,cl,lerp,sai,mola} from './base.mjs';import {grade,DURACAO} from './grade.mjs';import {RESTO} from './resto.mjs';import {DENTRO} from './dentro.mjs';import {NOVOS} from './novos.mjs';import {FRASES} from './textos.mjs'
+export const FPS=30,TOTAL=Math.round(DURACAO*FPS),PLANO={...RESTO,...DENTRO,...NOVOS}
+// sem a voz gravada, cada palavra entra em meio tempo; com ela, FRASES ganha os tempos reais (w.t em segundos)
+function frase(x,g){const F=FRASES.find(f=>g.n>=f.a&&g.n<=f.b);if(!F)return;const b=(g.n-F.a)*4+g.b,n=F.g.length,f=92,al=108,y0=n>2?1340:n>1?1394:1424;let k=0;x.save();x.font=`${f}px Legenda`;x.textBaseline='alphabetic';x.lineJoin='round'
+  F.g.forEach((l,j)=>{const esp=x.measureText(' ').width*1.05,ws=l.map(w=>x.measureText(w.s).width*w.e),gr=Math.max(...l.map(w=>w.e)),tot=ws.reduce((a,c)=>a+c,0)+esp*(l.length-1);let X=540-tot/2;l.forEach((w,q)=>{const u=k===0?1:cl((b-k*.5)/.3);k++;if(u>0){const s=w.e*(w.cor?lerp(1.2,1,mola(u)):1);x.save();x.globalAlpha=cl(u*2.4);x.translate(X+ws[q]/2,y0+j*al+(1-sai(u))*20+(gr-1)*46);x.scale(s,s);x.textAlign='center';x.shadowColor='rgba(0,0,0,.6)';x.shadowBlur=14;x.shadowOffsetY=5;x.strokeStyle='#150a08';x.lineWidth=17;x.strokeText(w.s,0,0);x.shadowColor='transparent';x.fillStyle=w.cor||'#fffaf0';x.fillText(w.s,0,0);x.restore()}X+=ws[q]+esp})});x.restore()}
+export function quadroClipe(t,op={}){const g=grade(t),x=tela();x.save();PLANO[g.n](x,g);x.restore();acabamento(x,t,.5);if(op.frase!==false)frase(x,g);return x.canvas}

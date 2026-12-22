@@ -22,6 +22,8 @@ export function corpoVivo(p={}){const{tor=0,cab=tor,omb=[[0,0],[0,0]],resp=0,des
     naCabeca:(X,Y)=>{const c=Math.cos(pe[2]),n=Math.sin(pe[2]);return[pe[0]+X*c-(Y-150)*n,pe[1]+X*n+(Y-150)*c]},
     corpo:(x,f)=>comDobra(D,()=>f(x)),
     braco:(x,l,w,o={})=>{l=l||-1;const S=D(l*150,302),E=junta(S,w,o.l1||214,o.l2||198,o.dir??-l);B.braco(x,S,o.E||E,w,o);return E}}}
+// braço numa camada por cima (mão na frente de um objeto): o ombro fica só na camada do corpo, sem bola nem emenda
+export const soltaOmbro=(x,V,l,r=215)=>{const S=V.ombro(l);x.save();x.globalCompositeOperation='destination-out';x.fillStyle=radial(x,S[0],S[1],0,r,[0,'rgba(0,0,0,1)'],[.6,'rgba(0,0,0,1)'],[1,'rgba(0,0,0,0)']);x.fillRect(S[0]-r,S[1]-r,r*2,r*2);x.restore()}
 export function junta(S,Tg,l1,l2,l){const dx=Tg[0]-S[0],dy=Tg[1]-S[1],d=cl(Math.hypot(dx,dy),Math.abs(l1-l2)+4,l1+l2-3),a=Math.atan2(dy,dx),c=Math.acos(cl((l1*l1+d*d-l2*l2)/(2*l1*d),-1,1));return[S[0]+Math.cos(a+c*l)*l1,S[1]+Math.sin(a+c*l)*l1]}
 // quanto o ombro sobe e avança para a mão chegar lá
 export const ombroPara=(w,l,k=1)=>[cl((w[0]-l*190)/420,-1,1)*20*k,-cl((470-w[1])/430,0,1.1)*30*k]

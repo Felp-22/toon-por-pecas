@@ -6,6 +6,7 @@ export const tx=k=>{const s=I.tela[k];if(s==null)throw Error('falta o texto '+k+
 // escreve e, se o idioma pedir mais espaço, encolhe até caber na largura
 export function cabe(x,s,X,Y,max,fill=true){const w=x.measureText(s).width;if(max&&w>max){x.save();x.translate(X,Y);x.scale(max/w,max/w);x.fillText(s,0,0);x.restore()}else x.fillText(s,X,Y)}
 const COR={O:'#ffcf5c',R:'#ff5a45',V:'#a6ff66'},grupo=l=>l.split(' / ').map(q=>[...q.matchAll(/\{([^}]*)\}|(\S+)/g)].map(m=>{const[s,n=1,c,e=1]=(m[1]||m[2]).split('|');return{s,n:+n,cor:COR[c],e:+e}}))
+export const FRASES=(I.clipe||[]).map(([a,b,l])=>({a,b,g:grupo(l)}))
 const le=(n,i)=>{const f=path.join(AQUI,'audio',i.palavras);return fs.existsSync(f)?JSON.parse(fs.readFileSync(f,'utf8')):null}
 const tempos=(i,P)=>{let k=0;const G=i.legenda.map(grupo);for(const g of G)for(const l of g)for(const w of l){if(!P[k])throw Error('a legenda tem mais palavras que a voz');w.t=P[k][1];k+=w.n}if(k!==P.length)throw Error(`legenda usa ${k} palavras, a voz tem ${P.length}`);return G}
 const P=le(IDIOMA,I);export const PROVISORIO=!P
