@@ -26,7 +26,7 @@ function boca(pai, pos, largura) {
   const lingua = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 12), Bas(P.lingua)); aberta.add(lingua);
   const aro = new THREE.Mesh(new THREE.TorusGeometry(1, 0.11, 8, 36), Bas(P.linha)); aberta.add(aro);
   return (v, triste) => {
-    const ab = clamp(v); linha.visible = ab < 0.1; aberta.visible = ab >= 0.1;
+    const ab = clamp(v); linha.visible = ab < 0.07; aberta.visible = ab >= 0.07;
     linha.rotation.z = Math.PI * (triste ? 0.5 : 1.5) - 0.95; linha.position.y = triste ? -largura * 1.1 : largura * 0.85;
     const w = largura * (0.55 + 0.3 * ab), h = largura * (0.14 + 0.55 * ab);
     fundo.scale.set(w, h, 0.012); aro.scale.set(w, h, 0.02); aro.position.z = 0.006; lingua.scale.set(w * 0.6, h * 0.38, 0.012); lingua.position.set(0, -h * 0.55, 0.004);
@@ -67,16 +67,20 @@ export function capivara() {
   for (const s of [-1, 1]) box(0.085, 0.045, 0.02, P.camisa, { parent: corpo, pos: [s * 0.048, 0.3, 0.16], rot: [0.2, 0, s * 0.5], r: 0.008 });
   box(0.042, 0.035, 0.025, P.gravata, { parent: corpo, pos: [0, 0.285, 0.178], r: 0.008 });
   box(0.052, 0.17, 0.016, P.gravata, { parent: corpo, pos: [0, 0.18, 0.182], rot: [-0.08, 0, 0], r: 0.007 });
-  const pescoco = grp(corpo, [0, 0.33, 0]); const cabeca = grp(pescoco, [0, 0.11, 0.01]);
-  box(0.31, 0.29, 0.29, P.capi, { parent: cabeca, pos: [0, 0.02, -0.01], r: 0.125 });
-  box(0.235, 0.17, 0.17, P.capiClaro, { parent: cabeca, pos: [0, -0.055, 0.125], r: 0.078 });
-  for (const s of [-1, 1]) { bola(cabeca, 0.017, P.capiEsc, [s * 0.045, 0.005, 0.209], [1, 0.75, 0.5], { out: false });
-    const o = grp(cabeca, [s * 0.12, 0.17, -0.05], [0, 0, -s * 0.35]); bola(o, 0.047, P.capi, [0, 0, 0], [0.9, 1.05, 0.55]); bola(o, 0.026, P.capiEsc, [0, -0.002, 0.022], [0.9, 1, 0.3], { out: false }); }
-  const olhos = [-1, 1].map(s => olho(cabeca, [s * 0.078, 0.078, 0.133], 0.028, { r: 0.028, pupila: 0.8, pele: P.capi, globo: false }));
-  for (const s of [-1, 1]) { const a = new THREE.Mesh(new THREE.TorusGeometry(0.052, 0.0065, 8, 4), Bas(P.oculos)); a.position.set(s * 0.078, 0.078, 0.163); a.rotation.z = Math.PI / 4; a.scale.set(1.12, 0.92, 1); cabeca.add(a); }
-  box(0.05, 0.008, 0.008, P.oculos, { parent: cabeca, pos: [0, 0.085, 0.163], out: false });
-  const sobr = sobrancelhas(cabeca, 0.078, 0.13, 0.148, 0.045);
-  const bocaF = boca(cabeca, [0, -0.092, 0.214], 0.05);
+  const pescoco = grp(corpo, [0, 0.345, 0]); const cabeca = grp(pescoco, [0, 0.135, 0.01]);
+  /* capivara: crânio achatado, focinho comprido e quadrado, orelhas pequenas e baixas, olhos altos */
+  box(0.27, 0.19, 0.27, P.capi, { parent: cabeca, pos: [0, 0.052, -0.03], r: 0.085 });
+  box(0.23, 0.205, 0.3, P.capi, { parent: cabeca, pos: [0, -0.043, 0.125], r: 0.078 });
+  bola(cabeca, 0.062, P.capiClaro, [0, -0.096, 0.243], [1.4, 0.74, 0.66], { out: false });
+  bola(cabeca, 0.044, P.capiEsc, [0, 0.012, 0.252], [1.75, 0.66, 0.66], { out: false });
+  for (const s of [-1, 1]) { bola(cabeca, 0.015, P.linha, [s * 0.045, 0.012, 0.28], [0.8, 1.1, 0.4], { out: false });
+    const o = grp(cabeca, [s * 0.122, 0.147, -0.125], [0, 0, -s * 0.6]); bola(o, 0.033, P.capi, [0, 0, 0], [0.85, 1, 0.55]); bola(o, 0.017, P.capiEsc, [0, 0, 0.016], [0.85, 1, 0.3], { out: false }); }
+  box(0.007, 0.05, 0.006, P.linha, { parent: cabeca, pos: [0, -0.043, 0.283], r: 0.002, out: false });
+  const olhos = [-1, 1].map(s => olho(cabeca, [s * 0.082, 0.098, 0.1], 0.025, { r: 0.025, pupila: 0.8, pele: P.capi, globo: false }));
+  for (const s of [-1, 1]) { const a = new THREE.Mesh(new THREE.TorusGeometry(0.047, 0.006, 8, 4), Bas(P.oculos)); a.position.set(s * 0.082, 0.098, 0.128); a.rotation.z = Math.PI / 4; a.scale.set(1.12, 0.92, 1); cabeca.add(a); }
+  box(0.064, 0.008, 0.008, P.oculos, { parent: cabeca, pos: [0, 0.106, 0.128], out: false });
+  const sobr = sobrancelhas(cabeca, 0.082, 0.148, 0.112, 0.04);
+  const bocaF = boca(cabeca, [0, -0.09, 0.287], 0.046);
   const br = bracos(corpo, P.capi, P.capiEsc, 0.165, 0.24, 0.044, 0.1);
   const rosto = rostoDe(olhos, bocaF, sobr); rosto({});
   return { raiz, corpo, tronco, pescoco, cabeca, bracos: br, rosto };
@@ -92,7 +96,7 @@ export function sapo() {
   const olhos = [-1, 1].map(s => { bola(cabeca, 0.082, P.sapo, [s * 0.102, 0.115, 0.01]); return olho(cabeca, [s * 0.102, 0.125, 0.064], 0.056, { r: 0.056, pupila: 0.55, pele: P.sapo, globo: true }); });
   for (const s of [-1, 1]) { bola(cabeca, 0.032, P.rubor, [s * 0.15, -0.02, 0.129], [1.1, 0.6, 0.3], { out: false }); bola(cabeca, 0.006, P.sapoEsc, [s * 0.022, 0.028, 0.163], [1, 1, 0.5], { out: false }); }
   const sobr = sobrancelhas(cabeca, 0.102, 0.208, 0.07, 0.05);
-  const bocaF = boca(cabeca, [0, -0.043, 0.167], 0.078);
+  const bocaF = boca(cabeca, [0, -0.043, 0.167], 0.07);
   const br = bracos(corpo, P.sapo, P.sapoEsc, 0.128, 0.19, 0.028, 0.11);
   for (const s of [-1, 1]) { bola(corpo, 0.07, P.sapo, [s * 0.13, 0.005, 0.04], [0.9, 0.75, 1.3]); bola(corpo, 0.042, P.sapoEsc, [s * 0.13, -0.2, 0.16], [1.3, 0.55, 1.5]); capsule(0.026, 0.19, P.sapo, { parent: corpo, pos: [s * 0.13, -0.09, 0.13] }); }
   const rosto = rostoDe(olhos, bocaF, sobr); rosto({});
@@ -117,7 +121,7 @@ export function mesa(pai) {
   for (const x of [-0.58, 0.18]) box(0.045, 0.7, 0.38, P.mesaEsc, { parent: g, pos: [x, 0.35, 0.01], r: 0.01 });
   const placa = grp(g, [-0.27, 0.66, 0.2]); box(0.34, 0.09, 0.012, P.paredeBaixa, { parent: placa, r: 0.006 });
   plane(0.32, 0.075, new THREE.MeshBasicMaterial({ transparent: true, map: ctex(640, 150, x => { x.fillStyle = '#3a2a22'; x.font = '700 74px Poppins'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('SEU TOBIAS', 320, 80); }) }), { parent: placa, pos: [0, 0, 0.008] });
-  return g;
+  g.userData.placa = placa; return g;
 }
 export function cadeira(pai, pos) {
   const g = grp(pai, pos);
