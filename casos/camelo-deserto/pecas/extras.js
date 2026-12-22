@@ -41,7 +41,8 @@ export function ceuNoite(ctx, hz, k, t, lua = [300, 420]) {
   ctx.restore();
 }
 /* Noite, segunda parte: véu azul escuro por cima da cena inteira (chão, bicho). Pinte por último, antes dos medidores. */
-export function veuNoite(ctx, k) { if (k <= 0) return; ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = mistura('#FFFFFF', '#5A6FB5', clamp(k)); ctx.fillRect(-300, -300, W + 600, H + 600); ctx.restore(); }
+export function veuNoite(ctx, k) { if (k <= 0) return; k = clamp(k); ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = mistura('#FFFFFF', '#7C8FD0', k); ctx.fillRect(-300, -300, W + 600, H + 600);
+  ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = `rgba(14,24,84,${.34 * k})`; ctx.fillRect(-300, -300, W + 600, H + 600); ctx.restore(); }   // a segunda demão azul tira o tom oliva que a areia amarela dava
 
 /* Desenha uma coisa e pinta POR CIMA SÓ DELA (não do fundo). Ex.: bicho cinza, bicho alaranjado, capa de gordura.
    tingido(ctx, c => animal(c, {...}), c => { c.fillStyle = 'rgba(120,120,120,.8)'; c.fillRect(-300, -300, 1700, 2600); });
