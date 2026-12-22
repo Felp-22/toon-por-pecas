@@ -3,7 +3,7 @@ import { clamp, suave, volta } from './util.js';
 export async function sobrepor(palavras, T) {
   await document.fonts.load('900 60px Nunito'); 
   const selos = [
-    ['alerta', 'ESMAGADO', T.esmaga + .10, T.REB0 - .02], ['certo', 'CASCA GROSSA', T.c3 + .04, T.agora - .16], ['certo', 'O BICO QUICA', T.bico + .05, T.mas - .05],
+    ['alerta', 'ESMAGADO', T.esmaga + .10, T.REB0 - .02], ['certo', 'CASCA GROSSA', T.c3 + .04, T.agora - .16], ['certo', 'O BICO QUICA', T.quica + .07, T.mas + .16],
     ['alerta', 'PESADO DEMAIS PRA VOAR', T.tanto, T.levanta + .55], ['certo', 'ASAS TRAVADAS', T.quebra + .34, 99]];
   const pal = palavras.map(([s, a], i) => ({ s: s.replace(/[.,!?]/g, '').toUpperCase(), a, b: i + 1 < palavras.length ? palavras[i + 1][1] : 19.75 }));
   return (c, W, H, t) => {

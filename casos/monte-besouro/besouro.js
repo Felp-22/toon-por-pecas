@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Malha, clamp, lerp, suave, fbm, ruido, cor } from './util.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
-const DENTE = cor('#b5a67b'), MARROM = cor('#4a2c09'), ESCURO = cor('#1d0f04'), OLIVA = cor('#443a0e'), CREME = cor('#d2c293'), LAMINA = cor('#7a6c38'), PERNA = cor('#87501a');
+const DENTE = cor('#91825a'), MARROM = cor('#4a2c09'), ESCURO = cor('#1d0f04'), OLIVA = cor('#443a0e'), CREME = cor('#d2c293'), LAMINA = cor('#7a6c38'), PERNA = cor('#87501a');
 
 const VERNIZES = []; export const clarear = (k) => { for (const m of VERNIZES) m.color.setScalar(k); };
 export const verniz = (o = {}) => { const m = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .48, clearcoat: 1, clearcoatRoughness: .17, envMapIntensity: .34, side: THREE.DoubleSide, ...o }); VERNIZES.push(m); return m; };
@@ -55,7 +55,7 @@ export class MeiaCasca {
         const pi = perfil(S0 + (1 - S0) * uu * (1 - T * .4)), piH = perfil(S0 + (1 - S0) * uu * (1 - T * .4), caixa), ki = 1 - T / Math.max(H * .9, .01);
         const xi = xf - canto - L * uu * (1 - T * .55), yi = H * piH * cf * ki * (p < .3 ? p / .3 * .3 + .7 : 1), zi = Math.min(Math.abs(W * p * sf * sulco), Math.abs(W * pi * sf) * ki) * Math.sign(sf);
         m.p(1, i, j, xi, Math.min(yi, y * (1 - T * .5) + .0), zi, ESCURO.r, ESCURO.g, ESCURO.b);
-        if (j === 0) for (let w = 0; w < 13; w++) { const kw = w / 12, par = Math.floor(kw * laminas * 2 + .001) % 2, l = par ? LAMINA : CREME; const y1 = Math.min(yi, y * (1 - T * .5));
+        if (j === 0) for (let w = 0; w < 13; w++) { const kw = w / 12, par = Math.floor(kw * laminas * 2 + .001) % 2, l = par ? LAMINA : DENTE; const y1 = Math.min(yi, y * (1 - T * .5));
           m.p(2, i, w, lerp(x, xi, kw), lerp(y, y1, kw), lerp(z, z, kw), l.r * (creme * .75 + .25), l.g * (creme * .75 + .25), l.b * (creme * .75 + .25)); }
         if (j === NV - 1) for (let w = 0; w < 7; w++) { const kw = w / 6, l = w % 3 === 1 ? LAMINA : CREME; m.p(3, i, w, lerp(x, xi, kw * .5), y - T * .55 * kw * Math.min(1, p * 1.4), lerp(z, zi, kw * .45), l.r, l.g, l.b); }
         if (i === 0) for (let w = 0; w < 7; w++) { const kw = w / 6, l = w % 3 === 2 ? LAMINA : CREME; m.p(4, w, j, lerp(x, xi, kw), lerp(y, Math.min(yi, y * (1 - T * .5)), kw), lerp(z, zi, kw), l.r, l.g, l.b); }

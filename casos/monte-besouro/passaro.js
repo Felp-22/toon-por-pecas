@@ -4,7 +4,7 @@ import { Malha, clamp, lerp, suave, fbm, ruido, cor } from './util.js';
 const V = (x, y, z = 0) => new THREE.Vector3(x, y, z), up = V(0, 1, 0);
 export const BICO = 1.12;
 /* manchas azuis em forma de pena: [posição no corpo, ângulo, meio comprimento, meia largura] */
-const PENAS = [[.40, 1.75, .045, .22], [.46, 1.95, .040, .20], [.52, 1.80, .042, .24], [.35, 1.98, .040, .20], [.57, 2.10, .034, .22], [.43, 2.30, .036, .16], [.49, 2.42, .030, .15], [.30, 1.78, .040, .22], [.715, 1.95, .036, .46], [.80, 2.35, .024, .52]];
+const PENAS = [[.40, 1.75, .045, .22], [.46, 1.95, .040, .20], [.52, 1.80, .042, .24], [.35, 1.98, .040, .20], [.57, 2.10, .034, .22], [.43, 2.30, .036, .16], [.49, 2.42, .030, .15], [.30, 1.78, .040, .22], [.715, 1.95, .036, .46], [.775, 2.30, .018, .55], [.850, 2.45, .016, .50]];
 export function criarPassaro() {
   const g = new THREE.Group(), NU = 210, NV = 108, m = new Malha([{ nu: NU, nv: NV, inv: true }]);
   const pena = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .78, envMapIntensity: .6 }), corpo = new THREE.Mesh(m.geo, pena); corpo.castShadow = corpo.receiveShadow = true; corpo.frustumCulled = false; g.add(corpo);
@@ -17,7 +17,7 @@ export function criarPassaro() {
   const bc = A(meio(1), mat('#1b1c22', .35, .8)), bb = A(meio(-1), mat('#24252b', .4, .8)); bc.position.x = bb.position.x = .55;
   const olhos = [1, -1].map(s => { const e = new THREE.Group(); e.position.set(.24, .15, s * .58); cab.add(e); A(new THREE.SphereGeometry(.155, 28, 20), mat('#f1f0ea', .25, 1), e); const i = A(new THREE.SphereGeometry(.105, 24, 16), mat('#3a1c08', .3, 1), e); i.position.set(.045, 0, s * .075); const p = A(new THREE.SphereGeometry(.068, 20, 14), mat('#060505', .15, 1), e); p.position.set(.062, 0, s * .125); const b = new THREE.Mesh(new THREE.SphereGeometry(.018, 8, 8), new THREE.MeshBasicMaterial({ color: '#fff' })); b.position.set(.09, .04, s * .185); e.add(b); const l = A(new THREE.SphereGeometry(.178, 28, 16, 0, 6.2832, 0, 1.45), mat('#113f78', .7, .1), e); return { l, s }; });
   // crista
-  const pn = new THREE.SphereGeometry(1, 14, 10); const crista = []; for (let i = 0; i < 2; i++) { const q = A(new THREE.SphereGeometry(1, 24, 16).translate(0, .8, 0), mat(i ? '#19518c' : '#2263a3', .75, 0)); q.position.set(.16 - .32 * i, .58 - .05 * i, i ? .05 : -.05); q.scale.set(.13, .33 - i * .04, .06); crista.push(q); }
+  const pn = new THREE.SphereGeometry(1, 14, 10); const crista = []; for (let i = 0; i < 2; i++) { const q = A(new THREE.SphereGeometry(1, 24, 16).translate(0, .8, 0), mat(i ? '#19518c' : '#2263a3', .75, 0)); q.position.set(.10 - .30 * i, .62 - .05 * i, i ? .05 : -.05); q.scale.set(.14, .47 - i * .06, .06); crista.push(q); }
   // asas dobradas: fileiras de penas
   const asas = [1, -1].map(s => { const w = new THREE.Group(); g.add(w); const cores = ['#1a5594', '#164a84', '#6f7780', '#103b6c', '#c3c9cd']; let n = 0; for (let f = 0; f < 5; f++) for (let k = 0; k < 9; k++) { const q = A(pn, mat(cores[(f === 2 && k % 2) ? 2 : f === 3 && k > 6 ? 4 : f % 2 ? 1 : (k % 4 === 3 ? 3 : 0)], .75, 0), w); const L = .46 + f * .12; q.scale.set(L, .24 - f * .012, .045); q.position.set(-.75 + k * .34 + f * .28, .62 - f * .24 - k * .05, s * (.02 - f * .012 + (n++ % 2) * .012 + .10 * Math.sin((k + 1) / 10 * Math.PI))); q.rotation.z = -.20 - f * .03; } return { w, s }; });
   const cauda = [0, 1, 2, 3, 4].map(i => { const q = A(pn, mat(i % 2 ? '#103b6c' : '#1a5594', .75, 0), g); q.scale.set(1.6, .05, .24); return q; });
@@ -33,7 +33,8 @@ export function criarPassaro() {
     const R = [.10, .60, 1.22, 1.42, 1.02, .56, .42, .76, .05], NS = R.length - 1, UC = (NS - 1) / NS, T = new THREE.Vector3(), N = new THREE.Vector3(), P = new THREE.Vector3();
     for (let i = 0; i < NU; i++) {
       const u = i / (NU - 1), a = u * NS, k = Math.min(NS - 1, Math.floor(a)), f = a - k; cv.getPoint(u, P); cv.getTangent(u, T); N.set(T.y, -T.x, 0);
-      let r = i === 0 ? 0 : lerp(R[k], R[k + 1], f * f * (3 - 2 * f)); if (u > UC) { const q = (u - UC) / (1 - UC); r = .76 * Math.sqrt(Math.max(0, 1 - q * q)); }
+      let r = i === 0 ? 0 : lerp(R[k], R[k + 1], f * f * (3 - 2 * f)); if (k === NS - 2) { const d = (1 - f) * 1.35, es = .78 * Math.sqrt(Math.max(0, 1 - Math.pow(d / .84, 2))), tu = lerp(R[k], .44, suave(0, .45, f)), h = clamp(.5 + .5 * (es - tu) / .16); r = lerp(tu, es, h) + .16 * h * (1 - h); }
+      if (u > UC) { const q = (u - UC) / (1 - UC); r = .78 * Math.sqrt(Math.max(0, 1 - q * q)); }
       for (let j = 0; j < NV; j++) {
         const an = j / (NV - 1) * Math.PI * 2 - Math.PI, cy = Math.cos(an), sz = Math.sin(an);
         const lin = u * 46, col = an / 6.2832 * 20 + (Math.floor(lin) % 2) * .5, fx = lin - Math.floor(lin), fy = (col - Math.floor(col) - .5) * 2, esc = u < .8 ? .016 * r * (1 - fx) * (1 - fy * fy) * (1 - suave(.7, .8, u)) : 0;

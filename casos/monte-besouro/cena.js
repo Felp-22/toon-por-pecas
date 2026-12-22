@@ -48,7 +48,7 @@ const CAM = [
   K(T.agora + .30, 6, 6, 10.4, .34, 1.62, 0, 42), K(T.bico, 11, 6, 9.8, .30, 1.55, 0, 42), K(T.quica + .35, 16, 7, 9.4, .24, 1.50, 0, 42),
   K(T.mas + .22, 34, 9, 7.9, -.42, .95, 0, 42), K(T.asas, 41, 9, 7.6, -.44, .98, 0, 42), K(T.levanta + .30, 26, 17, 6.8, -.30, .85, 0, 42), K(T.entao2 - .02, 18, 24, 5.0, -.05, .62, 0, 42),
   K(T.capas + .02, -8, 80, 6.8, .0, .55, 0, 40, 58, .075), K(T.fecham - .1, 0, 86, 6.4, .0, .55, 0, 40, 82, .075), K(T.travam + .15, 0, 86, 6.2, -.02, .55, 0, 40, 96, .072), K(T.quebra - .02, 0, 85, 6.5, .0, .55, 0, 40, 103, .055),
-  K(T.quebra + .52, 48, 20, 7.0, -.22, .62, 0, 42, 0), K(DUR, 54, 14, 6.4, -.22, .68, 0, 42, 0)];
+  K(T.quebra + .52, 48, 20, 7.0, -.22, .62, 0, 42, 0), K(T.quebra + .60, 48.6, 19.8, 6.95, -.22, .62, 0, 42, 0), K(DUR, 49.6, 19.2, 6.8, -.22, .68, 0, 42, 0)];
 const campo = (n) => trilha(CAM.map(k => [k.t, k[n]]));
 const cam = Object.fromEntries(['giro', 'alt', 'dist', 'ax', 'ay', 'az', 'fov', 'rolo', 'sobe'].map(n => [n, campo(n)]));
 
@@ -59,6 +59,7 @@ const pisc = [T.pousa + .02, T.entao + .55, T.c1 + .02, T.c2 + .02, T.c3 + .02, 
 const pancada = (t, t0, d = .28) => t < t0 ? 0 : suave(0, .035, t - t0) * Math.exp(-(t - t0) / d * 4.2) * Math.cos((t - t0) / d * 8);
 
 const BICADAS = [T.agora + .42, (T.agora + .42 + T.bica) / 2, T.bica, (T.bica + T.bico) / 2, T.bico, (T.bico + T.quica) / 2, T.quica];
+const encolhe = (tau) => tau > T.pousa ? lerp(1, .42, suave(T.esmaga - .205, T.esmaga - .115, tau)) : 1;
 let sBes = 0, sombraCarro = 0;
 const TOPO = ALTURA + GROSSA.H; // topo da casca grossa
 function montar(t) {
@@ -74,8 +75,8 @@ function montar(t) {
   sobe -= .18 * pancada(tau, T.pousa, .58);
   for (const [q, f] of [[T.c1, .07], [T.c2, .07], [T.c3, .11], ...BICADAS.map(q => [q, q === T.quica ? .085 : .06])]) sobe -= f * Math.max(0, pancada(t, q, .26));
   // tentativa de voo: sobe pouco, treme e cai duas vezes
-  const forca = suave(T.quebra + .50, T.quebra + .60, t) * (1 - suave(T.quebra + .92, T.quebra + 1.0, t)); incl += .032 * forca * Math.sin(t * 58); sobe += .06 * forca;
-  const abre = .075 * forca * (.55 + .45 * Math.sin(t * 46)) + (1 + .16 * pancada(t, T.asas + .02, .5) + .18 * pancada(t, T.levanta + .16, .5)) * volta(T.mas + .02, T.mas + .36, t, 1.2) * (1 - suave(T.entao2 - .02, T.capas - .05, t)), bate = suave(T.mas + .30, T.mas + .50, t) * (1 - suave(T.levanta + .20, T.levanta + .42, t));
+  const TENTA = [T.quebra + .50, T.quebra + .80], forca = TENTA.reduce((s, q) => s + suave(q, q + .16, t) * (1 - cai(q + .17, q + .22, t)), 0); sobe += .05 * forca - TENTA.reduce((s, q) => s + .07 * pancada(t, q + .22, .22), 0); incl += .05 * forca;
+  const abre = .28 * forca + (1 + .16 * pancada(t, T.asas + .02, .5) + .18 * pancada(t, T.levanta + .16, .5)) * volta(T.mas + .02, T.mas + .36, t, 1.2) * (1 - suave(T.entao2 - .02, T.capas - .05, t)), bate = suave(T.mas + .30, T.mas + .50, t) * (1 - suave(T.levanta + .20, T.levanta + .42, t));
   const voo = (a, b, h) => h * suave(a, a + (b - a) * .55, t) * (1 - cai(b - .19, b, t));
   const v1 = voo(T.tanto - .10, T.asas + .02, .60), v2 = voo(T.asas + .38, T.levanta + .16, .36); const agacha = (q) => suave(q - .17, q - .05, t) * (1 - suave(q - .03, q + .05, t)); sobe += v1 + v2 - .11 * (agacha(T.tanto - .06) + agacha(T.asas + .42)); const arV = clamp((v1 + v2) / .16);
   incl += .16 * arV + .012 * Math.sin(t * 61) * bate; rola += .05 * arV * Math.sin(t * 9);
@@ -91,10 +92,10 @@ function montar(t) {
   const vao = t < T.entao2 ? 0 : .185 * suave(T.entao2 + .10, T.capas + .04, t) * lerp(1, .42, suave(T.fecham - .05, T.travam - .20, t)) * (1 - cai(T.travam - .16, T.travam, t));
   const creme = suave(T.capas - .1, T.capas + .2, t) * (1 - .45 * suave(T.travam + .05, T.travam + .35, t)) * (1 - suave(T.quebra - .30, T.quebra - .02, t));
   let pisca = 0; for (const p of pisc) pisca = Math.max(pisca, 1 - Math.min(1, Math.abs(t - p - .05) / .085)); pisca = suave(.05, .75, pisca);
-  if (tau > T.esmaga - .24 && t < REB1) pisca = Math.max(suave(T.esmaga - .24, T.esmaga - .16, tau) * (1 - suave(T.esmaga - .02, T.esmaga + .02, tau)), 0);
+  if (tau > T.esmaga - .24 && t < REB1) pisca = suave(T.esmaga - .24, T.esmaga - .16, tau) * (1 - suave(REB1 - .14, REB1 - .02, t));
   const triste = suave(T.levanta + .2, T.levanta + .4, t) * (1 - suave(T.entao2 - .02, T.entao2 + .12, t)); pisca = Math.max(pisca, .30 * triste);
   const susto = suave(T.esmaga - .75, T.esmaga - .5, tau) * (t < REB1 ? 1 : 0) + (tau < T.pousa ? 1 : 0) + suave(T.agora, T.agora + .2, t) * (1 - suave(T.quica + .3, T.mas, t)) + suave(T.capas, T.fecham, t);
-  const kPneu = (() => { if (t >= REB1) return 1; const xx = d + (tau - T.esmaga) * VEL + 1.2; let l = 9; for (const e of [0, -26]) { const dx = Math.max(0, Math.abs(xx + e - (d - .1)) - 1.15); if (dx < RODA) l = Math.min(l, RODA - Math.sqrt(RODA * RODA - dx * dx)); } return tau > T.esmaga - .02 ? .13 : clamp(l / 1.02, .13, 1); })();
+  const kPneu = (() => { if (t >= REB1) return 1; const xx = d + (tau - T.esmaga) * VEL + 1.2; let l = 9; for (const e of [0, -26]) { const dx = Math.max(0, Math.abs(xx + e - (d - .1)) - 1.15); if (dx < RODA) l = Math.min(l, RODA - Math.sqrt(RODA * RODA - dx * dx)); } return tau > T.esmaga - .02 ? .13 : Math.min(encolhe(tau), clamp(l / 1.02, .13, 1)); })();
   if (t < REB1) { const meio = kPneu < .999 && kPneu > .131 ? 1 : 0; incl += .20 * meio; sobe -= .12 * suave(T.esmaga - .24, T.esmaga - .15, tau) * (1 - suave(T.esmaga, T.esmaga + .02, tau)); }
   sombraCarro = t < REB1 && tau > T.pousa ? suave(-10.5, -5.5, (tau - T.esmaga) * VEL) * (1 - suave(32, 38, (tau - T.esmaga) * VEL)) : 0;
   besouro.pose({ olhoAlt: Math.min(4.2, 1 / kPneu), tempo: t, x, y: alturaQ, sobe, inclina: incl, rola, giro, dist: d, ar: Math.max(ar, arV), pende: tau < T.pousa ? pendeQ : arV, grossa: g, dentes, creme, abre, vao, asa: suave(.25, .8, abre) * (1 - suave(T.levanta + .5, T.entao2 + .05, t)), bate: bate * .55 * Math.sin(t * 2 * Math.PI * 10.5) + .1,
@@ -102,7 +103,7 @@ function montar(t) {
   /* carro e esmagamento: a altura livre debaixo do pneu manda na altura do bicho */
   const xr = d + (tau - T.esmaga) * VEL + 1.2; carro.g.visible = t < REB1 && tau > T.pousa; carro.pose(xr);
   let livre = 9; for (const e of [0, -26]) { const dx = Math.max(0, Math.abs(xr + e - (d - .1)) - 1.15); if (dx < RODA) livre = Math.min(livre, RODA - Math.sqrt(RODA * RODA - dx * dx)); }
-  const alt = 1.02; let k = 1; if (t < REB1) { k = clamp(livre / alt, .13, 1); if (tau > T.esmaga - .02) k = .13; }
+  const alt = 1.02; let k = 1; if (t < REB1) { k = Math.min(encolhe(tau), clamp(livre / alt, .13, 1)); if (tau > T.esmaga - .02) k = .13; }
   const am = 1 - k; besouro.raiz.scale.set(1 + .22 * am, k, 1 + .22 * am); besouro.raiz.position.set(-d * .22 * am, .004 * am, 0);
   gosma.pose(t < REB1 ? tau - T.esmaga + .055 : 0, d);
   /* pássaro */
