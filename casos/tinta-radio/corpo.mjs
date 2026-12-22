@@ -16,6 +16,8 @@ export function tronco(x,o={}){const R=o.roupa||ROUPA,s=Math.sin(rad(o.yaw||0)),
       for(const q of[-60,-20,28,70])pincelada(x,[[q+d*.6,580],[q*1.2,700],[q*1.5,960]],rgba(R.aventalS,.6),7,.05,.6)
       const r=rnd(5);for(let i=0;i<16;i++){elipse(x,-70+r()*150+d*.8,410+r()*230,1.5+r()*4,1.2+r()*3);x.fillStyle=rgba('#c4e39a',.6);x.fill()}}})
     forma(x,[[-122+d*.5,548],[d*.5,562],[122+d*.5,548],[126+d*.5,582],[d*.5,598],[-126+d*.5,582]],{cor:R.aventalS,lw:3.4})}
+  gola(x,o)}
+export function gola(x,o={}){const R=o.roupa||ROUPA,d=Math.sin(rad(o.yaw||0))*26
   // gola marinheiro
   for(const l of[-1,1])forma(x,[[l*46,204,1],[l*92,228],[l*126,282],[l*104,322,1],[l*50+d*.6,300],[d,330,1],[l*10+d*.8,262]],{cor:l<0?R.gola:mix(R.gola,'#8f8a86',.35),lw:3.6,dentro:x=>{traco(x,[[l*98,236],[l*114,280],[l*98,310],[l*52+d*.6,289],[d+l*4,316]],rgba(R.lenco,.75),3)}})
   forma(x,[[d-16,318],[d+16,318],[d+19,344],[d-19,344]],{cor:R.lenco,lw:3.2});forma(x,[[d-12,342],[d-34,412],[d-10,404],[d-1,352]],{cor:mix(R.lenco,'#ffffff',.12),lw:3.2});forma(x,[[d+12,342],[d+30,418],[d+8,406],[d+1,352]],{cor:R.lenco,lw:3.2})}

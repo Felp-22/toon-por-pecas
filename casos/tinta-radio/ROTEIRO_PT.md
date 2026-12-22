@@ -27,7 +27,7 @@
 |O pincel era afinado na boca, por orientação da empresa|[Wikipedia](https://en.wikipedia.org/wiki/Radium_Girls), [NIST](https://www.nist.gov/blogs/taking-measure/new-jerseys-radium-girls-and-nist-trained-scientist-who-came-their-aid)|
 |O gerente, Savoy, disse que não era perigoso|Fala registrada por [Kate Moore](https://www.buzzfeed.com/authorkatemoore/the-light-that-does-not-lie)|
 |Ela saiu da fábrica em 1920 e só depois perdeu dentes|[Wikipedia](https://en.wikipedia.org/wiki/Grace_Fryer), [HistoryNet](https://www.historynet.com/glow-dark-tragedy)|
-|Instrutores engoliam um pouco da tinta para mostrar que era inofensiva|[NIST](https://www.nist.gov/blogs/taking-measure/new-jerseys-radium-girls-and-nist-trained-scientist-who-came-their-aid)|
+|Instrutores engoliam um pouco da tinta para mostrar que era inofensiva|[ORAU](https://orau.org/blog/history/radium-girls-the-health-scandal-of-radium-dial-painters-in-the-1920s-and-1930s.html)|
 
 ## O que é encenação
 O chefe provando a tinta junta duas coisas documentadas: a fala do gerente e a demonstração dos instrutores. Não há registro de que tenha sido a mesma pessoa. A cena do quarto junta relatos das pintoras em geral na figura de Grace. A caveira no espelho e os dentes acesos são imagem, não registro. As fontes falam de ossos com rádio que brilhavam, não de dentes. O rosto do chefe e o das colegas são inventados.

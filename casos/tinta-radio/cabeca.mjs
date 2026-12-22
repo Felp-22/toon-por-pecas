@@ -3,7 +3,7 @@ import {pincelObjeto} from './corpo.mjs'
 import {INK,lerp,cl,rad,rnd,mix,rgba,linear,radial,forma,traco,pincelada,membro,mancha,elipse,curva,amostra} from './base.mjs'
 export const PELE={claro:'#fbe0c6',base:'#f2c7a4',sombra:'#cf8f6c',fundo:'#a4614a',rubor:'#e0705c',linha:'#4a261b'}
 export const DOENTE={claro:'#eadfce',base:'#d9c3ab',sombra:'#a98a78',fundo:'#7c5c55',rubor:'#b98a80',linha:'#3b2622'}
-export const ROSTO={larg:[85,94,97,96,84,61,31],ys:[-92,-40,-4,36,82,114,142],queixo:148,olho:23,olhoL:12.6,olhoA:16,iris:'#7a5326',iris2:'#c99a4e',nariz:1,boca:14,labio:'#c4554d',labio2:'#e07f70',cilio:1,sobr:'#3f2216',sobrL:6.5}
+export const ROSTO={larg:[85,94,97,96,84,61,31],ys:[-92,-40,-4,36,82,114,142],queixo:148,olho:23,olhoL:13.2,olhoA:17,iris:'#7a5326',iris2:'#c99a4e',nariz:1,boca:14,labio:'#c4554d',labio2:'#e07f70',cilio:1,sobr:'#3f2216',sobrL:5.6}
 const E0={yaw:0,pitch:0,lid:0,look:[0,0],brow:0,worry:0,smile:0,open:0,wide:0}
 export function projetor(e){const Y=rad(e.yaw),Pp=rad(e.pitch);return(a,y,r=1)=>{const t=rad(a)+Y;return[100*r*Math.sin(t),y*Math.cos(Pp)+100*r*Math.cos(t)*Math.sin(Pp)*.62]}}
 export function contornoRosto(e,R=ROSTO){const s=Math.sin(rad(e.yaw)),py=Math.sin(rad(e.pitch))*46,K=[.02,.06,.03,.1,.2,.3,.36],o=[]
@@ -38,7 +38,7 @@ export function rosto(x,e0,C=PELE,R=ROSTO,op={}){
   pincelada(x,[P(-3.4,63,1.1),[nb[0],nb[1]+2.5],P(3.4,63,1.1)],rgba(C.linha,.75),2.2,.1,.1)
   for(const l of[-1,1])olho(x,e,P,C,R,l,op)
   boca(x,e,P,C,R,op)
-  if(op.pinta){const p=P(17*-Lz,72,1);elipse(x,p[0],p[1],1.9,1.9);x.fillStyle='#5b2c1f';x.fill()}
+  if(op.pinta){const p=P(-18,70,1);elipse(x,p[0],p[1],1.9,1.9);x.fillStyle='#5b2c1f';x.fill()}
   return{B,P,tip}}
 function olho(x,e,P,C,R,l,op){
   const s=Math.sin(rad(e.yaw)),i=P(l*(R.olho-R.olhoL+1),3,.98),o=P(l*(R.olho+R.olhoL+2),-2.5,.98),m=P(l*(R.olho+1),0,.99)
@@ -78,7 +78,7 @@ function boca(x,e,P,C,R,op){
   mancha(x,mid[0]-3,mid[1]+dn+6.5,8,2.6,'#ffffff',.5)
   pincelada(x,li,'#5a1c18',2.7,.5,.5);if(op_>.02)pincelada(x,li2,'#5a1c18',2,.4,.4)
   for(const[c,l]of[[cl1,-1],[cr,1]])pincelada(x,[[c[0]-l*1.5,c[1]-1],[c[0]+l*2.6,c[1]-2-sm*2.5]],rgba(C.linha,.8),2.4,.6,.2)
-  if(sm>.35)for(const l of[-1,1]){const a=P(l*(b+9),70,1),d=P(l*(b+12),90,.98);pincelada(x,[a,[a[0]+l*5,(a[1]+d[1])/2],d],rgba(C.linha,.32*sm),2.2,.1,.1)}}
+  if(op.vinco&&sm>.35)for(const l of[-1,1]){const a=P(l*(b+9),70,1),d=P(l*(b+12),90,.98);pincelada(x,[a,[a[0]+l*5,(a[1]+d[1])/2],d],rgba(C.linha,.32*sm),2.2,.1,.1)}}
 // ---------- cabelo da Grace: volume alto, coque atrás e fios soltos ----------
 export const CAB={base:'#4a2416',claro:'#8c4a28',escuro:'#22100b',brilho:'#d98a4c'}
 export function linhas(e){const P=projetor(e),s=Math.sin(rad(e.yaw)),py=Math.sin(rad(e.pitch))*34
@@ -88,10 +88,11 @@ export function linhas(e){const P=projetor(e),s=Math.sin(rad(e.yaw)),py=Math.sin
   const rx=121,ry=122
   A.forEach((a,i)=>{const r=rad(a),b=1+.018*Math.sin(i*2.1);S.push([cx+rx*b*Math.cos(r),-62+ry*b*Math.sin(r)*1.06+py])})
   return{H,S,cx,py,s,P}}
-export function cabeloTras(x,e,C=CAB,op={}){const{cx,s,py}=linhas(e)
-  forma(x,[[cx-108,-70],[cx-108,0],[cx-96,58],[cx-66,92],[cx,100],[cx+66,92],[cx+96,58],[cx+108,0],[cx+108,-70],[cx,-120]],{cor:C.escuro,linha:INK,lw:3.6})
+export function cabeloTras(x,e,C=CAB,op={}){const{cx,s,py}=linhas(e),bob=op.bob?26:0
+  forma(x,[[cx-108,-70],[cx-108-bob*.3,0],[cx-96-bob,58+bob],[cx-66-bob*1.6,92+bob*1.6],[cx,100],[cx+66+bob*1.6,92+bob*1.6],[cx+96+bob,58+bob],[cx+108+bob*.3,0],[cx+108,-70],[cx,-120]],{cor:C.escuro,linha:INK,lw:3.6})
   // o pincel espetado no coque é a marca da Grace
   if(op.marca){x.save();x.translate(cx-s*46-84,-176+py*1.3);x.rotate(1.27);x.scale(1.05,1.05);pincelObjeto(x,1,'#b8f58c',200);x.restore()}
+  if(op.bob)return
   // coque
   const bx=cx-s*46,by=-196+py*1.3;forma(x,[[bx-48,by+16],[bx-44,by-20],[bx-10,by-42],[bx+30,by-34],[bx+50,by-4],[bx+42,by+28]],{cor:radial(x,bx-14,by-16,4,64,C.claro,C.base,C.escuro),lw:3.6,dentro:x=>{for(let i=0;i<9;i++){x.beginPath();x.ellipse(bx+4,by+8,10+i*5.4,6+i*5,-.4,Math.PI*.9,Math.PI*2.05);x.strokeStyle=rgba(i%2?C.escuro:C.claro,.55);x.lineWidth=2;x.stroke()}}})}
 const LIN=(A,u)=>{const f=u*(A.length-1),i=Math.min(A.length-2,Math.floor(f)),t=f-i,g=j=>A[cl(j,0,A.length-1)],a=g(i-1),b=g(i),c=g(i+1),d=g(i+2);return[0,1].map(k=>.5*((2*b[k])+(-a[k]+c[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t*t+(-a[k]+3*b[k]-3*c[k]+d[k])*t*t*t))}
@@ -109,6 +110,7 @@ export function cabeloFrente(x,e,C=CAB,op={}){const L=linhas(e),{H,S}=L,Lz=op.lu
     x.save();x.filter='blur(7px)';pincelada(x,Lz<0?b.slice(0,15):b.slice(6),rgba(C.brilho,.7),20,.02,.02);x.restore()
     for(const f of fios(e,26,11)){const a=f.P[1],b=f.P[2];pincelada(x,[a,b],rgba(C.brilho,.12+.25*f.r),2,.1,.1)}
   }})
+  if(op.fita){const b=[];for(let i=0;i<=18;i++){const u=.03+i/18*.94,h=LIN(H,u),z=LIN(S,u);b.push([lerp(h[0],z[0],.42),lerp(h[1],z[1],.42)])}x.beginPath();curva(x,b,false);x.strokeStyle=INK;x.lineWidth=21;x.stroke();x.strokeStyle=op.fita;x.lineWidth=14;x.stroke();x.strokeStyle='rgba(255,255,255,.25)';x.lineWidth=3;x.stroke()}
   // fios soltos nas têmporas
   const P=L.P;for(const l of[-1,1]){const a=P(l*70,-8,1.0);if(Math.abs(a[0])<60)continue;pincelada(x,[a,[a[0]+l*7,a[1]+30],[a[0]+l*2,a[1]+62],[a[0]+l*9,a[1]+88+(op.solto||0)*30]],C.base,4.6,.6,.05);pincelada(x,[[a[0]-l*2,a[1]+4],[a[0]-l*3,a[1]+34],[a[0]+l*3,a[1]+58]],C.claro,2.6,.6,.05)}
   if(op.solto)for(const[u,d]of[[.34,-1],[.55,1],[.7,1]]){const h=LIN(H,u);pincelada(x,[h,[h[0]+d*12,h[1]+14],[h[0]+d*9,h[1]+44]],C.base,3,.6,.05)}}

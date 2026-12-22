@@ -5,7 +5,7 @@ import * as K from './cabeca.mjs';import {PELE,CAB} from './cabeca.mjs';import *
 export function perfil(x,e={},op={}){const C=op.pele||PELE,o=e.open||0,q=e.bico||0,lid=e.lid??.45,br=e.brow||0,ta=op.luzVerde||0
   const dq=q*4.5,do_=o*7
   const lb=[[92,62],[95+dq*.4,70],[103+dq,78-do_*.4],[104+dq,84-do_*.6],[91+dq*.5,88-do_*.7]],li=[[91+dq*.5,89+do_*.5],[102+dq,93+do_],[101+dq,101+do_],[92+dq*.3,108+do_*.8]]
-  const F=[[30,-118],[62,-100],[82,-64],[87,-34],[80,-8],[92,16],[108,36],[118,48],[112,58],[97,60],...lb.slice(1),...li,[93,122+do_*.6],[92,136+do_*.6],[78,152+do_*.6],[50,156+do_*.4],[14,140],[-22,116],[-36,70],[-40,0],[-20,-80]]
+  const F=[[30,-118],[62,-100],[82,-64],[87,-34],[80,-8],[92,16],[108,36],[118,48],[112,58],[97,60],...lb.slice(1),...li,[91,120+do_*.6],[89,132+do_*.6],[75,146+do_*.6],[47,149+do_*.4],[12,134],[-22,116],[-36,70],[-40,0],[-20,-80]]
   // pescoço
   forma(x,[[40,150],[30,190],[32,240],[60,330,1],[-150,330,1],[-104,240],[-92,160],[-86,60]],{cor:linear(x,-90,0,60,0,C.sombra,C.base,C.sombra),linha:C.linha,lw:3.2,dentro:x=>{mancha(x,10,160,90,54,C.fundo,.8);pincelada(x,[[-30,130],[-6,200],[22,262]],rgba(C.fundo,.45),6,.1,.1)}})
   // ombro e gola
@@ -13,7 +13,7 @@ export function perfil(x,e={},op={}){const C=op.pele||PELE,o=e.open||0,q=e.bico|
   forma(x,[[-112,224],[-40,250],[30,238],[62,222],[96,262],[104,316],[60,330],[-30,318],[-130,322],[-146,262]],{cor:linear(x,100,220,-140,320,B.ROUPA.gola,mix(B.ROUPA.gola,'#7f8a90',.4)),lw:3.4,dentro:x=>traco(x,[[92,268],[92,304],[56,318],[-30,306],[-124,308]],rgba(B.ROUPA.lenco,.8),2.8)})
   forma(x,F,{cor:linear(x,110,-60,-40,120,C.claro,[.5,C.base],[1,C.sombra]),linha:C.linha,lw:3.4,dentro:x=>{
     mancha(x,46,60,34,26,C.rubor,.42);mancha(x,-20,110,80,50,C.fundo,.4);mancha(x,60,-12,34,26,C.sombra,.45);mancha(x,96,30,14,24,'#fff4e4',.5);mancha(x,74,132+do_*.6,20,14,C.claro,.7);mancha(x,84,112+do_*.6,16,6,C.sombra,.55)
-    const r=rnd(3);for(let i=0;i<9;i++){elipse(x,52+r()*36,28+r()*22,1.1+r(),1.1+r());x.fillStyle=rgba('#b0673f',.4);x.fill()}
+    elipse(x,64,72,2,2);x.fillStyle='#5b2c1f';x.fill()
     if(ta){x.globalCompositeOperation='screen';mancha(x,104,90,62,62,'#7cff4e',.75*ta);x.globalCompositeOperation='source-over'}}})
   // lábios
   const Lu=mix('#c4554d','#62dc34',ta),Ll=mix('#e07f70','#c4ff78',ta),cant=[70-q*-6,87+(e.smile||0)*-4]
@@ -34,7 +34,7 @@ export function perfil(x,e={},op={}){const C=op.pele||PELE,o=e.open||0,q=e.bico|
   forma(x,H,{cor:linear(x,90,-160,-140,60,CAB.claro,[.4,CAB.base],[1,CAB.escuro]),lw:3.6,dentro:x=>{const r=rnd(5);for(let i=0;i<70;i++){const u=i/69,h=[lerp(72,-40,Math.pow(u,1.0)),lerp(-90,84,u)+Math.sin(u*3)*-14],j=.6+r()*.5;pincelada(x,[h,[h[0]-70*j,h[1]-62+u*40],[-132+r()*20,-50+u*60-r()*50]],rgba(r()>.55?CAB.claro:CAB.escuro,.3+.4*r()),2.6+r()*2,.2,.1)}
     x.filter='blur(6px)';pincelada(x,[[54,-128],[0,-140],[-60,-112]],rgba(CAB.brilho,.7),18,.05,.05);x.filter='none'}})
   forma(x,[[-120,-120],[-168,-150],[-196,-110],[-186,-60],[-148,-50]],{cor:radial(x,-160,-112,4,60,CAB.claro,CAB.base,CAB.escuro),lw:3.6,dentro:x=>{for(let i=0;i<8;i++){x.beginPath();x.ellipse(-150,-96,8+i*6,8+i*6,0,2,5);x.strokeStyle=rgba(i%2?CAB.escuro:CAB.claro,.5);x.lineWidth=2;x.stroke()}}})
-  for(const P of[[[78,-96],[92,-88],[96,-70]],[[70,-90],[80,-74],[78,-58]],[[84,-122],[98,-116],[106,-100]],[[50,-76],[56,-62],[52,-44]],[[-20,60],[-14,80],[-22,100]]])pincelada(x,P,CAB.base,3,.7,.05)
+  for(const P of[[[50,-76],[56,-62],[52,-44]],[[66,-86],[72,-74],[70,-62]],[[-20,60],[-14,80],[-22,100]]])pincelada(x,P,CAB.base,3,.7,.05)
   pincelada(x,[[16,-44],[10,10],[22,52],[12,96]],CAB.base,4.6,.6,.05);pincelada(x,[[12,-30],[4,20],[12,60]],CAB.claro,2.6,.6,.05)}
 // ---------- nuca e ombros, de costas ----------
 const NUCA=[[-30,104],[-78,84],[-110,30],[-120,-46],[-102,-116],[-56,-158],[0,-170],[56,-158],[102,-116],[120,-46],[110,30],[78,84],[30,104]]
@@ -75,7 +75,7 @@ export function chefeCabeca(x,e,op={}){const f={yaw:0,pitch:0,lid:0,look:[0,0],b
   // cocuruto
   const top=[[-96+s*8,-40],[-94-s*4,-96],[-62-s*14,-146],[-s*20,-164],[62-s*14,-146],[94-s*4,-96],[96+s*8,-40]]
   forma(x,[...top,[0,-20]],{cor:linear(x,Lz*95,-60,-Lz*100,90,PC.claro,[.45,PC.base],[1,PC.sombra]),linha:PC.linha,lw:3.6,dentro:x=>{mancha(x,Lz*34-s*10,-118,34,16,'#ffffff',.6,-.3)}})
-  const B=K.contornoRosto(f,CHEFE);x.save();x.beginPath();x.rect(-200,-48,400,400);x.clip();K.rosto(x,f,PC,CHEFE,{luz:Lz,rubor:.5,careca:1,...op});traco(x,B.slice(0,5),PC.linha,3.6);traco(x,B.slice(-5),PC.linha,3.6);x.restore()
+  const B=K.contornoRosto(f,CHEFE);x.save();x.beginPath();x.rect(-200,-48,400,400);x.clip();K.rosto(x,f,PC,CHEFE,{luz:Lz,rubor:.5,careca:1,vinco:1,...op});traco(x,B.slice(0,5),PC.linha,3.6);traco(x,B.slice(-5),PC.linha,3.6);x.restore()
   for(const y of[-66,-80]){pincelada(x,[P(-34,y+4,1),P(0,y-2,1),P(34,y+4,1)],rgba(PC.fundo,.4),2.8,.05,.05)}
   // fios penteados por cima da careca
   for(let i=0;i<6;i++)pincelada(x,[[-90-s*4+i*2,-92-i*7],[-30-s*16,-142-i*3.2],[50-s*14,-138-i*4+i*2],[80-s*4,-112+i*3]],rgba(i%2?G.e:G.b,.75),3,.5,.05)
