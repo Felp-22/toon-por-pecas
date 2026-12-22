@@ -66,6 +66,8 @@ Efeito nos próximos vídeos (candidatos a subir para o núcleo quando um segund
 
 Como o trabalho foi dividido: três desenhistas em paralelo (modelo fable), cada um com arquivos próprios (planos 4 a 6; 7, 8 e 12; 9 a 11 e acabamento de 13 a 15), mais o produtor (página, voz, peças comuns, planos 13 a 17).
 
+Revisão da prévia (22/12): um revisor independente viu a prévia 540x960 e apontou 8 itens; 7 foram corrigidos no mesmo dia (narina sem tempo de tela, camelo apagado, "dias" que pareciam piscada, poça fora da área segura, sol acima do limite do topo, corcova num pulo, peça solta no nariz). O que ficou: os planos 1 e 3 (já aprovados no trecho) mostram o bicho em tamanhos diferentes. Lição para os próximos vídeos: quando a solução cai na última palavra da frase, o corte seguinte espera um pouco (`ATRASO` em `fazer_planos.py`), porque a voz natural não dá pausa entre as frases.
+
 ## O que não mudou e por quê
 
 - **Núcleo:** intocado. `python nucleo/checar_generico.py` continua passando.
