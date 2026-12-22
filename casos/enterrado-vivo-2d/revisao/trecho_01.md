@@ -38,3 +38,22 @@ Corrigido: a correia do peito escondia os joelhos; "tá bom, para" parecia riso;
 | **Média** | **6,8** | **7,5** | **8,0** |
 
 Veredito dele: "pode entregar". Depois disso ainda corrigi, sem nova nota: as duas pás juntas em 7 s, o olho que sumia na sombra da dor 10, a sombra da cadeira no fundo da cova, o olhar para os pés em "Confia", os sapatos maiores e uma piscada que parecia raiva.
+
+## Som (medido, não ouvido)
+Nenhum revisor ouviu o trecho: a nota de som fica em aberto até alguém escutar. O que foi medido no arquivo final:
+- Transcrição automática da prévia, já com efeitos e música, acertou as 10 frases: a voz se entende o tempo todo.
+- Volume -14,4 LUFS, pico -1,9 dB, sem estouro. O original está em -22,4 LUFS (mais baixo).
+- Cada ação tem o seu efeito, todos da ElevenLabs: latido, pá, desabamento, plaquinha, golpe de câmera, brilho, quatro fivelas, corda, baque da cadeira, terra, impacto da dor, sino e tique do relógio, grilos.
+- A música é própria e não repete nada do original.
+
+## Prova de que nada do original entrou
+O servidor do render só enxerga a pasta `toon-por-pecas`; `referencia` fica fora dela. A lista do que foi lido está em `previa\lidos_a.txt` e `lidos_b.txt`: 7 arquivos do caso e a fonte Poppins. O som vem de `voz\narracao.mp3`, `efeitos\*.mp3` e `previa\trilha.wav`. O original só aparece no lado a lado, sem som.
+
+## O que ainda está abaixo da referência
+1. **Luz (7,5 na última nota):** o original tem sombra mais funda no fundo da cova e um degradê suave na roupa.
+2. **Movimento do corpo:** cabeça e boca atuam bem; mãos e ombros se mexem pouco.
+3. **Boca:** abre pela força da voz, não pelo som de cada letra.
+4. **Variedade de plano:** de 11 a 19 s quase tudo é visto de frente (no original também, mas ele aproxima mais).
+
+## Como foi conferido
+Folhas a 4, 6 e 15 quadros por segundo, checagem automática dos 585 quadros (nenhum preto, nenhum solto) e linhas da área segura por cima de 7 instantes.
