@@ -45,7 +45,7 @@ export function criarPalco() {
 
   /* cena.montar(t) posiciona tudo e devolve a câmera {pos,alvo,up,fov,foco,lente}; cena.luzes(a,b) desloca as luzes */
   function quadro(cena, t, { fps = 30, obturador = 0.5, amostras = N } = {}) {
-    const fx = cena.efeitos(t); obturador *= fx.obt ?? 1;
+    const fx = cena.efeitos(t); obturador *= fx.obt ?? 1; amostras = Math.round(amostras * (fx.am ?? 1));
     mSoma.uniforms.k.value = 1 / amostras;
     renderer.setRenderTarget(soma); renderer.setClearColor(0, 0); renderer.clear();
     renderer.autoClear = true;
