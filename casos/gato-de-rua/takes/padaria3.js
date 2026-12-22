@@ -2,7 +2,7 @@
    Um plano por fala, corte seco, cor diferente por bloco. Nada fora do repositório é lido. */
 import { carregarFonte, blocosDeLegenda } from '../../../nucleo/legenda.js'; import { LEGENDA, FONTE } from '../estilo.js';
 import { criarPalco3 } from '../v3/luz.js'; import { THREE, v, mat } from '../v3/escultor.js'; import { Rua, AMB, Fatia, FZ, PX } from '../v3/rua3.js'; import { Gato, CARAS, SENTADO, EM_PE, misturar, frente, YB } from '../v3/gato3.js'; import { Ze, CARAS_ZE, PARADO } from '../v3/ze3.js';
-const Q = new URLSearchParams(location.search), RASC = +(Q.get('h') || 1920) < 1200 && !Q.get('fino') ? 1.45 : .8;
+const Q = new URLSearchParams(location.search), RASC = +(Q.get('fino') || 1.45);
 await carregarFonte(FONTE.nome, FONTE.url, FONTE.peso); const J = async (u) => (await fetch('../narracao/v2/' + u)); const FALAS = await (await J('falas.json')).json(), PAL = (await (await J('palavras_trecho.txt')).text()).trim(), BOCA = await (await J('boca.json')).json();
 const P = criarPalco3(), { W, H, camera } = P, scene = new THREE.Scene(), L = P.luzes(scene), rua = new Rua(), gato = new Gato(RASC), ze = new Ze(RASC); ze.scale.setScalar(1.5); scene.add(rua, gato, ze); const f1 = new Fatia(.105), f2 = new Fatia(.1), f3 = new Fatia(.066); scene.add(f2); gato.cab.add(f1); ze.add(f3);
 /* ---- contas ---- */

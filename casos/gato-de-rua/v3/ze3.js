@@ -50,7 +50,7 @@ const O = (sup, inf, inc, cur, olhar = [0, 0], pup = [.36, .4], curI = 0) => ({ 
 export const CARAS_ZE = {
   neutro: { rosto: {}, olhos: { E: O(40, -50, 0, 0), D: O(40, -50, 0, 0) } },
   bravo: { rosto: { sobE: [-.022, .42], sobD: [-.022, .42], big: -.5, larg: .04, curva: -6 }, olhos: { E: O(24, -36, 20, 0), D: O(24, -36, 20, 0) } },
-  grito: { rosto: { ab: 1.25, larg: .062, sobE: [-.018, .6], sobD: [-.018, .6], big: .9, boch: .2 }, olhos: { E: O(48, -52, 22, 0, [0, 0], [.2, .23]), D: O(48, -52, 22, 0, [0, 0], [.2, .23]) } },
+  grito: { rosto: { ab: 1.25, larg: .062, sobE: [-.018, .6], sobD: [-.018, .6], big: .9, boch: .2 }, olhos: { E: O(76, -52, 22, 0, [0, 0], [.2, .23]), D: O(76, -52, 22, 0, [0, 0], [.2, .23]) } },
   espia: { rosto: { sobE: [.012, -.1], sobD: [-.006, .1], larg: .03 }, olhos: { E: O(34, -44, 0, 0, [.42, 0]), D: O(34, -44, 0, 0, [.42, 0]) } },
   sonso: { rosto: { ab: .22, larg: .018, sobE: [.016, -.12], sobD: [.016, -.12], big: .5 }, olhos: { E: O(66, -30, 0, 0, [.1, .42]), D: O(66, -30, 0, 0, [.1, .42]) } },
   sono: { rosto: { ab: .9, larg: .04, sobE: [.02, -.25], sobD: [.02, -.25] }, olhos: { E: O(-12, -14, 0, -14), D: O(-12, -14, 0, -14) } },
@@ -58,7 +58,7 @@ export const CARAS_ZE = {
 export class Ze extends THREE.Group {
   constructor(h = 1) { super(); this.uR = { uRub: { value: 0 } }; const mh = pele(PINTA_ZE, this.uR); const E = (f, c, g, o) => { const e = new Escultura(f, c * h, pele(g, {}, o), PARADO); this.add(e); return e; };
     this.camisa = E(camisa, .0125, PINTA_CAMISA); this.avental = E(avental, .0095, PINTA_AVENTAL); this.alcas = E(alcas, .0065, 'vec3 pintar(vec3 r, vec4 t, float s, inout float rug){ rug=1.2; return hx(0xd8392c); }'); this.bracos = E(bracos, .0072, PINTA_PELE); this.pernas = E(pernas, .0085, PINTA_PELE); this.berm = E(bermuda, .012, PINTA_BERM); this.chin = E(chinelo, .0055, PINTA_CHI); for (const e of [this.pernas, this.berm, this.chin]) e.atualizar(PARADO);
-    this.cab = new THREE.Group(); this.cara = new Escultura(cabeca, .0058 * h, mh, {}); this.cab.add(this.cara); this.add(this.cab); const ol = { cor: '#ffffff', cor2: '#e9e2da', esp: 1.09 };
+    this.cab = new THREE.Group(); this.cara = new Escultura(cabeca, .0058 * h, mh, {}); this.cab.add(this.cara); this.add(this.cab); const ol = { cor: '#ffffff', cor2: '#e9e2da', esp: 1.09, limInf: -70 };
     this.oE = new Olho([.047, .035, .092], [.034, .038, .03], .2, mh, { ...ol, lado: -1 }); this.oD = new Olho([-.047, .035, .092], [.034, .038, .03], -.2, mh, { ...ol, lado: 1 }); this.cab.add(this.oE, this.oD);
     /* gorro de padeiro */
     const br = new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: .85 }); const gor = new Escultura(() => [cap([0, .118, -.012], [0, .165, -.016], .122, .118, { achX: 1, achZ: 1.02, k: .01 }), eli([0, .205, -.02], [.15, .062, .142], { k: .03 }), eli([.05, .235, .0], [.07, .045, .07], { k: .04 }), cx([0, .02, 0], [.3, .09, .3], .01, { k: .012, sub: 1 })], .009 * h, br, {}); gor.atualizar({}); gor.position.y = .02; gor.rotation.x = -.06; this.gorro = gor; this.cab.add(gor);

@@ -3,8 +3,8 @@ import { THREE } from './escultor.js';
 const G = Math.PI / 180;
 export class Olho extends THREE.Group {
   /* c: centro no rosto; r: raios; giro: para fora; peleMat: material da cabeça; cor: cor do globo */
-  constructor(c, r, giro, peleMat, { cor = '#ffd23a', cor2 = '#ff9d1e', fenda = 1, esp = 1.07, lado = 1 } = {}) {
-    super(); this.c = c; this.r = r; this.lado = lado; this.giro = giro; this.esp = esp; this.position.set(...c); this.rotation.y = giro;
+  constructor(c, r, giro, peleMat, { cor = '#ffd23a', cor2 = '#ff9d1e', limInf = -40, esp = 1.07, lado = 1 } = {}) {
+    super(); this.c = c; this.r = r; this.lado = lado; this.limInf = limInf; this.giro = giro; this.esp = esp; this.position.set(...c); this.rotation.y = giro;
     this.u = { uG: { value: new THREE.Vector2() }, uP: { value: new THREE.Vector2(.3, .45) }, uC: { value: new THREE.Color(cor) }, uD: { value: new THREE.Color(cor2) }, uL: { value: 0 } };
     const m = new THREE.MeshPhysicalMaterial({ roughness: .55 });
     m.onBeforeCompile = (s) => { Object.assign(s.uniforms, this.u); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vN0;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvN0=position;');
@@ -22,15 +22,15 @@ export class Olho extends THREE.Group {
   _faz(mesh, cima, borda) {
     const P = mesh.geometry.attributes, w = this.NE + 6, R = this.esp, [rx, ry, rz] = this.r; const cg = Math.cos(this.giro), sg = Math.sin(this.giro); const tl = this.globo.rotation.z;
     for (let i = 0; i <= this.NA; i++) { const al = (i / this.NA * 2 - 1) * 112 * G * (cima ? 1 : -1), e = borda(al) - (cima ? 26 : -26) * Math.cos(al); const topo = cima ? 89 : -89;
-      for (let j = 0; j < w; j++) { let el, rr = R, ink = 0; if (j < this.NE) el = topo + (e - topo) * (j / (this.NE - 1)); else { const s = cima ? -1 : 1; const T = [[-2.5, R + .02, 0], [0, R + .032, .2], [2.6, R + .03, 1], [4.8, R + .008, 1], [5.6, R - .03, 1], [5.6, .97, 1]][j - this.NE]; el = e + s * T[0]; rr = T[1]; ink = T[2]; }
+      for (let j = 0; j < w; j++) { let el, rr = R, ink = 0; if (j < this.NE) el = topo + (e - topo) * (j / (this.NE - 1)); else { const s = cima ? -1 : 1; const T = [[-2.5, R + .02, 0], [0, R + .032, .2], [2.6, R + .03, 1], [4.8, R + .008, 1], [5.6, R - .03, 1], [5.6, .97, 1]][j - this.NE]; el = e + s * T[0]; rr = T[1] + (cima && j < w - 2 ? .02 * this.fch_ : 0); ink = Math.max(T[2], j >= this.NE + 1 ? this.fch_ : 0); }
         const ce = Math.cos(el * G), Y0 = Math.sin(el * G), Z0 = Math.cos(al) * ce, tp = (cima ? 1 : -1) * 26 * G, cT = Math.cos(tp), sT = Math.sin(tp); const x = Math.sin(al) * ce * rr * rx, y = (Y0 * cT + Z0 * sT) * rr * ry, z = (Z0 * cT - Y0 * sT) * rr * rz; const k = i * w + j; P.position.setXYZ(k, x, y, z);
         P.aRep.setXYZ(k, this.c[0] + x * cg + z * sg, this.c[1] + y, this.c[2] - x * sg + z * cg); P.aTag.setXYZW(k, ink, 0, 0, 0); P.aSub.setX(k, -.01); } }
     for (const k of ['position', 'aRep', 'aTag', 'aSub']) P[k].needsUpdate = true; mesh.geometry.computeVertexNormals();
   }
   /* o: { sup, inf (graus da borda), inc (+ = bravo), cur (arco da borda), olhar:[x,y], pup:[l,a] } */
   pose(o) {
-    const L = this.lado, inf = o.inf ?? -58, sup = Math.max(o.sup ?? 45, inf + 1), inc = o.inc || 0, cur = o.cur || 0; const lim = (x) => Math.max(-86, Math.min(86, x)); const fch = Math.min(1, (sup - inf) / 14);
+    const L = this.lado, inf = o.inf ?? -58, sup = Math.max(o.sup ?? 45, inf + 1), inc = o.inc || 0, cur = o.cur || 0; const lim = (x) => Math.max(-86, Math.min(86, x)); const fch = Math.min(1, (sup - inf) / 14); this.fch_ = Math.max(0, 1 - fch * 1.6);
     const bi = (al) => lim(inf + (o.curI || 0) * Math.cos(al) + cur * (1 - fch) * Math.cos(al)); const bs = (al) => Math.max(bi(al) + 1, lim(sup - inc * L * Math.sin(al) + cur * Math.cos(al)));
-    this.sup.visible = sup < 72; this.inf.visible = inf > -70; this._faz(this.sup, true, bs); this._faz(this.inf, false, bi); const s = Math.sin(this.giro); this.u.uG.value.set(o.olhar[0] - s * .62, o.olhar[1]); this.u.uP.value.set(...(o.pup || [.3, .45]));
+    this.sup.visible = sup < 72; this.inf.visible = inf > this.limInf; this._faz(this.sup, true, bs); this._faz(this.inf, false, bi); const s = Math.sin(this.giro); this.u.uG.value.set(o.olhar[0] - s * .62, o.olhar[1]); this.u.uP.value.set(...(o.pup || [.3, .45]));
   }
 }

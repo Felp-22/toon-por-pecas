@@ -2,7 +2,7 @@
    node casos/gato-de-rua/v3/folha.mjs pagina=... t=0,1,2 (ou de=0 ate=5 passo=.5) w=360 h=640 col=5 saida=pasta/nome.jpg [am=14 proc=1]
    node casos/gato-de-rua/v3/folha.mjs fechar=1   (encerra o navegador que este script abriu) */
 import fs from 'fs'; import os from 'os'; import path from 'path'; import { spawnSync, spawn } from 'child_process'; import puppeteer from 'puppeteer-core'; import { args } from '../../../nucleo/navegador.mjs';
-const a = args(), porta = process.env.PORTA || 8793, dbg = 9793, EXE = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe'; const url = `http://127.0.0.1:${dbg}`;
+const a = args(); a.extra = (process.argv.find(x => x.startsWith('extra=')) || '').slice(6); const porta = process.env.PORTA || 8793, dbg = 9793, EXE = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe'; const url = `http://127.0.0.1:${dbg}`;
 const liga = async () => { try { return await puppeteer.connect({ browserURL: url, defaultViewport: null }); } catch { return null; } }; let b = await liga();
 if (a.fechar) { if (b) await b.close(); console.log('navegador fechado'); process.exit(0); }
 if (!b) { spawn(EXE, ['--headless=new', `--remote-debugging-port=${dbg}`, '--user-data-dir=' + path.join(os.tmpdir(), 'gato-previa'), '--no-first-run', '--ignore-gpu-blocklist', '--use-angle=d3d11', 'about:blank'], { detached: true, stdio: 'ignore' }).unref(); for (let i = 0; i < 40 && !b; i++) { await new Promise(r => setTimeout(r, 250)); b = await liga(); } }

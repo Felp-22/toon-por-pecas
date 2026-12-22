@@ -1,6 +1,8 @@
 /* Palco com luz acumulada: cada quadro é a média de várias passadas, com o sol e o céu vindo de direções diferentes.
    Dá sombra macia, sombra de contato e bordas lisas sem depender de truque de tela. */
 import * as THREE from 'three';
+/* recorte ampliado para conferir detalhe: zoom=2&rx=.25&ry=.1 (não muda nada no render) */
+const Z_ = new URLSearchParams(location.search), ZM = +(Z_.get('zoom') || 1), RX = +(Z_.get('rx') || 0), RY = +(Z_.get('ry') || 0);
 const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
 export function criarPalco3() {
   const Q = new URLSearchParams(location.search), W = +(Q.get('w') || 1080), H = +(Q.get('h') || 1920), AM = +(Q.get('am') || (H > 1000 ? 40 : 20));
@@ -36,7 +38,7 @@ export function criarPalco3() {
       const rr = Math.sqrt(h2) * (a.sol.disco ?? .06), an = h3 * 6.2832; L.sol.position.copy(F).addScaledVector(sd.clone().addScaledVector(t1, Math.cos(an) * rr).addScaledVector(t2, Math.sin(an) * rr).normalize(), 12); L.sol.color.set(a.sol.cor); L.sol.intensity = a.sol.int; L.sol.visible = a.sol.int > .001;
       const cy = .08 + .92 * Math.pow(h1, .8), sy = Math.sqrt(Math.max(0, 1 - cy * cy)), af = i * 2.39996; L.ceu.position.copy(F).add(new THREE.Vector3(Math.cos(af) * sy, cy, Math.sin(af) * sy).multiplyScalar(12)); L.ceu.color.copy(c0).lerp(c1, cy); L.ceu.intensity = a.ceu.int;
       if (a.dentro) { L.dentro.color.set(a.dentro.cor); L.dentro.position.set(...a.dentro.pos).add(new THREE.Vector3(h5 - .5, h7 - .5, h2 - .5).multiplyScalar(.35)); L.dentro.target.position.set(...a.dentro.alvo); }
-      camera.setViewOffset(W, H, vo[0] * W / 1080 + h5 - .5, vo[1] * H / 1920 + h7 - .5, W, H); camera.position.copy(p0); camera.quaternion.copy(q0);
+      camera.setViewOffset(W * ZM, H * ZM, (vo[0] * W / 1080 + RX * W) * ZM + h5 - .5, (vo[1] * H / 1920 + RY * H) * ZM + h7 - .5, W, H); camera.position.copy(p0); camera.quaternion.copy(q0);
       if (a.desfoque) { const ab = a.desfoque.abertura * Math.sqrt(h3), g = h2 * 6.2832; camera.position.addScaledVector(dx, Math.cos(g) * ab).addScaledVector(dy, Math.sin(g) * ab); camera.lookAt(p0.clone().addScaledVector(fr, a.desfoque.dist)); }
       camera.updateMatrixWorld(true); r.setRenderTarget(A); r.render(scene, camera); soma.uniforms.k.value = 1 / AM; passe(soma, S, false);
     }
