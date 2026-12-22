@@ -7,17 +7,17 @@ const VERDE = cor('#5a9421'), VERDE2 = cor('#437512'), CREME = cor('#ac9c50'), C
 const pinta = (o, a) => { o[0] = a.r; o[1] = a.g; o[2] = a.b; }, mist = (o, a, k) => { o[0] = lerp(o[0], a.r, k); o[1] = lerp(o[1], a.g, k); o[2] = lerp(o[2], a.b, k); };
 
 /* ---- valores que mudam a cor da pele: seca, luz de contorno, dentro d'água ---- */
-export const uPele = { seco: { value: 0 }, contorno: { value: 0 }, corCont: { value: cor('#fff2cf') }, nivel: { value: -99 } };
+export const uPele = { seco: { value: 0 }, contorno: { value: 0 }, ganho: { value: 1 }, corCont: { value: cor('#fff2cf') }, nivel: { value: -99 } };
 const RUIDO = `float hs(vec3 p){ return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453); }
  float rd(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(hs(i),hs(i+vec3(1,0,0)),f.x),mix(hs(i+vec3(0,1,0)),hs(i+vec3(1,1,0)),f.x),f.y),mix(mix(hs(i+vec3(0,0,1)),hs(i+vec3(1,0,1)),f.x),mix(hs(i+vec3(0,1,1)),hs(i+vec3(1,1,1)),f.x),f.y),f.z); }`;
 function pele(m, secaAteBaixo = 1) {
   m.onBeforeCompile = (s) => { Object.assign(s.uniforms, uPele); s.uniforms.kSeco = { value: secaAteBaixo };
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRep; varying float vMy;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRep=position;').replace('#include <project_vertex>', '#include <project_vertex>\nvMy=(modelMatrix*vec4(transformed,1.)).y;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vRep; varying float vMy; uniform float seco,contorno,kSeco,nivel; uniform vec3 corCont;' + RUIDO)
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vRep; varying float vMy; uniform float seco,contorno,kSeco,nivel,ganho; uniform vec3 corCont;' + RUIDO)
       .replace('#include <color_fragment>', `#include <color_fragment>
         { float k=seco*kSeco; if(k>0.){ float l=dot(diffuseColor.rgb,vec3(.3,.6,.1)); vec3 q=vRep*vec3(20.,44.,26.); float r=rd(q+rd(q*.5)*1.2); float racha=smoothstep(.61,.72,r); racha*=smoothstep(.40,.56,rd(vRep*7.+3.)); float man=rd(vRep*9.);
           vec3 s1=mix(vec3(.33,.38,.17),vec3(.47,.47,.25),man)*(.62+l*1.3); s1*=1.-.58*racha*smoothstep(.5,1.,k); diffuseColor.rgb=mix(diffuseColor.rgb,s1,k*.92); } }`)
-      .replace('#include <opaque_fragment>', `{ float f=pow(1.-clamp(dot(normalize(vViewPosition),normal),0.,1.),2.6); outgoingLight+=corCont*contorno*f*(.35+.65*clamp(normal.y*.5+.6,0.,1.)); }\n#include <opaque_fragment>`); };
+      .replace('#include <opaque_fragment>', `{ float f=pow(1.-clamp(dot(normalize(vViewPosition),normal),0.,1.),2.6); outgoingLight*=ganho; outgoingLight+=corCont*contorno*f*(.35+.65*clamp(normal.y*.5+.6,0.,1.)); }\n#include <opaque_fragment>`); };
   return m;
 }
 const matPele = pele(new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .44, clearcoat: .16, clearcoatRoughness: .4 })), matCasco = pele(new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .46, clearcoat: .22, clearcoatRoughness: .35, side: THREE.DoubleSide }), .25);
@@ -45,14 +45,15 @@ const friso = (y, z) => { let m = 0; for (const f of [.90, 1.12, 1.31]) { const 
 const geoCorpo = forma(fCorpo, [-.46, .02, -.74], [.36, 1.74, .74], .0120, (x, y, z, o) => { pinta(o, VERDE); mist(o, VERDE2, .6 * suave(.95, .60, y) * suave(.1, -.2, x)); const k = placa(x, y, z); mist(o, CREME, suave(.12, .88, k)); mist(o, CREMEE, .50 * k * friso(y, z)); });
 
 /* ---- cabeça: estágios de tigela (0..1) e de bico (0..1) ---- */
+const TOPO = (k) => k < .5 ? lerp(.20, .272, suave(0, .3, k)) : lerp(.272, .388, suave(.5, 1, k)); // primeiro afunda, depois a borda sobe
 const YB = (x, z) => -.040 - .035 * suave(.12, .36, x) + .30 * z * z; // linha da boca
-function fCabeca(k, b) { const topo = lerp(.335, .388, suave(.25, 1, k)), corte = lerp(.36, .27, suave(0, .5, k)), RI = lerp(.03, .168, suave(0, .75, k)), fundo = topo - .085 * suave(.05, .9, k), RE = lerp(.13, .206, suave(0, .45, k)), alt = lerp(.20, topo, suave(0, .3, k));
+function fCabeca(k, b) { const topo = TOPO(k), corte = lerp(.36, .262, suave(0, .42, k)), RI = lerp(.03, .168, suave(0, .75, k)), fundo = topo - .085 * suave(.05, .9, k), RE = lerp(.13, .206, suave(0, .45, k)), alt = topo;
   return (x, y, z) => { let d = elip(x, y, z, [-.005, .135, 0], [.235, .205, .232]); d = Math.max(d, une(y - corte, -1, .01)); d = une(d, elip(x, y, z, [lerp(.185, .165, b), .050, 0], [lerp(.205, .165, b), lerp(.158, .135, b), lerp(.222, .210, b)]), .075); d = une(d, elip(x, y, z, [lerp(.215, .17, b), .0, 0], [lerp(.165, .14, b), .105, .165]), .05); d = une(d, elip(x, y, z, [.05, .015, 0], [.235, .130, .225]), .05);
     for (const s of [-1, 1]) d = une(d, elip(x, y, z, [.030, .205, s * .160], [.108, .106, .085]), .04);
     if (k > 0) { const r = Math.hypot(x, z), q = Math.max(r - RE, y - alt, .08 - y); const qa = Math.max(r - RE + .016, 0), qb = Math.max(y - alt + .016, 0), arred = Math.min(Math.max(r - RE + .016, y - alt + .016), 0) + Math.hypot(qa, qb) - .016; d = une(d, Math.max(arred, .08 - y), .03); d = tira(d, Math.max(r - RI, fundo - y), .016); void q; }
     // narinas
     for (const s of [-1, 1]) d = tira(d, elip(x, y, z, [lerp(.348, .30, b), .138, s * .032], [.018, .009, .017]), .008); return d; }; }
-const corCabeca = (k, b) => { const topo = lerp(.335, .388, suave(.25, 1, k)); return (x, y, z, o, nx, ny) => { pinta(o, VERDE); mist(o, VERDE2, .35 * suave(.05, -.09, y)); const r = Math.hypot(x, z); if (k > 0) { const a = suave(0, .12, k) * suave(topo - .042, topo - .020, y) * suave(.225, .21, r); mist(o, ARO, Math.max(a, suave(.183, .168, r) * suave(topo - .11, topo - .09, y) * suave(.05, .2, k))); } if (y > .10 && y < .165 && nx > -.4 && x > .27) for (const s of [-1, 1]) if (Math.hypot((y - .138) / .011, (z - s * .032) / .019) < 1) mist(o, cor('#143606'), .85); }; };
+const corCabeca = (k, b) => { const topo = TOPO(k); return (x, y, z, o, nx, ny) => { pinta(o, VERDE); mist(o, VERDE2, .35 * suave(.05, -.09, y)); const r = Math.hypot(x, z); if (k > 0) { const a = suave(0, .12, k) * suave(topo - .042, topo - .020, y) * suave(.225, .21, r); mist(o, ARO, Math.max(a, suave(.183, .168, r) * suave(topo - .17, topo - .14, y) * suave(.05, .2, k))); } if (y > .10 && y < .165 && nx > -.4 && x > .27) for (const s of [-1, 1]) if (Math.hypot((y - .138) / .011, (z - s * .032) / .019) < 1) mist(o, cor('#143606'), .85); }; };
 const MN = [-.27, -.16, -.30], MX = [.44, .43, .30];
 const NT = 12, NB = 7, estagios = [];
 for (let i = 0; i <= NT + NB; i++) { const k = Math.min(1, i / NT), b = Math.max(0, (i - NT) / NB), f = fCabeca(k, b), c = corCabeca(k, b), h = .0102;
@@ -115,18 +116,18 @@ export function criarKappa() {
   const P = {}; // pontos no corpo, para a câmera, os rótulos e os objetos na mão
   /* e: {pos, giro, S, ereto (0 quatro patas..1 em pé), inclina, desce, passo, anda, torce, cab:{x,y,z,yaw,pitch,roll}, olhar:[yaw,pitch], tampa, bravo, boca, tigela, bico, dedos, agua, inclAgua, mao:[{p,frente,palma,k}|null,...], pe:[...]} */
   function posar(e) {
-    raiz.position.copy(e.pos); raiz.rotation.set(0, e.giro, 0); raiz.scale.setScalar(e.S); raiz.updateMatrixWorld(true); const W = raiz.matrixWorld, r = e.ereto, r2 = suave(0, 1, r);
+    raiz.position.copy(e.pos); raiz.rotation.set(0, e.giro, 0); raiz.scale.set(e.S * (1 + .5 * (e.achata || 0)), e.S * (1 - (e.achata || 0)), e.S * (1 + .5 * (e.achata || 0))); raiz.updateMatrixWorld(true); const W = raiz.matrixWorld, r = e.ereto, r2 = suave(0, 1, r);
     const pitch = lerp(1.50, .06, r2) + (e.inclina || 0), bal = Math.sin(e.passo * 2 * PI), quiq = Math.abs(Math.cos(e.passo * 2 * PI)) * e.anda;
-    const pel = V(lerp(-.43, 0, r2) + (e.px || 0), lerp(.262, .735, r2) - (e.desce || 0) - .035 * (1 - quiq) * r2 + .010 * (1 - r2) * bal * e.anda, .018 * bal * e.anda * r2 + (e.pz || 0));
+    const pel = V(lerp(-.43, 0, r2) + (e.px || 0), lerp(.262, .735, r2) - (e.desce || 0) - .055 * e.anda * r2 - .035 * (1 - quiq) * r2 + .010 * (1 - r2) * bal * e.anda, .018 * bal * e.anda * r2 + (e.pz || 0));
     const roll = (e.rola || 0) + .05 * bal * e.anda, yaw = (e.torce || 0) + .09 * Math.cos(e.passo * 2 * PI) * e.anda * r2;
     const RT = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, yaw, 0)).multiply(new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), roll)).multiply(new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), -pitch));
     const tr = (p) => V(p[0], p[1] - QY, p[2]).applyQuaternion(RT).add(pel), F = V(1, 0, 0).applyQuaternion(RT), U = V(0, 1, 0).applyQuaternion(RT), pq = tr(PC.peito), pp = tr(PC.pesc);
     corpo.por(0, pel, pq, F, W); corpo.por(1, pq, pp, F, W);
     // pescoço e cabeça
-    const c = e.cab, hj = V(lerp(.34, .055, r2) + pp.x + (c.x || 0), pp.y + lerp(.10, .235, r2) + (c.y || 0), pp.z * .6 + (c.z || 0)); corpo.por(2, pp, hj, F.clone().lerp(V(0, -1, 0), .4 * (1 - r2)), W);
+    const c = e.cab, hj = V(lerp(.34, .055, r2) + pp.x + (c.x || 0), pp.y + lerp(.10, .235, r2) + (c.y || 0), pp.z * .6 + (c.z || 0)); corpo.por(2, pp, hj, F.clone().lerp(V(0, -1, 0), .4 * (1 - r2)), W, clamp(1.12 - .42 * (hj.distanceTo(pp) / .27 - 1), .70, 1));
     cab.position.copy(hj); cab.quaternion.setFromEuler(new THREE.Euler(0, c.yaw || 0, 0)).multiply(mq.setFromAxisAngle(V(1, 0, 0), c.roll || 0)).multiply(new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), c.pitch || 0));
     const est = Math.round(clamp(e.tigela) * NT + (e.tigela >= 1 ? clamp(e.bico) * NB : 0)); cranio.geometry = estagios[est].cima; q0.geometry = geoQueixos[Math.max(0, est - NT)]; queixo.rotation.z = -(e.boca || 0);
-    const kb = clamp(e.bico), kk = suave(0, 1, kb); gBC.visible = gBB.visible = kb > .01; if (kb > .01) { const o = V(.30, .045, 0), sc = lerp(.16, 1, kk); for (const g of [gBC, gBB]) { g.scale.setScalar(sc); g.position.set(o.x * (1 - sc) + .125 * (1 - kk) - .004, o.y * (1 - sc), 0); } }
+    const kb = clamp(e.bico), kk = suave(0, 1, kb); gBC.visible = gBB.visible = kb > .01; if (kb > .01) { const o = V(.30, .045, 0), sc = lerp(.16, 1, kk); for (const g of [gBC, gBB]) { const sx = lerp(.30, 1, kk), sy = lerp(.22, 1, kk), sz = lerp(.50, 1, kk); g.scale.set(sx, sy, sz); g.position.set(o.x * (1 - sx) + .085 * (1 - kk) - .004, o.y * (1 - sy) - .070 * (1 - kk), 0); } }
     fundoBoca.visible = (e.boca || 0) > .04; lingua.visible = (e.boca || 0) > .13 && kb < .3;
     const ag = clamp(e.agua || 0); agua.visible = reflexo.visible = ag > .02; const fr = lerp(.100, .167, ag), fy = .388 - .075 + .066 * ag; agua.scale.set(fr, 1, fr); agua.position.set(0, fy, 0); agua.rotation.set(e.aguaRoll || 0, 0, e.aguaPitch || 0); reflexo.scale.set(fr * .16, .0012, fr * .46); reflexo.position.set(-fr * .34, fy + .0062, fr * .25); reflexo.rotation.set(0, .5, 0);
     for (const o of olhos) { const [oy, op] = e.olhar || [0, 0], conv = .30; const d = V(Math.cos(op) * Math.cos(conv), Math.sin(op), 0); const ang = o.s * conv * 1.75; d.set(Math.cos(op) * Math.cos(ang + oy), Math.sin(op), Math.cos(op) * Math.sin(ang + oy)); // cada olho aponta um pouco para o seu lado
@@ -147,8 +148,8 @@ export function criarKappa() {
       const mq0 = V(.17 + ob * passada, .058 + (nb ? Math.sin(ab * PI) * .08 * e.anda : 0), s * .52), mp0 = tr([.09 + .17 * Math.sin((e.passo + (i ? .5 : 0)) * 2 * PI + PI) * e.anda, .735, s * .45]); const alvoM = mq0.lerp(mp0, suave(.15, .75, r)); let fm = V(1, -.12, s * .45).lerp(V(.35, -1, s * .12), suave(.15, .75, r)), pm = V(0, 1, 0).lerp(V(.25, 0, s), suave(.15, .75, r)), polo = V(lerp(-.1, -1, r2), lerp(.35, -.1, r2), s * lerp(1, .55, r2));
       const mm = e.mao && e.mao[i]; if (mm) { const k = mm.k ?? 1; alvoM.lerp(V(...mm.p), k); if (mm.frente) fm.lerp(V(...mm.frente), k); if (mm.costas) pm.lerp(V(...mm.costas), k); if (mm.polo) polo.lerp(V(...mm.polo), k); }
       const co = dobra(omb, alvoM, L1 * lerp(.80, 1, r2), L2 * lerp(.72, 1, r2), polo); corpo.por(3 + i * 4, omb, co, F, W); corpo.por(4 + i * 4, co, alvoM, F, W); orienta(mao[i].g, alvoM, fm, pm.normalize()); mao[i].g.scale.setScalar(.98);
-      const gd = Math.round(clamp(e.dedos) * NG); mao[i].m.geometry = maos[gd]; pe[i].m.geometry = pes[gd]; P['mao' + i] = alvoM.clone().addScaledVector(fm.normalize(), .09).applyMatrix4(W); P['punho' + i] = alvoM.clone().applyMatrix4(W); P['pe' + i] = tor.clone().add(V(.08, -.08, 0)).applyMatrix4(W); }
-    raiz.updateMatrixWorld(true); P.cab = V(.05, .15, 0).applyMatrix4(cab.matrixWorld); P.tigela = V(0, .383, 0).applyMatrix4(cab.matrixWorld); P.bico = V(.44, .0, 0).applyMatrix4(cab.matrixWorld); P.boca = V(.40, -.02, 0).applyMatrix4(cab.matrixWorld); P.borda = V(.19, .383, 0).applyMatrix4(cab.matrixWorld); P.meio = pq.clone().applyMatrix4(W); void PA; return P;
+      const gd = Math.round(clamp(e.dedos) * NG), gm = Math.round(clamp(e.dedosMao ?? e.dedos) * NG); mao[i].m.geometry = maos[gm]; pe[i].m.geometry = pes[gd]; P['mao' + i] = alvoM.clone().addScaledVector(fm.normalize(), .09).applyMatrix4(W); P['punho' + i] = alvoM.clone().applyMatrix4(W); P['pe' + i] = tor.clone().add(V(.08, -.08, 0)).applyMatrix4(W); }
+    raiz.updateMatrixWorld(true); P.cab = V(.05, .15, 0).applyMatrix4(cab.matrixWorld); P.tigela = V(0, .383, 0).applyMatrix4(cab.matrixWorld); P.bico = V(.44, .0, 0).applyMatrix4(cab.matrixWorld); P.boca = V(.40, -.02, 0).applyMatrix4(cab.matrixWorld); P.labio = V(.30, -.05, 0).applyMatrix4(cab.matrixWorld); P.borda = V(.150, .378, 0).applyMatrix4(cab.matrixWorld); P.meio = pq.clone().applyMatrix4(W); void PA; return P;
   }
   return { raiz, posar, P, cab, mao, casco: gCasco };
 }

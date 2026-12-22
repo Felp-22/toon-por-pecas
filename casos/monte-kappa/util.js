@@ -70,7 +70,7 @@ export class Boneco {
     this.mesh = new THREE.SkinnedMesh(geo, mat); this.mesh.frustumCulled = false; this.mesh.castShadow = this.mesh.receiveShadow = true; this.mesh.bind(this.sk, new THREE.Matrix4()); this.t = new THREE.Matrix4();
   }
   /* osso i vai de A a B, com a referência R; base = matriz do corpo no mundo */
-  por(i, A, B, R, base, estica = true) { const d = B.clone().sub(A), L = d.length(); quadroOsso(A, d, R, estica ? L / this.rest[i].L : 1, this.t); this.bones[i].matrixWorld.multiplyMatrices(base, this.t); }
+  por(i, A, B, R, base, esp = 1) { const d = B.clone().sub(A), L = d.length(); quadroOsso(A, d, R, L / this.rest[i].L, this.t); if (esp !== 1) { const m = this.t.elements; for (let k = 4; k < 7; k++) { m[k] *= esp; m[k + 4] *= esp; } } this.bones[i].matrixWorld.multiplyMatrices(base, this.t); }
 }
 /* dobra de dois ossos: devolve o joelho */
 export const dobra = (A, B, l1, l2, polo) => { const d = B.clone().sub(A); let L = d.length(); const mx = (l1 + l2) * .999; if (L > mx) { B.copy(A).addScaledVector(d, mx / L); L = mx; } d.normalize(); const x = (l1 * l1 - l2 * l2 + L * L) / (2 * L), h = Math.sqrt(Math.max(0, l1 * l1 - x * x)), p = polo.clone().addScaledVector(d, -polo.dot(d)).normalize(); return A.clone().addScaledVector(d, x).addScaledVector(p, h); };
