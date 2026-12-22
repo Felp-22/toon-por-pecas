@@ -20,3 +20,21 @@
 Notas: traço 7,5 · rosto 7 · luz 6,5 · movimento 5 · legenda 8 · ritmo 7. **Média 6,8: não foi enviado.**
 
 Corrigido a partir do laudo: cachorro que encolhia como figurinha (agora inclina, bate as patas e some atrás da borda); correias que brotavam (agora entram voando, batem e contornam corpo e cadeira); gargalhada dura (cabeça para trás, ombros, olhos apertados, corte para o rosto); joelhos que ficavam de fora; cordas que sumiam; luz igual no rosto todo; sujeira de bolinhas; relógio e medidor pequenos e fora da margem; medo que voltava a deboche sem motivo; cachorro andando sem sair do lugar; pedras que evaporavam; plaquinha solta; borrão com cópias; palavras soltas na legenda.
+
+## Rodada 2 (outro revisor, olhos novos)
+Notas: traço 8 · rosto 6,5 · luz 7 · movimento 7 · legenda 8,5 · ritmo 8. **Média 7,5: não foi enviado.**
+
+Corrigido: a correia do peito escondia os joelhos; "tá bom, para" parecia riso; cachorro sumia pela borda; cadeira descia rápido demais e borrada; dor 10 sem sombra forte e com o número antes do ponteiro; barriga demais no plano dos sapatos; torrões na frente do rosto; duas pás ao mesmo tempo.
+
+## Rodada 3 (mesmo revisor, mesma régua)
+| Item | Rodada 1 | Rodada 2 | Rodada 3 |
+|---|---|---|---|
+| Traço | 7,5 | 8 | **8** |
+| Rosto | 7 | 6,5 | **8** |
+| Luz | 6,5 | 7 | **7,5** |
+| Movimento | 5 | 7 | **8** |
+| Legenda | 8 | 8,5 | **8,5** |
+| Ritmo | 7 | 8 | **8** |
+| **Média** | **6,8** | **7,5** | **8,0** |
+
+Veredito dele: "pode entregar". Depois disso ainda corrigi, sem nova nota: as duas pás juntas em 7 s, o olho que sumia na sombra da dor 10, a sombra da cadeira no fundo da cova, o olhar para os pés em "Confia", os sapatos maiores e uma piscada que parecia raiva.
