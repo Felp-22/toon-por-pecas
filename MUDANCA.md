@@ -1,5 +1,25 @@
 # Mudança: branch maquina-absurda/caso-bomba
 
+## Versão 3 (21 e 22/12): modo macio
+
+**O que mudou**
+
+1. **`nucleo/macio.js` (novo)**: modo opcional com luz real, sombra suave, escurecimento nos cantos, desfoque de lente, brilho e curva de filme. Traz também céu com nuvens de volume calculado uma vez no começo, ambiente interno para reflexos, `ajustarPalco` (área segura) e `varredura` (mechas, folhas, fitas).
+2. **`nucleo/core.js`**: chave `MODO.macio`, desligada por padrão. Com ela ligada, `T()` cria material com luz real e o contorno não é desenhado.
+3. **`nucleo/legenda.js`**: três opções novas e desligadas por padrão: centro, largura máxima e destaque da palavra falada.
+4. **Caso refeito**: `personagens.js`, `cenarios.js` e `maquina.js` no lugar de `pecas.js`, e `takes/filme.js` reescrito. Mesma voz, mesmo roteiro, mesmos 14 cortes.
+5. **ARMADILHAS.md**: 8 linhas novas.
+
+**Por quê**: a versão 2 tinha céu preto no parque, aberturas pretas nos joelhos e nas mangas, "27 t" cortado e a legenda sobre o celular. O acabamento ficava longe da referência, e remendar o visual de tons chapados não fechava essa distância.
+
+**Casos antigos não mudam**: três instantes da catapulta foram comparados ponto a ponto com o núcleo de antes e saíram idênticos.
+
+**Como afeta os próximos**: caso novo pode ligar `MODO.macio` antes de criar as peças. O caso da frigideira (branch `maquina-absurda/caso-frigideira`) já usa.
+
+## Versões 1 e 2 (16/12)
+
+O texto abaixo é o registro da época. As peças citadas estão no histórico do git.
+
 ## O que mudou
 
 1. **Caso novo `casos/bomba-saudade/`**: vídeo de 26,5 s (14 planos) no formato "conselho + máquina absurda" (bomba nuclear de 27 t lançada de um bombardeiro). Inclui CASO.md, estilo.js, vocabulario.txt, fichas/cortes.json, peças próprias (Caio, Bia, casa, parque, arsenal, bomba em corte, trena, painel de potência, bombardeiro, terreno, cogumelo), o filme inteiro numa página (`takes/filme.html`) e os scripts da narração.
