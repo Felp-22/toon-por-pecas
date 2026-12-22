@@ -1,5 +1,5 @@
 // Planos do vídeo completo. Cada um usa só o próprio tempo local (segundos) e marcas; a voz vai dizer quando cada um entra.
-import {tela,W,H,INK,lerp,cl,prog,suave,sai,mola,seg,rnd,rad,deriva,mix,rgba,linear,radial,forma,traco,pincelada,membro,mancha,elipse,curva,iluminar,multiplica,soma,rim,brilho,acabamento,borrada} from './base.mjs'
+import {tela,W,H,INK,lerp,cl,prog,suave,sai,mola,seg,rnd,rad,deriva,mix,rgba,linear,radial,forma,traco,pincelada,membro,mancha,elipse,curva,iluminar,multiplica,soma,rim,brilho,acabamento,borrada,macio} from './base.mjs'
 import * as K from './cabeca.mjs';import * as B from './corpo.mjs';import * as O from './outros.mjs';import * as C from './cenarios.mjs'
 import {em,camada,poe,pisca,particulas,sombraBase,escurece,VERDE,po,MOCAS,bancada,discos,operaria} from './cena.mjs'
 import {gesto,atraso,vel,corpoVivo,ombroPara,maoDorso,dedo,junta,andarilha,veloc,CHAO,PASSO} from './vivo.mjs'
@@ -18,7 +18,7 @@ export function mesa(x,y0,y1,o={}){const c=o.cor||['#a06c40','#c8915c','#6f4527'
 CENAS.bancada=[2.6,(x,t)=>{const z=lerp(1,1.07,suave(t/2.6)),olhar=t=>gesto(t,.95,1.3)*(1-gesto(t,2.05,2.35)),k=olhar(t),kc=atraso(olhar,t,.05,.9),kb=gesto(t,1.02,1.45,.04,.05)*(1-gesto(t,2.0,2.3,.04,.05))
   x.save();zoom(x,540,700,1+(z-1)*.5);x.drawImage(C.oficinaDesf(6),-330,-160);x.restore();x.save();x.globalCompositeOperation='screen';x.globalAlpha=.6;x.drawImage(C.feixes(),-330,-160);x.restore()
   const cam=x=>zoom(x,560,760,z),gx=468,gy=486,s=1.44
-  const cg=tela();em(cg,985,610,.86,x=>operaria(x,MOCAS[2],t+.4));em(cg,40,640,.84,x=>operaria(x,MOCAS[0],t));x.save();x.filter='blur(7px)';x.drawImage(iluminar(cg,o=>multiplica(o,'#f3d3a6')).canvas,0,0);x.restore()
+  const cg=tela();em(cg,985,610,.86,x=>operaria(x,MOCAS[2],t+.4));em(cg,40,640,.84,x=>operaria(x,MOCAS[0],t));x.drawImage(borrada(iluminar(cg,o=>multiplica(o,'#f3d3a6')).canvas,7),0,0,W,H)
   // mostrador: o número avança só quando ela olha para ele
   const mx=634,my=1236,R=116,q=t<1?t*.62:t>2.1?.62+(t-2.1)*.62:.62,v4=cl(q/.5),v5=cl((q-.56)/.4);let tp
   const dial=x=>{em(x,mx,my,1,x=>{x.scale(1,.5);mancha(x,8,26,R*1.4,R*1.3,'#1a0a05',.6);C.mostrador(x,R);for(const n of[12,1,2,3])C.pintaNumero(x,n,R,1,{contorno:false});tp=C.pintaNumero(x,4,R,v4,{contorno:false});if(v5>0)tp=C.pintaNumero(x,5,R,v5,{contorno:false})})}
@@ -39,7 +39,7 @@ CENAS.bancada=[2.6,(x,t)=>{const z=lerp(1,1.07,suave(t/2.6)),olhar=t=>gesto(t,.9
 // ---------------------------------------------------------------- saída do trabalho: as moças andam de verdade, acesas
 CENAS.rua=[2.6,(x,t)=>{const v=veloc(),pan=t*372,sc=.71,Y=1262
   x.drawImage(D.ceuRua(),-60-pan*.05,-40);C.fumaca(x,190-pan*.22,120,t,1.1);x.drawImage(D.telhados(),-40-pan*.22,-160);x.drawImage(D.muro(),-420-pan,452);x.drawImage(D.pedras(),-420-pan,1300)
-  x.save();x.globalCompositeOperation='screen';x.filter='blur(16px)';for(let i=0;i<9;i++){const X=-420-pan+60+i*300;if(X<-300||X>1200)continue;const g=i===6;x.beginPath();x.moveTo(X-(g?20:0),1254);x.lineTo(X+(g?230:170),1254);x.lineTo(X+(g?330:210),1560);x.lineTo(X-(g?120:40),1560);x.closePath();x.fillStyle=linear(x,0,1254,0,1560,`rgba(255,196,96,${g?.6:.3})`,'rgba(255,170,80,0)');x.fill()}x.restore()
+  x.save();x.globalCompositeOperation='screen';macio(x,16,x=>{for(let i=0;i<9;i++){const X=-420-pan+60+i*300;if(X<-300||X>1200)continue;const g=i===6;x.beginPath();x.moveTo(X-(g?20:0),1254);x.lineTo(X+(g?230:170),1254);x.lineTo(X+(g?330:210),1560);x.lineTo(X-(g?120:40),1560);x.closePath();x.fillStyle=linear(x,0,1254,0,1560,`rgba(255,196,96,${g?.6:.3})`,'rgba(255,170,80,0)');x.fill()}});x.restore()
   for(const X0 of[900,1950]){const X=X0-pan;em(x,X,1296,1.12,x=>D.poste(x,t));x.save();x.globalCompositeOperation='screen';mancha(x,X,1296-940,280,280,'#ffc860',.6);x.restore()}
   // [moça, x inicial, escala, y, fase, velocidade do passo em relação à câmera]
   const G=[[4,70,.56,1240,.85],[3,520,.57,1240,.3],[2,1010,.57,1242,.1],[0,210,sc,Y+18,.55],[1,690,sc+.02,Y+30,0]]

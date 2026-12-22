@@ -42,13 +42,13 @@ const G=[
  [['E','abriram','o',['caixão',1,R]],['da',['Mollie.',1,O]]],[['Cinco','anos'],['enterrado...']],[['e',['brilhava',1,V,1.3]],['por','dentro.']],
  [['Não','era','sífilis.']],[['Era','a',['tinta.',1,V,1.4]]],
  [['No','tribunal,'],[['Grace',1,O],'não','conseguiu']],[['levantar','o',['braço',1,R]],['pra','jurar.']],
- [['A','empresa','fez'],['um',['acordo.',1,O,1.2]]],[['E','o','caso','ajudou'],['a',['mudar',1,O],'as',['leis',1,O]],['do','trabalho.']],
- [[['Grace',1,O],'viveu'],[['34 anos.',4,R,1.2]]],[['A',['radiação',1,V],'nos','ossos'],['dela','vai','durar'],['mais','de',['mil.',1,V,1.3]]],
+ [['A','empresa','fez'],['um',['acordo.',1,O,1.2]]],[['E','o','caso','ajudou','a'],[['mudar',1,O],'as',['leis',1,O],'do','trabalho.']],
+ [[['Grace',1,O],'viveu'],[['34 anos.',4,R,1.2]]],[['A',['radiação',1,V],'nos','ossos'],['dela','vai','durar','mais','de',['mil.',1,V,1.2]]],
  [['Segue','o',['perfil',1,V,1.1]],['pra','não','perder'],['o','próximo.']]]
 {let k=0;for(const g of G)for(const l of g)l.forEach((w,i)=>{if(typeof w==='string')w=[w,1];l[i]={s:w[0],t:PAL[k][1],cor:w[2],e:w[3]||1,p:PAL[k][0]};k+=w[1]});if(k!==PAL.length)throw Error(`legenda usa ${k} palavras, a voz tem ${PAL.length}`)}
 const INI=G.map(g=>g[0][0].t-.05);INI[0]=-1
 export const GRUPOS=G
-function legenda(x,t){let i=G.length-1;while(i>0&&t<INI[i])i--;const g=G[i],f=92,al=106,n=g.length,y0=n>2?1318:n>1?1364:1400;x.save();x.font=`${f}px Legenda`;x.textBaseline='alphabetic';x.lineJoin='round'
+function legenda(x,t){let i=G.length-1;while(i>0&&t<INI[i])i--;const g=G[i],pl=PLANOS[plano(t)][1];if(i<G.length-1&&g.at(-1).at(-1).t<pl-.3&&INI[i+1]-t<.3&&INI[i+1]>pl)return;const f=92,al=106,n=g.length,y0=n>2?1340:n>1?1394:1424;x.save();x.font=`${f}px Legenda`;x.textBaseline='alphabetic';x.lineJoin='round'
   g.forEach((l,j)=>{const esp=x.measureText(' ').width*1.05,ws=l.map(w=>x.measureText(w.s).width*w.e),gr=Math.max(...l.map(w=>w.e)),tot=ws.reduce((a,b)=>a+b,0)+esp*(l.length-1);let X=540-tot/2;l.forEach((w,q)=>{const t0=i===0&&j===0&&q===0?-1:w.t-.04,u=prog(t,t0,t0+.13);if(u>0){const s=w.e*(w.cor?lerp(1.22,1,mola(u)):1);x.save();x.globalAlpha=cl(u*2.4);x.translate(X+ws[q]/2,y0+j*al+(1-sai(u))*20+(gr-1)*46);x.scale(s,s);x.textAlign='center';x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=14;x.shadowOffsetY=5;x.strokeStyle='#150a08';x.lineWidth=17;x.strokeText(w.s,0,0);x.shadowColor='transparent';x.fillStyle=w.cor||'#fffaf0';x.fillText(w.s,0,0);x.restore()}X+=ws[q]+esp})});x.restore()}
 export const plano=t=>{let i=PLANOS.length-1;while(i>0&&t<PLANOS[i][1]-1e-6)i--;return i}
 export function quadro(q){const t=q/FPS,x=tela();x.save();PLANOS[plano(t)][2](x,t);x.restore();acabamento(x,t,.5);legenda(x,t);return x.canvas}

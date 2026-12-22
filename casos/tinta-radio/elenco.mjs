@@ -1,5 +1,5 @@
 // Elenco novo: Mollie, dentista, professor, advogado, juiz e a Grace com colete. Rostos sobre o mesmo volume 2,5D da prévia.
-import {INK,lerp,cl,rad,rnd,mix,rgba,linear,radial,forma,traco,pincelada,membro,mancha,elipse,curva,amostra} from './base.mjs'
+import {INK,lerp,cl,rad,rnd,mix,rgba,linear,radial,forma,traco,pincelada,membro,mancha,elipse,curva,amostra,macio} from './base.mjs'
 import * as K from './cabeca.mjs';import * as B from './corpo.mjs'
 const E0={yaw:0,pitch:0,lid:0,look:[0,0],brow:0,worry:0,smile:0,open:0,wide:0}
 const LIN=(A,u)=>{const f=u*(A.length-1),i=Math.min(A.length-2,Math.floor(f)),t=f-i,g=j=>A[cl(j,0,A.length-1)],a=g(i-1),b=g(i),c=g(i+1),d=g(i+2);return[0,1].map(k=>.5*((2*b[k])+(-a[k]+c[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t*t+(-a[k]+3*b[k]-3*c[k]+d[k])*t*t*t))}
@@ -37,7 +37,7 @@ export function homem(x,nome,e0={},op={}){const M=H_[nome],C=op.pele||M.pele,G=M
   x.save();x.beginPath();curva(x,cr,true);x.clip();x.beginPath();curva(x,H.map(p=>[p[0],p[1]+7]),false);x.strokeStyle=rgba('#5a2a1c',.3);x.lineWidth=13;x.stroke();x.restore()
   const pinta=x=>{const r=rnd(6);if(T==='risca'){const px=-.34,a0=LIN(H,.5+px*.8);for(let i=0;i<60;i++){const u=i/59,b=LIN(S,u),dir=u<.3?0:1,h=u<.3?LIN(H,u*.9):[a0[0]+(u-.3)*16,a0[1]-8-(u-.3)*30],m=[lerp(h[0],b[0],.5)+(dir?14:-6),lerp(h[1],b[1],.5)-(dir?26:0)];pincelada(x,[h,m,b],rgba(r()>.5?G.claro:G.escuro,.35+.4*r()),3+r()*2.6,.2,.15)}traco(x,[a0,[a0[0]-3,a0[1]-22],[LIN(S,.36)[0],LIN(S,.36)[1]]],rgba(G.escuro,.9),3.4)}
     else for(let i=0;i<64;i++){const u=(i+.5)/64,h=LIN(H,u),z=LIN(S,cl(u*.92+.04)),f=.7+r()*.3;pincelada(x,[h,[lerp(h[0],z[0],.4)-s*4,lerp(h[1],z[1],.4)-6*Math.sin(u*3.14)],[lerp(h[0],z[0],f),lerp(h[1],z[1],f)]],rgba(r()>.5?G.claro:G.escuro,.35+.4*r()),2.8+r()*2.4,.2,.1)}
-    x.save();x.filter='blur(6px)';const b=[];for(let i=0;i<12;i++){const u=.2+i/11*.34,h=LIN(H,u),z=LIN(S,u);b.push([lerp(h[0],z[0],.55),lerp(h[1],z[1],.55)])}pincelada(x,Lz<0?b:b.map(p=>[-p[0],p[1]]),rgba(G.brilho,T==='tras'?.85:.6),T==='tras'?17:13,.02,.02);x.restore()}
+    {const b=[];for(let i=0;i<12;i++){const u=.2+i/11*.34,h=LIN(H,u),z=LIN(S,u);b.push([lerp(h[0],z[0],.55),lerp(h[1],z[1],.55)])}macio(x,6,x=>pincelada(x,Lz<0?b:b.map(p=>[-p[0],p[1]]),rgba(G.brilho,T==='tras'?.85:.6),T==='tras'?17:13,.02,.02))}}
   if(T==='ralo'){ // laterais cheias, topo calvo com fios
     const top=[H[2],...S.slice(2,9),H[8],...H.slice(3,8).reverse()];forma(x,top,{cor:linear(x,Lz*95,-140,-Lz*90,-20,C.claro,[.5,C.base],[1,C.sombra]),linha:C.linha,lw:3.4,dentro:x=>{mancha(x,Lz*30,-118,30,14,'#ffffff',.55,-.2);for(let i=0;i<9;i++)pincelada(x,[[-84-s*6+i*3,-86-i*6],[-24-s*14,-134-i*2],[56-s*10,-122-i*2.4+i*2]],rgba(i%2?G.base:G.claro,.75),3,.5,.05)}})
     const g=H.slice(3,8);mancha(x,g[2][0],g[2][1]+4,70,22,C.base,1)
@@ -89,7 +89,7 @@ export function mollie(x,e0,op={}){const e={...E0,...e0},dz=op.doente||0,C=op.pe
   const a0=P(-22,-96,.92),S0=[cx-34,-178+py];x.save();x.beginPath();curva(x,K.contornoRosto(e,{...K.ROSTO,...RM}),true);x.clip();mancha(x,...P(0,-78,.95),110,34,'#5a2418',.4);x.restore()
   const Dd=[a0,P(6,-74,.98),P(36,-62,1),P(62,-34,1.02),P(78,6,1.04),P(84,40,1.03)],De=[a0,P(-40,-72,.98),P(-60,-44,1.01),P(-76,-8,1.03),P(-84,36,1.03)]
   const lado=(H,l)=>{const ex=H.at(-1),X=l*Math.max(Math.abs(ex[0])+16,84);const F=[...H,[ex[0]+l*4,ex[1]+34],[X+l*8+fi,ex[1]+72],[X+l*30+fi*.6,ex[1]+44],[cx+l*132,30],[cx+l*124,-36],[cx+l*122,-100+py],[cx+l*70,-168+py],S0];forma(x,F,{cor:linear(x,-110,-160,120,40,G.claro,[.4,G.base],[1,G.escuro]),lw:4,dentro:x=>{const r=rnd(12+l);for(let i=0;i<34;i++){const u=i/33,k=.1+u*.9,p=LIN([S0,[cx+l*84,-150+py],[cx+l*122,-70],[cx+l*128,20],[X+l*24+fi,ex[1]+56]],k),q=LIN(H,k);const m=j=>[lerp(q[0],p[0],j),lerp(q[1],p[1],j)];const A=m(.15+.7*r());pincelada(x,[[lerp(S0[0],A[0],.12),lerp(S0[1],A[1],.12)],[lerp(S0[0],A[0],.55)+l*8,lerp(S0[1],A[1],.5)-6],A,[A[0]+l*5,A[1]+26],[A[0]-l*2,A[1]+48]],rgba(r()>.5?G.claro:G.escuro,.45),4,.1,.1)}
-      x.save();x.filter='blur(7px)';pincelada(x,[[cx+l*50,-140+py],[cx+l*92,-96+py],[cx+l*106,-40]],rgba(G.brilho,l<0?.75:.35),18,.05,.05);pincelada(x,[[cx+l*104,8],[cx+l*110,34]],rgba(G.brilho,.4),16,.05,.05);x.restore()}})}
+      macio(x,7,x=>{pincelada(x,[[cx+l*50,-140+py],[cx+l*92,-96+py],[cx+l*106,-40]],rgba(G.brilho,l<0?.75:.35),18,.05,.05);pincelada(x,[[cx+l*104,8],[cx+l*110,34]],rgba(G.brilho,.4),16,.05,.05)})}})}
   if(s>=0){lado(Dd,1);lado(De,-1)}else{lado(De,-1);lado(Dd,1)}
   // presilha: a marca dela
   {const q=[cx-86,-96+py];x.save();x.translate(...q);x.rotate(-.9);for(let i=0;i<5;i++){x.rotate(1.2566);x.beginPath();x.ellipse(0,-13,8.5,12,0,0,7);x.fillStyle='#e8b04a';x.fill();x.strokeStyle=INK;x.lineWidth=2.6;x.stroke()}elipse(x,0,0,7,7);x.fillStyle='#7a2f22';x.fill();x.stroke();x.restore()}

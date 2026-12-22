@@ -1,5 +1,5 @@
 // Boca de perfil e pincel, desenhados para o plano bem de perto. O rosto olha para -x; origem = encontro dos lábios.
-import {INK,lerp,cl,rnd,mix,rgba,linear,radial,forma,traco,pincelada,mancha,elipse,curva,suave} from './base.mjs'
+import {INK,lerp,cl,rnd,mix,rgba,linear,radial,forma,traco,pincelada,mancha,elipse,curva,suave,macio} from './base.mjs'
 import {PELE,CAB} from './cabeca.mjs'
 // pincel ao longo de x: a ponta fica em 0, o cabo sai para -x. f=0 aberto, f=1 fino. Meia largura da virola = 24
 export function pincelPerto(x,f=0,o={}){const L=116,cb=o.cabo||620,V=-L // começo do pelo
@@ -50,5 +50,5 @@ export function perfilPerto(x,s={},parte='tudo'){const C=PELE,ab=s.abre||0,b=s.b
     pincelada(x,[[252,Y-44],[196,Y+lerp(-96,-40,lid)],[130,Y-40]],rgba(C.linha,.5),7,.1,.1);pincelada(x,[[290,Y-104],[200,Y-160],[94,Y-128]],'#3f2216',23,.08,.3)}
   // cabelo puxado, orelha e mecha solta
   forma(x,[[560,-20],[620,-60],[640,20],[600,110],[540,120],[530,40]],{cor:C.base,linha:C.linha,lw:8,dentro:x=>mancha(x,590,50,36,66,C.sombra,.8)})
-  forma(x,[[140,-800],[260,-740],[370,-640],[440,-500],[480,-320],[520,-140],[580,-40],[660,60],[900,120],[1200,-200],[1200,-1200],[300,-1200]],{cor:linear(x,200,-900,900,0,CAB.claro,[.4,CAB.base],[1,CAB.escuro]),lw:9,dentro:x=>{const r=rnd(5);for(let i=0;i<60;i++){const u=i/59,h=[lerp(150,640,u),lerp(-800,50,Math.pow(u,1.1))-Math.sin(u*3.1)*60];pincelada(x,[h,[h[0]+180,h[1]-120+u*60],[h[0]+480,h[1]-150+u*120]],rgba(r()>.55?CAB.claro:CAB.escuro,.3+.4*r()),9+r()*7,.2,.1)}x.filter='blur(16px)';pincelada(x,[[420,-900],[560,-720],[640,-440]],rgba(CAB.brilho,.6),60,.05,.05);x.filter='none'}})
+  forma(x,[[140,-800],[260,-740],[370,-640],[440,-500],[480,-320],[520,-140],[580,-40],[660,60],[900,120],[1200,-200],[1200,-1200],[300,-1200]],{cor:linear(x,200,-900,900,0,CAB.claro,[.4,CAB.base],[1,CAB.escuro]),lw:9,dentro:x=>{const r=rnd(5);for(let i=0;i<60;i++){const u=i/59,h=[lerp(150,640,u),lerp(-800,50,Math.pow(u,1.1))-Math.sin(u*3.1)*60];pincelada(x,[h,[h[0]+180,h[1]-120+u*60],[h[0]+480,h[1]-150+u*120]],rgba(r()>.55?CAB.claro:CAB.escuro,.3+.4*r()),9+r()*7,.2,.1)}macio(x,16,x=>pincelada(x,[[420,-900],[560,-720],[640,-440]],rgba(CAB.brilho,.6),60,.05,.05))}})
   const fi=s.fio||0;pincelada(x,[[470,-330],[500+fi*.4,-120],[446+fi,90],[486+fi*1.6,260]],CAB.base,17,.6,.05);pincelada(x,[[482,-270],[516+fi*.3,-100],[476+fi*.8,60]],CAB.claro,9,.6,.05);x.restore()}

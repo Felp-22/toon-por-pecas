@@ -1,5 +1,5 @@
 // Perfil da Grace, nuca, caveira do espelho e o chefe.
-import {INK,lerp,cl,rad,rnd,mix,rgba,linear,radial,forma,traco,pincelada,membro,mancha,elipse,curva,amostra} from './base.mjs'
+import {INK,lerp,cl,rad,rnd,mix,rgba,linear,radial,forma,traco,pincelada,membro,mancha,elipse,curva,amostra,macio} from './base.mjs'
 import * as K from './cabeca.mjs';import {PELE,CAB} from './cabeca.mjs';import * as B from './corpo.mjs'
 // ---------- perfil virado para a direita ----------
 export function perfil(x,e={},op={}){const C=op.pele||PELE,o=e.open||0,q=e.bico||0,lid=e.lid??.45,br=e.brow||0,ta=op.luzVerde||0
@@ -45,7 +45,7 @@ export function nuca(x,op={}){const R=op.roupa||B.ROUPA,G=op.cab||CAB,PE=op.pele
   forma(x,[[-60,212],[-130,236],[-186,280],[-206,400],[-214,900,1],[214,900,1],[206,400],[186,280],[130,236],[60,212],[0,226]],{cor:linear(x,-200,0,200,0,R.blusaL,R.blusa,R.blusaS),lw:4,dentro:x=>{if(op.avental!==false)for(const l of[-1,1])forma(x,[[l*84,236,1],[l*114,240,1],[l*60,900,1],[l*24,900,1]],{cor:R.avental,lw:3});for(let i=-6;i<=6;i++)pincelada(x,[[i*26,300],[i*24,520],[i*28,860]],rgba(R.blusaS,.35),5,.05,.05)}})
   forma(x,[[-58,206],[-120,232],[-138,296],[-120,352],[0,366],[120,352],[138,296],[120,232],[58,206],[0,220]],{cor:linear(x,-130,0,130,0,R.gola,mix(R.gola,'#7f8a90',.45)),lw:3.8,dentro:x=>traco(x,[[-126,250],[-124,300],[-108,340],[0,352],[108,340],[124,300],[126,250]],rgba(R.lenco,.8),3.2)})
   // coque alto, como na vista de frente; as mechas sobem da nuca até ele
-  forma(x,NUCA,{cor:linear(x,-120,-160,120,80,G.claro,[.4,G.base],[1,G.escuro]),lw:4,dentro:x=>{for(const m of mechasNuca(70,8))pincelada(x,m.P,rgba(m.r>.5?G.claro:G.escuro,.3+.4*m.r),3+m.r*2.4,.25,.1);x.filter='blur(7px)';pincelada(x,[[-92,-60],[-74,-120],[-30,-152]],rgba(G.brilho,.6),20,.05,.05);x.filter='none'}})
+  forma(x,NUCA,{cor:linear(x,-120,-160,120,80,G.claro,[.4,G.base],[1,G.escuro]),lw:4,dentro:x=>{for(const m of mechasNuca(70,8))pincelada(x,m.P,rgba(m.r>.5?G.claro:G.escuro,.3+.4*m.r),3+m.r*2.4,.25,.1);macio(x,7,x=>pincelada(x,[[-92,-60],[-74,-120],[-30,-152]],rgba(G.brilho,.6),20,.05,.05))}})
   if(op.meio)op.meio(x);if(op.marca!==false){x.save();x.translate(88,-168);x.rotate(-1.27);x.scale(1.08,1.08);B.pincelObjeto(x,1,'#b8f58c',205);x.restore()}
   forma(x,[[-54,-150],[-56,-196],[-22,-232],[26,-230],[56,-194],[52,-150],[24,-134],[-26,-134]],{cor:radial(x,-16,-190,6,80,G.claro,G.base,G.escuro),lw:4,dentro:x=>{for(let i=0;i<9;i++){x.beginPath();x.ellipse(4,-150,10+i*6.4,8+i*9,-.12,Math.PI*1.02,Math.PI*1.98);x.strokeStyle=rgba(i%2?G.escuro:G.brilho,.45);x.lineWidth=2.4;x.stroke()}}})
   for(const l of[-1,1])pincelada(x,[[l*30,100],[l*36,132],[l*28,160]],G.base,4,.6,.05)}

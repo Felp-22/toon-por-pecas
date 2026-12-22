@@ -1,6 +1,6 @@
 // Cabeça em 2,5D: os traços ficam sobre um volume e giram com ele (yaw, pitch em graus).
 import {pincelObjeto} from './corpo.mjs'
-import {INK,lerp,cl,rad,rnd,mix,rgba,linear,radial,forma,traco,pincelada,membro,mancha,elipse,curva,amostra} from './base.mjs'
+import {INK,lerp,cl,rad,rnd,mix,rgba,linear,radial,forma,traco,pincelada,membro,mancha,elipse,curva,amostra,macio} from './base.mjs'
 export const PELE={claro:'#fbe0c6',base:'#f2c7a4',sombra:'#cf8f6c',fundo:'#a4614a',rubor:'#e0705c',linha:'#4a261b'}
 export const DOENTE={claro:'#eadfce',base:'#d9c3ab',sombra:'#a98a78',fundo:'#7c5c55',rubor:'#b98a80',linha:'#3b2622'}
 export const ROSTO={larg:[85,95,99,99,85,58,28],ys:[-92,-40,-4,36,82,111,136],queixo:142,olho:23,olhoL:13.2,olhoA:18.4,iris:'#7a5326',iris2:'#c99a4e',nariz:.82,boca:13.2,labio:'#c4554d',labio2:'#e07f70',cilio:1,sobr:'#3f2216',sobrL:5.6}
@@ -107,7 +107,7 @@ export function cabeloFrente(x,e,C=CAB,op={}){const L=linhas(e),{H,S}=L,Lz=op.lu
     for(const f of fios(e,64,3)){pincelada(x,f.P,rgba(f.r>.55?C.claro:C.escuro,.28+.4*f.r),2.4+f.r*2.6,.2,.1)}
     // faixa de brilho
     const b=[];for(let i=0;i<=20;i++){const u=.12+i/20*.6,h=LIN(H,u),z=LIN(S,u);b.push([lerp(h[0],z[0],.55),lerp(h[1],z[1],.55)-6])}
-    x.save();x.filter='blur(7px)';pincelada(x,Lz<0?b.slice(0,15):b.slice(6),rgba(C.brilho,.7),20,.02,.02);x.restore()
+    macio(x,7,x=>pincelada(x,Lz<0?b.slice(0,15):b.slice(6),rgba(C.brilho,.7),20,.02,.02))
     for(const f of fios(e,26,11)){const a=f.P[1],b=f.P[2];pincelada(x,[a,b],rgba(C.brilho,.12+.25*f.r),2,.1,.1)}
   }})
   if(op.fita){const b=[];for(let i=0;i<=18;i++){const u=.03+i/18*.94,h=LIN(H,u),z=LIN(S,u);b.push([lerp(h[0],z[0],.42),lerp(h[1],z[1],.42)])}x.beginPath();curva(x,b,false);x.strokeStyle=INK;x.lineWidth=21;x.stroke();x.strokeStyle=op.fita;x.lineWidth=14;x.stroke();x.strokeStyle='rgba(255,255,255,.25)';x.lineWidth=3;x.stroke()}
