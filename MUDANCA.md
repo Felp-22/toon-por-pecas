@@ -29,3 +29,17 @@ O main não foi alterado. O núcleo também não: tudo está em `casos/monte-bes
 
 Antes: `const alturaQ = tau < T.pousa ? 33 * (1 - Math.pow(tau / T.pousa, 1.7)) : 0;` (batia no chão na velocidade máxima)
 Depois: `const queda = (t) => t < QM ? herm(33, -26, 4.6, -30, QM, t) : ...` (freia nos últimos 0,5 s)
+
+## Plano único, igual ao original (22/12/2026, tarde)
+
+| O que mudou | Por quê | Efeito nos próximos vídeos |
+|---|---|---|
+| O vídeo virou um plano só: um caminho contínuo do bicho, sem troca de cena | medido na referência: nenhum corte em 60 s; o nosso tinha 17 trocas | vale para todo vídeo desta série |
+| A câmera não é mais posta à mão: `camera.json` diz posição, tamanho e ângulo, e a cena calcula a distância | é o jeito de copiar o enquadramento medido, quadro a quadro | medir a referência, gerar o arquivo e pronto |
+| O bicho sobe no carvalho por um quarto de círculo na raiz | sem corte entre chão e tronco | serve para subir em qualquer parede |
+| Casca engrossa como uma tampa só, com lâminas | era uma pilha de cascas soltas | |
+| Saíram o segundo besouro, as bolotas, o ovo e a vista aérea | não existem na referência | |
+| Copas lisas, pinheiros, troncos grossos na beirada, cores medidas na referência | cenário diferente | mata reaproveitável |
+
+Antes: `const CAM = [K(0, 24, -22, 8.4, ...), ...]` por ato, com chicote para esconder o corte.
+Depois: `const [x, y, larg, alt, giro, inclinação] = alvoCam(t)` e a distância sai da conta.

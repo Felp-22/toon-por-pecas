@@ -5,7 +5,7 @@ import { Malha, clamp, lerp, suave, fbm, ruido, calombo, cor } from './util.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const DENTE = cor('#91825a'), MARROM = cor('#3d2406'), ESCURO = cor('#1d0f04'), OLIVA = cor('#443a0e'),  VENTRE = cor("#6f5838"), CREME = cor('#d2c293'), LAMINA = cor('#7a6c38'), PERNA = cor('#87501a');
 
-const CZ1 = cor('#64635c'), CZ2 = cor('#8f8d85'), CZ3 = cor('#46463f'), CZP = cor('#a39d90'), CZA = cor('#4c463c'), CZT = cor('#5a5147');
+const CZ1 = cor('#646462'), CZ2 = cor('#94938f'), CZ3 = cor('#434442'), CZP = cor('#a39d90'), CZA = cor('#7d776c'), CZT = cor('#5a5147');
 const cinza = (x, f, h, claro = 1) => { const n = fbm(x * 5 + 3, f * 4 + 9), m = fbm(x * 17 + 40, f * 13), k = clamp(.85 * suave(.50, .60, fbm(x * 9 + 11, f * 12 + 2)) * (.6 + .8 * m) + h * .18), e = suave(.50, .30, n) * .8; return [0, 1, 2].map(i => claro * lerp(lerp(CZ1.getComponent(i), CZ2.getComponent(i), k), CZ3.getComponent(i), e)); };
 if (!THREE.Color.prototype.getComponent) THREE.Color.prototype.getComponent = function (i) { return i === 0 ? this.r : i === 1 ? this.g : this.b; };
 /* a aspereza anda de trás para a frente: a = quanto já andou, p = lugar no corpo (0 atrás, 1 na cara) */
@@ -105,7 +105,7 @@ function bola(rx, ry, rz, e = 2.25, fr = 0, aondeX = 0) {
     m.p(0, i, j, x, y, z, lerp(c.r * es, VENTRE.r * .42, q), lerp(c.g * es, VENTRE.g * .40, q), lerp(c.b * es, VENTRE.b * .38, q));
   }
   comUV(m); m.pronto(); const p0 = m.pos.slice(), c0 = m.cor.slice(), p1 = p0.slice(), c1 = c0.slice(), lug = new Float32Array(nu * nv);
-  for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const k = i * nv + j, x = p0[k * 3], y = p0[k * 3 + 1], z = p0[k * 3 + 2], f = Math.atan2(z / rz, y / ry); const h = calombo(x * 7 + 30, f * 3.2 + 40) + .3 * calombo(x * 16 + 3, f * 7 + 9); const w = 1 + .085 * h * suave(0, .3, 1 - Math.abs(x / rx)) * suave(-.6, .1, y / ry); p1[k * 3 + 1] = y * w; p1[k * 3 + 2] = z * w; const q = cinza(x * 1.3 + 7, f, h, .72 * (1 - .55 * suave(.7, 1.7, Math.abs(f)))); c1.set([q[0] * 1.02, q[1] * .94, q[2] * .86], k * 3); lug[k] = clamp((x + aondeX + 1.6) / 2.6); }
+  for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const k = i * nv + j, x = p0[k * 3], y = p0[k * 3 + 1], z = p0[k * 3 + 2], f = Math.atan2(z / rz, y / ry); const h = calombo(x * 7 + 30, f * 3.2 + 40) + .3 * calombo(x * 16 + 3, f * 7 + 9); const w = 1 + .085 * h * suave(0, .3, 1 - Math.abs(x / rx)) * suave(-.6, .1, y / ry); p1[k * 3 + 1] = y * w; p1[k * 3 + 2] = z * w; const q = cinza(x * 1.3 + 7 + y * .6, z / rz * 1.25 + y * 1.1, h, .72 * (1 - .55 * suave(.7, 1.7, Math.abs(f)))); c1.set([q[0] * 1.02, q[1] * .94, q[2] * .86], k * 3); lug[k] = clamp((x + aondeX + 1.6) / 2.6); }
   let feito = 0; m.geo.userData.aspera = (a) => { if (a === feito) return; feito = a; for (let k = 0; k < lug.length; k++) { const q = avanca(a, lug[k] * .95); for (let i = 0; i < 3; i++) { m.pos[k * 3 + i] = lerp(p0[k * 3 + i], p1[k * 3 + i], q); m.cor[k * 3 + i] = lerp(c0[k * 3 + i], c1[k * 3 + i], q); } } m.pronto(); };
   return m.geo;
 }
@@ -159,13 +159,13 @@ export function criarBesouro() {
   const mat = verniz(), add = (geo, x, y, z, pai = corpo) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; pai.add(m); return m; };
   const barriga = add(miolo(), 0, 0, 0); barriga.material = verniz({ clearcoat: .45, clearcoatRoughness: .35, roughness: .6 });
   const torax = add(bola(.38, .30, .45, 2.3, -.10, .235), .235, .02, 0);
-  const cabeca = new THREE.Group(); cabeca.position.set(.62, -.03, 0); corpo.add(cabeca); const cranio = add(bola(.27, .185, .36, 2.5, -.20, .66), .04, 0, 0, cabeca);
+  const cabeca = new THREE.Group(); cabeca.position.set(.62, -.03, 0); corpo.add(cabeca); const cranio = add(bola(.27, .185, .315, 2.4, -.30, .66), .04, 0, 0, cabeca);
   // boca
   for (const s of [1, -1]) { const b = new THREE.Mesh(new THREE.ConeGeometry(.024, .10, 10), new THREE.MeshPhysicalMaterial({ color: '#1c0d05', roughness: .35, clearcoat: 1 })); b.position.set(.30, -.085, s * .045); b.rotation.z = -Math.PI / 2 - .25; b.rotation.y = s * .45; b.castShadow = true; cabeca.add(b); }
   // olhos
   const branco = new THREE.MeshPhysicalMaterial({ color: '#f4f4f0', roughness: .25, clearcoat: 1, clearcoatRoughness: .08, envMapIntensity: .5 });
   const olhos = [1, -1].map(s => {
-    const g = new THREE.Group(); g.position.set(.115, .080, s * .258); cabeca.add(g); const R = .142;
+    const g = new THREE.Group(); g.position.set(.13, .095, s * .250); cabeca.add(g); const R = .185;
     const o = new THREE.Mesh(new THREE.SphereGeometry(R, 40, 30), branco); o.castShadow = true; g.add(o);
     const olhar = new THREE.Group(); g.add(olhar);
     const calota = (a, k, c, ru) => { const m = new THREE.Mesh(new THREE.SphereGeometry(R * k, 36, 14, 0, Math.PI * 2, 0, a).rotateZ(-Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: c, roughness: ru, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: .4 })); olhar.add(m); return m; };
@@ -212,7 +212,7 @@ export function criarBesouro() {
     for (const o of olhos) { o.g.scale.y = e.olhoAlt || 1;
       o.olhar.rotation.set(0, -o.s * (.92 - (e.olhaF || 0) * .5) + (e.olhaY || 0), e.olhaZ || 0, 'YZX');
       const aberto = 1 - clamp(e.pisca || 0), base = -(.62 + .0) ; // pálpebra: calota que gira de trás para a frente
-      o.palp.rotation.set(0, -o.s * .75, lerp(0, .78 + (e.susto || 0) * .35, aberto), 'YZX'); o.br.visible = aberto > .55; o.baixo.rotation.set(0, -o.s * .75, lerp(0, -1.45, aberto), 'YZX');
+      o.palp.rotation.set(0, -o.s * .75, lerp(0, 1.18 + (e.susto || 0) * .22, aberto), 'YZX'); o.br.visible = aberto > .55; o.baixo.rotation.set(0, -o.s * .75, lerp(0, -1.45, aberto), 'YZX');
     }
     for (const a of antenas) for (let k = 0; k < nA; k++) {
       const q = (k + .5) / nA, o = e.ant || 0, b = q * (1 - .20 * clamp(o)), y = -.010 + .16 * Math.sin(q * 2.0) * (.6 + 1.2 * o) - .03 * q, z = a.s * (.125 + .40 * q * (1 + .15 * o) + .035 * Math.sin(e.tempo * 5 + q * 3 + a.s) * q), xx = .262 + b * .86;
