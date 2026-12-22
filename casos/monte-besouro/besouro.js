@@ -73,7 +73,7 @@ export class MeiaCasca {
         m.p(1, i, j, xi, Math.min(yi, y * (1 - T * .5) + .0), zi, ESCURO.r, ESCURO.g, ESCURO.b);
         if (j === 0) for (let w = 0; w < 13; w++) { const kw = w / 12, par = Math.floor(kw * laminas * 2 + .001) % 2, l = par ? LAMINA : DENTE; const y1 = Math.min(yi, y * (1 - T * .5));
           m.p(2, i, w, lerp(x, xi, kw), lerp(y, y1, kw), lerp(z, z, kw), l.r * (creme * .75 + .25), l.g * (creme * .75 + .25), l.b * (creme * .75 + .25)); }
-        if (j === NV - 1) for (let w = 0; w < 7; w++) { const kw = w / 6, l0 = w % 3 === 1 ? LAMINA : CREME, l = ka ? l0.clone().lerp(CZ1, .72 * ka) : l0; m.p(3, i, w, lerp(x, xi, kw * .34), y - T * .36 * kw * Math.min(1, p * 1.4), lerp(z, zi, kw * .32), l.r, l.g, l.b); }
+        if (j === NV - 1) for (let w = 0; w < 7; w++) { const kw = w / 6, l0 = w % 3 === 1 ? LAMINA : CREME, l = ka ? l0.clone().lerp(CZ1, .72 * ka) : l0; m.p(3, i, w, lerp(x, xi, kw * .30), y - T * .26 * kw * Math.min(1, p * 1.4), lerp(z, zi, kw * .28), l.r * .62, l.g * .58, l.b * .50); }
         if (i === 0) for (let w = 0; w < 7; w++) { const kw = w / 6, l0 = w % 3 === 2 ? LAMINA : CREME, l = ka ? l0.clone().lerp(CZ1, .55 * ka) : l0; m.p(4, w, j, lerp(x, xi, kw), lerp(y, Math.min(yi, y * (1 - T * .5)), kw), lerp(z, zi, kw), l.r, l.g, l.b); }
       }
     }
@@ -225,10 +225,10 @@ export function criarBesouro() {
     corpo.updateMatrixWorld(true); const inv = 1 / (raiz.scale.y || 1);
     for (const p of pernas) {
       const hx = [.40, .10, -.34][p.i], hz = [.22, .30, .30][p.i] * (1 + .12 * g), h0 = V(hx, -.09, p.lado * hz); h0.applyEuler(corpo.rotation).add(corpo.position);
-      const casa = V([.66, .12, -.72][p.i], 0, p.lado * [.50, .74, .66][p.i] * (1 + .58 * g)), passo = .34, off = ((p.i + (p.lado > 0 ? 0 : 1)) % 2) * .5;
+      const casa = V([.66, .12, -.72][p.i], 0, p.lado * [.50, .74, .66][p.i] * (1 + .58 * g)), passo = e.passo || .34, off = ((p.i + (p.lado > 0 ? 0 : 1)) % 2) * .5;
       const s = e.dist / passo + off, n = Math.floor(s), f = s - n, k = suave(.55, 1, f);
       const cg = Math.cos(e.giro || 0), sg = Math.sin(e.giro || 0);
-      const chao = V(e.x + casa.x + (n + k - s) * passo + .25 * passo, .012 + .10 * Math.sin(k * Math.PI), (e.z || 0) + casa.z);
+      const chao = V(e.x + casa.x + (n + k - s) * passo + .25 * passo, .012 + (e.alto || .10) * Math.sin(k * Math.PI), (e.z || 0) + casa.z);
       if (e.giro) { const dx = chao.x - e.x, dz = casa.z; chao.x = e.x + dx * cg + dz * sg; chao.z = (e.z || 0) - dx * sg + dz * cg; }
       const w2 = e.tempo * 13 + p.i * 2.1 + p.lado, pd = e.pende || 0, ar = V(lerp([.62, .06, -.62][p.i], [.50, .06, -.50][p.i], pd) + .10 * Math.sin(w2) * (1 - .55 * pd), lerp(-.50, -.76, pd) + .07 * Math.cos(w2) * (1 - .6 * pd), p.lado * lerp([.42, .56, .52][p.i], [.40, .50, .46][p.i], pd)).applyEuler(corpo.rotation).add(corpo.position);
       const enc = e.encolhe || 0; if (enc > 0) { const jt = V([.60, .10, -.34][p.i] , -.175 - .02 * p.i, p.lado * [.10, .13, .10][p.i]).applyEuler(corpo.rotation).add(corpo.position); ar.lerp(jt, enc); }
