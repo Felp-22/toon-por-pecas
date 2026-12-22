@@ -1,0 +1,184 @@
+{
+ "fps": 30,
+ "largura": 1080,
+ "altura": 1920,
+ "duracao": 91.46,
+ "fimDaFala": 90.16,
+ "laco": 0.45,
+ "obs": "Gerado por fazer_planos.py a partir de narracao/palavras.json. Não editar à mão.",
+ "takes": [
+  {
+   "id": "t01",
+   "de": 0.0,
+   "ate": 7.5,
+   "frases": [
+    1,
+    2,
+    3
+   ],
+   "resumo": "aberto: o bicho atarracado anda, os pés afundam, ele atola"
+  },
+  {
+   "id": "t02",
+   "de": 7.5,
+   "ate": 15.32,
+   "frases": [
+    4,
+    5,
+    6
+   ],
+   "resumo": "perto do pé: pé largo que abre; areia quente queima; a sola engrossa"
+  },
+  {
+   "id": "t03",
+   "de": 15.32,
+   "ate": 21.14,
+   "frases": [
+    7,
+    8
+   ],
+   "resumo": "aberto: pernas longas erguem o corpo; chega a tempestade"
+  },
+  {
+   "id": "t04",
+   "de": 21.14,
+   "ate": 25.26,
+   "frases": [
+    9,
+    10
+   ],
+   "resumo": "cabeça de perto na tempestade: areia no olho e no nariz, X no nariz"
+  },
+  {
+   "id": "t05",
+   "de": 25.26,
+   "ate": 27.3,
+   "frases": [
+    11
+   ],
+   "resumo": "focinho de perto: a narina fecha como fenda"
+  },
+  {
+   "id": "t06",
+   "de": 27.3,
+   "ate": 30.6,
+   "frases": [
+    12
+   ],
+   "resumo": "olho de perto: a terceira pálpebra varre a areia"
+  },
+  {
+   "id": "t07",
+   "de": 30.6,
+   "ate": 35.9,
+   "frases": [
+    13,
+    14
+   ],
+   "resumo": "aberto: medidor de água cai, dias passam, gotas saem do nariz"
+  },
+  {
+   "id": "t08",
+   "de": 35.9,
+   "ate": 41.0,
+   "frases": [
+    15,
+    16
+   ],
+   "resumo": "nariz por dentro: labirinto que segura as gotas"
+  },
+  {
+   "id": "t09",
+   "de": 41.0,
+   "ate": 46.32,
+   "frases": [
+    17,
+    18
+   ],
+   "resumo": "aberto: sol cozinha, ele sua, seca e morre (cinza, X)"
+  },
+  {
+   "id": "t10",
+   "de": 46.32,
+   "ate": 54.12,
+   "frases": [
+    19,
+    20,
+    21
+   ],
+   "resumo": "aberto: guarda o calor de dia e solta à noite"
+  },
+  {
+   "id": "t11",
+   "de": 54.12,
+   "ate": 59.08,
+   "frases": [
+    22,
+    23
+   ],
+   "resumo": "aberto com poça: bebe cem litros"
+  },
+  {
+   "id": "t12",
+   "de": 59.08,
+   "ate": 69.32,
+   "frases": [
+    24,
+    25,
+    26,
+    27
+   ],
+   "resumo": "dentro do vaso: células redondas estouram; ovais incham e aguentam"
+  },
+  {
+   "id": "t13",
+   "de": 69.32,
+   "ate": 72.86,
+   "frases": [
+    28,
+    29
+   ],
+   "resumo": "aberto: medidor de comida esvazia, ele emagrece"
+  },
+  {
+   "id": "t14",
+   "de": 72.86,
+   "ate": 79.64,
+   "frases": [
+    30,
+    31,
+    32
+   ],
+   "resumo": "aberto: gordura cobre tudo; calor preso"
+  },
+  {
+   "id": "t15",
+   "de": 79.64,
+   "ate": 83.98,
+   "frases": [
+    33,
+    34
+   ],
+   "resumo": "aberto: a gordura se junta nas costas (corcova)"
+  },
+  {
+   "id": "t16",
+   "de": 83.98,
+   "ate": 86.14,
+   "frases": [
+    35
+   ],
+   "resumo": "aberto: a pele cobre tudo, é um camelo"
+  },
+  {
+   "id": "t17",
+   "de": 86.14,
+   "ate": 91.46,
+   "frases": [
+    36,
+    37
+   ],
+   "resumo": "aberto: camelo pronto; NÃO. DEUS FEZ.; chamada para seguir; laço"
+  }
+ ]
+}

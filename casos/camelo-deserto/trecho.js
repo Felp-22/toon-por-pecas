@@ -10,7 +10,7 @@ const num = k => +((location.href.match(new RegExp('[?&]' + k + '=(\\d+)')) || [
 const w = num('w') || W, h = num('h') || H, guia = /[?&]guia/.test(location.href);   // pagina=.../trecho.html?guia liga a moldura da área segura
 const cv = document.createElement('canvas'); cv.width = w; cv.height = h; document.body.style.margin = '0'; document.body.appendChild(cv); const ctx = cv.getContext('2d');
 const ler = async u => (await fetch(u)).json();
-const [voz, roteiro, fichas] = await Promise.all([ler('narracao/palavras.json'), ler('narracao/roteiro.json'), ler('fichas/cortes.json')]);
+const [voz, roteiro, fichas] = await Promise.all([ler('narracao/palavras_v1.json'), ler('narracao/roteiro.json'), ler('fichas/cortes.json')]);
 await carregarFonte('Poppins', '/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2', 800);
 const legenda = prepararLegenda(voz.palavras.filter(p => p.a < (fichas.fimDaFala ?? 1e9)));
 const D = (frase, palavra, n = 0) => { const p = voz.palavras.filter(x => x.frase === frase && x.w.toLowerCase() === palavra)[n]; if (!p) throw new Error(`deixa não achada: frase ${frase}, "${palavra}"`); return p; };

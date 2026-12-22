@@ -1,1972 +1,2037 @@
 {
-"duracao": 74.433,
-"fator": 1.0754,
+"duracao": 90.08,
+"fator": 1,
+"modelo": "eleven_v4_turbo",
 "palavras": [
 {
 "w": "Você",
 "a": 0.0,
-"b": 0.216,
+"b": 0.28,
 "frase": 1,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "faz",
-"a": 0.27,
-"b": 0.4,
+"a": 0.32,
+"b": 0.48,
 "frase": 1,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "um",
-"a": 0.431,
-"b": 0.485,
+"a": 0.56,
+"b": 0.62,
 "frase": 1,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "animal",
-"a": 0.518,
-"b": 0.777,
+"a": 0.64,
+"b": 1.08,
 "frase": 1,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "pra",
-"a": 0.81,
-"b": 0.907,
+"a": 1.12,
+"b": 1.253,
 "frase": 1,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "cruzar",
-"a": 0.939,
-"b": 1.209,
+"a": 1.28,
+"b": 1.76,
 "frase": 1,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "o",
-"a": 1.241,
-"b": 1.263,
+"a": 1.8,
+"b": 1.84,
 "frase": 1,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "deserto",
-"a": 1.295,
-"b": 1.824,
+"a": 1.96,
+"b": 2.72,
 "frase": 1,
 "chave": true,
 "fimFrase": true
 },
 {
 "w": "Mas",
-"a": 1.89,
-"b": 2.073,
+"a": 2.8,
+"b": 2.88,
 "frase": 2,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "seus",
-"a": 2.105,
-"b": 2.246,
+"a": 2.92,
+"b": 3.12,
 "frase": 2,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "pés",
-"a": 2.3,
-"b": 2.483,
+"a": 3.2,
+"b": 3.44,
 "frase": 2,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "afundam",
-"a": 2.559,
-"b": 2.969,
+"a": 3.6,
+"b": 4.08,
 "frase": 2,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "na",
-"a": 3.002,
-"b": 3.056,
+"a": 4.12,
+"b": 4.16,
 "frase": 2,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "areia",
-"a": 3.077,
-"b": 3.574,
+"a": 4.24,
+"b": 4.96,
 "frase": 2,
 "chave": true,
 "fimFrase": true
 },
 {
 "w": "Cada",
-"a": 3.67,
-"b": 3.908,
+"a": 5.067,
+"b": 5.28,
 "frase": 3,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "passo",
-"a": 3.972,
-"b": 4.264,
+"a": 5.36,
+"b": 5.68,
 "frase": 3,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "o",
-"a": 4.286,
-"b": 4.307,
+"a": 5.84,
+"b": 6.0,
 "frase": 3,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "puxa",
-"a": 4.351,
-"b": 4.609,
+"a": 6.08,
+"b": 6.4,
 "frase": 3,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "mais",
-"a": 4.664,
-"b": 4.804,
+"a": 6.48,
+"b": 6.72,
 "frase": 3,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "fundo",
-"a": 4.858,
-"b": 5.258,
+"a": 6.8,
+"b": 7.44,
 "frase": 3,
 "chave": true,
 "fimFrase": true
 },
 {
 "w": "Então",
-"a": 5.377,
-"b": 5.744,
+"a": 7.56,
+"b": 7.76,
 "frase": 4,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "você",
-"a": 5.776,
-"b": 5.948,
+"a": 7.84,
+"b": 8.08,
 "frase": 4,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "dá",
-"a": 6.024,
-"b": 6.1,
+"a": 8.107,
+"b": 8.16,
 "frase": 4,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "pés",
-"a": 6.154,
-"b": 6.359,
+"a": 8.24,
+"b": 8.48,
 "frase": 4,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "largos",
-"a": 6.466,
-"b": 6.834,
+"a": 8.56,
+"b": 8.96,
 "frase": 4,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "e",
-"a": 6.877,
-"b": 6.899,
+"a": 8.987,
+"b": 9.013,
 "frase": 4,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "macios",
-"a": 6.931,
-"b": 7.438,
+"a": 9.04,
+"b": 9.76,
 "frase": 4,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "que",
-"a": 7.471,
-"b": 7.557,
+"a": 9.84,
+"b": 9.92,
 "frase": 4,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "se",
-"a": 7.622,
-"b": 7.698,
+"a": 10.0,
+"b": 10.08,
 "frase": 4,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "abrem",
-"a": 7.773,
-"b": 8.151,
+"a": 10.16,
+"b": 10.72,
 "frase": 4,
 "chave": true,
 "fimFrase": true
 },
 {
 "w": "Mas",
-"a": 8.291,
-"b": 8.485,
+"a": 10.8,
+"b": 10.88,
 "frase": 5,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "a",
-"a": 8.583,
-"b": 8.604,
+"a": 10.96,
+"b": 11.04,
 "frase": 5,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "areia",
-"a": 8.637,
-"b": 9.014,
+"a": 11.12,
+"b": 11.28,
 "frase": 5,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "é",
-"a": 9.112,
-"b": 9.155,
+"a": 11.44,
+"b": 11.48,
 "frase": 5,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "tão",
-"a": 9.252,
-"b": 9.447,
+"a": 11.52,
+"b": 11.76,
 "frase": 5,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "quente",
-"a": 9.501,
-"b": 9.77,
+"a": 11.84,
+"b": 12.16,
 "frase": 5,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "que",
-"a": 9.846,
-"b": 9.932,
+"a": 12.24,
+"b": 12.48,
 "frase": 5,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "queima",
-"a": 9.997,
-"b": 10.461,
+"a": 12.56,
+"b": 13.2,
 "frase": 5,
 "chave": true,
 "fimFrase": true
 },
 {
 "w": "Então",
-"a": 10.656,
-"b": 11.044,
+"a": 13.32,
+"b": 13.52,
 "frase": 6,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "você",
-"a": 11.077,
-"b": 11.281,
+"a": 13.6,
+"b": 13.76,
 "frase": 6,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "engrossa",
-"a": 11.325,
-"b": 11.735,
+"a": 13.88,
+"b": 14.32,
 "frase": 6,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "a",
-"a": 11.768,
-"b": 11.789,
+"a": 14.373,
+"b": 14.427,
 "frase": 6,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "sola",
-"a": 11.854,
-"b": 12.102,
+"a": 14.48,
+"b": 14.64,
 "frase": 6,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "dos",
-"a": 12.135,
-"b": 12.243,
+"a": 14.72,
+"b": 14.88,
 "frase": 6,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "pés",
-"a": 12.297,
-"b": 12.555,
+"a": 14.96,
+"b": 15.28,
 "frase": 6,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "e",
-"a": 12.62,
-"b": 12.653,
+"a": 15.36,
+"b": 15.44,
 "frase": 7,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "ergue",
-"a": 12.686,
-"b": 12.934,
+"a": 15.56,
+"b": 15.76,
 "frase": 7,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "o",
-"a": 12.966,
-"b": 12.999,
+"a": 15.8,
+"b": 15.84,
 "frase": 7,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "corpo",
-"a": 13.031,
-"b": 13.301,
+"a": 15.92,
+"b": 16.32,
 "frase": 7,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "bem",
-"a": 13.344,
-"b": 13.484,
+"a": 16.4,
+"b": 16.56,
 "frase": 7,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "alto",
-"a": 13.56,
-"b": 13.819,
+"a": 16.64,
+"b": 17.04,
 "frase": 7,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "sobre",
-"a": 13.852,
-"b": 14.056,
+"a": 17.12,
+"b": 17.28,
 "frase": 7,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "pernas",
-"a": 14.121,
-"b": 14.423,
+"a": 17.36,
+"b": 17.68,
 "frase": 7,
 "chave": true,
 "fimFrase": false
 },
 {
 "w": "longas",
-"a": 14.499,
-"b": 14.953,
+"a": 17.76,
+"b": 18.48,
 "frase": 7,
 "chave": false,
 "fimFrase": true
 },
 {
 "w": "Mas",
-"a": 15.072,
-"b": 15.244,
+"a": 18.56,
+"b": 18.64,
 "frase": 8,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "aí",
-"a": 15.32,
-"b": 15.471,
+"a": 18.72,
+"b": 18.96,
 "frase": 8,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "vem",
-"a": 15.524,
-"b": 15.632,
+"a": 19.12,
+"b": 19.28,
 "frase": 8,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "uma",
-"a": 15.665,
-"b": 15.763,
+"a": 19.4,
+"b": 19.52,
 "frase": 8,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "tempestade",
-"a": 15.795,
-"b": 16.292,
+"a": 19.6,
+"b": 20.24,
 "frase": 8,
 "chave": true,
 "fimFrase": false
 },
 {
 "w": "de",
-"a": 16.323,
-"b": 16.377,
+"a": 20.32,
+"b": 20.4,
 "frase": 8,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "areia",
-"a": 16.399,
-"b": 16.81,
+"a": 20.52,
+"b": 21.12,
 "frase": 8,
 "chave": false,
 "fimFrase": true
 },
 {
 "w": "A",
-"a": 16.929,
-"b": 17.004,
+"a": 21.16,
+"b": 21.2,
 "frase": 9,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "areia",
-"a": 17.047,
-"b": 17.36,
+"a": 21.32,
+"b": 21.6,
 "frase": 9,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "enche",
-"a": 17.457,
-"b": 17.662,
+"a": 21.68,
+"b": 21.84,
 "frase": 9,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "os",
-"a": 17.695,
-"b": 17.76,
+"a": 21.96,
+"b": 22.08,
 "frase": 9,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "olhos",
-"a": 17.878,
-"b": 18.203,
+"a": 22.16,
+"b": 22.72,
 "frase": 9,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "o",
-"a": 18.299,
-"b": 18.342,
+"a": 22.76,
+"b": 22.8,
 "frase": 9,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "nariz",
-"a": 18.375,
-"b": 18.882,
+"a": 22.88,
+"b": 23.68,
 "frase": 9,
 "chave": false,
 "fimFrase": true
 },
 {
 "w": "Não",
-"a": 19.001,
-"b": 19.152,
+"a": 23.76,
+"b": 23.84,
 "frase": 10,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "consegue",
-"a": 19.184,
-"b": 19.53,
+"a": 23.96,
+"b": 24.32,
 "frase": 10,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "respirar",
-"a": 19.562,
-"b": 20.081,
+"a": 24.44,
+"b": 25.2,
 "frase": 10,
 "chave": true,
 "fimFrase": true
 },
 {
 "w": "Então",
-"a": 20.221,
-"b": 20.556,
+"a": 25.32,
+"b": 25.52,
 "frase": 11,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "você",
-"a": 20.588,
-"b": 20.761,
+"a": 25.6,
+"b": 25.84,
 "frase": 11,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "dá",
-"a": 20.858,
-"b": 21.02,
+"a": 25.867,
+"b": 25.92,
 "frase": 11,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "narinas",
-"a": 21.117,
-"b": 21.592,
+"a": 26.04,
+"b": 26.48,
 "frase": 11,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "que",
-"a": 21.657,
-"b": 21.732,
+"a": 26.52,
+"b": 26.56,
 "frase": 11,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "se",
-"a": 21.786,
-"b": 21.851,
+"a": 26.64,
+"b": 26.8,
 "frase": 11,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "fecham",
-"a": 21.905,
-"b": 22.229,
+"a": 26.88,
+"b": 27.28,
 "frase": 11,
 "chave": true,
 "fimFrase": false
 },
 {
 "w": "e",
-"a": 22.369,
-"b": 22.488,
+"a": 27.32,
+"b": 27.36,
 "frase": 12,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "uma",
-"a": 22.521,
-"b": 22.629,
+"a": 27.44,
+"b": 27.52,
 "frase": 12,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "terceira",
-"a": 22.66,
-"b": 22.974,
+"a": 27.6,
+"b": 28.08,
 "frase": 12,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "pálpebra",
-"a": 23.039,
-"b": 23.535,
+"a": 28.24,
+"b": 28.8,
 "frase": 12,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "que",
-"a": 23.654,
-"b": 23.74,
+"a": 28.84,
+"b": 28.88,
 "frase": 12,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "varre",
-"a": 23.794,
-"b": 24.053,
+"a": 29.04,
+"b": 29.36,
 "frase": 12,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "a",
-"a": 24.129,
-"b": 24.151,
+"a": 29.4,
+"b": 29.44,
 "frase": 12,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "areia",
-"a": 24.172,
-"b": 24.55,
+"a": 29.52,
+"b": 29.76,
 "frase": 12,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "pra",
-"a": 24.582,
-"b": 24.702,
+"a": 29.8,
+"b": 29.84,
 "frase": 12,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "fora",
-"a": 24.755,
-"b": 25.122,
+"a": 30.0,
+"b": 30.56,
 "frase": 12,
 "chave": true,
 "fimFrase": true
 },
 {
 "w": "Mas",
-"a": 25.262,
-"b": 25.403,
+"a": 30.64,
+"b": 30.72,
 "frase": 13,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "não",
-"a": 25.435,
-"b": 25.522,
+"a": 30.8,
+"b": 30.88,
 "frase": 13,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "tem",
-"a": 25.553,
-"b": 25.662,
+"a": 30.96,
+"b": 31.12,
 "frase": 13,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "água",
-"a": 25.726,
-"b": 26.028,
+"a": 31.2,
+"b": 31.68,
 "frase": 13,
 "chave": true,
 "fimFrase": false
 },
 {
 "w": "por",
-"a": 26.126,
-"b": 26.309,
+"a": 31.8,
+"b": 31.92,
 "frase": 13,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "dias",
-"a": 26.353,
-"b": 26.773,
+"a": 32.0,
+"b": 32.72,
 "frase": 13,
 "chave": false,
 "fimFrase": true
 },
 {
 "w": "E",
-"a": 26.914,
-"b": 27.011,
+"a": 32.8,
+"b": 32.88,
 "frase": 14,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "cada",
-"a": 27.087,
-"b": 27.292,
+"a": 32.92,
+"b": 33.12,
 "frase": 14,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "respiração",
-"a": 27.324,
-"b": 27.789,
+"a": 33.2,
+"b": 33.92,
 "frase": 14,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "leva",
-"a": 27.821,
-"b": 28.026,
+"a": 34.0,
+"b": 34.24,
 "frase": 14,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "água",
-"a": 28.07,
-"b": 28.22,
+"a": 34.32,
+"b": 34.56,
 "frase": 14,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "pra",
-"a": 28.253,
-"b": 28.372,
+"a": 34.6,
+"b": 34.64,
 "frase": 14,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "fora",
-"a": 28.426,
-"b": 28.63,
+"a": 34.8,
+"b": 35.04,
 "frase": 14,
 "chave": true,
 "fimFrase": false
 },
 {
 "w": "do",
-"a": 28.663,
-"b": 28.728,
+"a": 35.12,
+"b": 35.2,
 "frase": 14,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "corpo",
-"a": 28.782,
-"b": 29.105,
+"a": 35.28,
+"b": 35.84,
 "frase": 14,
 "chave": false,
 "fimFrase": true
 },
 {
 "w": "Então",
-"a": 29.159,
-"b": 29.483,
+"a": 35.96,
+"b": 36.16,
 "frase": 15,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "você",
-"a": 29.516,
-"b": 29.688,
+"a": 36.24,
+"b": 36.48,
 "frase": 15,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "faz",
-"a": 29.764,
-"b": 29.948,
+"a": 36.533,
+"b": 36.64,
 "frase": 15,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "um",
-"a": 30.002,
-"b": 30.045,
+"a": 36.72,
+"b": 36.8,
 "frase": 15,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "labirinto",
-"a": 30.077,
-"b": 30.423,
+"a": 36.92,
+"b": 37.52,
 "frase": 15,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "dentro",
-"a": 30.466,
-"b": 30.682,
+"a": 37.64,
+"b": 37.84,
 "frase": 15,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "do",
-"a": 30.714,
-"b": 30.779,
+"a": 37.92,
+"b": 37.96,
 "frase": 15,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "nariz",
-"a": 30.812,
-"b": 31.06,
+"a": 38.0,
+"b": 38.4,
 "frase": 15,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "que",
-"a": 31.114,
-"b": 31.178,
+"a": 38.48,
+"b": 38.56,
 "frase": 16,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "captura",
-"a": 31.211,
-"b": 31.611,
+"a": 38.72,
+"b": 39.04,
 "frase": 16,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "a",
-"a": 31.642,
-"b": 31.664,
+"a": 39.08,
+"b": 39.12,
 "frase": 16,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "umidade",
-"a": 31.718,
-"b": 32.182,
+"a": 39.2,
+"b": 39.76,
 "frase": 16,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "antes",
-"a": 32.225,
-"b": 32.42,
+"a": 39.92,
+"b": 40.08,
 "frase": 16,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "que",
-"a": 32.473,
-"b": 32.55,
+"a": 40.16,
+"b": 40.2,
 "frase": 16,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "escape",
-"a": 32.571,
-"b": 33.057,
+"a": 40.24,
+"b": 40.96,
 "frase": 16,
 "chave": true,
 "fimFrase": true
 },
 {
 "w": "Mas",
-"a": 33.229,
-"b": 33.414,
+"a": 41.04,
+"b": 41.12,
 "frase": 17,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "o",
-"a": 33.489,
-"b": 33.51,
+"a": 41.2,
+"b": 41.28,
 "frase": 17,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "sol",
-"a": 33.564,
-"b": 33.78,
+"a": 41.36,
+"b": 41.6,
 "frase": 17,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "continua",
-"a": 33.813,
-"b": 34.244,
+"a": 41.68,
+"b": 42.24,
 "frase": 17,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "a",
-"a": 34.309,
-"b": 34.363,
+"a": 42.28,
+"b": 42.32,
 "frase": 17,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "cozinhá-lo",
-"a": 34.428,
-"b": 35.129,
+"a": 42.4,
+"b": 43.2,
 "frase": 17,
 "chave": true,
 "fimFrase": true
 },
 {
 "w": "Ele",
-"a": 35.248,
-"b": 35.432,
+"a": 43.32,
+"b": 43.44,
 "frase": 18,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "sua",
-"a": 35.475,
-"b": 35.799,
+"a": 43.6,
+"b": 44.24,
 "frase": 18,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "ele",
-"a": 35.853,
-"b": 36.047,
+"a": 44.36,
+"b": 44.48,
 "frase": 18,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "seca",
-"a": 36.091,
-"b": 36.436,
+"a": 44.64,
+"b": 45.04,
 "frase": 18,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "e",
-"a": 36.49,
-"b": 36.598,
+"a": 45.36,
+"b": 45.44,
 "frase": 18,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "morre",
-"a": 36.652,
-"b": 37.105,
+"a": 45.52,
+"b": 46.24,
 "frase": 18,
 "chave": true,
 "fimFrase": true
 },
 {
 "w": "Então",
-"a": 37.203,
-"b": 37.667,
+"a": 46.4,
+"b": 46.8,
 "frase": 19,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "em",
-"a": 37.699,
-"b": 37.786,
+"a": 46.88,
+"b": 46.96,
 "frase": 19,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "vez",
-"a": 37.851,
-"b": 38.023,
+"a": 47.04,
+"b": 47.2,
 "frase": 19,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "de",
-"a": 38.077,
-"b": 38.132,
+"a": 47.24,
+"b": 47.28,
 "frase": 19,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "lutar",
-"a": 38.163,
-"b": 38.498,
+"a": 47.32,
+"b": 47.76,
 "frase": 19,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "contra",
-"a": 38.542,
-"b": 38.758,
+"a": 47.88,
+"b": 48.0,
 "frase": 19,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "o",
-"a": 38.779,
-"b": 38.8,
+"a": 48.027,
+"b": 48.053,
 "frase": 19,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "calor",
-"a": 38.833,
-"b": 39.265,
+"a": 48.08,
+"b": 48.64,
 "frase": 19,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "você",
-"a": 39.383,
-"b": 39.589,
+"a": 48.68,
+"b": 48.88,
 "frase": 19,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "o",
-"a": 39.643,
-"b": 39.664,
+"a": 48.96,
+"b": 49.04,
 "frase": 19,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "guarda",
-"a": 39.697,
-"b": 40.128,
+"a": 49.2,
+"b": 49.76,
 "frase": 19,
 "chave": true,
 "fimFrase": true
 },
 {
 "w": "Deixe",
-"a": 40.301,
-"b": 40.507,
+"a": 49.84,
+"b": 50.08,
 "frase": 20,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "o",
-"a": 40.539,
-"b": 40.561,
+"a": 50.12,
+"b": 50.16,
 "frase": 20,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "corpo",
-"a": 40.593,
-"b": 40.788,
+"a": 50.24,
+"b": 50.48,
 "frase": 20,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "ficar",
-"a": 40.819,
-"b": 41.057,
+"a": 50.56,
+"b": 50.8,
 "frase": 20,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "quente",
-"a": 41.09,
-"b": 41.273,
+"a": 50.88,
+"b": 51.2,
 "frase": 20,
 "chave": true,
 "fimFrase": false
 },
 {
 "w": "o",
-"a": 41.294,
-"b": 41.316,
+"a": 51.24,
+"b": 51.28,
 "frase": 20,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "dia",
-"a": 41.348,
-"b": 41.467,
+"a": 51.36,
+"b": 51.6,
 "frase": 20,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "todo",
-"a": 41.532,
-"b": 41.727,
+"a": 51.68,
+"b": 52.0,
 "frase": 20,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "e",
-"a": 41.748,
-"b": 41.77,
+"a": 52.16,
+"b": 52.24,
 "frase": 21,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "soltar",
-"a": 41.802,
-"b": 42.104,
+"a": 52.32,
+"b": 52.8,
 "frase": 21,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "esse",
-"a": 42.137,
-"b": 42.256,
+"a": 52.88,
+"b": 52.96,
 "frase": 21,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "calor",
-"a": 42.288,
-"b": 42.536,
+"a": 53.04,
+"b": 53.28,
 "frase": 21,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "à",
-"a": 42.568,
-"b": 42.59,
+"a": 53.36,
+"b": 53.4,
 "frase": 21,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "noite",
-"a": 42.633,
-"b": 43.055,
+"a": 53.44,
+"b": 54.08,
 "frase": 21,
 "chave": true,
 "fimFrase": true
 },
 {
 "w": "Aí",
-"a": 43.13,
-"b": 43.411,
+"a": 54.16,
+"b": 54.64,
 "frase": 22,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "finalmente",
-"a": 43.443,
-"b": 44.08,
+"a": 54.72,
+"b": 55.76,
 "frase": 22,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "água",
-"a": 44.177,
-"b": 44.577,
+"a": 55.92,
+"b": 56.24,
 "frase": 22,
 "chave": false,
 "fimFrase": true
 },
 {
 "w": "Ele",
-"a": 44.674,
-"b": 44.847,
+"a": 56.48,
+"b": 56.64,
 "frase": 23,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "bebe",
-"a": 44.889,
-"b": 45.127,
+"a": 56.72,
+"b": 57.04,
 "frase": 23,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "cem",
-"a": 45.16,
-"b": 45.322,
+"a": 57.12,
+"b": 57.28,
 "frase": 23,
 "chave": true,
 "fimFrase": false
 },
 {
 "w": "litros",
-"a": 45.365,
-"b": 45.613,
+"a": 57.36,
+"b": 57.76,
 "frase": 23,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "em",
-"a": 45.656,
-"b": 45.71,
+"a": 57.88,
+"b": 58.0,
 "frase": 23,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "dez",
-"a": 45.775,
-"b": 45.948,
+"a": 58.12,
+"b": 58.24,
 "frase": 23,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "minutos",
-"a": 46.001,
-"b": 46.563,
+"a": 58.32,
+"b": 59.04,
 "frase": 23,
 "chave": false,
 "fimFrase": true
 },
 {
 "w": "Mas",
-"a": 46.704,
-"b": 46.854,
+"a": 59.12,
+"b": 59.2,
 "frase": 24,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "agora",
-"a": 46.908,
-"b": 47.2,
+"a": 59.28,
+"b": 59.6,
 "frase": 24,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "a",
-"a": 47.221,
-"b": 47.243,
+"a": 59.76,
+"b": 59.84,
 "frase": 24,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "água",
-"a": 47.319,
-"b": 47.545,
+"a": 59.92,
+"b": 60.12,
 "frase": 24,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "invade",
-"a": 47.578,
-"b": 47.999,
+"a": 60.16,
+"b": 60.64,
 "frase": 24,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "as",
-"a": 48.031,
-"b": 48.097,
+"a": 60.72,
+"b": 60.8,
 "frase": 24,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "células",
-"a": 48.118,
-"b": 48.539,
+"a": 60.84,
+"b": 61.2,
 "frase": 24,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "do",
-"a": 48.582,
-"b": 48.647,
+"a": 61.28,
+"b": 61.36,
 "frase": 24,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "sangue",
-"a": 48.711,
-"b": 49.1,
+"a": 61.44,
+"b": 62.0,
 "frase": 24,
 "chave": true,
 "fimFrase": true
 },
 {
 "w": "As",
-"a": 49.24,
-"b": 49.424,
+"a": 62.08,
+"b": 62.16,
 "frase": 25,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "células",
-"a": 49.446,
-"b": 49.834,
+"a": 62.2,
+"b": 62.56,
 "frase": 25,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "do",
-"a": 49.877,
-"b": 49.942,
+"a": 62.64,
+"b": 62.72,
 "frase": 25,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "sangue",
-"a": 49.996,
-"b": 50.256,
+"a": 62.8,
+"b": 63.12,
 "frase": 25,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "incham",
-"a": 50.331,
-"b": 50.643,
+"a": 63.2,
+"b": 63.6,
 "frase": 25,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "e",
-"a": 50.784,
-"b": 50.924,
+"a": 63.68,
+"b": 63.76,
 "frase": 25,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "estouram",
-"a": 50.978,
-"b": 51.594,
+"a": 63.92,
+"b": 64.64,
 "frase": 25,
 "chave": true,
 "fimFrase": true
 },
 {
 "w": "Então",
-"a": 51.691,
-"b": 52.08,
+"a": 64.76,
+"b": 64.96,
 "frase": 26,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "você",
-"a": 52.112,
-"b": 52.296,
+"a": 65.0,
+"b": 65.2,
 "frase": 26,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "faz",
-"a": 52.393,
-"b": 52.566,
+"a": 65.28,
+"b": 65.44,
 "frase": 26,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "células",
-"a": 52.587,
-"b": 52.9,
+"a": 65.52,
+"b": 65.92,
 "frase": 26,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "do",
-"a": 52.933,
-"b": 52.997,
+"a": 66.0,
+"b": 66.08,
 "frase": 26,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "sangue",
-"a": 53.052,
-"b": 53.278,
+"a": 66.16,
+"b": 66.4,
 "frase": 26,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "que",
-"a": 53.322,
-"b": 53.397,
+"a": 66.48,
+"b": 66.64,
 "frase": 27,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "incham",
-"a": 53.429,
-"b": 53.678,
+"a": 66.76,
+"b": 66.96,
 "frase": 27,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "até",
-"a": 53.774,
-"b": 54.077,
+"a": 67.04,
+"b": 67.2,
 "frase": 27,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "o",
-"a": 54.131,
-"b": 54.163,
+"a": 67.24,
+"b": 67.28,
 "frase": 27,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "dobro",
-"a": 54.217,
-"b": 54.519,
+"a": 67.44,
+"b": 67.76,
 "frase": 27,
 "chave": true,
 "fimFrase": false
 },
 {
 "w": "do",
-"a": 54.552,
-"b": 54.617,
+"a": 67.8,
+"b": 67.84,
 "frase": 27,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "tamanho",
-"a": 54.66,
-"b": 55.06,
+"a": 67.92,
+"b": 68.32,
 "frase": 27,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "e",
-"a": 55.081,
-"b": 55.113,
+"a": 68.4,
+"b": 68.48,
 "frase": 27,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "aguentam",
-"a": 55.146,
-"b": 55.685,
+"a": 68.56,
+"b": 69.28,
 "frase": 27,
 "chave": false,
 "fimFrase": true
 },
 {
 "w": "Mas",
-"a": 55.804,
-"b": 55.988,
+"a": 69.36,
+"b": 69.44,
 "frase": 28,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "também",
-"a": 56.031,
-"b": 56.333,
+"a": 69.52,
+"b": 69.84,
 "frase": 28,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "não",
-"a": 56.474,
-"b": 56.701,
+"a": 70.0,
+"b": 70.08,
 "frase": 28,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "tem",
-"a": 56.755,
-"b": 56.895,
+"a": 70.24,
+"b": 70.4,
 "frase": 28,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "comida",
-"a": 56.938,
-"b": 57.413,
+"a": 70.52,
+"b": 71.12,
 "frase": 28,
 "chave": true,
 "fimFrase": true
 },
 {
 "w": "Ele",
-"a": 57.521,
-"b": 57.661,
+"a": 71.2,
+"b": 71.28,
 "frase": 29,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "começa",
-"a": 57.694,
-"b": 58.039,
+"a": 71.36,
+"b": 71.68,
 "frase": 29,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "a",
-"a": 58.061,
-"b": 58.158,
+"a": 71.72,
+"b": 71.76,
 "frase": 29,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "passar",
-"a": 58.201,
-"b": 58.481,
+"a": 71.84,
+"b": 72.16,
 "frase": 29,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "fome",
-"a": 58.535,
-"b": 58.935,
+"a": 72.24,
+"b": 72.8,
 "frase": 29,
 "chave": true,
 "fimFrase": true
 },
 {
 "w": "Então",
-"a": 58.968,
-"b": 59.259,
+"a": 72.92,
+"b": 73.12,
 "frase": 30,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "você",
-"a": 59.303,
-"b": 59.583,
+"a": 73.2,
+"b": 73.44,
 "frase": 30,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "o",
-"a": 59.68,
-"b": 59.778,
+"a": 73.52,
+"b": 73.6,
 "frase": 30,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "enche",
-"a": 59.809,
-"b": 59.961,
+"a": 73.68,
+"b": 73.92,
 "frase": 30,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "de",
-"a": 59.993,
-"b": 60.047,
+"a": 74.0,
+"b": 74.08,
 "frase": 30,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "gordura",
-"a": 60.08,
-"b": 60.554,
+"a": 74.12,
+"b": 74.8,
 "frase": 30,
 "chave": true,
 "fimFrase": true
 },
 {
 "w": "Mas",
-"a": 60.695,
-"b": 60.846,
+"a": 74.88,
+"b": 74.96,
 "frase": 31,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "agora",
-"a": 60.9,
-"b": 61.17,
+"a": 75.04,
+"b": 75.52,
 "frase": 31,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "a",
-"a": 61.191,
-"b": 61.214,
+"a": 75.56,
+"b": 75.6,
 "frase": 31,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "gordura",
-"a": 61.256,
-"b": 61.753,
+"a": 75.68,
+"b": 76.08,
 "frase": 31,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "o",
-"a": 61.85,
-"b": 61.947,
+"a": 76.12,
+"b": 76.16,
 "frase": 31,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "envolve",
-"a": 61.98,
-"b": 62.336,
+"a": 76.24,
+"b": 76.8,
 "frase": 31,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "como",
-"a": 62.368,
-"b": 62.595,
+"a": 76.88,
+"b": 76.96,
 "frase": 31,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "um",
-"a": 62.659,
-"b": 62.735,
+"a": 77.04,
+"b": 77.12,
 "frase": 31,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "cobertor",
-"a": 62.8,
-"b": 63.426,
+"a": 77.2,
+"b": 78.027,
 "frase": 31,
 "chave": true,
 "fimFrase": true
 },
 {
 "w": "O",
-"a": 63.502,
-"b": 63.556,
+"a": 78.053,
+"b": 78.08,
 "frase": 32,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "calor",
-"a": 63.62,
-"b": 63.901,
+"a": 78.16,
+"b": 78.48,
 "frase": 32,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "fica",
-"a": 63.945,
-"b": 64.128,
+"a": 78.56,
+"b": 78.88,
 "frase": 32,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "preso",
-"a": 64.171,
-"b": 64.582,
+"a": 79.04,
+"b": 79.6,
 "frase": 32,
 "chave": true,
 "fimFrase": true
 },
 {
 "w": "Então",
-"a": 64.614,
-"b": 64.884,
+"a": 79.68,
+"b": 79.84,
 "frase": 33,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "você",
-"a": 64.916,
-"b": 65.078,
+"a": 79.92,
+"b": 80.16,
 "frase": 33,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "concentra",
-"a": 65.121,
-"b": 65.531,
+"a": 80.28,
+"b": 80.72,
 "frase": 33,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "as",
-"a": 65.553,
-"b": 65.607,
+"a": 80.76,
+"b": 80.8,
 "frase": 33,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "reservas",
-"a": 65.65,
-"b": 66.104,
+"a": 80.92,
+"b": 81.28,
 "frase": 33,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "de",
-"a": 66.147,
-"b": 66.2,
+"a": 81.32,
+"b": 81.36,
 "frase": 33,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "gordura",
-"a": 66.244,
-"b": 66.611,
+"a": 81.44,
+"b": 81.84,
 "frase": 33,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "num",
-"a": 66.676,
-"b": 66.859,
+"a": 81.92,
+"b": 82.0,
 "frase": 33,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "lugar",
-"a": 66.903,
-"b": 67.237,
+"a": 82.04,
+"b": 82.4,
 "frase": 33,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "só",
-"a": 67.301,
-"b": 67.572,
+"a": 82.44,
+"b": 82.88,
 "frase": 33,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "nas",
-"a": 67.712,
-"b": 67.885,
+"a": 83.0,
+"b": 83.12,
 "frase": 34,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "costas",
-"a": 67.961,
-"b": 68.425,
+"a": 83.2,
+"b": 83.92,
 "frase": 34,
 "chave": true,
 "fimFrase": true
 },
 {
 "w": "Você",
-"a": 68.479,
-"b": 68.629,
+"a": 84.04,
+"b": 84.16,
 "frase": 35,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "acabou",
-"a": 68.662,
-"b": 68.932,
+"a": 84.24,
+"b": 84.72,
 "frase": 35,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "de",
-"a": 68.964,
-"b": 69.008,
+"a": 84.8,
+"b": 84.88,
 "frase": 35,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "fazer",
-"a": 69.04,
-"b": 69.256,
+"a": 84.92,
+"b": 85.2,
 "frase": 35,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "um",
-"a": 69.289,
-"b": 69.331,
+"a": 85.28,
+"b": 85.36,
 "frase": 35,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "camelo",
-"a": 69.364,
-"b": 69.861,
+"a": 85.48,
+"b": 86.12,
 "frase": 35,
 "chave": true,
 "fimFrase": true
 },
 {
 "w": "Não",
-"a": 71.26,
-"b": 71.541,
+"a": 86.16,
+"b": 86.72,
 "frase": 36,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "Deus",
-"a": 71.638,
-"b": 71.93,
+"a": 86.8,
+"b": 87.12,
 "frase": 36,
 "chave": false,
 "fimFrase": false
 },
 {
 "w": "fez",
-"a": 71.994,
-"b": 72.566,
+"a": 87.2,
+"b": 87.84,
 "frase": 36,
+"chave": false,
+"fimFrase": true
+},
+{
+"w": "Segue",
+"a": 87.96,
+"b": 88.08,
+"frase": 37,
+"chave": false,
+"fimFrase": false
+},
+{
+"w": "o",
+"a": 88.12,
+"b": 88.16,
+"frase": 37,
+"chave": false,
+"fimFrase": false
+},
+{
+"w": "perfil",
+"a": 88.4,
+"b": 88.64,
+"frase": 37,
+"chave": true,
+"fimFrase": false
+},
+{
+"w": "pra",
+"a": 88.72,
+"b": 88.8,
+"frase": 37,
+"chave": false,
+"fimFrase": false
+},
+{
+"w": "não",
+"a": 88.88,
+"b": 89.04,
+"frase": 37,
+"chave": false,
+"fimFrase": false
+},
+{
+"w": "perder",
+"a": 89.12,
+"b": 89.36,
+"frase": 37,
+"chave": false,
+"fimFrase": false
+},
+{
+"w": "o",
+"a": 89.4,
+"b": 89.44,
+"frase": 37,
+"chave": false,
+"fimFrase": false
+},
+{
+"w": "próximo",
+"a": 89.52,
+"b": 90.16,
+"frase": 37,
 "chave": false,
 "fimFrase": true
 }

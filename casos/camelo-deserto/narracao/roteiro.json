@@ -1,42 +1,308 @@
 {
-  "titulo_topo": ["VOCÊ CONSEGUE", "FAZER ISSO?"],
-  "titulo_original": ["CAN YOU", "BUILD THIS?"],
-  "frases": [
-    {"n": 1,  "a": 0.00,  "b": 1.84,  "en": "You build an animal to cross the desert.", "pt": "Você faz um animal pra cruzar o deserto.", "chave": "deserto"},
-    {"n": 2,  "a": 1.96,  "b": 3.90,  "en": "But its feet sink into the sand.", "pt": "Mas seus pés afundam na areia.", "chave": "areia"},
-    {"n": 3,  "a": 4.10,  "b": 5.74,  "en": "Every step pulls it deeper.", "pt": "Cada passo o puxa mais fundo.", "chave": "fundo"},
-    {"n": 4,  "a": 5.94,  "b": 8.38,  "en": "So you give it wide, soft feet that spread.", "pt": "Então você dá pés largos e macios, que se abrem.", "chave": "abrem"},
-    {"n": 5,  "a": 8.68,  "b": 10.62, "en": "But the sand is hot enough to burn.", "pt": "Mas a areia é tão quente que queima.", "chave": "queima"},
-    {"n": 6,  "a": 10.86, "b": 12.52, "en": "So you thicken its foot pads", "pt": "Então você engrossa a sola dos pés", "chave": ""},
-    {"n": 7,  "a": 12.52, "b": 14.80, "en": "and lift its body high on long legs.", "pt": "e ergue o corpo bem alto, sobre pernas longas.", "chave": "pernas"},
-    {"n": 8,  "a": 14.94, "b": 16.38, "en": "But then a sandstorm hits.", "pt": "Mas aí vem uma tempestade de areia.", "chave": "tempestade"},
-    {"n": 9,  "a": 16.58, "b": 18.48, "en": "Sand fills its eyes, its nose.", "pt": "A areia enche os olhos, o nariz.", "chave": ""},
-    {"n": 10, "a": 18.72, "b": 19.56, "en": "It can't breathe.", "pt": "Não consegue respirar.", "chave": "respirar"},
-    {"n": 11, "a": 19.88, "b": 21.76, "en": "So you give it nostrils that close", "pt": "Então você dá narinas que se fecham", "chave": "fecham"},
-    {"n": 12, "a": 22.00, "b": 24.22, "en": "and a third eyelid that sweeps the sand away.", "pt": "e uma terceira pálpebra, que varre a areia pra fora.", "chave": "fora"},
-    {"n": 13, "a": 24.36, "b": 26.64, "en": "But there is no water, not for days.", "pt": "Mas não tem água, por dias.", "chave": "água"},
-    {"n": 14, "a": 26.72, "b": 29.48, "en": "And every breath carries water out of its body.", "pt": "E cada respiração leva água pra fora do corpo.", "chave": "fora"},
-    {"n": 15, "a": 29.48, "b": 31.64, "en": "So you build a maze inside its nose", "pt": "Então você faz um labirinto dentro do nariz", "chave": ""},
-    {"n": 16, "a": 31.64, "b": 33.50, "en": "that captures moisture before it escapes.", "pt": "que captura a umidade antes que escape.", "chave": "escape"},
-    {"n": 17, "a": 33.86, "b": 35.30, "en": "But the sun keeps cooking it.", "pt": "Mas o sol continua a cozinhá-lo.", "chave": "cozinhá-lo"},
-    {"n": 18, "a": 35.44, "b": 37.68, "en": "It sweats, it dries out and dies.", "pt": "Ele sua, ele seca e morre.", "chave": "morre"},
-    {"n": 19, "a": 38.02, "b": 40.28, "en": "So instead of fighting the heat, you store it.", "pt": "Então, em vez de lutar contra o calor, você o guarda.", "chave": "guarda"},
-    {"n": 20, "a": 40.44, "b": 42.32, "en": "Let its body run hot all day", "pt": "Deixe o corpo ficar quente o dia todo", "chave": "quente"},
-    {"n": 21, "a": 42.32, "b": 43.86, "en": "and release that heat at night.", "pt": "e soltar esse calor à noite.", "chave": "noite"},
-    {"n": 22, "a": 44.08, "b": 45.62, "en": "Then finally water.", "pt": "Aí, finalmente, água.", "chave": ""},
-    {"n": 23, "a": 45.90, "b": 47.98, "en": "It drinks 100 liters in 10 minutes.", "pt": "Ele bebe cem litros em dez minutos.", "chave": "cem"},
-    {"n": 24, "a": 48.18, "b": 50.26, "en": "But now water rushes into its blood cells.", "pt": "Mas agora a água invade as células do sangue.", "chave": "sangue"},
-    {"n": 25, "a": 50.52, "b": 52.56, "en": "Its blood cells swell and burst.", "pt": "As células do sangue incham e estouram.", "chave": "estouram"},
-    {"n": 26, "a": 52.84, "b": 54.14, "en": "So you build blood cells", "pt": "Então você faz células do sangue", "chave": ""},
-    {"n": 27, "a": 54.14, "b": 56.28, "en": "that swell to twice their size and hold.", "pt": "que incham até o dobro do tamanho e aguentam.", "chave": "dobro"},
-    {"n": 28, "a": 56.50, "b": 57.86, "en": "But there is no food either.", "pt": "Mas também não tem comida.", "chave": "comida"},
-    {"n": 29, "a": 58.04, "b": 59.24, "en": "It starts to starve.", "pt": "Ele começa a passar fome.", "chave": "fome"},
-    {"n": 30, "a": 59.24, "b": 60.98, "en": "So you pack it with fat.", "pt": "Então você o enche de gordura.", "chave": "gordura"},
-    {"n": 31, "a": 61.10, "b": 63.08, "en": "But now the fat wraps it like a blanket.", "pt": "Mas agora a gordura o envolve como um cobertor.", "chave": "cobertor"},
-    {"n": 32, "a": 63.20, "b": 64.24, "en": "The heat gets trapped.", "pt": "O calor fica preso.", "chave": "preso"},
-    {"n": 33, "a": 64.56, "b": 67.38, "en": "So you concentrate its fat reserves in one place,", "pt": "Então você concentra as reservas de gordura num lugar só,", "chave": ""},
-    {"n": 34, "a": 67.46, "b": 68.18, "en": "on its back.", "pt": "nas costas.", "chave": "costas"},
-    {"n": 35, "a": 68.36, "b": 69.86, "en": "You just built a camel.", "pt": "Você acabou de fazer um camelo.", "chave": "camelo"},
-    {"n": 36, "a": 71.26, "b": 72.54, "en": "No, God did.", "pt": "Não, Deus fez.", "chave": ""}
-  ]
+ "titulo_topo": [
+  "VOCÊ CONSEGUE",
+  "FAZER ISSO?"
+ ],
+ "titulo_original": [
+  "CAN YOU",
+  "BUILD THIS?"
+ ],
+ "frases": [
+  {
+   "n": 1,
+   "a": 0.0,
+   "b": 1.84,
+   "en": "You build an animal to cross the desert.",
+   "pt": "Você faz um animal pra cruzar o deserto.",
+   "chave": "deserto"
+  },
+  {
+   "n": 2,
+   "a": 1.96,
+   "b": 3.9,
+   "en": "But its feet sink into the sand.",
+   "pt": "Mas seus pés afundam na areia.",
+   "chave": "areia"
+  },
+  {
+   "n": 3,
+   "a": 4.1,
+   "b": 5.74,
+   "en": "Every step pulls it deeper.",
+   "pt": "Cada passo o puxa mais fundo.",
+   "chave": "fundo"
+  },
+  {
+   "n": 4,
+   "a": 5.94,
+   "b": 8.38,
+   "en": "So you give it wide, soft feet that spread.",
+   "pt": "Então você dá pés largos e macios, que se abrem.",
+   "chave": "abrem"
+  },
+  {
+   "n": 5,
+   "a": 8.68,
+   "b": 10.62,
+   "en": "But the sand is hot enough to burn.",
+   "pt": "Mas a areia é tão quente que queima.",
+   "chave": "queima"
+  },
+  {
+   "n": 6,
+   "a": 10.86,
+   "b": 12.52,
+   "en": "So you thicken its foot pads",
+   "pt": "Então você engrossa a sola dos pés",
+   "chave": ""
+  },
+  {
+   "n": 7,
+   "a": 12.52,
+   "b": 14.8,
+   "en": "and lift its body high on long legs.",
+   "pt": "e ergue o corpo bem alto, sobre pernas longas.",
+   "chave": "pernas"
+  },
+  {
+   "n": 8,
+   "a": 14.94,
+   "b": 16.38,
+   "en": "But then a sandstorm hits.",
+   "pt": "Mas aí vem uma tempestade de areia.",
+   "chave": "tempestade"
+  },
+  {
+   "n": 9,
+   "a": 16.58,
+   "b": 18.48,
+   "en": "Sand fills its eyes, its nose.",
+   "pt": "A areia enche os olhos, o nariz.",
+   "chave": ""
+  },
+  {
+   "n": 10,
+   "a": 18.72,
+   "b": 19.56,
+   "en": "It can't breathe.",
+   "pt": "Não consegue respirar.",
+   "chave": "respirar"
+  },
+  {
+   "n": 11,
+   "a": 19.88,
+   "b": 21.76,
+   "en": "So you give it nostrils that close",
+   "pt": "Então você dá narinas que se fecham",
+   "chave": "fecham"
+  },
+  {
+   "n": 12,
+   "a": 22.0,
+   "b": 24.22,
+   "en": "and a third eyelid that sweeps the sand away.",
+   "pt": "e uma terceira pálpebra, que varre a areia pra fora.",
+   "chave": "fora"
+  },
+  {
+   "n": 13,
+   "a": 24.36,
+   "b": 26.64,
+   "en": "But there is no water, not for days.",
+   "pt": "Mas não tem água, por dias.",
+   "chave": "água"
+  },
+  {
+   "n": 14,
+   "a": 26.72,
+   "b": 29.48,
+   "en": "And every breath carries water out of its body.",
+   "pt": "E cada respiração leva água pra fora do corpo.",
+   "chave": "fora"
+  },
+  {
+   "n": 15,
+   "a": 29.48,
+   "b": 31.64,
+   "en": "So you build a maze inside its nose",
+   "pt": "Então você faz um labirinto dentro do nariz",
+   "chave": ""
+  },
+  {
+   "n": 16,
+   "a": 31.64,
+   "b": 33.5,
+   "en": "that captures moisture before it escapes.",
+   "pt": "que captura a umidade antes que escape.",
+   "chave": "escape"
+  },
+  {
+   "n": 17,
+   "a": 33.86,
+   "b": 35.3,
+   "en": "But the sun keeps cooking it.",
+   "pt": "Mas o sol continua a cozinhá-lo.",
+   "chave": "cozinhá-lo"
+  },
+  {
+   "n": 18,
+   "a": 35.44,
+   "b": 37.68,
+   "en": "It sweats, it dries out and dies.",
+   "pt": "Ele sua, ele seca e morre.",
+   "chave": "morre"
+  },
+  {
+   "n": 19,
+   "a": 38.02,
+   "b": 40.28,
+   "en": "So instead of fighting the heat, you store it.",
+   "pt": "Então, em vez de lutar contra o calor, você o guarda.",
+   "chave": "guarda"
+  },
+  {
+   "n": 20,
+   "a": 40.44,
+   "b": 42.32,
+   "en": "Let its body run hot all day",
+   "pt": "Deixe o corpo ficar quente o dia todo",
+   "chave": "quente"
+  },
+  {
+   "n": 21,
+   "a": 42.32,
+   "b": 43.86,
+   "en": "and release that heat at night.",
+   "pt": "e soltar esse calor à noite.",
+   "chave": "noite"
+  },
+  {
+   "n": 22,
+   "a": 44.08,
+   "b": 45.62,
+   "en": "Then finally water.",
+   "pt": "Aí, finalmente, água.",
+   "chave": ""
+  },
+  {
+   "n": 23,
+   "a": 45.9,
+   "b": 47.98,
+   "en": "It drinks 100 liters in 10 minutes.",
+   "pt": "Ele bebe cem litros em dez minutos.",
+   "chave": "cem"
+  },
+  {
+   "n": 24,
+   "a": 48.18,
+   "b": 50.26,
+   "en": "But now water rushes into its blood cells.",
+   "pt": "Mas agora a água invade as células do sangue.",
+   "chave": "sangue"
+  },
+  {
+   "n": 25,
+   "a": 50.52,
+   "b": 52.56,
+   "en": "Its blood cells swell and burst.",
+   "pt": "As células do sangue incham e estouram.",
+   "chave": "estouram"
+  },
+  {
+   "n": 26,
+   "a": 52.84,
+   "b": 54.14,
+   "en": "So you build blood cells",
+   "pt": "Então você faz células do sangue",
+   "chave": ""
+  },
+  {
+   "n": 27,
+   "a": 54.14,
+   "b": 56.28,
+   "en": "that swell to twice their size and hold.",
+   "pt": "que incham até o dobro do tamanho e aguentam.",
+   "chave": "dobro"
+  },
+  {
+   "n": 28,
+   "a": 56.5,
+   "b": 57.86,
+   "en": "But there is no food either.",
+   "pt": "Mas também não tem comida.",
+   "chave": "comida"
+  },
+  {
+   "n": 29,
+   "a": 58.04,
+   "b": 59.24,
+   "en": "It starts to starve.",
+   "pt": "Ele começa a passar fome.",
+   "chave": "fome"
+  },
+  {
+   "n": 30,
+   "a": 59.24,
+   "b": 60.98,
+   "en": "So you pack it with fat.",
+   "pt": "Então você o enche de gordura.",
+   "chave": "gordura"
+  },
+  {
+   "n": 31,
+   "a": 61.1,
+   "b": 63.08,
+   "en": "But now the fat wraps it like a blanket.",
+   "pt": "Mas agora a gordura o envolve como um cobertor.",
+   "chave": "cobertor"
+  },
+  {
+   "n": 32,
+   "a": 63.2,
+   "b": 64.24,
+   "en": "The heat gets trapped.",
+   "pt": "O calor fica preso.",
+   "chave": "preso"
+  },
+  {
+   "n": 33,
+   "a": 64.56,
+   "b": 67.38,
+   "en": "So you concentrate its fat reserves in one place,",
+   "pt": "Então você concentra as reservas de gordura num lugar só,",
+   "chave": ""
+  },
+  {
+   "n": 34,
+   "a": 67.46,
+   "b": 68.18,
+   "en": "on its back.",
+   "pt": "nas costas.",
+   "chave": "costas"
+  },
+  {
+   "n": 35,
+   "a": 68.36,
+   "b": 69.86,
+   "en": "You just built a camel.",
+   "pt": "Você acabou de fazer um camelo.",
+   "chave": "camelo"
+  },
+  {
+   "n": 36,
+   "a": 71.26,
+   "b": 72.54,
+   "en": "No, God did.",
+   "pt": "Não, Deus fez.",
+   "chave": ""
+  },
+  {
+   "n": 37,
+   "a": null,
+   "b": null,
+   "en": "(frase nova, pedida pelo Orquestrador em 22/12; não existe no original)",
+   "pt": "Segue o perfil pra não perder o próximo.",
+   "chave": "perfil"
+  }
+ ]
 }
