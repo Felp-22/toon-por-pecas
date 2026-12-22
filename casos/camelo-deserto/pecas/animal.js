@@ -90,7 +90,8 @@ export function animal(ctx, o) {
   // faixa das costas e espinhas das vértebras
   curva(ctx, [[-282, -98], [-100, -128], [90, -130], [262, -112], [266, -140], [90, -156], [-100, -154], [-286, -128]]);
   ctx.fillStyle = linear(ctx, 0, -158, 0, -100, [[0, '#B91C2B'], [1, '#7C0D1A']]); ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = MUSCULO.contorno; ctx.stroke();
-  for (let i = 0; i < 14; i++) { const x = -212 + i * 33, alto = 30 + Math.sin(i * .5 + .6) * 9; osso(ctx, x, -140, x - 7, -140 - alto, 6.5, 5, OSSO); }
+  { const e = o.espinhas ?? 1; if (e > 0) { ctx.save(); ctx.globalAlpha *= e;                                  // espinhas das vértebras (somem quando a pele cobre o bicho)
+    for (let i = 0; i < 14; i++) { const x = -212 + i * 33, alto = 30 + Math.sin(i * .5 + .6) * 9; osso(ctx, x, -140, x - 7, -140 - alto * e, 6.5, 5, OSSO); } ctx.restore(); } }
   // garupa e ombro
   ctx.save(); ctx.translate(-250, -40); ctx.scale(1 - .2 * mg, 1 - .14 * mg); ctx.translate(250, 40);
   massa(ctx, [[-332, -70], [-286, -136], [-214, -142], [-164, -82], [-160, 22], [-196, 98], [-256, 128], [-318, 92], [-348, 10]], MUSCULO, { fibras: 6, angulo: 1.35 });

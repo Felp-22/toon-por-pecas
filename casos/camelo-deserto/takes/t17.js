@@ -11,7 +11,7 @@ export function t17(ctx, t, D, F) {
   fundoAberto(ctx, t, { semCapim: true, desloca: ciclo * 80 / .6 * S });
   camelo(ctx, bicho(t, { fase: .08 + ciclo, cabecaBaixa: .02 + .04 * Math.sin(t * 1.7), olhoFechado: pisca }), 1, t);
   ctx.restore();
-  const some = 1 - suave(t, segue - .25, segue - .05);
+  const some = 1 - suave(t, segue + .2, segue + .5);                    // o fecho fica na tela até a chamada para seguir já ter começado: a voz não dá pausa entre as duas frases
   const palavra = (txt, y, cor, t0) => { const k = rampa(t, t0, t0 + .22); if (k <= 0 || some <= 0) return; ctx.save(); ctx.globalAlpha = some * Math.min(1, k * 3); ctx.translate(547, y); ctx.scale(mola(k), mola(k)); textoContornado(ctx, txt, 0, 0, 124, cor, { contorno: .2 }); ctx.restore(); };
   palavra('NÃO.', 352, '#FFFFFF', nao); palavra('DEUS FEZ.', 498, '#FFE500', deus);
 }

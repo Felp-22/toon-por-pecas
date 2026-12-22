@@ -21,10 +21,13 @@ PLANOS = [('t01', [1, 2, 3], 'aberto: o bicho atarracado anda, os pés afundam, 
           ('t15', [33, 34], 'aberto: a gordura se junta nas costas (corcova)'),
           ('t16', [35], 'aberto: a pele cobre tudo, é um camelo'),
           ('t17', [36, 37], 'aberto: camelo pronto; NÃO. DEUS FEZ.; chamada para seguir; laço')]
+# Corte atrasado (segundos): quando a solução do plano anterior só acontece na última palavra, o corte espera um pouco
+# dentro das primeiras palavras da frase seguinte (que ainda não descrevem nada), para a solução ficar à vista.
+ATRASO = {'t06': 0.45, 't07': 0.35}
 cortes = [0.0]
 for k in range(1, len(PLANOS)):
     a, b = fim[PLANOS[k - 1][1][-1]], ini[PLANOS[k][1][0]]
-    cortes.append(round(b - min(0.12, max(0.0, (b - a) / 2)), 3))
+    cortes.append(round(b - min(0.12, max(0.0, (b - a) / 2)) + ATRASO.get(PLANOS[k][0], 0), 3))
 fala = P[-1]['b']; dur = round(fala + 1.3, 2)                       # 1,3 s depois da última palavra: respiro e laço
 cortes.append(dur)
 takes = [{'id': PLANOS[k][0], 'de': cortes[k], 'ate': cortes[k + 1], 'frases': PLANOS[k][1], 'resumo': PLANOS[k][2]} for k in range(len(PLANOS))]

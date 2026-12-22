@@ -27,7 +27,7 @@ export function bichoPintado(ctx, o, cor, chave = 'bicho') {
 }
 /* O camelo: o mesmo bicho, com corcova, coberto de pele. pele de 0 a 1 = a pele avançando de trás (rabo) para a frente (cabeça). */
 export function camelo(ctx, o, pele = 1, t = 0) {
-  o.saida = o.saida || {}; let r;
+  o.saida = o.saida || {}; let r; o.espinhas = 1 - suave(pele, .05, .55);              // as espinhas das costas se recolhem enquanto a pele passa
   const xa = o.x - 330 * o.s, xb = o.x + 900 * o.s, corte = lerp(xa, xb, pele);
   tingido(ctx, c => { r = animal(c, o); gorduraNoCorpo(c, o.saida, 1, 1, t); },
     c => { if (pele <= 0) return; c.beginPath(); c.rect(-400, -400, corte + 400, H + 800); c.clip();
