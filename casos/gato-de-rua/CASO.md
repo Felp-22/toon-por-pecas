@@ -34,3 +34,10 @@ Em `estilo.js`: paleta (céu de dia, tarde e noite), tons do toon `[175, 220, 25
 - Toon com rampa de 4 tons (`TOON2`), sem contorno, sombras ligadas.
 - Gato em (-0,28; 0; 0,05), cabeça a ~0,29 m do chão quando sentado. Seu Zé dentro em (0,6; 0; -1,75) e na porta em (0,22; 0; -0,62).
 - Duração 17,2 s (fala 13,3 s + pausas de punch). Pendências na `REVISAO.md` do projeto, seção 5.
+
+## v3: tudo refeito do zero
+- Página: `takes/padaria3.html`; motor e peças em `v3/` (`escultor.js`, `luz.js`, `olho.js`, `gato3.js`, `ze3.js`, `rua3.js`).
+- **Escultura por código:** formas simples que se fundem; a malha é refeita a cada quadro, então a pele nunca rasga nem atravessa na junta. A pintura (manchas, cicatriz, boca) acompanha a pele.
+- **Luz acumulada:** cada quadro é a média de 40 passadas com sol e céu de direções diferentes. Sombra macia sem truque.
+- **Área segura:** cada plano sobe a imagem com `sobe`; conferir com guias desenhadas na folha.
+- Prévia: `v3/folha.mjs`. Render por pedaços: `v3/render3.mjs`. Ficha de expressões: `fichas/gato_v3_expressoes.jpg`.

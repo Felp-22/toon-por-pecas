@@ -11,7 +11,7 @@ export function junta(a, b, l1, l2, polo) { const d = b.clone().sub(a); let L = 
 const V = (a) => v(...a);
 function corpo(p) {
   const P = [], pel = V(p.pel), pei = V(p.pei), cab = V(p.cab), s = p.s, rs = p.resp || 0; const meio = pel.clone().lerp(pei, .5).add(v(0, p.lomba * (1 - s * .4), -p.lomba * s * 1.4)); const eixo = pei.clone().sub(pel).normalize();
-  P.push(eli([pel.x, pel.y, pel.z], [.06, .06, .066], { k: .04 }), cap(pel, meio, .052, .046 + rs * .003, { k: .04 }), cap(meio, pei, .046 + rs * .003, .058, { k: .04 }), eli([pei.x, pei.y, pei.z], [.062 + rs * .003, .07, .064 + rs * .003], { k: .035 }));
+  const dorso = eixo.clone().cross(v(1, 0, 0)), gi = -Math.atan2(eixo.y, eixo.z); P.push(eli([pel.x, pel.y, pel.z], [.06, .06, .066], { k: .04, rot: [gi, 0, 0] }), cap(pel, meio, .052, .046 + rs * .003, { k: .04, zref: dorso }), cap(meio, pei, .046 + rs * .003, .058, { k: .04, zref: dorso }), eli([pei.x, pei.y, pei.z], [.062 + rs * .003, .068, .066 + rs * .003], { k: .035, rot: [gi, 0, 0] }));
   const nuca = pei.clone().lerp(cab, .28).add(v(0, .01, -.008)); P.push(cap(pei, nuca, .05, .04, { k: .04 }), cap(nuca, cab, .04, .042, { k: .03 }));
   /* tufo do peito: pontas grandes, uma forma só */
   for (const [x, c, i] of [[0, .072, .026], [.024, .05, .016], [-.026, .056, .018]]) P.push(cap([pei.x + x * .8, pei.y + .035, pei.z + .034], [pei.x + x * 1.5, pei.y + .02 - c, pei.z + .05 + i], .03, .004, { k: .022 }));
@@ -21,15 +21,15 @@ function corpo(p) {
     P.push(cap(qu, jo, lerp(.052, .062, s), lerp(.032, .05, s), { k: .032 }), cap(jo, jf, lerp(.031, .04, s), .02, { k: .022 }), cap(jf, pe.clone().add(v(0, .022, 0)), .02, .02, { k: .016 }), eli([pe.x, pe.y + .021, pe.z + .016], [.029, .022, .04], { k: .02 })); }
   /* rabo com a quebra de quem já apanhou da vida */
   let a = pel.clone().addScaledVector(eixo, -.03).add(v(0, lerp(.03, -.015, s), lerp(-.02, -.03, s))), yw = p.rabo.yaw, pt = p.rabo.pit; const n = 7, sg = .058; 
-  for (let i = 0; i < n; i++) { const tr = i === 4 ? (p.torto ?? 1) : 0; yw += p.rabo.dy + (p.balanco || 0) * (.35 + i * .12) - tr * .75; pt += p.rabo.dp + tr * .95; if (i === 5) pt -= .5 * (p.torto ?? 1); const b = a.clone().add(v(Math.sin(yw) * Math.cos(pt), Math.sin(pt), Math.cos(yw) * Math.cos(pt)).multiplyScalar(sg)); b.y = Math.max(.021, b.y); P.push(cap(a, b, .021 - i * .0006, .0204 - i * .0006, { k: [.045, .036, .022][i] ?? .012 })); a = b; }
+  for (let i = 0; i < n; i++) { const tr = i === 4 ? (p.torto ?? 1) : 0; yw += p.rabo.dy + (p.balanco || 0) * (.35 + i * .12) - tr * .75; pt += p.rabo.dp + tr * .95; if (i === 5) pt -= .5 * (p.torto ?? 1); const b = a.clone().add(v(Math.sin(yw) * Math.cos(pt), Math.sin(pt), Math.cos(yw) * Math.cos(pt)).multiplyScalar(sg)); b.y = Math.max(.021, b.y); P.push(cap(a, b, .021 - i * .0006, .0204 - i * .0006, { k: [.045, .036, .022][i] ?? .012, tag: [0, 1, 0, 0] })); a = b; }
   return P;
 }
 const PINTA_CORPO = `
 vec3 pintar(vec3 r, vec4 t, float s, inout float rug){
   vec3 creme=hx(0xfff0dc), cara=hx(0xd9772a), preto=hx(0x2c2630); vec3 c=creme;
-  float topo=length((r-vec3(-.012,.325,-.045))/vec3(.078,.07,.08))-1.; topo=max(topo,(r.z-.03)*12.); c=mix(c,cara,bd(topo*.06));
+  float topo=length((r-vec3(-.012,.325,-.045))/vec3(.078,.07,.08))-1.; topo=max(topo,max(r.z-.03,.275-r.y)*12.); c=mix(c,cara,bd(topo*.06));
   float anca=length((r-vec3(.05,.285,-.2))/vec3(.075,.075,.085))-1.; c=mix(c,preto,bd(anca*.06));
-  float cal=r.z+.262; c=mix(c,cara,bd(cal)*step(.18,r.y)); c=mix(c,preto,bd(abs(r.z+.40)-.02)*step(.18,r.y)); c=mix(c,preto,bd(r.z+.515)*step(.18,r.y));
+  float cal=r.z+.262; c=mix(c,cara,bd(cal)*step(.45,t.y)); c=mix(c,preto,bd(abs(r.z+.40)-.02)*step(.45,t.y)); c=mix(c,preto,bd(r.z+.515)*step(.45,t.y));
   float meia=max(r.y-.135-.012*sin(r.z*70.), .5-t.z); c=mix(c,preto,bd(max(r.y-.135-.01*sin(r.x*160.),(.5-t.z)*.05)));
   c=mix(c,c*hx(0xc9b4a0),(1.-smoothstep(.0,.075,r.y))*.55);
   /* dedos: dois riscos curtos em cada pata */
@@ -107,4 +107,4 @@ export const CARAS = {
 };
 
 /* altura da frente do rosto em (x, y): onde a fatia gruda */
-export function frente(x, y) { const e = (cx, cy, cz, a, b, c) => { const q = 1 - ((x - cx) / a) ** 2 - ((y - cy) / b) ** 2; return q > 0 ? cz + c * Math.sqrt(q) : -.2; }; const zs = [e(0, .02, -.005, .15, .126, .124), e(.07, -.035, .02, .095, .072, .092), e(-.07, -.035, .02, .095, .072, .092), e(0, -.058, .098, .066, .04, .052), e(0, -.036, .143, .02, .015, .012), e(.064, .022, .082, .052, .055, .049), e(-.064, .022, .082, .052, .055, .049), e(0, -.1, .078, .05, .03, .042)]; let s = 0; for (const z of zs) s += Math.exp(z * 45); return Math.log(s) / 45; }
+export function frente(x, y) { const e = (cx, cy, cz, a, b, c) => { const q = 1 - ((x - cx) / a) ** 2 - ((y - cy) / b) ** 2; return q > 0 ? cz + c * Math.sqrt(q) : -.2; }; const zs = [e(0, .02, -.005, .15, .126, .124), e(.07, -.035, .02, .095, .072, .092), e(-.07, -.035, .02, .095, .072, .092), e(0, -.058, .098, .066, .04, .052), e(0, -.036, .143, .02, .015, .012), e(.064, .022, .082, .052, .055, .049), e(-.064, .022, .082, .052, .055, .049), e(0, -.1, .078, .05, .03, .042), e(.064, .08, .092, .04, .026, .036), e(-.064, .08, .092, .04, .026, .036)]; let s = 0; for (const z of zs) s += Math.exp(z * 45); return Math.log(s) / 45; }
