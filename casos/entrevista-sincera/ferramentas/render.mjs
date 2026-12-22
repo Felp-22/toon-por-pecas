@@ -5,7 +5,7 @@ import { args } from '../../../nucleo/navegador.mjs';
 async function abrir(pagina, w, h) {
   const b = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: 'new', timeout: 180000, protocolTimeout: 600000, args: ['--no-sandbox', '--ignore-gpu-blocklist', '--use-angle=d3d11'] });
   const p = await b.newPage(); p.on('pageerror', e => console.log('ERRO', e.stack || e.message)); p.on('console', m => { if (m.type() === 'error') console.log('CONSOLE', m.text()); });
-  await p.goto(`http://localhost:${process.env.PORTA}/${pagina}?w=${w}&h=${h}`, { timeout: 180000 }); await p.waitForFunction('window.READY===true', { timeout: 180000 });
+  await p.goto(`http://localhost:${process.env.PORTA}/${pagina}?w=${w}&h=${h}${process.env.EXTRA ? '&' + process.env.EXTRA : ''}`, { timeout: 180000 }); await p.waitForFunction('window.READY===true', { timeout: 180000 });
   return { b, quadro: async t => Buffer.from((await p.evaluate(t => window.frame(t), t)).split(',')[1], 'base64') };
 }
 os.setPriority(os.constants.priority.PRIORITY_BELOW_NORMAL);

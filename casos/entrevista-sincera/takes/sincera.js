@@ -168,6 +168,6 @@ function legenda(x, t) {
 window.frame = t => {
   const tipo = poeCamera(t);
   atuar(R, 'R', t, tipo); atuar(C, 'C', t, tipo); gestos(t);
-  return quadro(cena, x => { x.save(); x.scale(W / 1080, H / 1920); enfeites(x, t, tipo); legenda(x, t); x.restore(); });
+  return quadro(cena, x => { if (Q.get('limpo')) return; x.save(); x.scale(W / 1080, H / 1920); enfeites(x, t, tipo); legenda(x, t); x.restore(); });
 };
 window.DURACAO = DUR; window.READY = true;
