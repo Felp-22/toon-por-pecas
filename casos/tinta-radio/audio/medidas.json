@@ -1,0 +1,17 @@
+{
+ "voz_dbfs": -17.0,
+ "musica_abaixo_da_voz": 11.3,
+ "efeitos_abaixo_da_voz": {
+  "interruptor": 16.8,
+  "subida": 16.8,
+  "pincel no 3": 16.8,
+  "pincel no 4": 16.8,
+  "luz apaga": 16.8,
+  "pincel na tinta": 16.8,
+  "pingo": 16.8,
+  "pincel no 8": 16.8,
+  "dente 1": 16.8,
+  "dente 2": 16.8
+ },
+ "pico_cru": -0.9
+}

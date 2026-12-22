@@ -3,7 +3,7 @@ import {pincelObjeto} from './corpo.mjs'
 import {INK,lerp,cl,rad,rnd,mix,rgba,linear,radial,forma,traco,pincelada,membro,mancha,elipse,curva,amostra} from './base.mjs'
 export const PELE={claro:'#fbe0c6',base:'#f2c7a4',sombra:'#cf8f6c',fundo:'#a4614a',rubor:'#e0705c',linha:'#4a261b'}
 export const DOENTE={claro:'#eadfce',base:'#d9c3ab',sombra:'#a98a78',fundo:'#7c5c55',rubor:'#b98a80',linha:'#3b2622'}
-export const ROSTO={larg:[85,94,97,96,84,61,31],ys:[-92,-40,-4,36,82,114,142],queixo:148,olho:23,olhoL:13.2,olhoA:17,iris:'#7a5326',iris2:'#c99a4e',nariz:1,boca:14,labio:'#c4554d',labio2:'#e07f70',cilio:1,sobr:'#3f2216',sobrL:5.6}
+export const ROSTO={larg:[85,95,99,99,85,58,28],ys:[-92,-40,-4,36,82,111,136],queixo:142,olho:23,olhoL:13.2,olhoA:18.4,iris:'#7a5326',iris2:'#c99a4e',nariz:.82,boca:13.2,labio:'#c4554d',labio2:'#e07f70',cilio:1,sobr:'#3f2216',sobrL:5.6}
 const E0={yaw:0,pitch:0,lid:0,look:[0,0],brow:0,worry:0,smile:0,open:0,wide:0}
 export function projetor(e){const Y=rad(e.yaw),Pp=rad(e.pitch);return(a,y,r=1)=>{const t=rad(a)+Y;return[100*r*Math.sin(t),y*Math.cos(Pp)+100*r*Math.cos(t)*Math.sin(Pp)*.62]}}
 export function contornoRosto(e,R=ROSTO){const s=Math.sin(rad(e.yaw)),py=Math.sin(rad(e.pitch))*46,K=[.02,.06,.03,.1,.2,.3,.36],o=[]
@@ -18,7 +18,7 @@ export function rosto(x,e0,C=PELE,R=ROSTO,op={}){
   forma(x,B,{cor:linear(x,Lz*95,-60,-Lz*100,90,C.claro,[.45,C.base],[1,C.sombra]),linha:op.careca?rgba(C.linha,.42):C.linha,lw:op.careca?2.8:3.6,dentro:x=>{
     if(!op.careca)mancha(x,...P(0,-55,.9),70,46,C.claro,.75)
     mancha(x,-Lz*98+s*10,40,52,120,C.fundo,.5);mancha(x,-Lz*60+s*34,140,70,34,C.fundo,.42)
-    const c1=P(-42,46,.98),c2=P(42,46,.98);for(const[c,l]of[[c1,-1],[c2,1]])mancha(x,c[0],c[1],25*(1-.35*Math.max(0,l*s)),19,C.rubor,op.rubor??.42)
+    const c1=P(-42,46,.98),c2=P(42,46,.98);for(const[c,l]of[[c1,-1],[c2,1]])mancha(x,c[0],c[1],25*(1-.35*Math.max(0,l*s)),19,C.rubor,op.rubor??.52)
     if(op.magro){for(const l of[-1,1]){const c=P(44*l,72,.98);mancha(x,c[0],c[1],17,34,C.fundo,.55*op.magro,l*.35)}}
     mancha(x,...P(0,121,.86),26,7,C.sombra,.5);mancha(x,...P(0,139,.8),24,13,C.claro,.5)
     if(!op.careca)mancha(x,...P(0,-94,.8),110,26,C.fundo,.42)
@@ -30,7 +30,7 @@ export function rosto(x,e0,C=PELE,R=ROSTO,op={}){
   {x.save();const a=P(-Lz*4,-22,1),b=P(-Lz*3,20,1.12),c=tip,d=P(-Lz*12,56,1.02),f=P(-Lz*11,10,.98)
     x.beginPath();curva(x,[a,b,[c[0]-Lz*2,c[1]+4],d,f],true);x.fillStyle=linear(x,b[0],b[1],f[0]-Lz*4,f[1],rgba(C.sombra,.62),rgba(C.sombra,0));x.fill();x.restore()}
   mancha(x,tip[0]+Lz*3,tip[1]-6,8,8,'#ffffff',.42);mancha(x,...P(Lz*1.5,10,1.08),4,24,'#fff6e8',.5)
-  if(Math.abs(e.yaw)>9){const l=Math.sign(s);pincelada(x,[P(l*7,-20,1.0),P(l*3.4,4,1.08),P(l*2.4,28,1.16),[tip[0]+l*5.5,tip[1]-3],[tip[0]+l*2,tip[1]+8]],rgba(C.linha,.85),2.9,.05,.4)}
+  if(Math.abs(e.yaw)>9){const l=Math.sign(s);pincelada(x,[P(l*7,-20,1.0),P(l*3.4,4,1.08),P(l*2.4,28,1.16),[tip[0]+l*5.5,tip[1]-3],[tip[0]+l*2,tip[1]+8]],rgba(C.linha,op.careca?.85:.6),2.6,.05,.4)}
   const n1=P(-9.5,56,1.05),n2=P(9.5,56,1.05),nb=P(0,62,1.12)
   mancha(x,nb[0],nb[1]+6,17,7,C.fundo,.42)
   for(const[n,l]of[[n1,-1],[n2,1]]){const ad=l*s>.16;if(!ad)pincelada(x,[[n[0]+l*1,n[1]-9],[n[0]+l*3.6,n[1]-2],[n[0]+l*1,n[1]+5],[n[0]-l*3,n[1]+5]],C.linha,3,.2,.2)

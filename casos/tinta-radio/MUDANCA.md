@@ -17,4 +17,4 @@ const P=(a,y,r=1)=>[100*r*Math.sin(a+yaw), y*Math.cos(pitch)+100*r*Math.cos(a+ya
 - `cabeca.mjs`, `corpo.mjs`, `outros.mjs`: Grace, mãos por juntas, perfil, nuca, caveira e chefe.
 - `cenarios.mjs`, `cena.mjs`: cenários e os 13 planos.
 - `som.py`, `audio/ritmo.py`: mistura e pausas da fala.
-- `render.sh`, `prova.mjs`: render sem acesso à referência.
+- `render.py`, `prova.mjs`: render sem acesso à referência.

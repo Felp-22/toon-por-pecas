@@ -23,7 +23,7 @@ estalo=corta(le(V,'highpass=f=1400,asetrate=44100*1.25,aresample=48000'),.0,.055
 batida=corta(le(V,'highpass=f=1800,asetrate=44100*1.7,aresample=48000'),.0,.04)
 gota=corta(le(V,'asetrate=44100*1.5,aresample=48000,lowpass=f=900,highpass=f=180'),.50,.06,.004,.035)
 sopro=le(S);pinc=corta(le(S,'highpass=f=2500,lowpass=f=7000'),.45,.42,.06,.12)
-E=[('interruptor',estalo,1.30),('subida',sopro,3.50),('pincel no 3',pinc,9.45),('pincel no 4',pinc,10.02),('luz apaga',estalo,10.85),('pincel na tinta',gota,13.90),('pingo',gota,14.47),('pincel no 8',pinc,14.68),('dente 1',batida,19.12),('dente 2',batida,19.56)]
+E=[('interruptor',estalo,1.30),('subida',sopro,3.50),('pincel no 3',pinc,9.45),('pincel no 4',pinc,10.05),('luz apaga',estalo,10.85),('pincel na tinta',gota,13.90),('pingo',gota,14.47),('pincel no 8',pinc,14.68),('dente 1',batida,19.12),('dente 2',batida,19.56)]
 MARG=16.8;fx=np.zeros((N,2));rel=[]
 for nome,x,t in E:
     pico=rms(np.vstack([np.zeros((2400,2)),x,np.zeros((2400,2))])).max();g=nv*db(-MARG)/pico;i=int(t*SR);y=(x*g)[:N-i];fx[i:i+len(y)]+=y

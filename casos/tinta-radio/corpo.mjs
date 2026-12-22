@@ -20,7 +20,7 @@ export function tronco(x,o={}){const R=o.roupa||ROUPA,s=Math.sin(rad(o.yaw||0)),
 export function gola(x,o={}){const R=o.roupa||ROUPA,d=Math.sin(rad(o.yaw||0))*26
   // gola marinheiro
   for(const l of[-1,1])forma(x,[[l*46,204,1],[l*92,228],[l*126,282],[l*104,322,1],[l*50+d*.6,300],[d,330,1],[l*10+d*.8,262]],{cor:l<0?R.gola:mix(R.gola,'#8f8a86',.35),lw:3.6,dentro:x=>{traco(x,[[l*98,236],[l*114,280],[l*98,310],[l*52+d*.6,289],[d+l*4,316]],rgba(R.lenco,.75),3)}})
-  forma(x,[[d-16,318],[d+16,318],[d+19,344],[d-19,344]],{cor:R.lenco,lw:3.2});forma(x,[[d-12,342],[d-34,412],[d-10,404],[d-1,352]],{cor:mix(R.lenco,'#ffffff',.12),lw:3.2});forma(x,[[d+12,342],[d+30,418],[d+8,406],[d+1,352]],{cor:R.lenco,lw:3.2})}
+  forma(x,[[d-16,318],[d+16,318],[d+19,344],[d-19,344]],{cor:R.lenco,lw:3.2});forma(x,[[d-12,342],[d-27,388],[d-9,380],[d-1,352]],{cor:mix(R.lenco,'#ffffff',.12),lw:3.2});forma(x,[[d+12,342],[d+24,392],[d+7,382],[d+1,352]],{cor:R.lenco,lw:3.2})}
 export function braco(x,O,E,Wr,o={}){const R=o.roupa||ROUPA,C=o.pele||PELE,g=o.g||1,cor=o.escuro?R.blusaS:R.blusa,cl_=o.escuro?R.blusa:R.blusaL
   const u=o.punho??.42,m=[lerp(E[0],Wr[0],u),lerp(E[1],Wr[1],u)]
   const n=(a,b)=>{const d=[b[0]-a[0],b[1]-a[1]],q=Math.hypot(...d)||1;return[-d[1]/q,d[0]/q]}
@@ -43,9 +43,10 @@ const dedo=(x,P,w,C,o={})=>{const r=membro(x,P,w,{cor:o.cor||linear(x,Math.min(.
   if(o.unha){const e=r.e,a=r.ang+(o.vira||0);x.save();x.translate(e[0]-Math.cos(a)*1,e[1]-Math.sin(a)*1);x.rotate(a);elipse(x,2,o.uy||0,7.2,w[w.length-1]*.62);x.fillStyle=o.corUnha||'#f6cdbb';x.fill();x.strokeStyle=rgba(C.linha,.45);x.lineWidth=1.5;x.stroke();x.restore()}
   if(o.dobra)for(const u of o.dobra){const i=Math.floor(u*(r.Q.length-1)),q=r.Q[i],l=r.L[i];traco(x,[[lerp(q[0],l[0],.75),lerp(q[1],l[1],.75)],[lerp(q[0],l[0],.1),lerp(q[1],l[1],.1)]],rgba(C.linha,.4),1.8)}
   return r}
-export function pincelObjeto(x,tinta=0,cor='#c9ff7a',L=250){ // ponta em 0,0; cabo para cima
+export function pincelObjeto(x,tinta=0,cor='#c9ff7a',L=250,desf=0){ // ponta em 0,0; cabo para cima
   forma(x,[[-4.5,-54],[4.5,-54],[3.4,-L+18],[0,-L],[-3.4,-L+18]],{cor:linear(x,-5,0,5,0,'#d58a4a','#a4572a','#5e2b16'),lw:2.6})
   forma(x,[[-6,-58,1],[6,-58,1],[6.6,-30,1],[-6.6,-30,1]],{cor:linear(x,-7,0,7,0,'#f4efe0','#b9b2a4','#6e6a66'),lw:2.6});traco(x,[[-6,-50],[6,-50]],'#6e6a66',1.6);traco(x,[[-6,-38],[6,-38]],'#6e6a66',1.6)
+  if(desf>.05){for(const[k,l]of[[-1,1],[-.55,1.06],[-.15,.96],[.3,1.08],[.7,1],[1.05,.9]]){const e=[k*17*desf,-31+31*l];pincelada(x,[[k*5,-32],[k*8,-18],e],k*l>.2?'#6b3a22':'#3a1a10',5,.9,.15);if(tinta)pincelada(x,[[lerp(k*8,e[0],.35),lerp(-18,e[1],.35)],[lerp(k*8,e[0],.7),lerp(-18,e[1],.7)],e],cor,4.4,.7,.2)}return}
   forma(x,[[-6.4,-31,1],[6.4,-31,1],[6.6,-18],[0,0,1],[-6.6,-18]],{cor:linear(x,-6,0,6,0,'#6b3a22','#2f150c'),lw:2.4});if(tinta){forma(x,[[-6.4,-18],[6.4,-18],[4.2,-8],[0,0,1],[-4.2,-8]],{cor:cor,lw:1.6,linha:'#4e8a2a'})}}
 // pinça segurando pincel. Origem = ponto da pinça; mão se estende para +x. ang = inclinação do pincel
 export function maoPincel(x,o={}){const C=o.pele||PELE,a=o.ang??.62,av=o.avanco??74,uc=o.corUnha
@@ -55,7 +56,7 @@ export function maoPincel(x,o={}){const C=o.pele||PELE,a=o.ang??.62,av=o.avanco?
   forma(x,[[176,34,1],[140,46],[112,52],[82,44],[62,10],[70,-46],[104,-46],[140,-32],[176,-16,1]],{semFecho:true,cor:linear(x,80,-44,130,60,C.claro,[.4,C.base],[1,C.sombra]),linha:C.linha,lw:3,dentro:x=>{mancha(x,92,-4,34,20,C.sombra,.35);pincelada(x,[[104,-34],[124,-20],[134,2]],rgba(C.fundo,.35),3)}})
   x.fillStyle=C.base;x.beginPath();x.ellipse(76,-20,13,22,0,0,7);x.fill()
   dedo(x,[[90,-34],[52,-50],[22,-40],[3,-8]],[16,14.5,12.5,10],C,{unha:1,corUnha:uc,vira:-.35,uy:-1,dobra:[.36,.42]})
-  x.save();x.rotate(a);x.translate(0,av);pincelObjeto(x,o.tinta??1,o.corTinta,o.cabo);x.restore()
+  x.save();x.rotate(a);x.translate(0,av);pincelObjeto(x,o.tinta??1,o.corTinta,o.cabo,o.desf||0);x.restore()
   dedo(x,[[122,34],[84,40],[46,32],[24,20],[3,5]],[19,17,14.5,12.5,10],C,{unha:1,corUnha:uc,uy:1.5,dobra:[.62,.67]})
   mancha(x,112,24,24,14,C.base,.95);mancha(x,174,9,22,17,C.base,.8);return{ponta:[-Math.sin(a)*av,Math.cos(a)*av]}}
 // pincel com a ponta em 'tip': ag = ângulo do pincel na tela, r = giro da mão (antebraço segue +x girado), l=-1 espelha
