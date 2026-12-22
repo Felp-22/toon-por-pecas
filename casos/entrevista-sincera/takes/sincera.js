@@ -57,7 +57,7 @@ const T_CARIMBO = V('F23') + 0.9;
 
 /* ---------------- cortes: um plano por fala ---------------- */
 const CAM = {
-  A: { pos: [0.22, 1.36, 3.45], alvo: [0.0, 1.0, -0.1], fov: 33 },
+  A: { pos: [0.22, 1.42, 3.45], alvo: [0.0, 1.13, -0.1], fov: 33 },
   R: { pos: [0.12, 1.24, 1.42], alvo: [-0.3, 1.15, -0.26], fov: 38 },
   C: { pos: [-0.08, 1.16, 1.78], alvo: [0.37, 1.04, 0.14], fov: 36 },
   J: { pos: [0.85, 1.36, 0.95], alvo: [0.98, 1.3, -1.17], fov: 35 },
@@ -158,8 +158,9 @@ function enfeites(x, t, tipo) {
 }
 function legenda(x, t) {
   const L = LEG.legendas; const i = L.findIndex((l, k) => t >= l.inicio - 0.04 && t < Math.min(l.fim + 0.45, (L[k + 1]?.inicio ?? 999) - 0.04)); if (i < 0) return;
-  const l = L[i]; x.save(); x.font = '700 64px Poppins'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
-  const linhas = ['']; for (const p of l.texto.split(' ')) { const n = linhas[linhas.length - 1]; const tst = n ? n + ' ' + p : p; if (x.measureText(tst).width > 760 && n) linhas.push(p); else linhas[linhas.length - 1] = tst; }
+  const l = L[i]; x.save(); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+  let linhas, fs = 66; /* no máximo duas linhas: diminui a letra até caber */
+  do { fs -= 2; x.font = `700 ${fs}px Poppins`; linhas = ['']; for (const p of l.texto.split(' ')) { const n = linhas[linhas.length - 1]; const tst = n ? n + ' ' + p : p; if (x.measureText(tst).width > 766 && n) linhas.push(p); else linhas[linhas.length - 1] = tst; } } while (linhas.length > 2 && fs > 48);
   linhas.forEach((s, k) => { const y = 1440 + (k - (linhas.length - 1) / 2) * 78; x.lineWidth = 14; x.strokeStyle = '#1c1719'; x.strokeText(s, 478, y); x.fillStyle = l.quem === 'R' ? '#ffffff' : '#e4ff9e'; x.fillText(s, 478, y); });
   x.restore();
 }

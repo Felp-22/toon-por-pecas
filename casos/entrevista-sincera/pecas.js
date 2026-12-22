@@ -115,7 +115,7 @@ export function mesa(pai) {
   box(0.82, 0.045, 0.44, P.mesa, { parent: g, pos: [-0.2, 0.7175, 0.02], r: 0.014 });
   box(0.74, 0.34, 0.03, P.mesaEsc, { parent: g, pos: [-0.2, 0.52, 0.18], r: 0.008 });
   for (const x of [-0.58, 0.18]) box(0.045, 0.7, 0.38, P.mesaEsc, { parent: g, pos: [x, 0.35, 0.01], r: 0.01 });
-  const placa = grp(g, [-0.27, 0.56, 0.2]); box(0.34, 0.09, 0.012, P.paredeBaixa, { parent: placa, r: 0.006 });
+  const placa = grp(g, [-0.27, 0.66, 0.2]); box(0.34, 0.09, 0.012, P.paredeBaixa, { parent: placa, r: 0.006 });
   plane(0.32, 0.075, new THREE.MeshBasicMaterial({ transparent: true, map: ctex(640, 150, x => { x.fillStyle = '#3a2a22'; x.font = '700 74px Poppins'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('SEU TOBIAS', 320, 80); }) }), { parent: placa, pos: [0, 0, 0.008] });
   return g;
 }
