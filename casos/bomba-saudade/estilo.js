@@ -24,11 +24,13 @@ export const PALETA = {
 };
 /* rampa com 5 tons (a anterior tinha 4): passagem de luz mais macia na pele e na roupa */
 export const TOON = { rampa: [112, 150, 190, 226, 255], contorno: { largura: 0.0016, cor: '#17171d' } };
-/* legenda como no vídeo anterior do canal */
-export const LEGENDA = { fonte: 'Poppins', peso: 600, tamanho: 0.056, altura: 0.62, cor: '#ffffff', sombra: 'rgba(0,0,0,0.9)', contorno: 0.17, corContorno: '#111111', maxChars: 24, maxPalavras: 5, ligacao: ['de', 'do', 'um', 'a', 'o', 'e', 'que', 'se', 'te', 'na', 'pro', 'pra', 'é'] };
+/* legenda na área segura: centro (478, 1440), até 780 de largura, contorno preto, palavra falada em amarelo claro (como a referência) */
+export const LEGENDA = { fonte: 'Poppins', peso: 800, tamanho: 0.0667, altura: 0.75, centroX: 478 / 1080, largura: 780 / 1080, cor: '#ffffff', corAtual: '#ffe45c', sombra: 'rgba(0,0,0,0.75)', contorno: 0.2, corContorno: '#101010', maxChars: 20, maxPalavras: 4, ligacao: ['de', 'do', 'um', 'a', 'o', 'e', 'que', 'se', 'te', 'na', 'pro', 'pra', 'é'] };
+/* ajuste único do palco para a área segura (regra do Felipe, 18/12) */
+export const PALCO = { s: 0.91, cx: 505, yOrig: 362, yDest: 330 };
 export const FONTE = { nome: 'Poppins', url: '/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2', peso: 600 };
 export const FONTE_PLACA = { nome: 'Poppins', url: '/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2', peso: 800 };
-export const VOZ = { servico: 'ElevenLabs', nome: 'Will - Dynamic, Curious and Engaging', id: 'r3KkFedJ4n8aabIZ0RFQ', modelo: 'eleven_multilingual_v2' };
+export const VOZ = { servico: 'ElevenLabs', nome: 'Will - Dynamic, Curious and Engaging', id: 'r3KkFedJ4n8aabIZ0RFQ', modelo: 'eleven_multilingual_v2' /* gravada antes da regra de 16/12; voz nova só em eleven_v4 */ };
 export const TEXTOS = { peso: '27 t', comprimento: '8 m', potencia: 'POTÊNCIA', unidadePot: 'MT', altitude: 'ALTITUDE', velocidade: 'VELOCIDADE', perigo: 'RADIAÇÃO', perigo2: 'só pessoal autorizado', app: 'Manda Já', item: 'BOMBA NUCLEAR', botao: 'ENVIAR', enviando: 'Enviando...', compartilhar: 'Enviar para:', amigo: 'Seu amigo' };
 /* cortes medidos na referência (s) */
 export const CORTES = [0, 3.967, 7.1, 8.167, 10.433, 11.7, 13.4, 14.9, 16.433, 19.333, 21.567, 22.533, 23.0, 23.767, 26.533];

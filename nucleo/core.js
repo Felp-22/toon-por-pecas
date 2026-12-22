@@ -8,10 +8,13 @@ const gd = new Uint8Array([150, 150, 150, 255, 205, 205, 205, 255, 255, 255, 255
 export const RAMP = new THREE.DataTexture(gd, 3, 1, THREE.RGBAFormat);
 RAMP.minFilter = RAMP.magFilter = THREE.NearestFilter; RAMP.needsUpdate = true;
 const cache = new Map();
+/* Modo macio (opcional, por caso): material com luz real em vez de tons chapados, sem contorno. Desligado = visual toon de sempre. */
+export const MODO = { macio: false };
 export function T(color, o = {}) {
   if (color && color.isMaterial) return color;
   const k = color + JSON.stringify(o);
   if (!o.map && !o.noCache && cache.has(k)) return cache.get(k);
+  if (MODO.macio) { const { noCache, ...r } = o; const m = new THREE.MeshPhysicalMaterial({ color, roughness: 0.6, metalness: 0, ...r }); if (!o.map && !noCache) cache.set(k, m); return m; }
   const m = new THREE.MeshToonMaterial({ color, gradientMap: RAMP, ...o });
   delete m.noCache;
   if (!o.map) cache.set(k, m);
@@ -41,6 +44,7 @@ function smoothGeo(g) {
   s = mergeVertices(s, 1e-3); s.computeVertexNormals(); smoothCache.set(g, s); return s;
 }
 export function addOutline(mesh, smooth = false) {
+  if (MODO.macio) return mesh;
   const o = new THREE.Mesh(smooth ? smoothGeo(mesh.geometry) : mesh.geometry, OUTLINE);
   o.castShadow = false; o.receiveShadow = false; o.name = 'outline'; mesh.add(o); return mesh;
 }
@@ -108,7 +112,7 @@ export class Tube {
     for (let i = 0; i <= rings; i++) for (let j = 0; j <= radial; j++) { const k = i * (radial + 1) + j; uv[k * 2] = j / radial; uv[k * 2 + 1] = 1 - i / rings; if (i < rings && j < radial) { const a = k, b = k + radial + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); } }
     g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setIndex(idx);
     this.geo = g; this.mesh = new THREE.Mesh(g, mat); this.mesh.castShadow = true; this.mesh.frustumCulled = false;
-    const o = new THREE.Mesh(g, OUTLINE); o.frustumCulled = false; this.mesh.add(o);
+    if (!MODO.macio) { const o = new THREE.Mesh(g, OUTLINE); o.frustumCulled = false; this.mesh.add(o); }
     this.curve = new THREE.CatmullRomCurve3([new THREE.Vector3(), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 2, 0)], false, 'centripetal');
     this._p = new THREE.Vector3(); this._t = new THREE.Vector3(); this._n = new THREE.Vector3(); this._b = new THREE.Vector3();
   }
