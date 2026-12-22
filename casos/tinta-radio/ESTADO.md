@@ -1,12 +1,16 @@
-# Estado | tinta com rádio (trecho de teste)
+# Estado | tinta com rádio, vídeo inteiro (22/12/2026)
 
-- História: a mais vista do perfil (10,4 milhões).
-- Planos: 13 planos em 20 s, com desenho próprio em canvas. Não usei peças da Mary. O roteiro também é meu: outro gancho, outro final e outra ordem.
-- Voz: Cassio Cruz, 279 letras, 61 créditos. Pedi eleven_v4 e o portão trocou para eleven_v4_turbo. Só encurtei os silêncios; a velocidade da fala não mudou.
-- "Anos depois" foi gravado e saiu da voz para caber em 20 s. Virou texto na tela.
-- Música e efeitos: os que este agente já tinha gerado para a Mary. O estalo, o pingo e o toque dos dentes são recortes da virada de caixa; nada é sintetizado.
-- Fonte da legenda: Barlow Condensed, licença livre (fontes/OFL.txt).
-- Isolamento: o render roda com node --permission e só lê esta pasta e as bibliotecas. prova_isolamento.txt mostra a leitura da referência sendo negada.
-- Render e prévia depois da 01:00, por uma vaga, com render.py (recado de 22/12).
-- Entregue em 22/12: teste_2112/trecho_tinta_radio.mp4, lado_a_lado.mp4 e folha.jpg. Notas em REVISAO.md.
-- Parei com quatro notas entre 7 e 7,5 porque as últimas rodadas renderam um décimo cada. O próximo ganho depende do gosto do Felipe.
+- Pedido atual: prévia inteira de 67 s com voz e legenda, 540x960, 30 fps, até 12:20 de 22/12 (recado das 10:20). Render final em 1080x1920 só com o ok do Orquestrador.
+- Montagem: `filme.mjs` (30 planos nos tempos de `audio/palavras_completa.json`). Planos novos em `planos.mjs` e `planos2.mjs`; elenco em `elenco.mjs`; cenários em `cenarios2.mjs`; corpo que curva e passada em `vivo.mjs`; boca e pincel de perto em `perto.mjs`.
+- Voz: segunda gravação, inteira, sem corte e sem acelerar. Nada foi gravado nem gerado nesta etapa.
+- Render: `filme_render.py 540|1080 [planos]` dentro de uma vaga. Trabalha numa cópia congelada do código. `filme_som.py` faz a mistura, `filme_fecha.py` junta e confere.
+- Memória: até as 10:53 cada processo de desenho passava de 10 GB. Agora devolve as telas a cada quadro e fica em 0,15 GB.
+
+## Escolhas minhas
+- "Pra afinar a ponta" mostra o pincel aberto borrando um 4 fora da linha: é o motivo do gesto.
+- "Ela morreu aos 24": cadeira vazia, avental e a flor do cabelo dela.
+- "Era a tinta": o pincel risca o carimbo de sífilis e, no escuro, só o risco brilha.
+- Tribunal: o juiz ergue a mão do juramento e a dela só chega ao peito.
+- Fim: a luz apaga em "mil" e as costelas dela acendem. É encenação, como a caveira do começo.
+- "ATESTADO DE ÓBITO | REGISTRO CIVIL, 1922": o documento é desenho nosso. Não pus o estado porque não conferi onde foi emitido.
+- Placa "Proibido pôr o pincel na boca": resume a mudança de prática; o texto da placa é nosso.
