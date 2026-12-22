@@ -23,6 +23,8 @@ O main não foi alterado. O núcleo também não: tudo está em `casos/monte-bes
 | Lagarto novo, com andar de pés presos ao chão e caminho somado em passinhos | personagem do roteiro | base para outros répteis |
 | Casca com calombos, grão de couro, rachaduras e encaixe que cede | trechos novos do roteiro | parâmetros de 0 a 1, animáveis |
 | Roda sobe em cima do bicho pela altura do dorso | nada atravessa nada | vale para qualquer coisa que passa por cima de outra |
+| Sombra da mata na pista: uma mancha só, com borda de copa e furos de sol, atrás dos bichos | a luz estava chapada; manchas pequenas pareciam óleo | serve para qualquer estrada ou chão perto de mata |
+| Besouro virado: a barriga cresce além da borda e a casca achata um pouco | de barriga para cima parecia uma tigela | vale para qualquer bicho de casca |
 | Pouso com freada das asas e pernas que cedem | o pouso era brusco | |
 
 Antes: `const alturaQ = tau < T.pousa ? 33 * (1 - Math.pow(tau / T.pousa, 1.7)) : 0;` (batia no chão na velocidade máxima)
