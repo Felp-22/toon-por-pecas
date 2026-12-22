@@ -17,18 +17,39 @@ env=np.convolve(rv>rv.max()*db(-26),np.ones(9600)/9600,'same')[:,None];m*=1+.35*
 def vol(t0,t1,g,ra=.25):
     i=np.arange(N)/SR;k=np.clip(np.minimum((i-t0)/ra+1,(t1-i)/ra+1),0,1);m[:]*=(1+(db(g)-1)*k)[:,None]
 vol(29.0,31.0,-5);vol(59.1,64.1,-4);vol(64.2,67,-7)
-def corta(x,i,d,fi=.002,fo=.02):
-    y=x[int(i*SR):int((i+d)*SR)].copy();n=int(fi*SR);k=int(fo*SR);y[:n]*=np.linspace(0,1,n)[:,None];y[-k:]*=np.linspace(1,0,k)[:,None];return y
-V=M+'virada.mp3';U=M+'subida.mp3'
-estalo=corta(le(V,'highpass=f=1400,asetrate=44100*1.25,aresample=48000'),.0,.055);seco=corta(le(V,'highpass=f=1800,asetrate=44100*1.7,aresample=48000'),.0,.04)
-gota=corta(le(V,'asetrate=44100*1.5,aresample=48000,lowpass=f=900,highpass=f=180'),.50,.06,.004,.035);baque=corta(le(V,'asetrate=44100*.8,aresample=48000,lowpass=f=1500'),.0,.16,.002,.08)
-sopro=le(U);pinc=corta(le(U,'highpass=f=2500,lowpass=f=7000'),.45,.42,.06,.12);folha=corta(le(U,'highpass=f=3200'),.3,.3,.05,.1)
-E=[('interruptor',estalo,1.30),('subida',sopro,3.50),('pincel 1917',pinc,5.78),('pincel relógio',pinc,10.45),('luz apaga',estalo,11.62),('pincel borra',pinc,12.85),('tinta',gota,15.62),('pincel fino',pinc,16.34),
- ('dente 1',seco,21.87),('dente 2',seco,22.32),('osso',estalo,27.28),('carimbo',baque,32.34),('interruptor da oficina',estalo,35.34),('folha sai',folha,38.46),('folha entra',folha,38.84),
- ('porta 1',baque,42.20),('porta 2',baque,42.46),('porta 3',baque,42.72),('fresta',gota,44.32),('tampa sobe',sopro,46.75),('pincel risca',pinc,49.46),('luz apaga 2',estalo,50.18),('caneta',pinc,54.95),('corrente final',estalo,64.12)]
+# ---- efeitos: um som próprio por ação. 'p' = o pico do som cai no instante; 'i' = o som começa no instante
+import re
+def som(n,tom=1.0):return le(S+f'efeitos/{n}.mp3','highpass=f=60'+(f',asetrate={int(44100*tom)},aresample=48000' if tom!=1 else ''))
+def apara(x,d=None,fo=.05):
+    r=rms(x,480);q=np.where(r>r.max()*db(-38))[0];x=x[max(0,q[0]-96):q[-1]+1].copy()
+    if d:x=x[:int(d*SR)]
+    k=min(len(x)//2,int(fo*SR));x[-k:]*=np.linspace(1,0,k)[:,None];x[:48]*=np.linspace(0,1,48)[:,None];return x
+def passos(n,q):
+    x=som(n);r=rms(x,960);o=[]
+    for _ in range(q):
+        i=int(r.argmax())
+        if r[i]<=0:break
+        y=x[max(0,i-1200):i+9600].copy();k=3000;y[-k:]*=np.linspace(1,0,k)[:,None];y[:200]*=np.linspace(0,1,200)[:,None];o.append((i,y));r[max(0,i-9600):i+9600]=0
+    return [y for _,y in sorted(o,key=lambda v:v[0])]
+sobe=le(M+'subida.mp3');deg=passos('escada',3)
+E=[('corrente do abajur','p',som('corrente'),1.30,0),('caveira','i',sobe,3.50,0),('pincel no 1917','i',apara(som('pincel_mostrador')),5.74,0),('passos na rua','i',apara(som('passos_rua'),1.8,.2),6.88,-1),
+ ('pincel no relógio','i',apara(som('pincel_mostrador',1.08)),10.45,0),('ponta aberta borra','i',apara(som('borra')),12.82,0),('pincel sai da boca','p',som('pincel_boca'),14.93,0),('pincel no pote','p',som('pincel_pote'),15.66,0),
+ ('ponta fina pinta','i',apara(som('pincel_mostrador',.94)),16.34,0),('chefe prova','p',som('pincel_boca',.8),17.95,0),('dente 1','p',som('dente'),21.87,0),('dente 2','p',som('dente',1.12),22.32,0),
+ ('osso sai','p',som('osso'),27.30,0),('bandeja','i',apara(som('bandeja')),27.58,0),('carimbo','p',som('carimbo'),32.34,2),('interruptor da oficina','p',som('interruptor'),35.34,1),
+ ('folha sai','i',apara(som('folha_sai')),38.42,0),('folha entra','i',apara(som('folha_entra')),38.86,0)]
+E+=[(f'degrau {i+1}','p',deg[i%len(deg)],40.66+.4*i,-1) for i in range(4)]
+E+=[('porta 1','p',som('porta_bate',.94),42.20,2),('porta 2','p',som('porta_bate'),42.46,1),('porta 3','p',som('porta_bate',1.07),42.72,1),('porta abre','i',apara(som('porta_abre')),42.94,0),
+ ('tampa cede','i',apara(som('tampa_fresta')),44.32,0),('tampa forçada','i',apara(som('tampa_fresta',.92)),45.72,-3),('tampa sobe','i',apara(som('tampa'),None,.2),47.22,0),('pincel risca','i',apara(som('risco')),49.44,0),
+ ('murmúrio da sala','i',apara(som('murmurio'),None,.5),51.14,-7),('caneta assina','i',apara(som('caneta')),54.92,0),('corrente no fim','p',som('corrente',.95),64.12,0)]
 fx=np.zeros((N,2));marg={}
-for n,x,t in E:
-    g=nv*db(-15 if x is baque else -16.8)/rms(np.vstack([np.zeros((2400,2)),x,np.zeros((2400,2))])).max();i=int(t*SR);y=(x*g)[:N-i];fx[i:i+len(y)]+=y
+for n,modo,x,t,g0 in E:
+    r=rms(np.vstack([np.zeros((2400,2)),x,np.zeros((2400,2))]));g=nv*db(-18.5+g0)/r.max();i=int(t*SR)-(int(np.abs(x).max(1).argmax()) if modo=='p' else 0);y=x*g
+    if i<0:y=y[-i:];i=0
+    y=y[:N-i];fx[i:i+len(y)]+=y;marg[n]=(t,i,len(y))
+for n,(t,i,q) in marg.items():
+    j=rms(fx)[i:i+q].max() if n not in('x',) else 0;d=20*np.log10(nv/j);marg[n]=round(float(d),1)
+print('menor distância da voz',min(marg.values()),'dB;',marg);assert min(marg.values())>=16
+json.dump(marg,open('audio/medidas_completa.json','w',encoding='utf8'),ensure_ascii=False,indent=1)
 k=int(.25*SR);m[-k:]*=np.linspace(1,0,k)[:,None]
 mix=voz+m+fx;w=wave.open(S+'mix_cru.wav','wb');w.setnchannels(2);w.setsampwidth(3);w.setframerate(SR);w.writeframes((np.clip(mix,-1,1)*8388607).astype('<i4').view('u1').reshape(-1,4)[:,:3].tobytes());w.close()
 subprocess.run(['ffmpeg','-v','error','-y','-i',S+'mix_cru.wav','-af','alimiter=limit=0.84:attack=3:release=60:level=false','-ar','48000',S+'som.wav'],check=True)

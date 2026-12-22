@@ -19,7 +19,14 @@ def bloco(b):
     e=subprocess.Popen(['node','--expose-gc','--permission','--allow-addons',f'--allow-fs-read={A}\\',f'--allow-fs-read={D}\\node_modules\\',f'--allow-fs-read={D}\\package.json','filme_render.mjs',str(a),str(z)],cwd=R,stdout=subprocess.PIPE,stderr=open(S/f'{k}.log','w'),creationflags=V.BAIXA)
     r=subprocess.run(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgba','-s','1080x1920','-r','30','-i','-','-vf',f'scale={L}:-2:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','h264_nvenc','-preset','p6','-rc','vbr','-cq','19','-b:v','0','-g','30',*C,str(S/f'{k}.mp4')],stdin=e.stdout,creationflags=V.BAIXA)
     e.stdout.close();c=e.wait();print(f'{k} {z-a}q node={c} ffmpeg={r.returncode} {time.time()-t:.0f}s',flush=True);return c==0 and r.returncode==0
-with ThreadPoolExecutor(3) as p:ok=all(list(p.map(bloco,sorted(B,key=lambda b:b[1]-b[2]))))
+def tenta(b):
+    for i in range(3):
+        try:
+            if bloco(b):return True
+        except OSError as e:print('de novo',b[0],e,flush=True)
+        time.sleep(4)
+    return False
+with ThreadPoolExecutor(3) as p:ok=all(list(p.map(tenta,sorted(B,key=lambda b:b[1]-b[2]))))
 if not ok:sys.exit(1)
 (S/'lista.txt').write_text(''.join(f"file '{k}.mp4'\n" for k,*_ in B))
 subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(S/'lista.txt'),'-c','copy',str(S/'mudo.mp4')],check=True)

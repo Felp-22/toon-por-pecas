@@ -1,5 +1,5 @@
 // Corpo, braços e mãos por juntas. Unidade: meia largura do rosto = 100, queixo em y=148.
-import {INK,lerp,cl,rad,rnd,mix,rgba,linear,radial,forma,traco,pincelada,membro,mancha,elipse,curva,poli} from './base.mjs'
+import {tela,INK,lerp,cl,rad,rnd,mix,rgba,linear,radial,forma,traco,pincelada,membro,mancha,elipse,curva,poli} from './base.mjs'
 import {PELE} from './cabeca.mjs'
 export const ROUPA={blusa:'#a9bccb',blusaL:'#dfe8ec',blusaS:'#5c7186',gola:'#f3ead8',lenco:'#2f4a6b',avental:'#c9a877',aventalL:'#ead0a2',aventalS:'#8a6540'}
 export function pescoco(x,e,C=PELE){const s=Math.sin(rad(e.yaw||0));forma(x,[[-38+s*10,86,1],[-36,150],[-46,200],[-74,232,1],[74,232,1],[46,200],[36,150],[38+s*10,86,1]],{cor:linear(x,-45,0,50,0,C.base,C.base,C.sombra),linha:C.linha,lw:3.6,dentro:x=>{mancha(x,6+s*30,150,70,46,C.fundo,.85);pincelada(x,[[-14,196],[-6,214],[-3,228]],rgba(C.fundo,.6),3);pincelada(x,[[16,190],[10,212],[4,228]],rgba(C.fundo,.6),3)}})}
@@ -29,7 +29,10 @@ export function braco(x,O,E,Wr,o={}){const R=o.roupa||ROUPA,C=o.pele||PELE,g=o.g
   // um só degradê para a manga inteira: a emenda do cotovelo some
   const cx=(O[0]+E[0]+m[0])/3,cy=(O[1]+E[1]+m[1])/3,ex=Math.max(90,(Math.max(O[0],E[0],m[0])-Math.min(O[0],E[0],m[0]))/2+30),ey=Math.max(90,(Math.max(O[1],E[1],m[1])-Math.min(O[1],E[1],m[1]))/2+30)
   const GG=linear(x,cx-ex*.6,cy-ey*.8,cx+ex*.6,cy+ey*.8,cl_,[.45,cor],[1,R.blusaS]),dobras=(us,l)=>(x,Q,w,L,Rr)=>{for(const f of us){const i=Math.floor(f*(Q.length-1)),A=(l?Rr:L)[i];pincelada(x,[A,[lerp(A[0],Q[i][0],.7)+3,lerp(A[1],Q[i][1],.7)+7],Q[Math.min(Q.length-1,i+3)]],rgba(R.blusaS,.6),5,.6,.05)}}
-  membro(x,[O,am,E],[52*g,50*g,41*g],{ini:true,costura:true,cor:GG,lw:4,dentro:dobras([.35,.6,.82],0)})
+  // a manga nasce do ombro: o começo dela some no tecido do tronco, em vez de virar uma bola por cima dele
+  {const t=tela(x.canvas.width,x.canvas.height),l=O[0]<0?-1:1;t.setTransform(x.getTransform());membro(t,[O,am,E],[52*g,50*g,41*g],{ini:true,costura:true,cor:GG,lw:4,dentro:dobras([.35,.6,.82],0)})
+    if(o.funde!==false){const cx=O[0]-l*30*g,cy=O[1]+6*g,r=104*g;t.globalCompositeOperation='destination-out';t.fillStyle=radial(t,cx,cy,0,r,[0,'rgba(0,0,0,1)'],[.3,'rgba(0,0,0,.94)'],[.62,'rgba(0,0,0,.4)'],[1,'rgba(0,0,0,0)']);t.fillRect(cx-r,cy-r,r*2,r*2)}
+    x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(t.canvas,0,0);x.restore()}
   // antebraço de pele por baixo do punho
   membro(x,[E,m,Wr],[26*g,27*g,20*g,16.5*g],{cor:gr(E,Wr,26*g,C.claro,C.base,C.sombra),linha:C.linha,lw:3.6,ponta:false,aberto:true})
   const meio=[lerp(E[0],m[0],.5),lerp(E[1],m[1],.5)]
