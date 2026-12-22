@@ -1,0 +1,22 @@
+# Mudança: caso 2D em gravura (enterrado-vivo-2d)
+
+## O que mudou e por quê
+- **Caso novo em `casos/enterrado-vivo-2d/`.** O método nasceu para 3D em three.js; esta referência é desenho 2D com hachura. As etapas e os papéis são os mesmos, mas as peças são desenhadas em Canvas 2D.
+- **Hachura que varia (`traco.js`, função `grav`).** Cada linha engrossa onde a sombra é mais forte, em vez de usar um padrão fixo. É isso que dá cara de gravura.
+- **Mundo em cinza com exceções.** Um só interruptor passa a cena para cinza e deixa vivas as cores escolhidas (coleira, roupa).
+- **Boca movida pela voz.** A abertura vem da energia da narração gravada.
+- **Servidor interno no render (`filmar.mjs`).** Usa porta livre automática; a raiz é o repositório, então nada fora dele pode ser lido. A opção `lidos=` grava a lista de arquivos usados.
+- **Núcleo, papéis e documentos do método: não mudaram.** Uma peça só vai para o núcleo depois de servir a uma segunda história [I-15].
+
+## Antes e depois
+Não existe "antes" deste caso: é novo. O trecho e a comparação com a referência ficam só no PC, porque o repositório não recebe vídeo nem imagem da referência:
+- trecho: `C:\Trabalho\producao-voce-escolhe\previa\previa.mp4`
+- lado a lado: `C:\Trabalho\producao-voce-escolhe\previa\lado_a_lado.mp4`
+
+## Como afeta os próximos vídeos
+Os outros 4 vídeos do perfil reaproveitam homem, cadeira, sala, relógio, medidor, legenda e traço. Muda só o lugar do castigo.
+
+## Armadilhas encontradas
+- `ffmpeg` chamado de dentro do Python fica esperando o teclado: usar `-nostdin`.
+- `wait` sem número no shell espera também a tarefa longa que ficou em segundo plano.
+- Porta fixa pode já ser de outro programa: usar porta 0 (o sistema escolhe).
