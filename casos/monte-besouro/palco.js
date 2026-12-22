@@ -33,7 +33,7 @@ export function criarPalco() {
         vec3 c=texture2D(t,u).rgb;
         if(vhs>0.){ c.r=mix(c.r,texture2D(t,u+vec2(.007,0.)).r,vhs); c.b=mix(c.b,texture2D(t,u-vec2(.007,0.)).b,vhs); }
         c=srgb(neutro(c*exp));
-        float b=dot(c,vec3(.3,.59,.11)); c=mix(vec3(b),c,.90)*vec3(.985,1.,1.05);
+        float b=dot(c,vec3(.3,.59,.11)); c=mix(vec3(b),c,.94)*vec3(.998,1.,1.032);
         if(vhs>0.){ float faixa=smoothstep(.10,.0,abs(fract(u.y*1.0+f*.137)-.5)); c+=vhs*(faixa*.20+.07); c*=1.-vhs*.12*step(.5,fract(u.y*160.)); c=mix(c,c*vec3(.93,.99,1.08),vhs); }
         vec2 q=(vUv-.5)*vec2(.85,1.); c*=1.-vin*.22*smoothstep(.18,.62,dot(q,q)*1.9);
         c+=(h(dot(gl_FragCoord.xy,vec2(.071,.113))+f)-.5)*.008;

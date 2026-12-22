@@ -5,7 +5,7 @@ import { Malha, clamp, lerp, suave, fbm, ruido, calombo, cor } from './util.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const DENTE = cor('#91825a'), MARROM = cor('#3d2406'), ESCURO = cor('#1d0f04'), OLIVA = cor('#443a0e'),  VENTRE = cor("#6f5838"), CREME = cor('#d2c293'), LAMINA = cor('#7a6c38'), PERNA = cor('#87501a');
 
-const CZ1 = cor('#646462'), CZ2 = cor('#94938f'), CZ3 = cor('#434442'), CZP = cor('#a39d90'), CZA = cor('#7d776c'), CZT = cor('#5a5147');
+const CZ1 = cor('#66645d'), CZ2 = cor('#989488'), CZ3 = cor('#454540'), CZP = cor('#a39d90'), CZA = cor('#7d776c'), CZT = cor('#5a5147');
 const cinza = (x, f, h, claro = 1) => { const n = fbm(x * 5 + 3, f * 4 + 9), m = fbm(x * 17 + 40, f * 13), k = clamp(.85 * suave(.50, .60, fbm(x * 9 + 11, f * 12 + 2)) * (.6 + .8 * m) + h * .18), e = suave(.50, .30, n) * .8; return [0, 1, 2].map(i => claro * lerp(lerp(CZ1.getComponent(i), CZ2.getComponent(i), k), CZ3.getComponent(i), e)); };
 if (!THREE.Color.prototype.getComponent) THREE.Color.prototype.getComponent = function (i) { return i === 0 ? this.r : i === 1 ? this.g : this.b; };
 /* a aspereza anda de trás para a frente: a = quanto já andou, p = lugar no corpo (0 atrás, 1 na cara) */
