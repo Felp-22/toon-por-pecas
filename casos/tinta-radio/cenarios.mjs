@@ -1,4 +1,5 @@
 // Cenários desenhados uma vez e guardados em memória.
+import {tx,cabe} from './textos.mjs'
 import {tela,INK,lerp,cl,rnd,mix,rgba,linear,radial,forma,traco,pincelada,mancha,elipse,curva,desfoque,poli} from './base.mjs'
 const G=new Map();export const guarda=(k,fn)=>{if(!G.has(k))G.set(k,fn());return G.get(k)}
 export const madeira=(x,X,Y,w,h,c1,c2,seed=1,vert=false)=>{x.save();x.beginPath();x.rect(X,Y,w,h);x.clip();x.fillStyle=vert?linear(x,X,0,X+w,0,c1,c2):linear(x,0,Y,0,Y+h,c1,c2);x.fillRect(X,Y,w,h);const r=rnd(seed);const n=Math.round((vert?w:h)/7);for(let i=0;i<n;i++){const p=(vert?X:Y)+r()*(vert?w:h),a=r()*(vert?h:w)*.8,l=80+r()*(vert?h:w)*.6,o=r()*8-4;const P=vert?[[p,Y+a],[p+o,Y+a+l/2],[p,Y+a+l]]:[[X+a,p],[X+a+l/2,p+o],[X+a+l,p]];pincelada(x,P,rgba(r()>.4?'#1c0d07':'#d9965a',.1+.16*r()),1.5+r()*3,.1,.1)}x.restore()}
@@ -60,7 +61,7 @@ export function cadinho(x,s=1,o={}){ // origem = centro da boca
   x.save();x.scale(s,s);mancha(x,16,188,132,20,'#120805',.7);mancha(x,4,186,72,9,'#0a0402',.95)
   forma(x,[[-104,0,1],[-98,70],[-66,150],[-46,186,1],[46,186,1],[66,150],[98,70],[104,0,1]],{cor:linear(x,-104,0,104,0,'#ffffff',[.35,'#efe8da'],[1,'#8e867e']),lw:5,dentro:x=>{mancha(x,66,120,54,90,'#4a4048',.45);if(o.glow){x.globalCompositeOperation='screen';mancha(x,0,4,120,70,'#8dff5a',.5*o.glow);x.globalCompositeOperation='source-over'}
     pincelada(x,[[-84,20],[-78,70],[-56,130]],'rgba(255,255,255,.9)',9,.1,.1);for(const[a,b,l]of[[34,10,42],[-30,8,30]]){x.beginPath();x.moveTo(a,14);x.lineTo(a+1,b+l);x.strokeStyle='#5c9a35';x.lineWidth=14;x.stroke();x.strokeStyle='#a4ec70';x.lineWidth=10;x.stroke()}}})
-  if(o.rotulo){x.save();x.translate(-6,104);x.fillStyle='#e9d9ae';x.fillRect(-52,-21,104,42);x.strokeStyle='#3a2014';x.lineWidth=3;x.strokeRect(-52,-21,104,42);x.lineWidth=1.4;x.strokeRect(-47,-16,94,32);x.font='30px Titulo';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#2a140c';x.fillText('RADIUM',0,2);x.restore()}
+  if(o.rotulo){x.save();x.translate(-6,104);x.fillStyle='#e9d9ae';x.fillRect(-52,-21,104,42);x.strokeStyle='#3a2014';x.lineWidth=3;x.strokeRect(-52,-21,104,42);x.lineWidth=1.4;x.strokeRect(-47,-16,94,32);x.font='30px Titulo';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#2a140c';cabe(x,tx('pote'),0,2,90);x.restore()}
   oval(x,0,0,104,27);x.fillStyle='#d7cfc2';x.fill();x.strokeStyle=INK;x.lineWidth=5;x.stroke();oval(x,0,4,91,20);x.fillStyle=radial(x,-10,2,4,96,'#f1ffc9','#b6f57e','#6fc53e');x.fill();x.lineWidth=3;x.strokeStyle='#3f6b22';x.stroke();for(const a of[34,-30]){x.beginPath();x.moveTo(a,19);x.lineTo(a+.5,31);x.strokeStyle='#a4ec70';x.lineWidth=10;x.stroke()}
   if(o.onda!=null&&o.onda>0&&o.onda<1)for(const k of[0,.22]){const u=o.onda-k;if(u>0){oval(x,o.ox||0,5,10+u*76,2.4+u*15);x.strokeStyle=`rgba(255,255,235,${.8*(1-u)})`;x.lineWidth=3;x.stroke()}}x.restore()}
 // ---- lavatório ----

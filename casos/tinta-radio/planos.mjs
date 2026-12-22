@@ -1,4 +1,5 @@
 // Planos do vídeo completo. Cada um usa só o próprio tempo local (segundos) e marcas; a voz vai dizer quando cada um entra.
+import {tx,cabe} from './textos.mjs'
 import {tela,W,H,INK,lerp,cl,prog,suave,sai,mola,seg,rnd,rad,deriva,mix,rgba,linear,radial,forma,traco,pincelada,membro,mancha,elipse,curva,iluminar,multiplica,soma,rim,brilho,acabamento,borrada,macio} from './base.mjs'
 import * as K from './cabeca.mjs';import * as B from './corpo.mjs';import * as O from './outros.mjs';import * as C from './cenarios.mjs'
 import {em,camada,poe,pisca,particulas,sombraBase,escurece,VERDE,po,MOCAS,bancada,discos,operaria} from './cena.mjs'
@@ -65,7 +66,7 @@ CENAS.ano=[1.9,(x,t,M={})=>{const fimP=M.pronto??1.12,z=lerp(1.13,1.0,sai(prog(t
   const L=glifos('1917',0,112,196,1.1),A=L.filter(l=>l.c<2),N=L.filter(l=>l.c>=2),v=prog(t,.1,fimP),u=v<.45?v/.45*.42:v<.55?.42:.42+(v-.55)/.45*.58
   const face=(x,luz)=>{for(let n=1;n<=12;n++)if(n!==6)C.pintaNumero(x,n,R,1,{contorno:false,cor:luz?'#b2ea8a':'#a6ff66'});pintaGlifos(x,A,1,{cor:luz?'#c2fa96':'#c2ff8a',lw:25});return pintaGlifos(x,N,u,{cor:luz?'#c2fa96':'#c2ff8a',lw:25,contorno:luz&&u<1})}
   let tip;const K1=camada(x=>{cam(x);x.save();x.scale(1.25,1.25);x.translate(-650,-1000);x.drawImage(C.tampo(),0,0);x.restore();mancha(x,24,40,R*1.34,R*1.34,'#1a0a05',.75);C.mostrador(x,R)
-    x.font='34px Legenda';x.textAlign='center';x.fillStyle='rgba(226,222,196,.72)';x.letterSpacing='7px';x.fillText('ORANGE, NOVA JERSEY',0,-150);x.letterSpacing='0px';for(const s of[-1,1])pincelada(x,[[s*70,-122],[s*10,-116],[s*4,-116]],'rgba(226,222,196,.6)',4,.2,.6)
+    x.font='34px Legenda';x.textAlign='center';x.fillStyle='rgba(226,222,196,.72)';x.letterSpacing='7px';cabe(x,tx('mostrador'),0,-150,440);x.letterSpacing='0px';for(const s of[-1,1])pincelada(x,[[s*70,-122],[s*10,-116],[s*4,-116]],'rgba(226,222,196,.6)',4,.2,.6)
     tip=face(x,true);elipse(x,0,-40,13,13);x.fillStyle='#d8a850';x.fill();x.strokeStyle=INK;x.lineWidth=3;x.stroke()
     // resíduo de tinta fresca brilhando no traço
     x.save();x.globalCompositeOperation='screen';elipse(x,-170,-270,250,130,-.6);x.fillStyle='rgba(190,215,240,.05)';x.fill();x.restore()})

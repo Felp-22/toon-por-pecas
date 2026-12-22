@@ -7,7 +7,7 @@ s=iu.spec_from_file_location('vagas_render',r'C:\Users\felip\OpenBot\Shared\rend
 A=Path(__file__).resolve().parent;D=A.parents[1];L=int(sys.argv[1]);S=A/f'saida/filme{L}';S.mkdir(parents=True,exist_ok=True)
 # cópia congelada: posso editar as cenas enquanto este render anda, sem misturar versões
 R=A/f'saida/congelado{L}';shutil.rmtree(R,ignore_errors=True);R.mkdir(parents=True)
-for f in A.glob('*.mjs'):shutil.copy2(f,R)
+for f in[*A.glob('*.mjs'),A/'textos.json']:shutil.copy2(f,R)
 for d in('audio','fontes'):shutil.copytree(A/d,R/d)
 P=json.loads(subprocess.run(['node','-e',"import('./filme.mjs').then(m=>console.log(JSON.stringify([m.TOTAL,m.PLANOS.map(p=>[p[0],Math.ceil(p[1]*m.FPS-1e-4)])])))"],cwd=R,capture_output=True,text=True,check=True).stdout)
 T,pl=P;B=[(f'{i:02d}_{n}',a,(pl[i+1][1] if i+1<len(pl) else T),n) for i,(n,a) in enumerate(pl)];quer=set(sys.argv[2:])
