@@ -1,3 +1,18 @@
+# 22/12: caso entrevista-sincera (narração nova, personagens e texto originais)
+
+## O que mudou
+
+- Novo caso `casos/entrevista-sincera`. O caso `entrevista-dinheiro` e a entrega aprovada de 18/12 não foram tocados.
+- **Antes:** personagens de outra obra e roteiro traduzido 1 para 1 de um vídeo de outra pessoa. **Depois:** capivara e sapinho desenhados para este projeto, sala nova e texto original.
+- **Antes:** falas cortadas em silêncio e aceleradas até 1,35x (60,99 s). **Depois:** uma tomada por voz, velocidade natural, intercalada nas divisas das frases (83,17 s).
+- Área segura aplicada: palco 0,91, legenda em y=1440.
+
+## Por quê
+
+Personagens e texto de terceiros não entram numa versão nova. A narração apressada também pedia troca: agora o tempo das cenas segue a fala.
+
+---
+
 # Mudança do branch `entrevista-fofa/caso-entrevista-dinheiro`
 
 ## O que mudou

@@ -1,0 +1,239 @@
+{
+ "duracao": 83.1667,
+ "falas": [
+  {
+   "id": "F01",
+   "quem": "R",
+   "texto": "Bom dia. Aviso logo: nesta entrevista só vale falar a verdade.",
+   "inicio": 0.1,
+   "fim": 5.145,
+   "voz_ini": 0.1,
+   "voz_fim": 4.9
+  },
+  {
+   "id": "F02",
+   "quem": "C",
+   "texto": "Ótimo. Então eu nem li o que a vaga faz.",
+   "inicio": 5.145,
+   "fim": 8.04,
+   "voz_ini": 5.145,
+   "voz_fim": 7.865
+  },
+  {
+   "id": "F03",
+   "quem": "R",
+   "texto": "Tudo bem, aqui ninguém sabe. Por que você quer trabalhar com a gente?",
+   "inicio": 8.04,
+   "fim": 12.015,
+   "voz_ini": 8.195,
+   "voz_fim": 11.795
+  },
+  {
+   "id": "F04",
+   "quem": "C",
+   "texto": "Porque a minha geladeira está tão vazia que começou a fazer eco.",
+   "inicio": 12.015,
+   "fim": 15.93,
+   "voz_ini": 12.16,
+   "voz_fim": 15.68
+  },
+  {
+   "id": "F05",
+   "quem": "R",
+   "texto": "Onde você se vê daqui a cinco anos?",
+   "inicio": 15.93,
+   "fim": 18.455,
+   "voz_ini": 16.11,
+   "voz_fim": 18.27
+  },
+  {
+   "id": "F06",
+   "quem": "C",
+   "texto": "Deitado. De preferência numa cadeira melhor que essa.",
+   "inicio": 18.455,
+   "fim": 22.245,
+   "voz_ini": 18.845,
+   "voz_fim": 22.045
+  },
+  {
+   "id": "F07",
+   "quem": "R",
+   "texto": "Qual é o seu maior defeito?",
+   "inicio": 22.245,
+   "fim": 24.03,
+   "voz_ini": 22.38,
+   "voz_fim": 23.82
+  },
+  {
+   "id": "F08",
+   "quem": "C",
+   "texto": "Eu respondo mensagem na cabeça e juro que mandei.",
+   "inicio": 24.03,
+   "fim": 27.35,
+   "voz_ini": 24.23,
+   "voz_fim": 27.19
+  },
+  {
+   "id": "F09",
+   "quem": "R",
+   "texto": "E a sua maior qualidade?",
+   "inicio": 27.35,
+   "fim": 28.925,
+   "voz_ini": 27.5,
+   "voz_fim": 28.74
+  },
+  {
+   "id": "F10",
+   "quem": "C",
+   "texto": "Eu pareço muito ocupado quando alguém passa atrás de mim.",
+   "inicio": 28.925,
+   "fim": 32.12,
+   "voz_ini": 29.085,
+   "voz_fim": 31.885
+  },
+  {
+   "id": "F11",
+   "quem": "R",
+   "texto": "Isso é nível de gerência. Você trabalha bem em equipe?",
+   "inicio": 32.12,
+   "fim": 35.64,
+   "voz_ini": 32.255,
+   "voz_fim": 35.455
+  },
+  {
+   "id": "F12",
+   "quem": "C",
+   "texto": "Trabalho. Principalmente quando a equipe faz tudo.",
+   "inicio": 35.64,
+   "fim": 39.02,
+   "voz_ini": 35.885,
+   "voz_fim": 38.765
+  },
+  {
+   "id": "F13",
+   "quem": "R",
+   "texto": "Justo. Agora a minha parte: aqui nós somos uma família.",
+   "inicio": 39.02,
+   "fim": 43.42,
+   "voz_ini": 39.235,
+   "voz_fim": 43.235
+  },
+  {
+   "id": "F14",
+   "quem": "C",
+   "texto": "Família quer dizer que não tem hora extra?",
+   "inicio": 43.42,
+   "fim": 46.14,
+   "voz_ini": 43.645,
+   "voz_fim": 45.965
+  },
+  {
+   "id": "F15",
+   "quem": "R",
+   "texto": "Quer dizer. E tem reunião pra marcar a próxima reunião.",
+   "inicio": 46.14,
+   "fim": 49.655,
+   "voz_ini": 46.275,
+   "voz_fim": 49.475
+  },
+  {
+   "id": "F16",
+   "quem": "C",
+   "texto": "E o salário, é bom?",
+   "inicio": 49.655,
+   "fim": 51.045,
+   "voz_ini": 49.8,
+   "voz_fim": 50.84
+  },
+  {
+   "id": "F17",
+   "quem": "R",
+   "texto": "É muito pontual. Chega no dia certo e vai embora no mesmo dia.",
+   "inicio": 51.045,
+   "fim": 55.46,
+   "voz_ini": 51.185,
+   "voz_fim": 55.265
+  },
+  {
+   "id": "F18",
+   "quem": "C",
+   "texto": "E benefício, tem?",
+   "inicio": 55.46,
+   "fim": 56.875,
+   "voz_ini": 55.615,
+   "voz_fim": 56.695
+  },
+  {
+   "id": "F19",
+   "quem": "R",
+   "texto": "Tem café. Você traz o pó, a água e a caneca.",
+   "inicio": 56.875,
+   "fim": 60.265,
+   "voz_ini": 57.0,
+   "voz_fim": 60.12
+  },
+  {
+   "id": "F20",
+   "quem": "C",
+   "texto": "Então vocês também não são grande coisa.",
+   "inicio": 60.265,
+   "fim": 62.65,
+   "voz_ini": 60.485,
+   "voz_fim": 62.485
+  },
+  {
+   "id": "F21",
+   "quem": "R",
+   "texto": "Não somos. O último candidato saiu pela janela. É térreo, mas foi bonito.",
+   "inicio": 62.65,
+   "fim": 67.91,
+   "voz_ini": 62.825,
+   "voz_fim": 67.785
+  },
+  {
+   "id": "F22",
+   "quem": "C",
+   "texto": "Olha, gostei. Nunca fui enganado com tanta sinceridade.",
+   "inicio": 67.91,
+   "fim": 72.045,
+   "voz_ini": 68.185,
+   "voz_fim": 71.905
+  },
+  {
+   "id": "F23",
+   "quem": "R",
+   "texto": "Então está contratado. Começa na segunda.",
+   "inicio": 72.045,
+   "fim": 74.83,
+   "voz_ini": 72.16,
+   "voz_fim": 74.64
+  },
+  {
+   "id": "F24",
+   "quem": "C",
+   "texto": "Segunda eu já ia faltar. Pode ser terça?",
+   "inicio": 74.83,
+   "fim": 77.515,
+   "voz_ini": 75.13,
+   "voz_fim": 77.33
+  },
+  {
+   "id": "F25",
+   "quem": "R",
+   "texto": "Pode. Segunda eu também não venho.",
+   "inicio": 77.515,
+   "fim": 79.805,
+   "voz_ini": 77.645,
+   "voz_fim": 79.565
+  },
+  {
+   "id": "F26",
+   "quem": "C",
+   "texto": "Segue o perfil pra não perder o próximo.",
+   "inicio": 79.805,
+   "fim": 82.26,
+   "voz_ini": 80.14,
+   "voz_fim": 82.1
+  }
+ ]
+}
