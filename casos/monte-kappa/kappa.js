@@ -45,7 +45,7 @@ const friso = (y, z) => { let m = 0; for (const f of [.90, 1.12, 1.31]) { const 
 const geoCorpo = forma(fCorpo, [-.46, .02, -.74], [.36, 1.74, .74], .0120, (x, y, z, o) => { pinta(o, VERDE); mist(o, VERDE2, .6 * suave(.95, .60, y) * suave(.1, -.2, x)); const k = placa(x, y, z); mist(o, CREME, suave(.12, .88, k)); mist(o, CREMEE, .50 * k * friso(y, z)); });
 
 /* ---- cabeça: estágios de tigela (0..1) e de bico (0..1) ---- */
-const TOPO = (k) => k < .5 ? lerp(.20, .272, suave(0, .3, k)) : lerp(.272, .388, suave(.5, 1, k)); // primeiro afunda, depois a borda sobe
+const TOPO = (k) => k < .5 ? lerp(.20, .292, suave(0, .3, k)) : lerp(.292, .388, suave(.5, 1, k)); // primeiro afunda, depois a borda sobe
 const YB = (x, z) => -.040 - .035 * suave(.12, .36, x) + .30 * z * z; // linha da boca
 function fCabeca(k, b) { const topo = TOPO(k), corte = lerp(.36, .262, suave(0, .42, k)), RI = lerp(.03, .168, suave(0, .75, k)), fundo = topo - .085 * suave(.05, .9, k), RE = lerp(.13, .206, suave(0, .45, k)), alt = topo;
   return (x, y, z) => { let d = elip(x, y, z, [-.005, .135, 0], [.235, .205, .232]); d = Math.max(d, une(y - corte, -1, .01)); d = une(d, elip(x, y, z, [lerp(.185, .165, b), .050, 0], [lerp(.205, .165, b), lerp(.158, .135, b), lerp(.222, .210, b)]), .075); d = une(d, elip(x, y, z, [lerp(.215, .17, b), .0, 0], [lerp(.165, .14, b), .105, .165]), .05); d = une(d, elip(x, y, z, [.05, .015, 0], [.235, .130, .225]), .05);
@@ -53,7 +53,7 @@ function fCabeca(k, b) { const topo = TOPO(k), corte = lerp(.36, .262, suave(0, 
     if (k > 0) { const r = Math.hypot(x, z), q = Math.max(r - RE, y - alt, .08 - y); const qa = Math.max(r - RE + .016, 0), qb = Math.max(y - alt + .016, 0), arred = Math.min(Math.max(r - RE + .016, y - alt + .016), 0) + Math.hypot(qa, qb) - .016; d = une(d, Math.max(arred, .08 - y), .03); d = tira(d, Math.max(r - RI, fundo - y), .016); void q; }
     // narinas
     for (const s of [-1, 1]) d = tira(d, elip(x, y, z, [lerp(.348, .30, b), .138, s * .032], [.018, .009, .017]), .008); return d; }; }
-const corCabeca = (k, b) => { const topo = TOPO(k); return (x, y, z, o, nx, ny) => { pinta(o, VERDE); mist(o, VERDE2, .35 * suave(.05, -.09, y)); const r = Math.hypot(x, z); if (k > 0) { const a = suave(0, .12, k) * suave(topo - .042, topo - .020, y) * suave(.225, .21, r); mist(o, ARO, Math.max(a, suave(.183, .168, r) * suave(topo - .17, topo - .14, y) * suave(.05, .2, k))); } if (y > .10 && y < .165 && nx > -.4 && x > .27) for (const s of [-1, 1]) if (Math.hypot((y - .138) / .011, (z - s * .032) / .019) < 1) mist(o, cor('#143606'), .85); }; };
+const corCabeca = (k, b) => { const topo = TOPO(k); return (x, y, z, o, nx, ny) => { pinta(o, VERDE); mist(o, VERDE2, .35 * suave(.05, -.09, y)); const r = Math.hypot(x, z); if (k > 0) { const a = suave(.02, .60, k) * suave(topo - .042, topo - .020, y) * suave(.225, .21, r); mist(o, ARO, Math.max(a, suave(.183, .168, r) * suave(topo - .17, topo - .14, y) * suave(.05, .2, k))); } if (y > .10 && y < .165 && nx > -.4 && x > .27) for (const s of [-1, 1]) if (Math.hypot((y - .138) / .011, (z - s * .032) / .019) < 1) mist(o, cor('#143606'), .85); }; };
 const MN = [-.27, -.16, -.30], MX = [.44, .43, .30];
 const NT = 12, NB = 7, estagios = [];
 for (let i = 0; i <= NT + NB; i++) { const k = Math.min(1, i / NT), b = Math.max(0, (i - NT) / NB), f = fCabeca(k, b), c = corCabeca(k, b), h = .0102;
@@ -84,15 +84,16 @@ function geoCasco() { // comprimento em x (1), altura em y (1), largura em z (1)
 
 /* ---- mão e pé: dedos que esticam e ganham pele ---- */
 const LEQ = [-.72, -.25, .25, .72];
-function fPata(g, pe) { const L = lerp(pe ? .045 : .040, pe ? .175 : .165, g), R0 = lerp(.030, .0235, g), R1 = lerp(.026, .0165, g), base = pe ? .105 : .075, lar = pe ? .82 : 1;
-  const pts = LEQ.map((a, i) => { const q = a * lar * lerp(.8, 1, g), l = L * (Math.abs(a) > .5 ? .84 : 1); return { q, a: [base * Math.cos(q) - .02, 0, base * Math.sin(q)], b: [(base + l) * Math.cos(q) - .02, pe ? -.004 : -.012 * g, (base + l) * Math.sin(q)] }; });
+function fPata(g, pe, fe = 0) { const L = lerp(pe ? .045 : .040, pe ? .175 : .165, g), R0 = lerp(.030, .0235, g), R1 = lerp(.026, .0165, g), base = pe ? .105 : .075, lar = pe ? .82 : 1;
+  const pts = LEQ.map((a, i) => { const q = a * lar * lerp(.8, 1, g), l = L * (Math.abs(a) > .5 ? .84 : 1); return { q, a: [base * Math.cos(q) - .02, 0, base * Math.sin(q)], b: [(base + l * (1 - .52 * fe)) * Math.cos(q * (1 - .35 * fe)) - .02, pe ? -.004 : -.012 * g - .125 * fe, (base + l * (1 - .52 * fe)) * Math.sin(q * (1 - .35 * fe))], m: [(base + l * .52) * Math.cos(q * (1 - .15 * fe)) - .02, -.022 * fe, (base + l * .52) * Math.sin(q * (1 - .15 * fe))] }; });
   const f = (x, y, z) => { let d = pe ? une(elip(x, y, z, [-.012, .030, 0], [.082, .066, .072]), elip(x, y, z, [.075, .004, 0], [.085, .036, .076]), .04) : une(elip(x, y, z, [.0, 0, 0], [.045, .058, .062]), elip(x, y, z, [.062, 0, 0], [.066, .034, .066]), .02);
-    let m = 9; for (const p of pts) m = Math.min(m, cap(x, y, z, p.a, p.b, R0, R1)); d = une(d, m, .022);
-    if (g > .15) { const X = x + .02, ro = Math.hypot(X, z), an = Math.atan2(z, X), am = .72 * lar * lerp(.8, 1, g); let u = 9; for (const p of pts) u = Math.min(u, Math.abs(an - p.q)); const R = base + L * lerp(.1, lerp(.93, .70, Math.min(1, u / (.235 * lar))), suave(.15, .75, g)); d = une(d, Math.max(Math.abs(y + .004 + (pe ? 0 : .01 * g)) - .0065, ro - R, Math.abs(an) - am, .02 - X), .010); }
+    let m = 9; for (const p of pts) m = Math.min(m, fe ? une(cap(x, y, z, p.a, p.m, R0, (R0 + R1) / 2), cap(x, y, z, p.m, p.b, (R0 + R1) / 2, R1), .012) : cap(x, y, z, p.a, p.b, R0, R1)); d = une(d, m, .022);
+    if (g > .15 && fe < .1) { const X = x + .02, ro = Math.hypot(X, z), an = Math.atan2(z, X), am = .72 * lar * lerp(.8, 1, g); let u = 9; for (const p of pts) u = Math.min(u, Math.abs(an - p.q)); const R = base + L * lerp(.1, lerp(.93, .70, Math.min(1, u / (.235 * lar))), suave(.15, .75, g)); d = une(d, Math.max(Math.abs(y + .004 + (pe ? 0 : .01 * g)) - .0065, ro - R, Math.abs(an) - am, .02 - X), .010); }
     if (pe) d = Math.max(d, -.034 - y); return d; };
   const cr = (x, y, z, o) => { pinta(o, VERDE); mist(o, cor('#6bb11c'), .5 * g * suave(base + .02, base + .08, Math.hypot(x, z))); for (const p of pts) mist(o, UNHA, suave(.030, .018, Math.hypot(x - p.b[0] - .006, y - p.b[1] - .004, z - p.b[2]))); };
-  return forma(f, [-.11, -.075, -.23], [.30, .11, .23], .0098, cr); }
+  return forma(f, [-.11, fe ? -.19 : -.075, -.23], [.30, .11, .23], .0098, cr); }
 const NG = 9, maos = [], pes = []; for (let i = 0; i <= NG; i++) { maos.push(fPata(i / NG, false)); pes.push(fPata(i / NG, true)); }
+const punhos = [.25, .5, .75, 1].map(k => fPata(1, false, k));
 
 /* olho: íris por cor radial */
 function texOlho() { const c = document.createElement('canvas'); c.width = 4; c.height = 512; const x = c.getContext('2d'); const g = x.createLinearGradient(0, 0, 0, 512), k = (a) => a / 180; for (const [a, q] of [[0, '#050303'], [23, '#050303'], [24.5, '#3a1a08'], [32, '#4a230c'], [34, '#1c0b04'], [35.5, '#1c0b04'], [37, '#f4f2ee'], [180, '#e9e6e0']]) g.addColorStop(k(a), q); x.fillStyle = g; x.fillRect(0, 0, 4, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
@@ -148,8 +149,8 @@ export function criarKappa() {
       const mq0 = V(.17 + ob * passada, .058 + (nb ? Math.sin(ab * PI) * .08 * e.anda : 0), s * .52), mp0 = tr([.09 + .17 * Math.sin((e.passo + (i ? .5 : 0)) * 2 * PI + PI) * e.anda, .735, s * .45]); const alvoM = mq0.lerp(mp0, suave(.15, .75, r)); let fm = V(1, -.12, s * .45).lerp(V(.35, -1, s * .12), suave(.15, .75, r)), pm = V(0, 1, 0).lerp(V(.25, 0, s), suave(.15, .75, r)), polo = V(lerp(-.1, -1, r2), lerp(.35, -.1, r2), s * lerp(1, .55, r2));
       const mm = e.mao && e.mao[i]; if (mm) { const k = mm.k ?? 1; alvoM.lerp(V(...mm.p), k); if (mm.frente) fm.lerp(V(...mm.frente), k); if (mm.costas) pm.lerp(V(...mm.costas), k); if (mm.polo) polo.lerp(V(...mm.polo), k); }
       const co = dobra(omb, alvoM, L1 * lerp(.80, 1, r2), L2 * lerp(.72, 1, r2), polo); corpo.por(3 + i * 4, omb, co, F, W); corpo.por(4 + i * 4, co, alvoM, F, W); orienta(mao[i].g, alvoM, fm, pm.normalize()); mao[i].g.scale.setScalar(.98);
-      const gd = Math.round(clamp(e.dedos) * NG), gm = Math.round(clamp(e.dedosMao ?? e.dedos) * NG); mao[i].m.geometry = maos[gm]; pe[i].m.geometry = pes[gd]; P['mao' + i] = alvoM.clone().addScaledVector(fm.normalize(), .09).applyMatrix4(W); P['punho' + i] = alvoM.clone().applyMatrix4(W); P['pe' + i] = tor.clone().add(V(.08, -.08, 0)).applyMatrix4(W); }
-    raiz.updateMatrixWorld(true); P.cab = V(.05, .15, 0).applyMatrix4(cab.matrixWorld); P.tigela = V(0, .383, 0).applyMatrix4(cab.matrixWorld); P.bico = V(.44, .0, 0).applyMatrix4(cab.matrixWorld); P.boca = V(.40, -.02, 0).applyMatrix4(cab.matrixWorld); P.labio = V(.30, -.05, 0).applyMatrix4(cab.matrixWorld); P.borda = V(.150, .378, 0).applyMatrix4(cab.matrixWorld); P.meio = pq.clone().applyMatrix4(W); void PA; return P;
+      const gd = Math.round(clamp(e.dedos) * NG), gm = Math.round(clamp(e.dedosMao ?? e.dedos) * NG); const fe = Math.round(clamp((e.fecha && e.fecha[i]) || 0) * 4); mao[i].m.geometry = fe ? punhos[fe - 1] : maos[gm]; pe[i].m.geometry = pes[gd]; P['mao' + i] = alvoM.clone().addScaledVector(fm.normalize(), .09).applyMatrix4(W); P['punho' + i] = alvoM.clone().applyMatrix4(W); P['pe' + i] = tor.clone().add(V(.08, -.08, 0)).applyMatrix4(W); }
+    raiz.updateMatrixWorld(true); P.cab = V(.05, .15, 0).applyMatrix4(cab.matrixWorld); P.tigela = V(0, .383, 0).applyMatrix4(cab.matrixWorld); P.bico = V(.44, .0, 0).applyMatrix4(cab.matrixWorld); P.boca = V(.40, -.02, 0).applyMatrix4(cab.matrixWorld); P.labio = V(.30, -.05, 0).applyMatrix4(cab.matrixWorld); P.entre = (d) => V(d, -.02 - .5 * (d - .03) * Math.tan(e.boca || 0), 0).applyMatrix4(cab.matrixWorld); P.borda = V(.150, .378, 0).applyMatrix4(cab.matrixWorld); P.meio = pq.clone().applyMatrix4(W); void PA; return P;
   }
   return { raiz, posar, P, cab, mao, casco: gCasco };
 }
