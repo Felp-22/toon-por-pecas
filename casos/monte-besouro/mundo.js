@@ -135,6 +135,9 @@ export function criarMoitas() {
   g.position.y = 10.5; return g;
 }
 
+/* sombra de contato: mancha escura que some nas bordas */
+let texSombra; export function sombraMole(op = .7) { if (!texSombra) { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(.35, 'rgba(0,0,0,.80)'); g.addColorStop(.7, 'rgba(0,0,0,.25)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); texSombra = new THREE.CanvasTexture(c); } const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#0b0a08', map: texSombra, transparent: true, opacity: op, depthWrite: false })); m.renderOrder = 1; return m; }
+
 /* ---- carvalho velho: casca em placas compridas, sulcos fundos e manchas de líquen ---- */
 export const ROBLE = { x: 0, z: 13.2, R: 3.5 };
 function carvalho() {
@@ -202,6 +205,7 @@ export function criarCarro() {
     const an = new THREE.Mesh(new THREE.TorusGeometry(1.92, .13, 14, 64), aro); an.position.z = L / 2 - .05; w.add(an); for (let i = 0; i < 5; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(.5, 1.75, .28), raio); const a = i / 5 * 6.283; b.position.set(-Math.sin(a) * .98, Math.cos(a) * .98, .95); b.rotation.z = a; b.castShadow = true; w.add(b); }
     for (let i = 0; i < 5; i++) { const a = (i + .5) / 5 * 6.283, pr = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, .16, 6).rotateX(Math.PI / 2), aro); pr.position.set(Math.cos(a) * .44, Math.sin(a) * .44, 1.12); w.add(pr); } const disc2 = new THREE.Mesh(new THREE.CylinderGeometry(.62, .66, .3, 32).rotateX(Math.PI / 2), raio); disc2.position.z = 1.0; w.add(disc2); const cub = new THREE.Mesh(new THREE.CylinderGeometry(.20, .26, .52, 24).rotateX(Math.PI / 2), aro); cub.position.z = 1.0; w.add(cub); return w;
   };
+  const mancha = (x, z, w, d, op) => { const m = sombraMole(op); m.position.set(x, .035, z); m.scale.set(w, 1, d); g.add(m); return m; }; mancha(-13, -LARG / 2, 50, 21, .62); for (const [x, z] of [[0, 0], [-26, 0], [0, -LARG + 2.6], [-26, -LARG + 2.6]]) mancha(x, z, 6.2, 4.6, .85);
   const rodas = [[0, 0], [-26, 0], [0, -LARG + 2.6], [-26, -LARG + 2.6]].map(([x, z]) => { const p = pneu(); p.position.set(x, RODA, z); g.add(p); return p; });
   return { g, rodas, pneu, corpo: g, pose(x, sobe = 0, z = 0) { g.position.set(x, sobe, z); for (const p of rodas) p.rotation.z = -x / RODA; } };
 }
