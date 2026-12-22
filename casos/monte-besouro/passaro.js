@@ -49,7 +49,7 @@ export function criarPassaro() {
     cab.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(Math.cos(e.ang), Math.sin(e.ang)), V(Math.sin(e.ang), -Math.cos(e.ang)), V(0, 0, -1)));
     bb.rotation.z = -(e.abre || 0) * .30; bc.rotation.z = (e.abre || 0) * .12;
     for (const o of olhos) o.l.rotation.set(0, 0, lerp(.55, -.95, clamp(e.pisca || 0)) );
-    crista.forEach((q, i) => { q.rotation.z = 1.22 + i * .08 - (e.arrepia || 0) * .55; });
+    crista.forEach((q, i) => { q.rotation.z = 1.50 + i * .06 - (e.arrepia || 0) * .35; });
     for (const a of asas) { a.w.position.set(3.05, 4.05 - recuo * .15, a.s * 1.34); a.w.rotation.set(a.s * .10, 0, .10 + (e.asa || 0) * .15); }
     cauda.forEach((q, i) => { q.position.set(7.0, 5.0 - i * .02, (i - 2) * .20); q.rotation.set(0, -(i - 2) * .10, .16); });
     for (const p of pernas) {

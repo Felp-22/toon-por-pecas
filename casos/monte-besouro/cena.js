@@ -45,7 +45,7 @@ const CAM = [
   K(T.pousa + .85, 37, 9, 9.0, 0, .75, 0, 42), K(T.esmaga - .06, 33, 11, 9.0, .1, .60, 0, 42), K(T.esmaga + .22, 30, 25, 11.4, 0, .10, 0, 42), K(REB1 - .06, 31, 21, 9.8, 0, .15, 0, 42),
   K(REB1 + .50, 4, 7, 5.9, -.10, .72, 0, 40), K(T.engrossa + .1, 2, 6, 7.0, -.24, .85, 0, 40), K(T.c1 + .25, -9, 4, 6.5, -.26, .86, 0, 40), K(T.c2 + .1, -27, 13, 6.9, -.44, .85, 0, 40), K(T.c2 + .52, -34, 11, 6.8, -.50, .80, 0, 40),
   K(T.comp - .12, 25, 6, 8.6, -.14, .86, 0, 40), K(T.agora - .30, 33, 4, 8.4, -.12, .74, 0, 40),
-  K(T.agora + .30, 6, 6, 10.4, .34, 1.62, 0, 42), K(T.bico, 11, 6, 9.8, .30, 1.55, 0, 42), K(T.quica + .35, 16, 7, 9.4, .24, 1.50, 0, 42),
+  K(T.agora + .30, 6, 6, 10.6, .22, 1.62, 0, 42), K(T.bico, 11, 6, 10.0, .16, 1.55, 0, 42), K(T.quica + .35, 16, 7, 9.6, .12, 1.50, 0, 42),
   K(T.mas + .22, 34, 9, 7.9, -.42, .95, 0, 42), K(T.asas, 41, 9, 7.6, -.44, .98, 0, 42), K(T.levanta + .30, 26, 17, 6.8, -.30, .85, 0, 42), K(T.entao2 - .02, 18, 24, 5.0, -.05, .62, 0, 42),
   K(T.capas + .02, -8, 80, 6.8, .0, .55, 0, 40, 58, .075), K(T.fecham - .1, 0, 86, 6.4, .0, .55, 0, 40, 82, .075), K(T.travam + .15, 0, 86, 6.2, -.02, .55, 0, 40, 96, .072), K(T.quebra - .02, 0, 85, 6.5, .0, .55, 0, 40, 103, .055),
   K(T.quebra + .52, 48, 20, 7.0, -.22, .62, 0, 42, 0), K(T.quebra + .60, 48.6, 19.8, 6.95, -.22, .62, 0, 42, 0), K(DUR, 49.6, 19.2, 6.8, -.22, .68, 0, 42, 0)];
@@ -59,7 +59,7 @@ const pisc = [T.pousa + .02, T.entao + .55, T.c1 + .02, T.c2 + .02, T.c3 + .02, 
 const pancada = (t, t0, d = .28) => t < t0 ? 0 : suave(0, .035, t - t0) * Math.exp(-(t - t0) / d * 4.2) * Math.cos((t - t0) / d * 8);
 
 const BICADAS = [T.agora + .42, (T.agora + .42 + T.bica) / 2, T.bica, (T.bica + T.bico) / 2, T.bico, (T.bico + T.quica) / 2, T.quica];
-const encolhe = (tau) => tau > T.pousa ? lerp(1, .42, suave(T.esmaga - .205, T.esmaga - .115, tau)) : 1;
+const encolhe = (tau) => tau > T.pousa ? lerp(1, .42, suave(T.esmaga - .150, T.esmaga - .075, tau)) : 1;
 let sBes = 0, sombraCarro = 0;
 const TOPO = ALTURA + GROSSA.H; // topo da casca grossa
 function montar(t) {
@@ -125,7 +125,7 @@ function montar(t) {
   moitas.visible = tau < T.pousa && t < REB0;
   /* câmera */
   const gi = cam.giro(t) * Math.PI / 180, al = cam.alt(t) * Math.PI / 180, D = cam.dist(t), ro = cam.rolo(t) * Math.PI / 180;
-  const alvo = V(x + cam.ax(t), alturaQ + cam.ay(t), cam.az(t)); let tr = 0; if (tau >= T.pousa && t < REB0) { const s = tau - T.pousa; tr -= 22 * s * Math.exp(-15 * s); } for (const [q, f] of [[T.esmaga, .10], [T.c1, .02], [T.c2, .02], [T.c3, .035], [T.levanta + .16, .03], [T.travam, .03]]) tr += f * pancada(t, q, .3);
+  const alvo = V(x + cam.ax(t), alturaQ + cam.ay(t), cam.az(t)); let tr = 0; if (tau >= T.pousa && t < REB0) { const s = tau - T.pousa; tr -= 20 * s * Math.exp(-12 * s); } for (const [q, f] of [[T.esmaga, .10], [T.c1, .02], [T.c2, .02], [T.c3, .035], [T.levanta + .16, .03], [T.travam, .03]]) tr += f * pancada(t, q, .3);
   const xd = tau < T.pousa ? 0 : 0; alvo.y += tr + xd;
   const pos = V(alvo.x + Math.sin(gi) * Math.cos(al) * D, alvo.y + Math.sin(al) * D, alvo.z + Math.cos(gi) * Math.cos(al) * D); pos.y = Math.max(pos.y, .28);
   const frente = alvo.clone().sub(pos).normalize(), cima = al > 1.2 ? V(-Math.sin(gi), 0, -Math.cos(gi)) : V(0, 1, 0); const u0 = cima.clone().addScaledVector(frente, -cima.dot(frente)).normalize(); u0.applyAxisAngle(frente, ro);
