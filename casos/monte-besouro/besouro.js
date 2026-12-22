@@ -73,7 +73,7 @@ export class MeiaCasca {
         m.p(1, i, j, xi, Math.min(yi, y * (1 - T * .5) + .0), zi, ESCURO.r, ESCURO.g, ESCURO.b);
         if (j === 0) for (let w = 0; w < 13; w++) { const kw = w / 12, par = Math.floor(kw * laminas * 2 + .001) % 2, l = par ? LAMINA : DENTE; const y1 = Math.min(yi, y * (1 - T * .5));
           m.p(2, i, w, lerp(x, xi, kw), lerp(y, y1, kw), lerp(z, z, kw), l.r * (creme * .75 + .25), l.g * (creme * .75 + .25), l.b * (creme * .75 + .25)); }
-        if (j === NV - 1) for (let w = 0; w < 7; w++) { const kw = w / 6, l0 = w % 3 === 1 ? LAMINA : CREME, l = ka ? l0.clone().lerp(CZ1, .72 * ka) : l0; m.p(3, i, w, lerp(x, xi, kw * .5), y - T * .55 * kw * Math.min(1, p * 1.4), lerp(z, zi, kw * .45), l.r, l.g, l.b); }
+        if (j === NV - 1) for (let w = 0; w < 7; w++) { const kw = w / 6, l0 = w % 3 === 1 ? LAMINA : CREME, l = ka ? l0.clone().lerp(CZ1, .72 * ka) : l0; m.p(3, i, w, lerp(x, xi, kw * .34), y - T * .36 * kw * Math.min(1, p * 1.4), lerp(z, zi, kw * .32), l.r, l.g, l.b); }
         if (i === 0) for (let w = 0; w < 7; w++) { const kw = w / 6, l0 = w % 3 === 2 ? LAMINA : CREME, l = ka ? l0.clone().lerp(CZ1, .55 * ka) : l0; m.p(4, w, j, lerp(x, xi, kw), lerp(y, Math.min(yi, y * (1 - T * .5)), kw), lerp(z, zi, kw), l.r, l.g, l.b); }
       }
     }
@@ -193,7 +193,7 @@ export function criarBesouro() {
     const asp = e.aspera || 0, cha = e.chato || 0, ced = e.cede || 0; vestir(asp);
     corpo.position.set(e.x, e.y + ALTURA + e.sobe, e.z || 0); corpo.rotation.set(e.rola || 0, e.giro || 0, e.inclina || 0, 'YZX');
     cabeca.rotation.set(0, e.cabY || 0, e.cabZ || 0); const g = e.grossa;
-    torax.scale.set(1 + .05 * g + .10 * cha, (1 + .28 * g) * (1 - .10 * cha) * (1 - .20 * ced), (1 + .66 * g) * (1 - .22 * cha) * (1 + .05 * ced)); torax.position.y = .02 + .075 * g; barriga.scale.set((1 + .27 * g) * (1 + .20 * cha), (1 + .52 * g) * (1 - .16 * cha) * (1 - .28 * ced), (1 + 1.08 * g) * (1 - .25 * cha)); barriga.position.y = .06 * g; cabeca.scale.set(1 + .15 * g, 1 + .15 * g, (1 + .26 * g) * (1 - .10 * cha)); cabeca.position.x = .62 + .03 * g + .035 * cha;
+    torax.scale.set(1 + .05 * g + .10 * cha, (1 + .28 * g) * (1 - .10 * cha) * (1 - .20 * ced), (1 + .66 * g) * (1 - .22 * cha) * (1 + .05 * ced)); torax.position.y = .02 + .075 * g; barriga.scale.set((1 + .345 * g) * (1 + .16 * cha), (1 + .52 * g) * (1 - .16 * cha) * (1 - .28 * ced), (1 + 1.21 * g) * (1 - .27 * cha)); barriga.position.y = .06 * g; cabeca.scale.set(1 + .15 * g, 1 + .15 * g, (1 + .26 * g) * (1 - .10 * cha)); cabeca.position.x = .62 + .03 * g + .035 * cha;
     // cascas
     const w = lerp(lerp(FINA.W, GROSSA.W, g), FERRO.W, cha) * (1 + .07 * ced), h = lerp(lerp(FINA.H, GROSSA.H, g), FERRO.H, cha) * (1 - .30 * ced), L = lerp(lerp(FINA.L, GROSSA.L, g), FERRO.L, cha) * (1 + .03 * ced), T = lerp(FINA.T, GROSSA.T, g);
     for (const m of metades) {

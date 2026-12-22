@@ -8,7 +8,7 @@ export async function sobrepor(palavras, T) {
     ['alerta', 'NUNCA MAIS VOA', T.nunca, T.mas2 - .20], ['certo', 'UM ESCUDO SÓ', T.escudo + .04, T.mas3 - .18],
     ['alerta', 'LAGARTO COM FOME', T.lagarto + .06, T.vira - .06], ['alerta', 'PARTE MOLE', T.parte - .04, T.entao3 + .30], ['certo', 'SE FINGE DE MORTO', T.finge + .06, T.pedrinha + .45],
     ['alerta', 'TE VÊ DE LONGE', T.ve - .30, T.entao4 - .20], ['certo', 'CASCA ÁSPERA', T.calombos + .05, T.agora2 + .10], ['certo', 'SUMIU', T.some + .02, T.so - .16],
-    ['alerta', 'O CARRO ESTÁ VOLTANDO', T.carro2 - .02, T.uma - .10], ['alerta', 'QUEBRA QUE NEM OVO', T.quebra2 + .16, T.entao5 - .20], ['certo', 'ENCAIXES QUE CEDEM', T.cedem + .06, T.choque - .10],
+    ['alerta', 'O CARRO ESTÁ VOLTANDO', T.carro2 - .02, T.uma - .10], ['alerta', 'QUEBRA QUE NEM OVO', T.quebra2 - .02, T.entao5 - .20], ['certo', 'ENCAIXES QUE CEDEM', T.cedem + .06, T.choque - .10],
     ['certo', '39 MIL VEZES O SEU PESO', T.trinta, T.pneu2 - .20], ['certo', 'BESOURO DIABÓLICO DE FERRO', T.diabolico - .10, T.segue - .10]];
   const pal = palavras.map(([s, a], i) => ({ s: s.replace(/[.,!?]/g, '').toUpperCase(), a, b: i + 1 < palavras.length ? palavras[i + 1][1] : T.DUR - .15 }));
   return (c, W, H, t, extra = {}) => {

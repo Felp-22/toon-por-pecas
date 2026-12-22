@@ -53,7 +53,7 @@ function chaoPlano(w, d, x, z, y, map, normal, nx = 1, borda = 0) {
 function ceu() {
   const c = document.createElement('canvas'); c.width = 2048; c.height = 1024; const x = c.getContext('2d'); const g = x.createLinearGradient(0, 0, 0, 1024);
   g.addColorStop(0, '#3a78c4'); g.addColorStop(.30, '#5593d6'); g.addColorStop(.47, '#8dbfee'); g.addColorStop(.52, '#d8ebf8'); g.addColorStop(1, '#d8ebf8'); x.fillStyle = g; x.fillRect(0, 0, 2048, 1024);
-  const r = semente(5); for (let k = 0; k < 46; k++) { const cx = r() * 2048, cy = 120 + r() * 380, w = 40 + r() * 130, fio = r() < .45; for (let i = 0; i < 46; i++) { const px = cx + (r() - .5) * w * 2.2, py = cy + (r() - .5) * w * (fio ? .12 : .5) + (fio ? (px - cx) * .12 : 0), R = (fio ? 6 : 14) + r() * (fio ? 10 : 24); const q = x.createRadialGradient(px, py, 0, px, py, R); q.addColorStop(0, 'rgba(255,255,255,.28)'); q.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = q; x.fillRect(px - R, py - R, 2 * R, 2 * R); } }
+  const r = semente(5); for (let k = 0; k < 96; k++) { const cx = r() * 2048, cy = k < 46 ? 120 + r() * 380 : 330 + r() * 150, w = 40 + r() * 130, fio = r() < .45; for (let i = 0; i < 46; i++) { const px = cx + (r() - .5) * w * 2.2, py = cy + (r() - .5) * w * (fio ? .12 : .5) + (fio ? (px - cx) * .12 : 0), R = (fio ? 6 : 14) + r() * (fio ? 10 : 24); const q = x.createRadialGradient(px, py, 0, px, py, R); q.addColorStop(0, 'rgba(255,255,255,.28)'); q.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = q; x.fillRect(px - R, py - R, 2 * R, 2 * R); } }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.SphereGeometry(220, 48, 32), new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, depthWrite: false, fog: false })); m.renderOrder = -10; return m;
 }
 
@@ -122,7 +122,8 @@ export function criarMundo() {
   /* fim da estrada: árvores dos dois lados até sumir no horizonte */
   for (let i = 0; i < 60; i++) { const s = i % 2 ? 1 : -1, x = s * (48 + (i / 60) * 78 + r() * 4), z = i % 4 < 2 ? zf - 5 - r() * 12 : 22 + r() * 12, h = 14 + r() * 9; const m = new THREE.Mesh(tronco(.5 + r() * .3, h, .4, r() * 9), troncos[i % 3][0]); m.position.set(x, 0, z); g.add(m); for (let k = 0; k < 4; k++) copas.push([x + (r() - .5) * 3, h * (.45 + k * .16), z + (r() - .5) * 3, 3.4 + r() * 1.8, 2.0 + r()]); }
   for (let v = 0; v < 4; v++) { const meus = copas.filter((_, i) => i % 4 === v); f = (i) => { const c = meus[i]; P.set(c[0], c[1], c[2]); E.set(0, r() * 6.28, (r() - .5) * .15); S.set(c[3], c[4], c[3]); const l = .75 + r() * .45; kk.setRGB(l, l, l * .95); }; f.cor = kk; inst(copa(v * 2.7), mc, meus.length, f, false); }
-  // sombra das copas no asfalto do fundo: manchas largas
+  // sombra das copas no asfalto: cachos de manchas macias, fora do lugar onde os bichos atuam
+  for (let i = 0; i < 40; i++) { const x = (i - 20) * 3.1 + (r() - .5) * 3, z = i % 5 === 4 ? 4.6 + r() * 6 : -3.6 - r() * 10; for (let k = 0; k < 6; k++) { const m = sombraMole(.26 + r() * .16); m.position.set(x + (r() - .5) * 3.2, .013 + (i * 6 + k) * .00006, z + (r() - .5) * 1.7); m.scale.set(1.5 + r() * 2.6, 1, .9 + r() * 1.3); m.rotation.y = (r() - .5) * .8; g.add(m); } }
   // pinheiros pequenos ao longe
   const roble = carvalho(); g.add(roble); return { g, tex, perto, roble };
 }
