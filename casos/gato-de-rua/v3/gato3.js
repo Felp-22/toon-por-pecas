@@ -58,13 +58,13 @@ vec3 pintar(vec3 r, vec4 t, float s, inout float rug){
 const R0 = { ab: 0, larg: .034, curva: 0, incl: 0, orE: [0, 0, 0], orD: [0, 0, 0], sobE: [0, 0], sobD: [0, 0], boch: 0, bico: 0 };
 export const YB = -.083; /* altura da linha da boca */
 function cabeca(p) {
-  p = { ...R0, ...p }; const ab = p.ab, q = p.boch; const P = [];
+  p = { ...R0, ...p }; const ab = p.ab, q = p.boch, bi = p.bico || 0, ap = p.aperta || 0; const P = [];
   P.push(eli([0, .02, -.005], [.142, .118, .118], { k: .03 }), eli([.07, -.035, .02], [.086 + q * .02, .066 + q * .008, .086], { k: .06 }), eli([-.07, -.035, .02], [.086 + (p.bochD ?? q) * .02, .066 + (p.bochD ?? q) * .008, .086], { k: .06 }));
   for (const L of [1, -1]) { P.push(cap([L * .125, -.05, .005], [L * .19, -.078 + (p.vento || 0) * .012, -.012 - (p.vento || 0) * .05], .034, .003, { k: .03 }), cap([L * .115, -.075, .008], [L * .160, -.118, -.004 - (p.vento || 0) * .04], .028, .003, { k: .026 })); }
   /* topete: três pontas tortas */
   const vt = p.vento || 0, tpt = p.topete ?? 1; for (const [x, h, i] of [[-.012, .05, -.4], [.014, .066, .22], [.036, .036, .62]]) P.push(cap([x, .118, .012], [x + i * h * tpt, .128 + h * .86 * tpt * (1 - vt * .5), .012 - vt * .07], .025, .004, { k: .024 }));
   /* focinho: uma forma só */
-  P.push(eli([0, -.058, .098], [.056 + p.larg * .1, .032, .046], { k: .035 }), eli([0, -.096 - ab * .066, .080 - ab * .006], [.041 + ab * .006, .024 + ab * .004, .038], { k: .03 }), eli([0, -.085 - ab * .034, .05], [.045 + ab * .004, .03 + ab * .03, .036], { k: .03 }));
+  P.push(eli([0, -.058, .098 + bi * .003], [.056 + p.larg * .1 - bi * .006, .032 - ap * .0015, .046], { k: .035 }), eli([0, -.096 - ab * .066 + ap * .006, .080 - ab * .006 + bi * .012], [.041 + ab * .006 - bi * .006, .024 + ab * .004, .038], { k: .03 }), eli([0, -.085 - ab * .034, .05], [.045 + ab * .004, .03 + ab * .03, .036], { k: .03 }));
   P.push(eli([0, -.036, .143], [.0165, .0105, .0095], { k: .007, tag: [0, 1, 0, 0] }), eli([0, -.043, .1415], [.0085, .009, .008], { k: .008, tag: [0, 1, 0, 0] }));
   /* sobrancelhas: massa em relevo, na cor contrária da mancha */
   for (const [L, k, tg] of [[1, 'sobE', [0, 0, 0, 1]], [-1, 'sobD', [1, 0, 0, 0]]]) { const [y, r] = p[k]; const cX = L * .064, cY = .09 + y, dx = .027 * Math.cos(r), dy = .027 * Math.sin(r); const pt = (X, Y) => [X, Y, -.005 + .118 * Math.sqrt(Math.max(.05, 1 - (X / .142) ** 2 - ((Y - .02) / .118) ** 2)) + .008]; P.push(cap(pt(cX - L * dx, cY - dy), pt(cX + L * dx, cY + dy), .0125, .008, { k: .005, tag: tg })); }
@@ -73,7 +73,7 @@ function cabeca(p) {
     P.push(cap([0, -.01, 0], [0, .126, -.004], .062, .013, { m, achZ: .5, k: .022, tag: tg })); }
   for (const [L, k] of [[1, 'orE'], [-1, 'orD']]) { const [rx, ry, rz] = p[k]; const m = mat([L * .092, .082, -.008], [-.12 + rx, L * (.18 + ry), -L * (.34 + rz)]);
     P.push(cap([0, .016, .036], [0, .098, .017], .037, .006, { m, achZ: .5, k: .008, sub: 1 })); if (L > 0) P.push(eli([.05, .083, 0], [.034, .0135, .05], { m, k: .005, sub: 1, rot: [0, 0, .55] })); }
-  if (ab > .015) { const h = .004 + .034 * ab; P.push(boca([p.bico * .0, YB - h * .86, .12], [p.larg * (1 - .12 * ab), h, .062], p.curva, p.incl, { k: .009, sub: 1 })); }
+  if (ab > .015) { const h = .004 + .034 * ab; P.push(boca([0, YB - h * .86, .12 + bi * .008], [p.larg * (1 - .12 * ab), h, .062], p.curva, p.incl, { k: .009, sub: 1 })); }
   return P;
 }
 const simples = (cor, o = {}) => new THREE.MeshPhysicalMaterial({ color: cor, roughness: .5, ...o });
@@ -85,13 +85,14 @@ export class Gato extends THREE.Group {
     const bg = simples('#4a3b40', { roughness: .7 }); this.bigodes = []; for (const L of [1, -1]) for (let i = 0; i < 3; i++) { const g = new THREE.Group(); g.position.set(L * .046, -.052 - i * .007, .122); const c = new THREE.QuadraticBezierCurve3(v(0, 0, 0), v(L * .05, .012 - i * .008, .004), v(L * .1, .008 - i * .02, -.03)); const m = new THREE.Mesh(new THREE.TubeGeometry(c, 14, .0013, 6), bg); m.castShadow = false; g.add(m); g.userData = { L, i }; this.cab.add(g); this.bigodes.push(g); }
     const dente = (x, y, s, z) => { const m = new THREE.Mesh(new THREE.ConeGeometry(.0058 * s, .02 * s, 14), simples('#fffdf4', { roughness: .25 })); m.rotation.x = Math.PI; m.position.set(x, y, z); m.castShadow = false; this.cab.add(m); return m; };
     this.dentao = dente(-.021, YB - .006, 1.0, .1285); this.dentes = [dente(.019, YB - .008, .8, .118)];
+    this.fila = new THREE.Mesh(new THREE.CapsuleGeometry(.0042, .05, 6, 14), simples('#fffdf4', { roughness: .3 })); this.fila.rotation.z = Math.PI / 2; { const g = new THREE.Group(); g.add(this.fila); this.fila = g; this.cab.add(g); g.visible = false; }
     this.lingua = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), simples('#ef7d86', { roughness: .4 })); this.lingua.scale.set(.022, .008, .034); this.cab.add(this.lingua);
   }
   /* p.corpo: pose do corpo; p.rosto: medidas do rosto; p.olhos: {E:{},D:{}}; p.giro: [yaw, pitch, roll] da cabeça */
   pose(p) {
     this.corpo.atualizar(p.corpo); const c = p.corpo.cab; this.cab.position.set(...c); const [y, x, z] = p.giro || [0, 0, 0]; this.cab.rotation.set(x, y, z, 'YXZ'); const r = { ...R0, ...p.rosto }; this.cara.atualizar(r); if (p.estica) this.cab.scale.set(1 / Math.sqrt(p.estica), p.estica, 1 / Math.sqrt(p.estica)); else this.cab.scale.set(1, 1, 1);
     this.uB.uL.value.set(YB, r.larg, r.curva, r.incl); this.uB.uAb.value = r.ab; this.oE.pose(p.olhos.E); this.oD.pose(p.olhos.D);
-    this.lingua.visible = r.ab > .1; { const hb = .004 + .034 * r.ab; this.lingua.position.set(0, YB - hb * 1.38, .094); this.lingua.scale.set(r.larg * .66, .005 + r.ab * .006, .034); } this.dentes[0].visible = r.ab > .16; const xs = -.021; this.dentao.position.y = YB - .0065 + r.curva * xs * xs + r.incl * xs; this.dentao.position.z = .1285 - r.ab * .006;
+    this.lingua.visible = r.ab > .1; { const hb = .004 + .034 * r.ab; const lf = r.lingF || 0; this.lingua.position.set(0, YB - hb * (1.38 - lf * .95), .094 + lf * .016); this.lingua.scale.set(r.larg * .66 * (1 - lf * .2), .005 + r.ab * .006, .034); this.fila.visible = (r.dent || 0) > .3 && r.ab > .05; this.fila.position.set(0, YB - .0035, .121 + (r.bico || 0) * .006); this.fila.scale.set(r.larg / .04 * .8, 1, 1); } this.dentes[0].visible = r.ab > .16; const xs = -.021; this.dentao.position.y = YB - .0065 + r.curva * xs * xs + r.incl * xs; this.dentao.position.z = .1285 - r.ab * .006;
     for (const g of this.bigodes) { const { L, i } = g.userData, vt = r.vento || 0; g.rotation.set(0, L * (vt * .5 + (r.big || 0) * .2), L * ((r.big || 0) * .22 + Math.sin((p.t || 0) * 2.1 + i) * .025 + (vt ? Math.sin((p.t || 0) * 55 + i * 2) * .07 * vt : 0))); }
   }
 }
