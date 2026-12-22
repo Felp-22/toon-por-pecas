@@ -27,14 +27,14 @@ CENAS.bancada=[2.6,(x,t)=>{const z=lerp(1,1.07,suave(t/2.6)),olhar=t=>gesto(t,.9
   const p=B.poseP(tip,.5+kb*.12,.02-kb*.05,.84,-1),resp=.5+.5*Math.sin(t*2.6)
   const V=corpoVivo({tor:.055-k*.05+.006*deriva(t),cab:.13-kc*.17+.01*deriva(t+.6),omb:[[6-kb*3,-7-kb*7-Math.sin(t*9)*1.2*(1-kb)],[2,-3+k*5]],resp,barra:-vel(olhar,t)*1.4})
   const e={yaw:lerp(17,3,k),pitch:lerp(19,-2,kc),lid:Math.max(lerp(.46,.02,k),pisca(t,.5,1.02,1.75,2.12)),look:[lerp(.3,0,k),lerp(.95,0,k)],smile:lerp(.1,.78,gesto(t,1.2,1.6)*(1-gesto(t,2.1,2.3))),open:.2*gesto(t,1.25,1.55)*(1-seg(t,2,2.2)),worry:.25*(1-k),brow:lerp(.25,.55,k),coque:[-vel(olhar,t-.05)*3.2,vel(olhar,t-.05)*2],fio:-vel(olhar,t-.09)*5}
-  const wl=[282+k*3,584],lz=L=>{const l=luz3(L,120,300,980,1300,'#fffdf4','#f7d9b0','#96664e');rim(l,-7,-7,'#fff2c8',.8,6);return l}
+  const wl=[282+k*3,584],lz=(L,r=1)=>{const l=luz3(L,120,300,980,1300,'#fffdf4','#f7d9b0','#96664e');if(r)rim(l,-7,-7,'#fff2c8',.8,6);return l}
   const L=camada(x=>{cam(x);em(x,gx,gy,s,x=>{V.corpo(x,x=>{B.pescoco(x,e);B.tronco(x,{yaw:e.yaw*.7})});V.cabeca(x,x=>K.grace(x,e,{luz:-1,marca:1}))})})
   const M=camada(x=>{cam(x);em(x,gx,gy,s,x=>{V.braco(x,1,wl,{escuro:1,l1:218,l2:186,g:1.04,punho:.5,dir:-1});em(x,wl[0],wl[1],.8,x=>maoDorso(x,{lado:-1,curva:.34,abre:.25}),-.98);V.braco(x,0,p.wr,{g:1.06,punho:.5,l1:206,l2:228,dir:1});V.corpo(x,x=>B.gola(x,{yaw:e.yaw*.7}));B.maoP(x,p)})})
   sombraDe(L,M,-4,18,10,'#2a1008',.35);poe(x,lz(L))
   const mt=camada(x=>{cam(x);mesa(x,1108,1352);discos(x,[[70,1176],[1002,1156],[1120,1262]],86);em(x,806,1128,.42,x=>C.cadinho(x))});poe(x,iluminar(mt,o=>{o.globalCompositeOperation='multiply';o.fillStyle=linear(o,0,1108,0,1800,'#fff2da','#8f6450');o.fillRect(0,0,W,H)}))
   poe(x,iluminar(md,o=>multiplica(o,'#fff0d8')))
   // sombra dos braços na mesa
-  x.save();x.beginPath();x.rect(0,1108,W,300);x.clip();sombraDe(x,M,-6,20,9,'#1c0a05',.5);x.restore();poe(x,lz(M))
+  x.save();x.beginPath();x.rect(0,1108,W,300);x.clip();sombraDe(x,M,-6,20,9,'#1c0a05',.5);x.restore();poe(x,lz(M,0))
   x.save();x.globalCompositeOperation='screen';particulas(x,t,13,50,'#fff0c8',{a:.6,t:2});x.restore();sombraBase(x,1290,.4)}]
 // ---------------------------------------------------------------- saída do trabalho: as moças andam de verdade, acesas
 CENAS.rua=[2.6,(x,t)=>{const v=veloc(),pan=t*372,sc=.71,Y=1262
