@@ -24,18 +24,18 @@ const GOMOS = (() => {
     .sort((a, b) => a.y - b.y);
 })();
 
-function gomo(ctx, x, y, r, quente, i) {
-  if (r <= .5) return;
+function gomo(ctx, x, y, r, quente, i, liso = 0) {
+  if (r <= .5) return; const v = 1 - liso;
   ctx.beginPath(); ctx.ellipse(x, y, r * (1 + .14 * acaso(i * 3.1)), r * (1 - .1 * acaso(i * 5.3)), acaso(i * 1.3) * 3, 0, 7);
-  ctx.fillStyle = radial(ctx, x, y, r * .1, r * 1.08, [[0, mistura('#FFF8BE', '#FFD9A0', quente)], [.55, mistura('#F6D24A', '#F2892C', quente)], [1, mistura('#CFA022', '#BC521A', quente)]], x - r * .35, y - r * .4); ctx.fill();
-  ctx.lineWidth = 2.5; ctx.strokeStyle = mistura('#8A6410', '#7C300C', quente); ctx.stroke();
-  ctx.fillStyle = 'rgba(255,255,245,.72)'; ctx.beginPath(); ctx.ellipse(x - r * .36, y - r * .42, r * .24, r * .13, -.6, 0, 7); ctx.fill();
+  ctx.fillStyle = radial(ctx, x, y, r * .1, r * 1.08, liso > 0 ? [[0, mistura('#FFF8BE', '#F6D24A', liso)], [.55, '#F6D24A'], [1, mistura('#CFA022', '#F6D24A', liso)]] : [[0, mistura('#FFF8BE', '#FFD9A0', quente)], [.55, mistura('#F6D24A', '#F2892C', quente)], [1, mistura('#CFA022', '#BC521A', quente)]], x - r * .35, y - r * .4); ctx.fill();
+  if (v > 0) { ctx.lineWidth = 2.5; ctx.strokeStyle = mistura('#8A6410', '#7C300C', quente, v); ctx.stroke(); }
+  ctx.fillStyle = `rgba(255,255,245,${.72 * v})`; ctx.beginPath(); ctx.ellipse(x - r * .36, y - r * .42, r * .24, r * .13, -.6, 0, 7); ctx.fill();
 }
 /* Os gomos. e = { cresce 0..1 (nascem da barriga para cima), junta 0..1 (sobem e viram o monte das costas), quente 0..1 (amarelo -> laranja),
    pescoco 0..1 (gomos também ao longo do pescoço), b (cabecaBaixa do bicho, para achar o pescoço), incha 0..1, t }. */
 export function gomosDeGordura(ctx, saida, e = {}) {
   if (!saida || !saida.corpo) return;
-  const { cresce = 1, junta = 0, quente = 0, pescoco = 0, b = .12, incha = 0, t = 0 } = e;
+  const { cresce = 1, junta = 0, quente = 0, pescoco = 0, b = .12, incha = 0, t = 0, liso = 0 } = e;
   if (cresce <= 0) return;
   ctx.save(); ctx.setTransform(saida.corpo);
   const fundo = suave(cresce, .5, 1) * (1 - suave(junta, 0, .3));                 // fundo dourado: não deixa buraco entre os gomos
@@ -45,14 +45,14 @@ export function gomosDeGordura(ctx, saida, e = {}) {
     const pt = u => { const v = 1 - u; return [v * v * v * P[0][0] + 3 * v * v * u * P[1][0] + 3 * v * u * u * P[2][0] + u * u * u * P[3][0], v * v * v * P[0][1] + 3 * v * v * u * P[1][1] + 3 * v * u * u * P[2][1] + u * u * u * P[3][1]]; };
     for (let j = 0; j < 13; j++) { const u = .1 + j * .068, a = pt(u - .02), c = pt(u + .02), L = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1, tx = (c[0] - a[0]) / L, ty = (c[1] - a[1]) / L, [x, y] = pt(u);
       const w = lerp(64, 34, u) * (j % 2 ? .5 : -.5), nasce = mola(rampa(pescoco, u * .7, u * .7 + .3)), k = suave(junta, j * .012, .34 + j * .012), q = NO_MONTE[(j * 3 + 1) % NO_MONTE.length];
-      gomo(ctx, lerp(x + ty * w, q[0], k) + Math.sin(t * 2.3 + j) * 2 * (1 - k), lerp(y - tx * w, q[1], k), lerp(lerp(42, 27, u), 22, k) * nasce, quente, 200 + j); }
+      gomo(ctx, lerp(x + ty * w, q[0], k) + Math.sin(t * 2.3 + j) * 2 * (1 - k), lerp(y - tx * w, q[1], k), lerp(lerp(42, 27, u), 22, k) * nasce, quente, 200 + j, liso); }
   }
   for (const g of GOMOS) {
     const nasce = mola(rampa(cresce, g.nasc, g.nasc + .16)); if (nasce <= 0) continue;
     const k = suave(junta, g.del, g.del + .5), solto = 1 - k;
     const x = lerp(g.x, g.qx, k) + Math.sin(t * 2.4 + g.i * 1.7) * 2.5 * solto + Math.sin(k * Math.PI) * g.lado * 30;
     const y = lerp(g.y, g.qy, k) + Math.cos(t * 2.1 + g.i * 2.3) * 2.5 * solto;
-    gomo(ctx, x, y, lerp(g.r * (1 + .1 * incha), g.rq, k) * nasce, quente, g.i);
+    gomo(ctx, x, y, lerp(g.r * (1 + .1 * incha), g.rq, k) * nasce * (1 + .12 * liso), quente, g.i, liso);
   }
   ctx.restore();
 }

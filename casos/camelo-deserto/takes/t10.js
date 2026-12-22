@@ -12,17 +12,18 @@ const OBJ = [{ tipo: 'tufo', x: 1440, y: 1130, s: .8, semente: 2 }, { tipo: 'tuf
 /* Quantos ciclos de passo faltam para parar (negativo antes, zero depois): anda de t0 até s0 e freia até s1. */
 function ciclos(t, t0, s0, s1, v) { const f = k => { const u = rampa(k, s0, s1); return v * (Math.min(k, s0) - t0 + (s1 - s0) * (u - u * u * u + u * u * u * u / 2)); }; return f(t) - f(s1); }
 
-/* Sol de desenho: clarão, raios em ponta que giram e disco amarelo. */
+/* Sol no mesmo jeito do sol dos outros planos (brilho macio): disco claro sem contorno, clarão e raios discretos. */
 function solForte(ctx, x, y, r, t, forca) {
   ctx.save(); ctx.translate(x, y);
-  const pulso = 1 + .05 * Math.sin(t * 9) * forca, rc = r * (2.5 + .7 * forca) * (1 + .08 * Math.sin(t * 6) * forca);
-  ctx.fillStyle = radial(ctx, 0, 0, r * .5, rc, [[0, `rgba(255,238,150,${.6 + .3 * forca})`], [.45, `rgba(255,205,90,${.2 + .22 * forca})`], [1, 'rgba(255,190,60,0)']]);
-  ctx.beginPath(); ctx.arc(0, 0, rc, 0, 7); ctx.fill();
-  const n = 14, giro = t * .35; ctx.lineJoin = 'round';
-  for (let i = 0; i < n; i++) { const a = giro + i / n * Math.PI * 2, comp = r * (1.3 + (i % 2 ? .16 : .4) * (.5 + .5 * forca) + .09 * Math.sin(t * 8 + i * 2.1) * forca), l = .12, rb = r * 1.1;
-    ctx.beginPath(); ctx.moveTo(Math.cos(a - l) * rb, Math.sin(a - l) * rb); ctx.lineTo(Math.cos(a) * comp, Math.sin(a) * comp); ctx.lineTo(Math.cos(a + l) * rb, Math.sin(a + l) * rb); ctx.closePath();
-    ctx.fillStyle = '#FFC21A'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#C96A00'; ctx.stroke(); }
-  ctx.beginPath(); ctx.arc(0, 0, r * pulso, 0, 7); ctx.fillStyle = radial(ctx, 0, 0, r * .1, r * pulso, [[0, '#FFFCD8'], [.6, '#FFE24A'], [1, '#FFB400']], -r * .3, -r * .3); ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#C96A00'; ctx.stroke();
+  const pulso = 1 + .05 * Math.sin(t * 9) * forca, R = r * (1.45 + .4 * forca) * (1 + .04 * Math.sin(t * 6) * forca);   // nada passa de 1,92 r
+  const n = 12, giro = t * .22;                                         // raios discretos: cunhas claras e macias, sem contorno
+  for (let i = 0; i < n; i++) { const a = giro + i / n * Math.PI * 2, l = .1 + .035 * (i % 2), ri = r * .9, Ri = R * (i % 2 ? .86 : 1);
+    ctx.fillStyle = linear(ctx, Math.cos(a) * ri, Math.sin(a) * ri, Math.cos(a) * Ri, Math.sin(a) * Ri, [[0, `rgba(255,242,170,${.3 + .55 * forca})`], [1, 'rgba(255,242,170,0)']]);
+    ctx.beginPath(); ctx.moveTo(Math.cos(a - l) * ri, Math.sin(a - l) * ri); ctx.lineTo(Math.cos(a - l * .25) * Ri, Math.sin(a - l * .25) * Ri); ctx.lineTo(Math.cos(a + l * .25) * Ri, Math.sin(a + l * .25) * Ri); ctx.lineTo(Math.cos(a + l) * ri, Math.sin(a + l) * ri); ctx.closePath(); ctx.fill(); }
+  ctx.fillStyle = radial(ctx, 0, 0, r * .6, R, [[0, `rgba(255,246,190,${.7 + .25 * forca})`], [.4, `rgba(255,226,120,${.28 + .25 * forca})`], [1, 'rgba(255,220,110,0)']]);   // clarão macio
+  ctx.beginPath(); ctx.arc(0, 0, R, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.arc(0, 0, r * pulso, 0, 7); ctx.fillStyle = radial(ctx, 0, 0, r * .1, r * pulso, [[0, '#FFFEF0'], [.65, '#FFF3B0'], [1, '#FFDC62']], -r * .25, -r * .25); ctx.fill();   // disco sem contorno duro
+  ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,196,70,.55)'; ctx.stroke();
   ctx.restore();
 }
 /* Sinal verde de "certo" (a água não foi gasta). */
@@ -56,14 +57,14 @@ export function t10(ctx, t, D, F) {
   const ciclo = ciclos(t, F.de, todo.b, soltar.b, CICLOS), d = ciclo * PASSO / .6;
   const o = { horizonte: HZ, yPes: Y_PES, desloca: d * S, t, objetos: OBJ };
   // o sol cruza o céu durante "deixe o corpo ficar quente o dia todo" e se põe quando o calor é solto
-  const u = lerp(.24, 1.08, suave(t, deixe.a, soltar.a + .25)), sx = lerp(430, 950, u), sy = 660 - Math.sin(Math.PI * Math.min(1, u)) * 290 + Math.max(0, u - 1) * 500;
+  const u = lerp(.3, 1.08, suave(t, deixe.a, soltar.a + .25)), sx = lerp(300, 950, u), sy = 660 - Math.sin(Math.PI * Math.min(1, u)) * 252 + Math.max(0, u - 1) * 500;
   const tarde = suave(u, .62, 1);
-  const zoom = lerp(1, 1.05, suave(t, F.de, F.ate)), PX = X + 60;
+  const zoom = lerp(1, 1.03, suave(t, F.de, F.ate)), PX = X + 60;
   ctx.save(); camera(ctx, zoom, PX, Y_PES);
   ceu(ctx, { ...o, sol: [sx, sy], raiosDe: [sx, sy], raioDe: .45, raios: .6 * (1 - tarde) });
   if (tarde > 0) { ctx.fillStyle = linear(ctx, 0, 180, 0, HZ, [[0, `rgba(255,150,70,0)`], [1, `rgba(255,140,50,${.7 * tarde})`]]); ctx.fillRect(-200, -200, 1500, HZ + 200); }
   nuvem(ctx, 900 - (t - F.de) * 12, 330, 1.0); nuvem(ctx, 520 - (t - F.de) * 9, 545, .6);
-  solForte(ctx, sx, sy, 84, t, .45 + .35 * quenteK);
+  solForte(ctx, sx, sy, 64, t, .45 + .35 * quenteK);
   ceuNoite(ctx, HZ, noiteK, t, [640, lerp(600, 400, luaK)]);
   dunas(ctx, o); chao(ctx, o);
   sombra(ctx, X + 30, Y_PES + 8, 300, 24, .3);
@@ -80,7 +81,7 @@ export function t10(ctx, t, D, F) {
     ondasDeCalor(ctx, [[160, 830], [232, 812], [304, 806], [376, 800], [448, 806], [520, 810], [592, 824], [664, 770], [740, 706], [826, 650], [905, 660], [268, 760], [412, 752], [556, 764]], t * 1.5, `rgba(255,176,70,${.98 * a})`, 1.5); }
   ctx.restore();
   // medidores: o termômetro do corpo sobe sem alarme; a água fica cheia e parada
-  const nivel = lerp(lerp(lerp(.48 + .05 * suave(t, lutar.a, guarda.a) + .012 * Math.sin(t * 11), .66, guardaK), .78, quenteK), .2, suave(t, soltar.a + .1, noite.b));
+  const nivel = lerp(lerp(lerp(.48 + .05 * suave(t, lutar.a, guarda.a) + .012 * Math.sin(t * 11), .6, guardaK), .7, quenteK), .2, suave(t, soltar.a + .1, noite.b));   // quente e tudo bem: laranja forte, nunca o alarme (que liga acima de .8)
   const yL0 = Y_PES + S * (-(213 * 2 * .94 + 34) - 72 - 96), xL = PX + zoom * (214 - PX), yL = Y_PES + zoom * (yL0 - Y_PES);
   ctx.save(); ctx.lineCap = 'round';
   for (const [cor, lw] of [['#1E1410', 12], ['#fff', 5]]) { ctx.strokeStyle = cor; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(166, 650); ctx.quadraticCurveTo(170, (650 + yL) / 2, xL, yL); ctx.stroke(); }

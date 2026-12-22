@@ -3,17 +3,17 @@
    Primeiro o ar sai e leva as gotas embora pela narina (o problema); em "labirinto" crescem as dobras enroladas;
    em "captura" as gotas batem nas dobras e ficam grudadas; pela narina só sai ar seco ("antes que escape") e o medidor
    de água para de cair e ganha um sinal de certo. Todo o tempo vem de D e de F. */
-import { W, H, lerp, clamp, suave, mola, acaso, linear, radial, massa, osso, musculo } from '../motor2d.js';
+import { W, H, lerp, clamp, suave, mola, acaso, linear, radial, curva, massa, osso, musculo } from '../motor2d.js';
 import { MUSCULO, OSSO } from '../estilo.js';
 import { medidor, gota } from '../pecas/extras.js';
 
 /* A cabeça usa as mesmas medidas locais da cabeça de perto (crânio de x -340 a 468); aqui fica o ponto (0,0) dela e o tamanho. */
-const CX = 59, CY = 890, CS = 1.85;
+const DY = 50, CX = 59, CY = 890 + DY, CS = 1.85;       // DY: a cabeça inteira desceu para o medidor ficar livre, acima dela
 /* A câmara do nariz, em medidas da tela: um duto estreito que vem de trás (por baixo do olho), abre numa sala e afunila até a narina, na ponta. */
 const X0 = 188, X1 = 914, U = x => clamp((x - X0) / (X1 - X0));
-const TETO = x => lerp(868, 672 + 213 * Math.pow(U(x), 1.35), suave(x, 150, 330));
-const PISO = x => lerp(975, 1040 - 111 * Math.pow(U(x), 4.5), suave(x, 60, 220));
-const NAR = [X1, 907];                                    // boca da narina
+const TETO = x => DY + lerp(868, 672 + 213 * Math.pow(U(x), 1.35), suave(x, 150, 330));
+const PISO = x => DY + lerp(975, 1040 - 111 * Math.pow(U(x), 4.5), suave(x, 60, 220));
+const NAR = [X1, 907 + DY];                                    // boca da narina
 /* Dobras (conchas): x na parede, lado (1 = pendurada no teto, -1 = em pé no piso), tamanho, ordem de entrada. */
 const DOBRAS = [
   { x: 290, lado: -1, s: 1.0, n: 0 }, { x: 395, lado: 1, s: 1.0, n: 1 }, { x: 487, lado: -1, s: .95, n: 2 }, { x: 580, lado: 1, s: .9, n: 3 },
@@ -94,8 +94,12 @@ function olhoGrande(ctx, x, y, r, f, lw) {
 function cabecaGrande(ctx, t) {
   const lw = (1.6 + CS) / CS, PM = { ...MUSCULO, traco: lw }, PO = { ...OSSO, traco: lw }, PO2 = { ...OSSO, luz: '#EFE3C6', base: '#DCCDA9', traco: lw };
   ctx.save(); ctx.translate(CX, CY); ctx.scale(CS, CS); ctx.lineJoin = 'round';
-  massa(ctx, [[-250, 95], [-60, 112], [150, 108], [330, 114], [418, 128], [432, 160], [390, 188], [150, 192], [-60, 204], [-210, 196], [-285, 150]], PO2, { brilho: false });   // queixo
-  massa(ctx, [[318, 118], [410, 122], [440, 156], [400, 192], [318, 186], [298, 152]], PM, { fibras: 3, angulo: .2 });                                                          // lábio de baixo
+  const QUEIXO = [[-250, 95], [-60, 112], [150, 108], [330, 114], [418, 128], [432, 160], [390, 188], [150, 192], [-60, 204], [-210, 196], [-285, 150]];
+  massa(ctx, QUEIXO, PO2, { brilho: false });                                                                              // queixo
+  ctx.save(); curva(ctx, QUEIXO); ctx.clip();                                                                              // lábio de baixo: músculo que cobre a ponta do queixo, preso nele
+  massa(ctx, [[312, 84], [480, 92], [490, 214], [312, 222], [290, 152]], PM, { brilho: false });
+  ctx.strokeStyle = MUSCULO.fibra; ctx.lineWidth = 2; ctx.lineCap = 'round'; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(300, 128 + i * 16); ctx.quadraticCurveTo(370, 124 + i * 17, 440, 134 + i * 14); ctx.stroke(); }
+  ctx.restore(); curva(ctx, QUEIXO); ctx.lineWidth = lw; ctx.strokeStyle = OSSO.contorno; ctx.stroke();
   massa(ctx, [[-310, -150], [-170, -222], [10, -200], [170, -140], [310, -92], [400, -50], [440, 10], [420, 80], [330, 106], [150, 110], [-40, 128], [-230, 115], [-335, 0]], PO, { brilho: false });   // crânio
   osso(ctx, -60, -6, 150, 12, 15, 12, PO);                                                                                // osso da maçã do rosto
   ctx.strokeStyle = 'rgba(133,114,80,.6)'; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-60, -196); ctx.quadraticCurveTo(-90, -150, -70, -96); ctx.stroke();
@@ -108,14 +112,16 @@ function cabecaGrande(ctx, t) {
 }
 /* A janela aberta no focinho: câmara escura com a beirada clara (pele cortada) e as abas da narina na ponta. */
 function camara(ctx) {
-  ctx.beginPath(); contornoDaCamara(ctx); ctx.fillStyle = linear(ctx, 0, 665, 0, 1045, [[0, '#2A050F'], [.5, '#4A0C1C'], [1, '#2A050F']]); ctx.fill();
+  ctx.beginPath(); contornoDaCamara(ctx); ctx.fillStyle = linear(ctx, 0, 665 + DY, 0, 1045 + DY, [[0, '#2A050F'], [.5, '#4A0C1C'], [1, '#2A050F']]); ctx.fill();
   ctx.fillStyle = linear(ctx, -60, 0, 260, 0, [[0, 'rgba(10,0,4,.75)'], [1, 'rgba(10,0,4,0)']]); ctx.fill();          // o fundo do duto some no escuro
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   for (const par of [TETO, PISO]) for (const [cor, lw] of [['#6E0A17', 20], ['#F6C9A4', 13], ['#FFE7CC', 4]]) {
     ctx.strokeStyle = cor; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(-60, par(-60)); for (let x = -40; x < X1; x += 20) ctx.lineTo(x, par(x)); ctx.lineTo(X1 + 6, par(X1)); ctx.stroke(); }
   const ABA = { ...MUSCULO, luz: '#F9B4AC', base: '#EC8384', sombra: '#CC4E5A', traco: 3 };
+  ctx.save(); ctx.translate(0, DY);
   massa(ctx, [[876, 842], [918, 850], [940, 884], [912, 893], [882, 878]], ABA, { brilho: false });
   massa(ctx, [[882, 936], [912, 921], [940, 930], [918, 964], [876, 972]], ABA, { brilho: false });
+  ctx.restore();
 }
 function dobras(ctx, t, cresce) {
   DOBRAS.forEach((d, j) => {
@@ -147,7 +153,7 @@ export function t08(ctx, t, D, F) {
   camara(ctx);
 
   // tudo que passa dentro da câmara fica recortado nela (e na saída da narina)
-  ctx.save(); ctx.beginPath(); contornoDaCamara(ctx); ctx.rect(X1, 760, 220, 300); ctx.clip();
+  ctx.save(); ctx.beginPath(); contornoDaCamara(ctx); ctx.rect(X1, 760 + DY, 220, 300); ctx.clip();
   // riscos de ar: correm de trás para a narina
   ctx.lineCap = 'round';
   for (let i = 0; i < 18; i++) {
@@ -183,6 +189,6 @@ export function t08(ctx, t, D, F) {
   // medidor de água: caía no primeiro sopro; com o labirinto para de cair, sobe um pouco e ganha o sinal de certo
   const nivel = .36 - .13 * suave(t, F.de, lab.a) + .07 * suave(t, capt.a + .2, esc.a);
   const firme = suave(t, capt.a, capt.a + .12) * (1 - suave(t, capt.a + .2, capt.a + .5));
-  medidor(ctx, 140, 292 - 8 * firme, nivel, 'agua', t, 1, 1.05 + .06 * firme);
-  certo(ctx, 238, 378, 46, (t - esc.a) / .35);
+  medidor(ctx, 140, 292 - 6 * firme, nivel, 'agua', t, 1, .9 + .05 * firme);
+  certo(ctx, 230, 372, 44, (t - esc.a) / .35);
 }

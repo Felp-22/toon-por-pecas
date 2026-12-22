@@ -6,23 +6,24 @@ import { termometro } from '../pecas/hud.js';
 import { medidor, xis, gota, tingido } from '../pecas/extras.js';
 
 const HZ = 640, Y_PES = 1300, X = 375, S = .74, PASSO = 80, CICLOS = .55;
-const SOL = [600, 366];
+const SOL = [790, 455];                              // sol baixo o bastante para nada dele passar de y 255, mesmo com o zoom
 const OBJ = [{ tipo: 'tufo', x: 1440, y: 1130, s: .8, semente: 2 }, { tipo: 'tufo', x: 760, y: 1248, s: .75, semente: 6 }, { tipo: 'pedra', x: 640, y: 905, s: 1.3 }, { tipo: 'pedra', x: 300, y: 1690 }, { tipo: 'tufo', x: 900, y: 1760, semente: 7 }];
 
 /* Quantos ciclos de passo faltam para parar (negativo antes, zero depois): anda de t0 até s0 e freia até s1. Parado, o bicho fica na pose padrão. */
 function ciclos(t, t0, s0, s1, v) { const f = k => { const u = rampa(k, s0, s1); return v * (Math.min(k, s0) - t0 + (s1 - s0) * (u - u * u * u + u * u * u * u / 2)); }; return f(t) - f(s1); }
 
-/* Sol grande de desenho: clarão que pulsa, raios em ponta que giram e disco amarelo. forca de 0 a 1. */
+/* Sol forte no mesmo jeito do sol dos outros planos (brilho macio): disco claro sem contorno, clarão que pulsa e raios discretos. forca de 0 a 1. */
 function solForte(ctx, x, y, r, t, forca) {
   ctx.save(); ctx.translate(x, y);
-  const pulso = 1 + .05 * Math.sin(t * 9) * forca, rc = r * (2.5 + .7 * forca) * (1 + .08 * Math.sin(t * 6) * forca);
-  ctx.fillStyle = radial(ctx, 0, 0, r * .5, rc, [[0, `rgba(255,238,150,${.6 + .3 * forca})`], [.45, `rgba(255,205,90,${.2 + .22 * forca})`], [1, 'rgba(255,190,60,0)']]);
-  ctx.beginPath(); ctx.arc(0, 0, rc, 0, 7); ctx.fill();
-  const n = 14, giro = t * .35; ctx.lineJoin = 'round';
-  for (let i = 0; i < n; i++) { const a = giro + i / n * Math.PI * 2, comp = r * (1.3 + (i % 2 ? .16 : .4) * (.5 + .5 * forca) + .09 * Math.sin(t * 8 + i * 2.1) * forca), l = .12, rb = r * 1.1;
-    ctx.beginPath(); ctx.moveTo(Math.cos(a - l) * rb, Math.sin(a - l) * rb); ctx.lineTo(Math.cos(a) * comp, Math.sin(a) * comp); ctx.lineTo(Math.cos(a + l) * rb, Math.sin(a + l) * rb); ctx.closePath();
-    ctx.fillStyle = '#FFC21A'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#C96A00'; ctx.stroke(); }
-  ctx.beginPath(); ctx.arc(0, 0, r * pulso, 0, 7); ctx.fillStyle = radial(ctx, 0, 0, r * .1, r * pulso, [[0, '#FFFCD8'], [.6, '#FFE24A'], [1, '#FFB400']], -r * .3, -r * .3); ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#C96A00'; ctx.stroke();
+  const pulso = 1 + .05 * Math.sin(t * 9) * forca, R = r * (1.45 + .4 * forca) * (1 + .04 * Math.sin(t * 6) * forca);   // nada passa de 1,92 r
+  const n = 12, giro = t * .22;                                         // raios discretos: cunhas claras e macias, sem contorno
+  for (let i = 0; i < n; i++) { const a = giro + i / n * Math.PI * 2, l = .1 + .035 * (i % 2), ri = r * .9, Ri = R * (i % 2 ? .86 : 1);
+    ctx.fillStyle = linear(ctx, Math.cos(a) * ri, Math.sin(a) * ri, Math.cos(a) * Ri, Math.sin(a) * Ri, [[0, `rgba(255,242,170,${.3 + .55 * forca})`], [1, 'rgba(255,242,170,0)']]);
+    ctx.beginPath(); ctx.moveTo(Math.cos(a - l) * ri, Math.sin(a - l) * ri); ctx.lineTo(Math.cos(a - l * .25) * Ri, Math.sin(a - l * .25) * Ri); ctx.lineTo(Math.cos(a + l * .25) * Ri, Math.sin(a + l * .25) * Ri); ctx.lineTo(Math.cos(a + l) * ri, Math.sin(a + l) * ri); ctx.closePath(); ctx.fill(); }
+  ctx.fillStyle = radial(ctx, 0, 0, r * .6, R, [[0, `rgba(255,246,190,${.7 + .25 * forca})`], [.4, `rgba(255,226,120,${.28 + .25 * forca})`], [1, 'rgba(255,220,110,0)']]);   // clarão macio
+  ctx.beginPath(); ctx.arc(0, 0, R, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.arc(0, 0, r * pulso, 0, 7); ctx.fillStyle = radial(ctx, 0, 0, r * .1, r * pulso, [[0, '#FFFEF0'], [.65, '#FFF3B0'], [1, '#FFDC62']], -r * .25, -r * .25); ctx.fill();   // disco sem contorno duro
+  ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,196,70,.55)'; ctx.stroke();
   ctx.restore();
 }
 /* Facho do sol em cima do corpo. */
@@ -50,11 +51,11 @@ export function t09(ctx, t, D, F) {
   const suaK = suave(t, sua.a, sua.a + .18) * (1 - suave(t, seca.a, seca.a + .3)), secaK = suave(t, seca.a, seca.b), morto = suave(t, morre.a, morre.a + .3);
   const ciclo = ciclos(t, F.de, ele.a, sua.a + .25, CICLOS), d = ciclo * PASSO / .6;
   const o = { horizonte: HZ, yPes: Y_PES, desloca: d * S, t, objetos: OBJ };
-  const zoom = lerp(1, 1.05, suave(t, F.de, F.ate)), PX = X + 60;
+  const zoom = lerp(1, 1.03, suave(t, F.de, F.ate)), PX = X + 60;
   ctx.save(); camera(ctx, zoom, PX, Y_PES);
   ceu(ctx, { ...o, sol: SOL, raiosDe: SOL, raioDe: .45, raios: .45 + .45 * solK });
-  nuvem(ctx, 900 - (t - F.de) * 9, 330, 1.0); nuvem(ctx, 250 - (t - F.de) * 7, 560, .6);
-  solForte(ctx, SOL[0], SOL[1], lerp(76, 94, mola(rampa(t, sol.a, sol.a + .4))), t, .3 + .7 * Math.max(solK, cozK));
+  nuvem(ctx, 560 - (t - F.de) * 9, 335, 1.0); nuvem(ctx, 1000 - (t - F.de) * 7, 300, .6);
+  solForte(ctx, SOL[0], SOL[1], lerp(64, 82, mola(rampa(t, sol.a, sol.a + .4))), t, .3 + .7 * Math.max(solK, cozK));
   dunas(ctx, o); chao(ctx, o);
   sombra(ctx, X + 30, Y_PES + 8, 300, 24, .3);
   facho(ctx, t, cozK * (1 - .5 * morto));
