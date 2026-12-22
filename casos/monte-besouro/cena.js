@@ -47,7 +47,7 @@ function onde(t) {
   if (t < SOLTA) return { ...tronco(d - sTA), d };
   const chao = { p: V(tab(CX, Math.max(t, POUSA2 + .01)), 0, tab(CZ, Math.max(t, POUSA2 + .01))), q: rotY(rumo2(t)) };
   if (t < POUSA2) { // desce escorregando pela casca: a posição acompanha a curva do tronco até a areia, enquanto o corpo se vira
-    const s0 = tab(CS, SOLTA) - sTA, a = tronco(s0), k = (t - SOLTA) / (POUSA2 - SOLTA), p = tronco(s0 * (1 - Math.pow(k, 1.25))).p; p.z = lerp(p.z, chao.p.z, suave(.62, 1, k)) - .30 * Math.sin(k * PI); p.y = Math.max(0, p.y * (1 - suave(.80, 1, k)) + .10 * Math.sin(k * PI)); return { p, q: a.q.clone().slerp(chao.q, suave(.0, .92, k)), d, ar: .45 * Math.sin(k * PI) }; }
+    const k = (t - SOLTA) / (POUSA2 - SOLTA), s0 = tab(CS, SOLTA) - sTA, a = tronco(s0 * (1 - Math.pow(k, 1.35))); a.p.z = lerp(a.p.z, chao.p.z, suave(.75, 1, k)); return { p: a.p, q: a.q.multiply(rotY(PI * suave(0, .46, k))), d: d + 2.04 * k }; }
   chao.p.z -= (zFim + 6) * suave(55.2, 57.5, t); // no fundo azul: para o meio da pista
   return { ...chao, d };
 }
