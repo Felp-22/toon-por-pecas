@@ -48,6 +48,24 @@ Quadros lado a lado: `docs/antes_depois.jpg` (em cima a versão 1, embaixo a ver
 6. **Sinal gráfico preso ao que ele mede.** Termômetro solto no canto deixa dúvida; um fio até o corpo resolve.
 7. **Poeira e fumaça passam por trás da peça que conta a história.** Na frente, apagam o contorno e a peça parece defeito. E mancha esticada leva o degradê junto (escala no desenho inteiro), senão sobra uma borda reta.
 
+## Vídeo inteiro (22/12)
+
+O que mudou depois do trecho aprovado:
+
+1. **Voz nova, natural.** A narração foi gravada de novo numa geração só (37 frases, 1.323 letras, 90,08 s), sem acelerar, sem cortar e sem pausa posta. `narracao/montar_voz.py` agora só converte o som e tira o tempo de cada palavra dos tempos por letra do serviço. A voz antiga (acelerada) saiu de uso; `narracao/palavras_v1.json` guarda os tempos dela.
+2. **Frase 37** ("Segue o perfil pra não perder o próximo."), fecho novo pedido pelo Orquestrador. O resto do roteiro segue 1 para 1.
+3. **Cortes calculados em cima da voz.** `fazer_planos.py` lê `narracao/palavras.json` e grava `fichas/planos.json`: cada plano começa junto da primeira palavra da sua primeira frase. Ninguém escreve segundo à mão.
+4. **Página do vídeo inteiro** (`video.html`, `video.js`): junta os 17 planos, o título, a legenda de uma palavra e o laço do fim. Contrato novo do plano: `tNN(ctx, t, D, F)`, em que `D(frase, palavra)` devolve o instante da palavra e `F` o começo e o fim do plano. Se um plano falta ou quebra, a página põe o anterior parado e avisa.
+5. **Planos antigos no relógio novo.** Os planos 1 a 3 foram desenhados no relógio da voz antiga. Em vez de reescrever cada número, `video.js` leva o tempo da voz nova ao tempo antigo palavra por palavra (início e fim de cada palavra são pontos de amarração). Cada gesto continua preso à mesma palavra.
+6. **Planos 4 a 17** (um arquivo por plano em `takes/`) e peças novas: `pecas/cabeca.js` (cabeça de perto, narina que fecha, terceira pálpebra), `pecas/extras.js` (medidor de água e de comida, X, gota, noite, tinta por cima de um desenho), `pecas/corpo.js` (capa de gordura, corcova, pele: o camelo pronto). O bicho ganhou a opção `magro` e devolve as medidas do corpo e da cabeça (`o.saida`) para outras peças se prenderem nele.
+7. **Mixagem do vídeo inteiro** (`montar_video.py`): os instantes dos dois ventos saem das palavras da voz ("tempestade" e "camelo").
+
+Por quê: a regra nova pede narração primeiro, natural, e todo gesto preso à palavra. Com o tempo saindo só das palavras, trocar a voz não quebra nenhum plano: os desenhistas começaram com uma voz provisória e a voz de verdade entrou no meio do trabalho sem mexer no código.
+
+Efeito nos próximos vídeos (candidatos a subir para o núcleo quando um segundo vídeo usar): o contrato `tNN(ctx, t, D, F)`; `fazer_planos.py`; o plano substituto quando um arquivo falta; a tinta por cima de um desenho (`tingido`), que serve para "morreu", "esquentou", "ganhou pele"; os medidores.
+
+Como o trabalho foi dividido: três desenhistas em paralelo (modelo fable), cada um com arquivos próprios (planos 4 a 6; 7, 8 e 12; 9 a 11 e acabamento de 13 a 15), mais o produtor (página, voz, peças comuns, planos 13 a 17).
+
 ## O que não mudou e por quê
 
 - **Núcleo:** intocado. `python nucleo/checar_generico.py` continua passando.

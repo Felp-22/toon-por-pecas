@@ -17,7 +17,7 @@ filtro = (
     f"[2:a]atrim=1.7:9,asetpts=PTS-STARTPTS[x1];[2:a]atrim=0.8:9,asetpts=PTS-STARTPTS[x2];[x1][x2]acrossfade=d=1.2:c1=tri:c2=tri,"
     f"atrim=0:{n:.3f},afade=t=in:st=0:d=0.45,afade=t=out:st={n - 1.4:.3f}:d=1.4,volume={TEMP_DB}dB,adelay={int(t0 * 1000)}:all=1,apad=whole_dur={dur}[temp];"
     f"[3:a]afade=t=in:st=0:d=0.5,afade=t=out:st=4.0:d=1.0,volume={FINAL_DB}dB,adelay={int(v0 * 1000)}:all=1,apad=whole_dur={dur}[fim];"
-    f"[voz][temp][fim]amix=inputs=3:normalize=0,afade=t=out:st={dur - 0.35}:d=0.35,atrim=0:{dur},aresample=48000[a]")
+    f"[voz][temp][fim]amix=inputs=3:normalize=0,afade=t=out:st={dur - 0.35}:d=0.35,atrim=0:{dur},aresample=48000,alimiter=limit=0.94:level=disabled,pan=stereo|c0=c0|c1=c0[a]")   # os dois canais iguais, sem os 3 dB que a conversão automática tira
 cmd = ['ffmpeg', '-y', '-v', 'error', '-i', mudo, '-i', 'narracao/voz.wav', '-i', 'som/vento_tempestade.mp3', '-i', 'som/vento_final.mp3', '-filter_complex', filtro,
-       '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ac', '2', '-t', str(dur), '-movflags', '+faststart', saida]
+       '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', str(dur), '-movflags', '+faststart', saida]
 print('tempestade', t0, 'a', t1, '| vento do fecho em', v0, '| duração', dur); sys.exit(subprocess.call(cmd))

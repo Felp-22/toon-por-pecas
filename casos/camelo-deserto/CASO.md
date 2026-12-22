@@ -65,21 +65,20 @@ Os cortes estão em `fichas/cortes.json`.
 
 ## Rodar
 
-Na raiz do repositório:
+Trecho antigo (17,3 s, voz antiga): página `trecho.html`, como antes.
 
-```
-PORTA=8793 node casos/camelo-deserto/servidor.mjs
-PORTA=8793 node nucleo/quadro.mjs "pagina=casos/camelo-deserto/trecho.html?guia" w=540 h=960 t=1,7,14 saida=casos/camelo-deserto/saida/guia
-PORTA=8793 node nucleo/render.mjs pagina=casos/camelo-deserto/trecho.html duracao=17.3 saida=casos/camelo-deserto/saida/trecho_mudo.mp4 w=1080 h=1920 fps=30
+Vídeo inteiro (na raiz do repositório, com o servidor do caso ligado):
+
+```sh
+PORTA=8793 node casos/camelo-deserto/servidor.mjs &                      # serve a pasta, anota cada arquivo pedido e recusa "referencia"
+(cd casos/camelo-deserto/narracao && python montar_voz.py)                # voz.wav e palavras.json a partir da voz gravada
+(cd casos/camelo-deserto && python fazer_planos.py)                       # cortes em cima da voz -> fichas/planos.json
+PORTA=8793 node nucleo/quadro.mjs "pagina=casos/camelo-deserto/video.html?guia" w=540 h=960 t=21.5,43 saida=casos/camelo-deserto/saida/q   # quadros soltos com a moldura da área segura
+PORTA=8793 sh <vagas de render>/trava.sh como-deus-fez-camelo node nucleo/render.mjs pagina=casos/camelo-deserto/video.html duracao=91.46 saida=casos/camelo-deserto/saida/previa_muda.mp4 w=540 h=960 fps=30
+(cd casos/camelo-deserto && python montar_video.py saida/previa_muda.mp4 saida/previa.mp4)
 ```
 
-Na pasta do caso:
-
-```
-python montar_trecho.py saida/trecho_mudo.mp4 saida/trecho.mp4
-```
-
-O servidor do caso anota cada arquivo servido em `saida/arquivos_servidos.txt` e recusa (403) qualquer caminho com a palavra `referencia`. É a prova de que o render não lê o vídeo original.
+A voz (`narracao/gerar_voz.py`) e os efeitos (`som/gerar_efeitos.py`) só rodam pelo portão de gastos do PC do Felipe; os dois scripts ficam fora dos commits.
 
 ## Candidatos a promoção para o núcleo
 
