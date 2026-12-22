@@ -17,9 +17,9 @@ export const C = {
   preto: '#16161d', branco: '#ffffff', destaque: '#ff9a2e', crachaFundo: '#0f1d33',
 };
 export const CONTORNO_PX = 6;
-export const LEGENDA = { fonte: 'Poppins', peso: 800, tamanho: 0.074, altura: 0.70, cor: '#ffffff', sombra: 'rgba(0,0,0,0.55)', contorno: { cor: '#0b0c12', largura: 0.17 },
+export const LEGENDA = { fonte: 'Poppins', peso: 800, tamanho: 0.074, altura: 0.75, centroX: 478 / 1080, larguraMax: 780 / 1080, cor: '#ffffff', sombra: 'rgba(0,0,0,0.55)', contorno: { cor: '#0b0c12', largura: 0.17 },
   destaques: { submersa: C.destaque, voltou: C.destaque, cenote: C.destaque, pedras: C.destaque, fenda: C.destaque, faca: C.destaque, sumido: C.destaque, vazia: C.destaque, hora: '#ff5a4a', nunca: C.destaque, sexto: C.destaque, 'arpão': C.destaque, nada: '#ff5a4a', encerrada: '#ff5a4a', desistir: C.destaque, corpo: C.destaque, 'cabo-guia': C.destaque, achou: C.destaque, acabou: '#ff5a4a', baixo: '#ff5a4a', apagou: '#ff5a4a', total: C.destaque, corrente: C.destaque, breu: C.destaque, vivo: C.destaque, 'aquí': C.destaque, aqui: C.destaque, respondeu: C.destaque },
   maxChars: 16, maxPalavras: 3, segura: 0.8, ligacao: ['de', 'do', 'um', 'a', 'o', 'e', 'no', 'na', 'num', 'numa', 'com', 'até', 'uma', 'se'] };
 export const FONTES = [{ nome: 'Poppins', url: '/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2', peso: 800 },
   { nome: 'Poppins', url: '/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2', peso: 600 }];
-export const VOZ = { servico: 'ElevenLabs', nome: 'Will - Serious, Suspenseful and Clear (sotaque brasileiro, escolhida pelo Felipe)', id: 'h96v1HCJtcisNNeagp0R', modelo: 'eleven_v4', velocidade: 1.2 };
+export const VOZ = { servico: 'ElevenLabs', nome: 'Nassif', id: 'acdKA5HckGxoxxvy40dA', modelo: 'eleven_v4_turbo', velocidade: 1.0 };

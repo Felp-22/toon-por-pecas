@@ -1,55 +1,319 @@
 {
-  "trilha_rel": -21,
-  "silencios_trilha": [[4.6, 5.3], [14.95, 15.2], [27.7, 28.0], [57.05, 57.35]],
-  "efeitos": [
-    {"arq": "mergulho", "t": 0.95, "rel": -16},
-    {"arq": "ambiente_subaquatico", "t": 1.0, "dur": 33.4, "rel": -22, "entra": 0.4, "sai": 0.6, "abaixa": [[9.3, 10.6, -10]]},
-    {"arq": "impacto_grave", "t": 3.85, "rel": -16, "sai": 0.6},
-    {"arq": "bolhas", "t": 5.1, "rel": -18},
-    {"arq": "bolhas", "t": 8.2, "rel": -18},
-    {"arq": "nado_rapido", "t": 11.8, "rel": -16},
-    {"arq": "bolhas", "t": 14.4, "rel": -18},
-    {"arq": "bolhas", "t": 17.5, "rel": -18},
-    {"arq": "clique_lanterna", "t": 18.1, "rel": -16},
-    {"arq": "bolhas", "t": 21.2, "rel": -19},
-    {"arq": "raspao_rocha", "t": 24.35, "rel": -16},
-    {"arq": "nado_rapido", "t": 26.75, "rel": -17},
-    {"arq": "impacto_grave", "t": 27.78, "rel": -16, "sai": 0.6},
-    {"arq": "bolhas", "t": 29.2, "rel": -19},
-    {"arq": "bolhas", "t": 32.6, "rel": -19},
-
-    {"arq": "ambiente_mata", "t": 35.4, "dur": 5.2, "rel": -24, "entra": 0.3, "sai": 0.6},
-    {"arq": "tique_taque", "t": 36.6, "dur": 3.3, "rel": -20, "entra": 0.05, "sai": 0.4},
-    {"arq": "grilos_noite", "t": 40.4, "dur": 2.3, "rel": -24, "entra": 0.6, "sai": 0.3},
-    {"arq": "ambiente_mata", "t": 42.6, "dur": 2.3, "rel": -24, "entra": 0.2, "sai": 0.3},
-    {"arq": "passos_terra", "t": 42.75, "dur": 1.6, "rel": -20, "entra": 0.05, "sai": 0.3},
-    {"arq": "mergulho", "t": 44.85, "rel": -17},
-    {"arq": "mergulho", "t": 45.25, "rel": -18},
-    {"arq": "mergulho", "t": 45.65, "rel": -18},
-    {"arq": "ambiente_subaquatico", "t": 45.0, "dur": 9.4, "rel": -22, "entra": 0.4, "sai": 0.5},
-    {"arq": "nado_lento", "t": 46.9, "dur": 2.0, "rel": -20, "entra": 0.2, "sai": 0.5},
-    {"arq": "bolhas", "t": 50.3, "rel": -19},
-
-    {"arq": "ambiente_mata", "t": 54.5, "dur": 13.8, "rel": -24, "entra": 0.4, "sai": 0.4},
-    {"arq": "carimbo", "t": 57.1, "rel": -16},
-    {"arq": "passos_terra", "t": 57.95, "dur": 1.2, "rel": -21, "entra": 0.05, "sai": 0.3},
-    {"arq": "passos_terra", "t": 59.3, "dur": 1.3, "rel": -21, "entra": 0.05, "sai": 0.3},
-    {"arq": "passos_terra", "t": 62.75, "dur": 1.3, "rel": -21, "entra": 0.05, "sai": 0.3},
-    {"arq": "mergulho", "t": 68.25, "rel": -16},
-    {"arq": "ambiente_subaquatico", "t": 68.3, "dur": 14.9, "rel": -22, "entra": 0.3, "sai": 0.5},
-    {"arq": "nado_lento", "t": 69.4, "dur": 3.0, "rel": -20, "entra": 0.2, "sai": 0.6},
-    {"arq": "bolhas", "t": 74.8, "rel": -19},
-    {"arq": "bolhas", "t": 79.2, "rel": -19},
-    {"arq": "bolhas", "t": 82.0, "rel": -19},
-
-    {"arq": "grilos_noite", "t": 83.6, "dur": 1.7, "rel": -24, "entra": 0.4, "sai": 0.4},
-    {"arq": "ambiente_mata", "t": 85.2, "dur": 1.8, "rel": -24, "entra": 0.4, "sai": 0.3},
-    {"arq": "ambiente_subaquatico", "t": 87.0, "dur": 2.6, "rel": -22, "entra": 0.2, "sai": 0.2},
-    {"arq": "lanterna_falhando", "t": 88.6, "rel": -16},
-    {"arq": "corrente_forte", "t": 91.4, "dur": 4.4, "rel": -19, "entra": 0.3, "sai": 0.35},
-    {"arq": "respiracao_emergir", "t": 95.85, "rel": -16},
-    {"arq": "clique_lanterna", "t": 96.35, "rel": -17},
-    {"arq": "ambiente_gruta", "t": 96.4, "dur": 20.6, "rel": -25, "entra": 0.8, "sai": 1.5},
-    {"arq": "gota_caverna", "t": 102.62, "rel": -16}
+ "trilha_rel": -21,
+ "silencios_trilha": [
+  [
+   5.336,
+   5.509
+  ],
+  [
+   14.418,
+   14.687
+  ],
+  [
+   30.409,
+   30.713
+  ],
+  [
+   65.709,
+   66.003
   ]
+ ],
+ "efeitos": [
+  {
+   "arq": "mergulho",
+   "t": 1.295,
+   "rel": -16
+  },
+  {
+   "arq": "ambiente_subaquatico",
+   "t": 1.363,
+   "dur": 36.729,
+   "rel": -22,
+   "entra": 0.4,
+   "sai": 0.6,
+   "abaixa": [
+    [
+     8.38,
+     9.727,
+     -10
+    ]
+   ]
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 4.788,
+   "rel": -16,
+   "sai": 0.6
+  },
+  {
+   "arq": "bolhas",
+   "t": 5.46,
+   "rel": -18
+  },
+  {
+   "arq": "bolhas",
+   "t": 7.22,
+   "rel": -18
+  },
+  {
+   "arq": "nado_rapido",
+   "t": 11.193,
+   "rel": -16
+  },
+  {
+   "arq": "bolhas",
+   "t": 13.88,
+   "rel": -18
+  },
+  {
+   "arq": "bolhas",
+   "t": 17.336,
+   "rel": -18
+  },
+  {
+   "arq": "clique_lanterna",
+   "t": 18.161,
+   "rel": -16
+  },
+  {
+   "arq": "bolhas",
+   "t": 21.711,
+   "rel": -19
+  },
+  {
+   "arq": "raspao_rocha",
+   "t": 25.632,
+   "rel": -16
+  },
+  {
+   "arq": "nado_rapido",
+   "t": 29.146,
+   "rel": -17
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 30.49,
+   "rel": -16,
+   "sai": 0.6
+  },
+  {
+   "arq": "bolhas",
+   "t": 31.974,
+   "rel": -19
+  },
+  {
+   "arq": "bolhas",
+   "t": 35.734,
+   "rel": -19
+  },
+  {
+   "arq": "ambiente_mata",
+   "t": 39.254,
+   "dur": 6.754,
+   "rel": -24,
+   "entra": 0.3,
+   "sai": 0.6
+  },
+  {
+   "arq": "tique_taque",
+   "t": 40.629,
+   "dur": 4.424,
+   "rel": -20,
+   "entra": 0.05,
+   "sai": 0.4
+  },
+  {
+   "arq": "grilos_noite",
+   "t": 45.735,
+   "dur": 1.901,
+   "rel": -24,
+   "entra": 0.6,
+   "sai": 0.3
+  },
+  {
+   "arq": "ambiente_mata",
+   "t": 47.565,
+   "dur": 2.6,
+   "rel": -24,
+   "entra": 0.2,
+   "sai": 0.3
+  },
+  {
+   "arq": "passos_terra",
+   "t": 47.693,
+   "dur": 1.84,
+   "rel": -20,
+   "entra": 0.05,
+   "sai": 0.3
+  },
+  {
+   "arq": "mergulho",
+   "t": 50.108,
+   "rel": -17
+  },
+  {
+   "arq": "mergulho",
+   "t": 50.568,
+   "rel": -18
+  },
+  {
+   "arq": "mergulho",
+   "t": 51.028,
+   "rel": -18
+  },
+  {
+   "arq": "ambiente_subaquatico",
+   "t": 50.28,
+   "dur": 12.551,
+   "rel": -22,
+   "entra": 0.4,
+   "sai": 0.5
+  },
+  {
+   "arq": "nado_lento",
+   "t": 53.026,
+   "dur": 2.319,
+   "rel": -20,
+   "entra": 0.2,
+   "sai": 0.5
+  },
+  {
+   "arq": "bolhas",
+   "t": 57.125,
+   "rel": -19
+  },
+  {
+   "arq": "ambiente_mata",
+   "t": 63.072,
+   "dur": 17.357,
+   "rel": -24,
+   "entra": 0.4,
+   "sai": 0.4
+  },
+  {
+   "arq": "carimbo",
+   "t": 65.758,
+   "rel": -16
+  },
+  {
+   "arq": "passos_terra",
+   "t": 66.777,
+   "dur": 1.703,
+   "rel": -21,
+   "entra": 0.05,
+   "sai": 0.3
+  },
+  {
+   "arq": "passos_terra",
+   "t": 68.693,
+   "dur": 2.086,
+   "rel": -21,
+   "entra": 0.05,
+   "sai": 0.3
+  },
+  {
+   "arq": "passos_terra",
+   "t": 73.591,
+   "dur": 1.539,
+   "rel": -21,
+   "entra": 0.05,
+   "sai": 0.3
+  },
+  {
+   "arq": "mergulho",
+   "t": 80.365,
+   "rel": -16
+  },
+  {
+   "arq": "ambiente_subaquatico",
+   "t": 80.429,
+   "dur": 19.45,
+   "rel": -22,
+   "entra": 0.3,
+   "sai": 0.5
+  },
+  {
+   "arq": "nado_lento",
+   "t": 81.809,
+   "dur": 3.913,
+   "rel": -20,
+   "entra": 0.2,
+   "sai": 0.6
+  },
+  {
+   "arq": "bolhas",
+   "t": 89.069,
+   "rel": -19
+  },
+  {
+   "arq": "bolhas",
+   "t": 95.069,
+   "rel": -19
+  },
+  {
+   "arq": "bolhas",
+   "t": 98.288,
+   "rel": -19
+  },
+  {
+   "arq": "grilos_noite",
+   "t": 100.346,
+   "dur": 2.021,
+   "rel": -24,
+   "entra": 0.4,
+   "sai": 0.4
+  },
+  {
+   "arq": "ambiente_mata",
+   "t": 102.264,
+   "dur": 1.613,
+   "rel": -24,
+   "entra": 0.4,
+   "sai": 0.3
+  },
+  {
+   "arq": "ambiente_subaquatico",
+   "t": 103.877,
+   "dur": 3.703,
+   "rel": -22,
+   "entra": 0.2,
+   "sai": 0.2
+  },
+  {
+   "arq": "lanterna_falhando",
+   "t": 106.268,
+   "rel": -16
+  },
+  {
+   "arq": "corrente_forte",
+   "t": 109.642,
+   "dur": 4.323,
+   "rel": -19,
+   "entra": 0.3,
+   "sai": 0.35
+  },
+  {
+   "arq": "respiracao_emergir",
+   "t": 114.006,
+   "rel": -16
+  },
+  {
+   "arq": "clique_lanterna",
+   "t": 114.738,
+   "rel": -17
+  },
+  {
+   "arq": "ambiente_gruta",
+   "t": 114.812,
+   "dur": 25.428,
+   "rel": -25,
+   "entra": 0.8,
+   "sai": 1.5
+  },
+  {
+   "arq": "gota_caverna",
+   "t": 123.576,
+   "rel": -16
+  }
+ ]
 }

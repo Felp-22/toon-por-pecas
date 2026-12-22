@@ -1,4 +1,5 @@
 # Gera a MESMA frase curta com 3 vozes da biblioteca (uma vez cada). Chave lida do cofre, nunca impressa.
+import sys as _s; _s.path.insert(0, r"C:\Users\felip\OpenBot\Shared\elevenlabs"); import portao_shim; portao_shim.ativar(quem='Ainda Vivo')  # portão do Orçamento: voz/efeito/música vão por eleven.pedir
 import json, sys, os, urllib.request, urllib.parse
 chave = open(sys.argv[1]).read().strip()
 H = {'xi-api-key': chave, 'Content-Type': 'application/json'}

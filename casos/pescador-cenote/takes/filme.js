@@ -8,7 +8,12 @@ import * as A from '../pecas.js';
 import { LEGENDA, FONTES, C } from '../estilo.js';
 import * as G from '../graficos.js';
 
-const DUR = 117;
+/* tempo: a narração manda. tempo.json liga cada frase da voz nova ao ponto da cena que a ilustra; T(tv) = tempo da cena no instante tv do vídeo. */
+const TEMPO = await (await fetch('../narracao/tempo.json')).json();
+const DUR = TEMPO.dur;
+function T(tv) { const p = TEMPO.pontos; let i = 0; while (i < p.length - 2 && tv >= p[i + 1][0]) i++; const [a, b] = [p[i], p[i + 1]]; return a[1] + (tv - a[0]) * (b[1] - a[1]) / (b[0] - a[0]); }
+/* área segura (Shared/regras/AREA_SEGURA.md): um ajuste único do palco. O ponto (540,960) vai para (505,925) com escala 0,91. */
+const PALCO = { s: 0.91, cx: 505, cy: 925 };
 const { W, H, camera, quadro } = criarPalco({ orto: 16 });
 const scene = new THREE.Scene();
 const mundo = A.mundo(); scene.add(mundo);
@@ -116,13 +121,13 @@ const segueE = []; for (let t = 19.3; t <= 34.2; t += 0.9) { const p = E.pos(t);
 const segueG = []; for (let t = 68.9; t <= 74.2; t += 0.55) { const p = G1.pos(t); segueG.push([t, p[0] + 0.3, p[1] + 0.7, 7.5]); }
 const segueG2 = []; for (let t = 91.5; t <= 95.6; t += 0.5) { const p = G2.pos(t); segueG2.push([t, p[0], p[1] + 0.8, 7]); }
 const CAM = [
-  [[0, -0.6, -2.6, 15], [0.9, -0.7, -2.9, 15], [1.6, -0.4, -4.4, 13], [2.4, 2.4, -6.6, 11.5], [3.3, 6.0, -9.2, 10], [4.4, 8.3, -10.9, 8], [5.4, 5.4, -9.0, 11], [6.7, 2.6, -7.4, 11],
+  [[0, -0.95, -2.6, 15], [0.9, -1.0, -2.9, 15], [1.6, -0.4, -4.4, 13], [2.4, 2.4, -6.6, 11.5], [3.3, 6.0, -9.2, 10], [4.4, 8.3, -10.9, 8], [5.4, 5.4, -9.0, 11], [6.7, 2.6, -7.4, 11],
     ...[7.6, 8.6].map(tt => { const p = E.pos(tt); return [tt, p[0] + 0.3, p[1] + 0.9, 9]; }),
     [9.6, -2.6, -1.7, 9.5], [10.9, 1.8, -6.6, 22], [11.7, -0.5, -11.4, 10], [13.0, 0.8, -12.0, 9], [14.4, 3.2, -12.0, 9], [15.5, 5.6, -11.6, 8.5], [16.6, 7.3, -11.3, 7.5], [17.6, 7.9, -11.2, 7], [18.6, 8.6, -11.1, 6.5], ...segueE,
     [34.9, 13, -9, 32], [35.6, -3.3, 0.9, 7.5], [36.6, -3.5, 0.9, 7], [39.4, -3.7, 1.0, 6.0], [40.6, -3.8, 1.1, 4.8], [42.5, -3.8, 1.0, 5.4]],
   [[42.6, 4.6, -0.6, 13], [44.3, 4.0, -0.7, 13.5], [46.0, 3.6, -1.0, 14], [46.9, 11, -9, 28], [48.1, 23.4, -19.2, 7.5], [50.0, 24.0, -19.6, 7.0], [52.0, 26.6, -21.0, 7.5], [54.3, 27.6, -21.8, 8]],
   [[54.4, 27.6, -21.8, 8], [55.0, 13, -9, 30], [55.7, 4.9, 0.9, 9], [57.6, 4.8, 0.9, 9], [58.8, 4.4, 0.9, 9.5]],
-  [[58.75, -3.0, 1.0, 8.5], [60.6, -3.5, 1.0, 7.5], [61.9, -3.4, 1.0, 7.5], [63.0, 0.6, 1.4, 17], [64.9, 0.7, 1.4, 17]],
+  [[58.75, -3.0, 1.0, 8.5], [60.6, -3.5, 1.0, 7.5], [61.9, -3.4, 1.0, 7.5], [63.0, 0.15, 1.4, 18], [64.9, 0.25, 1.4, 18]],
   [[65.0, 4.9, 1.35, 4.2], [67.0, 4.8, 1.1, 4.6], [67.9, 4.5, 0.2, 6], [68.5, 3.6, -2.0, 7.5], ...segueG, [74.6, 29.0, -22.9, 6], [75.4, 29.9, -23.65, 4.8], [79.0, 30.2, -23.8, 4.8], [80.6, 29.9, -23.5, 5.5],
     [82.6, 29.7, -23.3, 6], [83.4, 25, -18, 18], [84.2, 11, -6, 28], [85.0, 3.8, 0.4, 9.5], [86.9, 3.6, -0.8, 9.5]],
   [[87.0, 29.2, -23.0, 6.5], [89.0, 30.6, -23.6, 6], [91.5, 31.2, -23.7, 6], ...segueG2, [95.9, 33.05, -11.3, 6], [96.6, 33.2, -10.9, 5.5], [97.4, 35, -8.6, 12], [98.6, 35.2, -8.2, 14], [99.7, 35, -3.5, 26], [101.0, 35, -3.5, 26],
@@ -142,8 +147,9 @@ function escuroGeral(t) {
 function ceu(t) { if (t < 40.3) return 0; if (t < 42.6) return 0.9 * seg(t, 40.4, 42.0); if (t < 83.6) return 0; if (t < 85.1) return 0.8 * seg(t, 83.6, 84.6); return 0.8 * (1 - seg(t, 85.2, 86.6)); }
 
 let blocos = [];
-function cena(t) {
-  const [cx, cy, ch] = cam(t); enquadrar(camera, cx + (t > 27.75 && t < 28.3 ? Math.sin(t * 70) * 0.06 : 0), cy, ch); ajustarTracos(W, H, Math.pow(16 / ch, 0.35));
+function cena(t, tv) {
+  const [cx, cy, ch0] = cam(t); const ch = ch0 / PALCO.s; const mpp = ch / 1920;   // unidades do mundo por pixel de 1080x1920
+  enquadrar(camera, cx + (540 - PALCO.cx) * mpp + (t > 27.75 && t < 28.3 ? Math.sin(t * 70) * 0.06 : 0), cy - (960 - PALCO.cy) * mpp, ch); ajustarTracos(W, H, Math.pow(16 / ch, 0.35));
   mundo.userData.animar(t); noite.userData.noite(ceu(t), t);
   fundo.userData.escuro(escuroGeral(t)); fundo.userData.tunelEscuro(0.45);
 
@@ -211,10 +217,12 @@ function cena(t) {
   { const u = (t - 102.0) / 0.62; gotaG.visible = u > 0 && u < 1; gotaG.position.set(34.55, lerp(-5.7, A.LAGOA_Y, u * u), 6.6); }
 
   return quadro(scene, (c, W, H) => {
-    const P = (x, y) => paraTela(camera, x, y, W, H);
+    const k = W / 1080, ox = (PALCO.cx - 540 * PALCO.s) * k, oy = (PALCO.cy - 960 * PALCO.s) * k;
+    const P = (x, y) => { const p = paraTela(camera, x, y, W, H); return [(p[0] - ox) / PALCO.s, (p[1] - oy) / PALCO.s]; };   // alvo em coordenadas de antes do palco
     G.vinheta(c, W, H, clamp((-cy - 3) / 9) * 0.35 + seg(t, 17.5, 19.3) * 0.25);
+    c.save(); c.translate(ox, oy); c.scale(PALCO.s, PALCO.s);
     /* 0 a 19,3 (take aprovado) */
-    G.pilula(c, W, H, ['UMA HISTÓRIA REAL', 'MÉXICO'], Math.max(J(t, 0.1, 2.4), J(t, 10.35, 11.5)), seg(t, 10.55, 10.75) * (1 - seg(t, 11.2, 11.5)));
+    G.pilula(c, W, H, ['UMA HISTÓRIA REAL', 'MÉXICO'], Math.max(J(t, 0.1, 2.4), J(t, 10.35, 11.5)), seg(t, 10.55, 10.75) * (1 - seg(t, 11.2, 11.5)), 0.112);
     G.cracha(c, W, H, 'PESCADOR SUBMARINO · 31', 'ERASTO VALDEZ', J(t, 6.7, 9.0, 0.35), 0.17);
     { const a = P(9.55, -10.45); G.rotulo(c, W, H, 'UMA FENDA ESTREITA', a, [clamp(a[0] - W * 0.12, W * 0.3, W * 0.7), a[1] - H * 0.2], J(t, 16.99, 19.25, 0.3)); }
     /* túneis */
@@ -255,11 +263,12 @@ function cena(t) {
     { const a = P(gust.position.x + 0.15, gust.position.y + 0.8); G.balao(c, W, H, '¿HAY ALGUIEN AQUÍ?', a, [W * 0.5, H * 0.24], J(t, 109.3, 110.85, 0.15));
       G.balao(c, W, H, 'TEM ALGUÉM AQUI?', a, [W * 0.5, H * 0.24], J(t, 110.95, 112.3, 0.15)); }
     G.cartaoParte(c, W, H, seg(t, 112.6, 113.0), t);
+    c.restore();
     G.preto(c, W, H, 0.9 * J(t, 89.6, 91.25, 0.25));
-    desenharLegenda(c, W, H, blocos, t, LEGENDA);
+    desenharLegenda(c, W, H, blocos, tv, LEGENDA);
   });
 }
 for (const f of FONTES) await carregarFonte(f.nome, f.url, f.peso);
 blocos = blocosDeLegenda(await (await fetch('../narracao/palavras.txt')).text(), DUR, LEGENDA);
-window.frame = (t) => cena(t);
+window.frame = (tv) => cena(T(tv), tv);
 window.READY = true;

@@ -16,8 +16,8 @@ export function blocosDeLegenda(txt, duracao, e = LEGENDA_PADRAO) {
 export function desenharLegenda(ctx, W, H, blocos, t, e = LEGENDA_PADRAO) {
   const c = blocos.find(k => t >= k.a - 0.02 && t < k.next); if (!c) return;
   const age = t - c.a; const s = age < 0.1 ? 0.85 + 0.15 * age / 0.1 : 1; const fs = Math.round(W * e.tamanho);
-  ctx.save(); ctx.translate(W / 2, H * e.altura); ctx.scale(s, s); ctx.font = `${e.peso} ${fs}px ${e.fonte}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const m = ctx.measureText(c.text).width; if (m > W * 0.9) ctx.scale(W * 0.9 / m, W * 0.9 / m);
+  ctx.save(); ctx.translate(W * (e.centroX ?? 0.5), H * e.altura); ctx.scale(s, s); ctx.font = `${e.peso} ${fs}px ${e.fonte}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const m = ctx.measureText(c.text).width; const max = W * (e.larguraMax ?? 0.9); if (m > max) ctx.scale(max / m, max / m);
   if (!e.contorno && !e.destaques) { ctx.shadowColor = e.sombra; ctx.shadowBlur = fs * 0.22; ctx.shadowOffsetY = fs * 0.07; ctx.fillStyle = e.cor; ctx.fillText(c.text, 0, 0); ctx.restore(); return; }
   const ws = c.text.split(' '), sp = ctx.measureText(' ').width, lw = ws.map(w => ctx.measureText(w).width); let x = -m / 2; ctx.textAlign = 'left'; ctx.lineJoin = 'round';
   const pos = ws.map((w, i) => { const p = x; x += lw[i] + sp; return p; });

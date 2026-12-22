@@ -8,9 +8,9 @@ function ret(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.ar
 export const janela = (t, a, b, d = 0.25) => Math.min(ease((t - a) / d), ease((b - t) / d));
 
 /* pílula no topo: "• UMA HISTÓRIA REAL · MÉXICO"; brilho 0..1 pisca a última palavra */
-export function pilula(ctx, W, H, partes, vis, brilho = 0) {
+export function pilula(ctx, W, H, partes, vis, brilho = 0, yTopo = 0.085) {
   if (vis <= 0) return; const s = W / 1080, fs = 30 * s; ctx.save(); ctx.globalAlpha = vis; ctx.font = `800 ${fs}px Poppins`;
-  const txt = partes.join(' · '); const tw = ctx.measureText(txt).width; const w = tw + 90 * s, h = 62 * s, x = (W - w) / 2, y = H * 0.085 - (1 - vis) * 20 * s;
+  const txt = partes.join(' · '); const tw = ctx.measureText(txt).width; const w = tw + 90 * s, h = 62 * s, x = (W - w) / 2, y = H * yTopo - (1 - vis) * 20 * s;
   ctx.fillStyle = 'rgba(12,20,34,0.82)'; ret(ctx, x, y, w, h, h / 2); ctx.fill(); ctx.lineWidth = 3 * s; ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.stroke();
   ctx.fillStyle = C.destaque; ctx.beginPath(); ctx.arc(x + 34 * s, y + h / 2, 8 * s, 0, 7); ctx.fill();
   ctx.textBaseline = 'middle'; let cx = x + 56 * s;
@@ -22,7 +22,7 @@ function mistura(a, b, u) { const p = (c) => [1, 3, 5].map(i => parseInt(c.slice
 /* crachá: linha pequena laranja (papel) + nome grande branco; entra deslizando da esquerda */
 export function cracha(ctx, W, H, papel, nome, vis, y = 0.2) {
   if (vis <= 0) return; const s = W / 1080; ctx.save(); ctx.font = `800 ${66 * s}px Poppins`; const nw = ctx.measureText(nome).width; ctx.font = `800 ${26 * s}px Poppins`; const pw = ctx.measureText(papel).width;
-  const w = Math.max(nw, pw) + 70 * s, h = 150 * s; const x = 60 * s - (1 - back(vis)) * (w + 80 * s), yy = H * y;
+  const w = Math.max(nw, pw + 54 * s) + 70 * s, h = 150 * s; const x = 60 * s - (1 - back(vis)) * (w + 80 * s), yy = H * y;
   ctx.globalAlpha = cl(vis * 2); ctx.fillStyle = C.crachaFundo; ret(ctx, x, yy, w, h, 14 * s); ctx.fill(); ctx.lineWidth = 5 * s; ctx.strokeStyle = C.destaque; ctx.stroke();
   ctx.fillStyle = C.destaque; ctx.fillRect(x + 30 * s, yy + 30 * s, 44 * s, 6 * s);
   ctx.textBaseline = 'alphabetic'; ctx.fillStyle = C.destaque; ctx.font = `800 ${26 * s}px Poppins`; ctx.fillText(papel, x + 84 * s, yy + 42 * s);
@@ -55,7 +55,7 @@ const pop = (vis) => 0.6 + 0.4 * back(vis);
 export function titulo(ctx, W, H, partes, vis, y = 0.17, tam = 92) {
   if (vis <= 0) return; const s = W / 1080, fs = tam * s; ctx.save(); ctx.globalAlpha = cl(vis * 2); ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.font = `800 ${fs}px Poppins`;
   const ws = partes.map(p => ctx.measureText(p[0]).width), tot = ws.reduce((a, b) => a + b, 0) + (partes.length - 1) * fs * 0.28;
-  ctx.translate(W / 2, H * y); ctx.scale(pop(vis), pop(vis)); let x = -tot / 2;
+  const cabe = Math.min(1, 900 * s / tot); ctx.translate(W / 2, H * y); ctx.scale(pop(vis) * cabe, pop(vis) * cabe); let x = -tot / 2;
   partes.forEach((p, i) => { texto(ctx, p[0], x, 0, fs, p[1] || '#ffffff'); x += ws[i] + fs * 0.28; }); ctx.restore();
 }
 /* relógio: ponteiro gira conforme 'giro' (voltas); texto embaixo */

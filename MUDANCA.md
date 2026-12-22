@@ -34,3 +34,10 @@ Vídeos maiores ficam só no PC, fora do git: `casos/pescador-cenote/saida/trech
 - `folha.py`: monta a folha de quadros com o tempo de cada quadro para revisão.
 - Antes e depois: o vídeo final fica só no PC (`C:\Trabalho\producao-ainda-vivo\final.mp4`, 66 MB). Comparação de qualidade em `lado_a_lado.mp4`, também fora do git.
 - Próximos vídeos: as três regras acima valem para qualquer caso com voz da ElevenLabs encaixada nos tempos do original.
+## 22/12: a narração manda no tempo (voz Nassif)
+
+- **O quê:** narração inteira regravada (Nassif, `eleven_v4_turbo`, velocidade 1.0, sem cortar, acelerar nem pôr pausa), com a chamada final "Segue o perfil pra não perder o próximo.". O vídeo passou de 117 s para 141,8 s.
+- **Tempo das cenas:** antes, `montar_voz.py` encurtava e acelerava a voz para caber nas cenas. Agora ele só junta as partes e gera `narracao/tempo.json`; `takes/filme.js` calcula o tempo da cena a partir do tempo da voz (cada começo e fim de frase puxa o mesmo ponto da cena) e `tempo_som.py` leva os efeitos junto.
+- **Área segura:** antes, palco centrado em (540, 960) e legenda em y 0,70; depois, palco com escala 0,91 centrado em x 505, legenda centrada em (478, 1440) com largura até 780.
+- **Núcleo:** `legenda.js` ganhou `centroX` e `larguraMax` (sem elas, nada muda); `render.mjs` aceita `enc=nvenc` (placa de vídeo); `navegador.mjs` espera mais o Chrome abrir com o PC cheio.
+- **Próximos vídeos:** gravar a voz primeiro e encaixar a cena nela.
