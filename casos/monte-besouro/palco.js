@@ -41,7 +41,7 @@ export function criarPalco() {
   const qSoma = new FullScreenQuad(mSoma), qFim = new FullScreenQuad(mFim);
   const out = document.createElement('canvas'); out.width = W; out.height = H; document.body.appendChild(out);
   const ctx = out.getContext('2d');
-  const camera = new THREE.PerspectiveCamera(32, W / H, 0.08, 400);
+  const camera = new THREE.PerspectiveCamera(32, W / H, 0.08, 2600);
   const dir = new THREE.Vector3(), up = new THREE.Vector3(), lado = new THREE.Vector3(), base = new THREE.Vector3();
 
   /* cena.montar(t) posiciona tudo e devolve a câmera {pos,alvo,up,fov,foco,lente}; cena.luzes(a,b) desloca as luzes */

@@ -3,13 +3,13 @@ import * as THREE from 'three';
 import { Malha, clamp, lerp, suave, fbm, ruido, calombo, cor } from './util.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
-const DENTE = cor('#91825a'), MARROM = cor('#4a2c09'), ESCURO = cor('#1d0f04'), OLIVA = cor('#443a0e'),  VENTRE = cor("#8c7244"), CREME = cor('#d2c293'), LAMINA = cor('#7a6c38'), PERNA = cor('#87501a');
+const DENTE = cor('#91825a'), MARROM = cor('#3d2406'), ESCURO = cor('#1d0f04'), OLIVA = cor('#443a0e'),  VENTRE = cor("#6f5838"), CREME = cor('#d2c293'), LAMINA = cor('#7a6c38'), PERNA = cor('#87501a');
 
-const CZ1 = cor('#5a574b'), CZ2 = cor('#a19d8b'), CZ3 = cor('#2b2620'), CZP = cor('#7c7667'), CZA = cor('#4c463c'), CZT = cor('#4d4338');
-const cinza = (x, f, h, claro = 1) => { const n = fbm(x * 5 + 3, f * 4 + 9), m = fbm(x * 17 + 40, f * 13), k = clamp(.10 + (n - .35) * .95 + h * .62 + (m - .5) * .55), e = suave(.42, .16, n + h * .3) * .65; return [0, 1, 2].map(i => claro * lerp(lerp(CZ1.getComponent(i), CZ2.getComponent(i), k), CZ3.getComponent(i), e)); };
+const CZ1 = cor('#5a5c52'), CZ2 = cor('#98968a'), CZ3 = cor('#33362f'), CZP = cor('#a39d90'), CZA = cor('#4c463c'), CZT = cor('#5a5147');
+const cinza = (x, f, h, claro = 1) => { const n = fbm(x * 5 + 3, f * 4 + 9), m = fbm(x * 17 + 40, f * 13), k = clamp(.85 * suave(.50, .60, fbm(x * 9 + 11, f * 12 + 2)) * (.6 + .8 * m) + h * .18), e = suave(.50, .30, n) * .8; return [0, 1, 2].map(i => claro * lerp(lerp(CZ1.getComponent(i), CZ2.getComponent(i), k), CZ3.getComponent(i), e)); };
 if (!THREE.Color.prototype.getComponent) THREE.Color.prototype.getComponent = function (i) { return i === 0 ? this.r : i === 1 ? this.g : this.b; };
 /* a aspereza anda de trás para a frente: a = quanto já andou, p = lugar no corpo (0 atrás, 1 na cara) */
-const avanca = (a, p) => suave(0, .30, a * 1.30 - p);
+const avanca = (a, p) => suave(0, .55, a * 1.15 - p * .60);
 
 /* mapa de rachaduras (branco com riscos em zigue-zague) e grão de couro para a casca áspera */
 const telaDe = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); return c; };
@@ -34,18 +34,18 @@ function madeira(out, x, f, claro = 1) {
 }
 
 /* ---- uma metade da casca (lado = +1 ou -1). dentes: 0 = emenda reta, 1 = recorte de quebra-cabeça ---- */
-const NU = 300, NV = 44, NT = 6;
+const NU = 300, NV = 44, NT = 7;
 export class MeiaCasca {
   constructor(lado, mat) {
     this.lado = lado; this.k = '';
     const inv = lado < 0;
-    this.m = new Malha([{ nu: NU, nv: NV, inv }, { nu: NU, nv: NV, inv: !inv }, { nu: NU, nv: 13, inv: !inv }, { nu: NU, nv: 7, inv }, { nu: 7, nv: NV, inv }]);
+    this.m = new Malha([{ nu: NU, nv: NV, inv }, { nu: NU, nv: NV, inv: !inv }, { nu: NU, nv: 13, inv: !inv }, { nu: NU, nv: 9, inv }, { nu: 7, nv: NV, inv }]);
     comUV(this.m); this.mesh = new THREE.Mesh(this.m.geo, mat || verniz()); this.mesh.castShadow = this.mesh.receiveShadow = true; this.mesh.frustumCulled = false;
   }
   /* W,H,L = meia largura, altura, comprimento; T = espessura; xf = frente; borda = ângulo da borda lateral */
-  forma({ W, H, L, T, xf = .12, borda = 1.62, dentes = 0, creme = 0, laminas = 3, claro = 1, caixa = N_PERFIL, aspera = 0, trinca = 0, aba = 0 }) {
+  forma({ W, H, L, T, xf = .12, borda = 1.62, dentes = 0, creme = 0, laminas = 3, claro = 1, caixa = N_PERFIL, aspera = 0, trinca = 0, aba = 0, leque = 0, plano = N_PERFIL, anel = 0 }) {
     const mp = this.mesh.material, tx = trinca > .02 ? TRINCAS[Math.min(2, Math.floor(trinca * 2.99))] : BRANCO; if (mp.map !== tx) mp.map = tx;
-    const chave = [W, H, L, T, xf, borda, dentes, creme, laminas, claro, caixa, aspera, aba].map(v => v.toFixed(4)).join(); if (chave === this.k) return; this.k = chave;
+    const chave = [W, H, L, T, xf, borda, dentes, creme, laminas, claro, caixa, aspera, aba, leque, plano, anel].map(v => v.toFixed(4)).join(); if (chave === this.k) return; this.k = chave;
     const { m, lado } = this; const c = { r: 0, g: 0, b: 0 };
     if (aspera > 0 && !this.cal) { this.cal = new Float32Array(NU * NV); this.cz = new Float32Array(NU * NV * 3); for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) { const q = i / (NU - 1), u = q < .82 ? q * 1.06 : .8692 + (1 - .8692) * Math.sin((q - .82) / .18 * Math.PI / 2), pf = perfil(S0 + (1 - S0) * u), an = Math.pow(j / (NV - 1), 1.7) * 1.62, X = u * 1.9, Y = an * .72 * (.12 + .88 * pf) + (1 - pf) * .5, h = calombo(X * 6.4 + 20 * lado, Y * 6.4 + 50), k = i * NV + j; this.cal[k] = h + .38 * calombo(X * 14 + 9, Y * 14 + 20 * lado) + .10 * (fbm(X * 17, Y * 17) - .5); this.cz.set(cinza(X + 3 * lado, Y * 1.4, h), k * 3); } }
     const A = .084 * dentes, B = .42 * dentes;
@@ -57,24 +57,25 @@ export class MeiaCasca {
       const vinco = Math.exp(-Math.pow(sn / .30, 2)) * jan * dentes;
       for (let j = 0; j < NV; j++) {
         const v = j / (NV - 1), vv = Math.pow(v, 1.7);
-        const uu = clamp(u + du * (1 - suave(0, .30, vv))), s = S0 + (1 - S0) * uu, p = perfil(s), pH = perfil(s, caixa); let x = xf - L * uu;
+        const uu = clamp(u + du * (1 - suave(0, .30, vv))), s = S0 + (1 - S0) * uu, p = perfil(s, plano), pH = perfil(s, caixa); let x = xf - L * uu;
         const fe = Math.asin(clamp(ez / (W * Math.max(p, .25)), -.9, .9)), f = lerp(fe, lado * borda, vv), d = Math.abs(f - fe);
-        const sulco = 1 - vinco * .055 * suave(.0, .10, d) * (1 - suave(.16, .52, d)) + dentes * jan * .020 * (1 - suave(0, .30, d)) * (1 - vinco);
+        const sulco = 1 - vinco * (.040 + .06 * aspera) * suave(.0, .10, d) * (1 - suave(.16, .52, d)) + dentes * jan * (.020 + .045 * aspera) * (1 - suave(0, .30, d)) * (1 - vinco);
         // borda lateral desce reta, para uma casca vestir a outra sem atravessar
-        const cf = Math.cos(f), sf = Math.sin(f), canto = .17 * sf * sf * Math.pow(1 - uu, 3); x -= canto; const ka = aspera > 0 ? avanca(aspera, .62 * (1 - u)) : 0, ko = i * NV + j, inch = ka ? 1 + ka * .135 * this.cal[ko] * suave(.02, .16, d) * (1 - suave(.93, 1, u)) * (1 - .75 * suave(.75, 1, v)) : 1; const y = H * pH * cf * sulco * inch, z = W * p * sf * sulco * inch;
+        const cf = Math.cos(f), sf = Math.sin(f), canto = .17 * sf * sf * Math.pow(1 - uu, 3); x -= canto; const ka = aspera > 0 ? avanca(aspera, .62 * (1 - u)) : 0, ko = i * NV + j, inch = ka ? 1 + ka * .085 * this.cal[ko] * suave(.02, .16, d) * (1 - suave(.93, 1, u)) * (1 - .75 * suave(.75, 1, v)) : 1; const y = H * pH * cf * sulco * inch, z = W * p * sf * sulco * inch;
         madeira(c, x, Math.abs(f) + lado * .3 + 2, claro * (1 - .74 * suave(.45, 1.45, Math.abs(f))));
         if (ka) { const cl = 1 - .62 * suave(.75, 1.5, Math.abs(f)); c.r = lerp(c.r, this.cz[ko * 3] * cl, ka); c.g = lerp(c.g, this.cz[ko * 3 + 1] * cl, ka); c.b = lerp(c.b, this.cz[ko * 3 + 2] * cl, ka); }
-        const kc = creme * (1 - suave(.07, .20, d * Math.max(p, .3) * W / .7)) * suave(0, .03, u) , kv = vinco * suave(.08, .14, d) * (1 - suave(.22, .48, d)) * .45;
+        const kc = creme * (1 - suave(.07, .20, d * Math.max(p, .3) * W / .7)) * suave(0, .03, u) , kv = vinco * suave(.08, .14, d) * (1 - suave(.22, .48, d)) * .26;
+        if (anel > 0 && uu > .955) { const an = Math.floor((uu - .955) / .045 * 6.99), L0 = an % 2 ? CREME : LAMINA, k = anel * suave(.955, .962, uu) * .8; c.r = lerp(c.r, L0.r * .62, k); c.g = lerp(c.g, L0.g * .60, k); c.b = lerp(c.b, L0.b * .52, k); }
         const em = lerp(.40 + .60 * suave(.004, .020, d), .30 + .70 * suave(.004, .015, d), dentes);
         const r = em * lerp(c.r * (1 - kv), DENTE.r, kc), g = em * lerp(c.g * (1 - kv), DENTE.g, kc), b = em * lerp(c.b * (1 - kv), DENTE.b, kc);
         m.p(0, i, j, x, y, z, r, g, b);
-        const pi = perfil(S0 + (1 - S0) * uu * (1 - T * .4)), piH = perfil(S0 + (1 - S0) * uu * (1 - T * .4), caixa), ki = 1 - T / Math.max(H * .9, .01);
+        const pi = perfil(S0 + (1 - S0) * uu * (1 - T * .4), plano), piH = perfil(S0 + (1 - S0) * uu * (1 - T * .4), caixa), ki = 1 - T / Math.max(H * .9, .01);
         const xi = xf - canto - L * uu * (1 - T * .55), yi = H * piH * cf * ki * (p < .3 ? p / .3 * .3 + .7 : 1), zi = Math.min(Math.abs(W * p * sf * sulco), Math.abs(W * pi * sf) * ki) * Math.sign(sf);
         m.p(1, i, j, xi, Math.min(yi, y * (1 - T * .5) + .0), zi, ESCURO.r, ESCURO.g, ESCURO.b);
         if (j === 0) for (let w = 0; w < 13; w++) { const kw = w / 12, par = Math.floor(kw * laminas * 2 + .001) % 2, l = par ? LAMINA : DENTE; const y1 = Math.min(yi, y * (1 - T * .5));
           m.p(2, i, w, lerp(x, xi, kw), lerp(y, y1, kw), lerp(z, z, kw), l.r * (creme * .75 + .25), l.g * (creme * .75 + .25), l.b * (creme * .75 + .25)); }
-        if (j === NV - 1) for (let w = 0; w < 7; w++) { const kw = w / 6, l0 = w % 3 === 1 ? LAMINA : CREME, l = ka ? l0.clone().lerp(CZ1, .72 * ka) : l0; m.p(3, i, w, lerp(x, xi, kw * .30), y - T * .26 * kw * Math.min(1, p * 1.4), lerp(z, zi, kw * .28), lerp(l.r * .62, MARROM.r * 1.5, aba), lerp(l.g * .58, MARROM.g * 1.5, aba), lerp(l.b * .50, MARROM.b * 1.5, aba)); }
-        if (i === 0) for (let w = 0; w < 7; w++) { const kw = w / 6, l0 = w % 3 === 2 ? LAMINA : CREME, l = ka ? l0.clone().lerp(CZ1, .55 * ka) : l0; m.p(4, w, j, lerp(x, xi, kw), lerp(y, Math.min(yi, y * (1 - T * .5)), kw), lerp(z, zi, kw), l.r, l.g, l.b); }
+        if (j === NV - 1) for (let w = 0; w < 9; w++) { const kw = w / 8, l0 = w % 3 === 1 ? LAMINA : CREME, l = ka ? l0.clone().lerp(CZ1, .72 * ka) : l0; m.p(3, i, w, lerp(x, xi, kw * lerp(.30, 1, leque)), y - T * lerp(.26, .10, leque) * kw * Math.min(1, p * 1.4), lerp(z, zi, kw * lerp(.28, 1, leque)), ...(leque > 0 ? (w % 2 ? [LAMINA.r * .8, LAMINA.g * .85, LAMINA.b * .8] : [CREME.r * .8, CREME.g * .78, CREME.b * .7]) : [lerp(l.r * .62, MARROM.r * 1.5, aba), lerp(l.g * .58, MARROM.g * 1.5, aba), lerp(l.b * .50, MARROM.b * 1.5, aba)])); }
+        if (i === 0) for (let w = 0; w < 7; w++) { const kw = w / 6, l0 = w % 3 === 2 ? LAMINA : CREME, l = ka ? l0.clone().lerp(CZ1, .96 * ka) : l0; m.p(4, w, j, lerp(x, xi, kw), lerp(y, Math.min(yi, y * (1 - T * .5)), kw), lerp(z, zi, kw), l.r, l.g, l.b); }
       }
     }
     m.pronto();
@@ -164,7 +165,7 @@ export function criarBesouro() {
   // olhos
   const branco = new THREE.MeshPhysicalMaterial({ color: '#f4f4f0', roughness: .25, clearcoat: 1, clearcoatRoughness: .08, envMapIntensity: .5 });
   const olhos = [1, -1].map(s => {
-    const g = new THREE.Group(); g.position.set(.10, .085, s * .262); cabeca.add(g); const R = .125;
+    const g = new THREE.Group(); g.position.set(.115, .080, s * .258); cabeca.add(g); const R = .142;
     const o = new THREE.Mesh(new THREE.SphereGeometry(R, 40, 30), branco); o.castShadow = true; g.add(o);
     const olhar = new THREE.Group(); g.add(olhar);
     const calota = (a, k, c, ru) => { const m = new THREE.Mesh(new THREE.SphereGeometry(R * k, 36, 14, 0, Math.PI * 2, 0, a).rotateZ(-Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: c, roughness: ru, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: .4 })); olhar.add(m); return m; };
@@ -178,11 +179,11 @@ export function criarBesouro() {
   // antenas: contas em fila
   const nA = 15, matA = new THREE.MeshPhysicalMaterial({ color: '#241207', roughness: .4, clearcoat: .8, envMapIntensity: .5 });
   const antenas = [1, -1].map(s => { const inst = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 10), matA, nA); inst.castShadow = true; inst.frustumCulled = false; cabeca.add(inst); return { inst, s }; });
-  for (const s of [1, -1]) { const so = new THREE.Mesh(new THREE.SphereGeometry(.034, 16, 12), matA); so.position.set(.172, .112, s * .083); so.castShadow = true; cabeca.add(so); }
+  for (const s of [1, -1]) { const so = new THREE.Mesh(new THREE.SphereGeometry(.030, 16, 12), matA); so.position.set(.262, -.010, s * .125); so.castShadow = true; cabeca.add(so); }
   // cascas: a de verdade (duas metades) e as duas camadas que descem
   const metades = [1, -1].map(s => { const g = new THREE.Group(), c = new MeiaCasca(s); g.add(c.mesh); corpo.add(g); return { g, c, s }; });
   const camadas = [0, 1, 2].map(() => { const g = new THREE.Group(), h = [1, -1].map(s => { const c = new MeiaCasca(s); g.add(c.mesh); return c; }); corpo.add(g); return { g, h }; });
-  const asas = [1, -1].map(s => { const a = asa(), g = new THREE.Group(); a.scale.z = s; g.add(a); g.position.set(-.05, .46, s * .14); corpo.add(g); return { g, s }; });
+  const asas = [1, -1].map(s => { const a = asa(), g = new THREE.Group(); a.scale.z = s; g.add(a); g.position.set(-.05, .36, s * .18); corpo.add(g); return { g, s }; });
   const mp = pele(), pernas = []; for (const s of [1, -1]) for (let i = 0; i < 3; i++) { const p = new Perna(mp, s, i); raiz.add(p.g); pernas.push(p); }
   const MV = [mat, ...metades.map(m => m.c.mesh.material)], palps = olhos.map(o => o.palp.children[0].material), c0 = { perna: cor(PERNA), ant: cor('#241207'), palp: cor('#2c1706') }; let vest = -1;
   function vestir(a) { if (a === vest) return; vest = a; for (const m of MV) { m.clearcoat = 1 - .90 * a; m.clearcoatRoughness = .17 + .4 * a; m.roughness = .48 + .30 * a; m.bumpScale = 2.2 * a; } torax.geometry.userData.aspera(a); cranio.geometry.userData.aspera(a); const k = avanca(a, .45); mp.color.copy(c0.perna).lerp(CZP, k); mp.clearcoat = .8 - .65 * k; matA.color.copy(c0.ant).lerp(CZA, avanca(a, .95)); for (const p of palps) { p.color.copy(c0.palp).lerp(CZT, avanca(a, .9)); p.clearcoat = 1 - .8 * a; } }
@@ -193,20 +194,19 @@ export function criarBesouro() {
     const asp = e.aspera || 0, cha = e.chato || 0, ced = e.cede || 0; vestir(asp);
     corpo.position.set(e.x, e.y + ALTURA + e.sobe, e.z || 0); corpo.rotation.set(e.rola || 0, e.giro || 0, e.inclina || 0, 'YZX');
     cabeca.rotation.set(0, e.cabY || 0, e.cabZ || 0); const g = e.grossa;
-    torax.scale.set(1 + .05 * g + .10 * cha, (1 + .28 * g) * (1 - .10 * cha) * (1 - .20 * ced), (1 + .66 * g) * (1 - .22 * cha) * (1 + .05 * ced)); torax.position.y = .02 + .075 * g; barriga.scale.set((1 + .345 * g) * (1 + .16 * cha), (1 + .52 * g) * (1 - .16 * cha) * (1 - .28 * ced), (1 + 1.21 * g) * (1 - .27 * cha)); barriga.position.y = .06 * g - .15 * (e.virado || 0); cabeca.scale.set(1 + .15 * g, 1 + .15 * g, (1 + .26 * g) * (1 - .10 * cha)); cabeca.position.x = .62 + .03 * g + .035 * cha;
+    torax.scale.set(1 + .05 * g + .10 * cha, (1 + .28 * g) * (1 - .10 * cha) * (1 - .20 * ced), (1 + .66 * g) * (1 - .22 * cha) * (1 + .05 * ced)); torax.position.y = .02 + .075 * g; barriga.scale.set((1 + .345 * g) * (1 + .16 * cha) * (1 + .075 * (e.virado || 0)), (1 + .52 * g) * (1 - .16 * cha) * (1 - .28 * ced), (1 + 1.21 * g) * (1 - .27 * cha)); barriga.position.y = .06 * g - .15 * (e.virado || 0); cabeca.scale.set(1 + .08 * g, 1 + .08 * g, (1 + .12 * g) * (1 - .06 * cha)); cabeca.position.x = .62 + .03 * g + .035 * cha;
     // cascas
     const w = lerp(lerp(FINA.W, GROSSA.W, g), FERRO.W, cha) * (1 + .07 * ced), h = lerp(lerp(FINA.H, GROSSA.H, g), FERRO.H, cha) * (1 - .30 * ced) * (1 - .14 * (e.virado || 0)), L = lerp(lerp(FINA.L, GROSSA.L, g), FERRO.L, cha) * (1 + .03 * ced), T = lerp(FINA.T, GROSSA.T, g);
     for (const m of metades) {
-      m.c.forma({ W: w, H: h, L, T, dentes: e.dentes, creme: e.creme, laminas: 3, caixa: lerp(2.2, 2.75, g) + .5 * cha, aspera: asp, trinca: e.trinca || 0, aba: Math.round((e.virado || 0) * 8) / 8 });
+      m.c.forma({ W: w, H: h, L, T, dentes: e.dentes, creme: e.creme, laminas: 3, caixa: lerp(2.2, 2.9, g) + .5 * cha, plano: lerp(2.2, 2.5, g) + .5 * cha, anel: Math.round(.8 * g * (1 - asp) * 20) / 20, aspera: asp, trinca: e.trinca || 0, aba: Math.round((e.virado || 0) * 8) / 8 });
       const ab = e.abre; m.g.position.set(.12 + (e.vao ? -.02 * Math.min(1, e.vao * 6) : 0), h * .55 * (ab > 0 ? 1 : 0), m.s * (e.vao + .05 * ab));
       const rc = (e.racha || 0) + .10 * ced * (e.solta ?? 0); if (rc > 0) { m.g.position.y += w * Math.sin(rc); m.g.position.z += m.s * w * (1 - Math.cos(rc)); }
       m.g.rotation.set(-m.s * ab * .42 + m.s * rc, m.s * ab * .50, -ab * .30, 'YZX'); m.c.mesh.position.set(-.12, ab > 0 ? -h * .55 : 0, 0);
     }
-    camadas.forEach((c, i) => {
-      const q = e.camadas[i]; c.g.visible = !!q.v; if (!q.v) return;
-      const k = (i + 1) / 3 * (.04 + .96 * (q.k ?? 1)), wi = lerp(FINA.W, GROSSA.W, k), hi = lerp(FINA.H, GROSSA.H, k), Li = lerp(FINA.L, GROSSA.L, k);
-      for (const m of c.h) m.forma({ W: wi, H: hi, L: Li, T: .07, borda: 1.62 - .07 * (i + 1) * (1 - g), laminas: 3, creme: .0, caixa: lerp(2.2, 2.75, k) });
-      c.g.position.set(.12, q.a * .30, 0); c.g.rotation.z = -q.a * .50; c.h.forEach(m => m.mesh.position.set(-.12, 0, 0));
+    camadas.forEach((c, i) => { // uma tampa só: dobradiça na frente, traseira levanta e mostra as lâminas
+      const q = i ? null : e.tampa; c.g.visible = !!q; if (!q) return; const k = q.k, wi = lerp(FINA.W * 1.04, GROSSA.W, k), hi = lerp(FINA.H * 1.05, GROSSA.H * 1.02, k), Li = lerp(FINA.L * 1.03, GROSSA.L, k);
+      for (const m of c.h) m.forma({ W: wi, H: hi, L: Li, T: lerp(.06, .24, q.t), borda: 1.55, laminas: 3, creme: 0, caixa: lerp(2.2, 2.9, k), plano: lerp(2.2, 2.5, k), leque: 1, anel: q.t });
+      c.g.position.set(.10, .02 + .10 * q.a, 0); c.g.rotation.z = -q.a; c.h.forEach(m => m.mesh.position.set(-.12, 0, 0));
     });
     // olhos
     for (const o of olhos) { o.g.scale.y = e.olhoAlt || 1;
@@ -215,12 +215,12 @@ export function criarBesouro() {
       o.palp.rotation.set(0, -o.s * .75, lerp(0, .78 + (e.susto || 0) * .35, aberto), 'YZX'); o.br.visible = aberto > .55; o.baixo.rotation.set(0, -o.s * .75, lerp(0, -1.45, aberto), 'YZX');
     }
     for (const a of antenas) for (let k = 0; k < nA; k++) {
-      const q = (k + .5) / nA, o = e.ant || 0, b = q * (1 - .20 * clamp(o)), y = .115 + .34 * Math.sin(q * 1.5) * (1 + .7 * o) - .10 * q * q, z = a.s * (.085 + .38 * q * (1 + .25 * o) + .035 * Math.sin(e.tempo * 5 + q * 3 + a.s) * q), xx = .175 + b * .66;
-      P.set(xx, y + .03 * Math.sin(e.tempo * 6.3 + q * 2.6 + a.s * 2) * q, z); const r = lerp(.0175, .0125, q); S.set(.031, r, r);
-      Q.setFromUnitVectors(V(1, 0, 0), V(.66, .51 * Math.cos(q * 1.5) * (1 + .7 * o) - .2 * q, a.s * .38).normalize()); M4.compose(P, Q, S); a.inst.setMatrixAt(k, M4);
+      const q = (k + .5) / nA, o = e.ant || 0, b = q * (1 - .20 * clamp(o)), y = -.010 + .16 * Math.sin(q * 2.0) * (.6 + 1.2 * o) - .03 * q, z = a.s * (.125 + .40 * q * (1 + .15 * o) + .035 * Math.sin(e.tempo * 5 + q * 3 + a.s) * q), xx = .262 + b * .86;
+      P.set(xx, y + .03 * Math.sin(e.tempo * 6.3 + q * 2.6 + a.s * 2) * q, z); const r = lerp(.0175, .0125, q); S.set(.036, r, r);
+      Q.setFromUnitVectors(V(1, 0, 0), V(.86, .32 * Math.cos(q * 2.0) * (.6 + 1.2 * o) - .03, a.s * .40).normalize()); M4.compose(P, Q, S); a.inst.setMatrixAt(k, M4);
     }
     antenas.forEach(a => { a.inst.instanceMatrix.needsUpdate = true; });
-    for (const a of asas) { const v = e.asa || 0; a.g.visible = v > .02; a.g.scale.setScalar(Math.max(.02, v)); a.g.rotation.set(-a.s * ((e.bate || 0) + .85 * v), a.s * lerp(.1, 1.12, v), -.22, 'XYZ'); }
+    for (const a of asas) { const v = e.asa || 0; a.g.visible = v > .02; a.g.scale.setScalar(Math.max(.02, v)); a.g.rotation.set(-a.s * ((e.bate || 0) + .22 * v), a.s * lerp(.1, 1.12, v), -.22, 'XYZ'); }
     // pernas
     corpo.updateMatrixWorld(true); const inv = 1 / (raiz.scale.y || 1);
     for (const p of pernas) {
