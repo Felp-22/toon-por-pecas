@@ -48,3 +48,9 @@ Vídeos maiores ficam só no PC, fora do git: `casos/pescador-cenote/saida/trech
 - **Cena:** sem lanterna apagando; três moradores no lugar da ideia de "mãe"; bolsa sem peixes.
 - `montar_voz.py` liga cada frase nova à antiga e suaviza saltos de cena. `mixar.py` acerta -14 LUFS no arquivo estéreo e mede a folga dos efeitos contra a voz já limitada.
 - Próximos vídeos: conferir os fatos antes de gravar.
+
+## 22/12: parte 2 (caso `pescador-cenote-parte2`)
+
+- **O quê:** vídeo novo da continuação, com o mesmo mundo e personagens (importa `pecas.js`, `graficos.js` e `estilo.js` da parte 1); as cenas saem direto dos tempos da narração. Na parte 1 saiu o cabo-guia laranja.
+- **Por quê:** roteiro aprovado pelo Orquestrador, com fonte em cada fato; o texto final não fala em cabo.
+- **Próximos vídeos:** uma continuação pode ser feita só com um `filme.js` novo, sem redesenhar o mundo.

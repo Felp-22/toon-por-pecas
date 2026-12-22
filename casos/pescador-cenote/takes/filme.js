@@ -197,7 +197,7 @@ function cena(t, tv) {
   { const tj = 67.9, tau = t - tj; gustSup.visible = t >= 62.6 && t < tj + 0.38; const u = seg(t, 62.7, 64.0);
     if (tau < 0) { gustSup.position.set(lerp(11, 5.05, u), 0, 6.1); gustSup.rotation.z = 0; gustSup.userData.pose({ t, andar: u > 0 && u < 1 ? 1 : 0, dir: -1, mascara: seg(t, 65.3, 65.6), olhar: t < 65.2 ? [1, 0] : [0.8, -0.5], agacha: Math.max(J(t, 66.9, 67.5, 0.15), seg(t, 67.6, 67.9)), bracoE: 0 }); }
     else { gustSup.position.set(5.05 - 1.75 * clamp(tau / 0.38), 5.0 * tau - 39 * tau * tau / 2, 6.1); gustSup.rotation.z = 0.55 * clamp(tau / 0.3); gustSup.userData.pose({ t, dir: -1, mascara: 1 }); } }
-  estaca.visible = t >= 66.95; cabo.userData.progresso(caboU(t));
+  estaca.visible = false; cabo.userData.progresso(0); cabo.visible = false;   // sem cabo-guia (texto final)
   /* Gust na água */
   { let P = null; if (t >= 68.3 && t < 83.1) P = G1; else if (t >= 83.1 && t < 85.0) P = GV; else if (t >= 87 && t < 112.4 + 5) P = G2;
     gust.visible = !!P; luzG.visible = false; lampG.visible = false;

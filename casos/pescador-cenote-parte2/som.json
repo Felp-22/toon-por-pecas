@@ -1,0 +1,183 @@
+{
+ "trilha_rel": -21,
+ "silencios_trilha": [
+  [
+   3.3,
+   3.7
+  ],
+  [
+   43.33,
+   43.68
+  ]
+ ],
+ "efeitos": [
+  {
+   "arq": "ambiente_gruta",
+   "t": 0,
+   "rel": -25,
+   "dur": 20.16,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "gota_caverna",
+   "t": 0.6,
+   "rel": -17
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 3.6,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "gota_caverna",
+   "t": 12.0,
+   "rel": -17
+  },
+  {
+   "arq": "mergulho",
+   "t": 15.36,
+   "rel": -17
+  },
+  {
+   "arq": "bolhas",
+   "t": 16.36,
+   "rel": -17
+  },
+  {
+   "arq": "ambiente_subaquatico",
+   "t": 20.16,
+   "rel": -23,
+   "dur": 3.6,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "nado_rapido",
+   "t": 20.36,
+   "rel": -17
+  },
+  {
+   "arq": "respiracao_emergir",
+   "t": 23.66,
+   "rel": -17
+  },
+  {
+   "arq": "ambiente_gruta",
+   "t": 24.42,
+   "rel": -25,
+   "dur": 38.62,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "gota_caverna",
+   "t": 25.72,
+   "rel": -17
+  },
+  {
+   "arq": "grilos_noite",
+   "t": 27.12,
+   "rel": -24,
+   "dur": 4.16,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "gota_caverna",
+   "t": 32.84,
+   "rel": -17
+  },
+  {
+   "arq": "tique_taque",
+   "t": 40.56,
+   "rel": -20,
+   "dur": 3.92,
+   "sai": 0.3
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 43.68,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "bolhas",
+   "t": 47.34,
+   "rel": -17
+  },
+  {
+   "arq": "bolhas",
+   "t": 48.34,
+   "rel": -17
+  },
+  {
+   "arq": "respiracao_emergir",
+   "t": 51.92,
+   "rel": -17
+  },
+  {
+   "arq": "passos_terra",
+   "t": 54.0,
+   "rel": -20,
+   "dur": 1.6,
+   "sai": 0.3
+  },
+  {
+   "arq": "passos_terra",
+   "t": 56.4,
+   "rel": -20,
+   "dur": 1.8,
+   "sai": 0.3
+  },
+  {
+   "arq": "bolhas",
+   "t": 59.44,
+   "rel": -17
+  },
+  {
+   "arq": "mergulho",
+   "t": 63.04,
+   "rel": -17
+  },
+  {
+   "arq": "ambiente_subaquatico",
+   "t": 63.04,
+   "rel": -23,
+   "dur": 3.34,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "nado_lento",
+   "t": 63.34,
+   "rel": -20,
+   "dur": 2.6,
+   "sai": 0.4
+  },
+  {
+   "arq": "ambiente_mata",
+   "t": 66.34,
+   "rel": -24,
+   "dur": 3.62,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "passos_terra",
+   "t": 67.24,
+   "rel": -20,
+   "dur": 1.5,
+   "sai": 0.3
+  },
+  {
+   "arq": "ambiente_mata",
+   "t": 74.1,
+   "rel": -25,
+   "dur": 9.34,
+   "entra": 0.3,
+   "sai": 0.4
+  }
+ ]
+}
