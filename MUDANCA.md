@@ -42,3 +42,4 @@ Os outros 4 vídeos do perfil reaproveitam homem, cadeira, sala, relógio, medid
 - **Vidro em perspectiva (`palco_tanque.js`).** Um vidro visto de lado seria só um risco. A divisória foi desenhada como faixa inclinada, e tudo que acontece nela (brilho, trinca, buraco) passa por uma função só, `noVidro`.
 - **Água como função do tempo:** `nivE(t)` e `nivD(t)` dizem a altura de cada lado. Antes, cada plano teria o seu nível; assim, a água nunca pula entre cortes.
 - **Peixes com casa fixa (`CASA`):** dá para contar cinco e notar que falta justamente a de nadadeira torta.
+- **Final renderizado em 1080x1920 a partir do commit df696b8,** em 4 pedaços, depois de uma rodada de correção. O que mudou nela: a contagem dos peixes cabe num quadro só, a câmera de "entre as pernas" fica nas canelas, a roda da mesa virou roda de carroça com correias.
