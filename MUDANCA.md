@@ -33,3 +33,6 @@ Os outros 4 vídeos do perfil reaproveitam homem, cadeira, sala, relógio, medid
 - **Peças antigas com parâmetro novo, mesmo desenho por padrão:** colmeia amassada e pendurada (`mesa.js`), mão com outra manga e boca que fala de dentes cerrados (`pecas.js`).
 - **`comuns.js`:** sala com teto mais alto, luz de dia, tarde e noite, desenhar preso à cabeça, fala, roda de madeira.
 - **Caso novo `colmeia-2d`.** Cada abelha pousada tem hora, lugar e caminhada próprios, em vez de um enxame sorteado: por isso dá para dizer "todas olham" e "elas recuam".
+
+## Vídeo 2: final da colmeia (23/12)
+- **A colmeia venceu a votação e foi renderizada em 1080x1920 a partir do commit 2bf8d43,** em 4 pedaços. Nenhum desenho mudou desde a prévia revisada.
