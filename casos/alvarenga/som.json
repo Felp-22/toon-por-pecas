@@ -1,0 +1,116 @@
+{
+ "trilha_rel": -21,
+ "silencios_trilha": [
+  [
+   52.74,
+   53.04
+  ],
+  [
+   61.56,
+   61.76
+  ]
+ ],
+ "efeitos": [
+  {
+   "arq": "riacho",
+   "t": 0,
+   "rel": -24,
+   "dur": 18.24,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "onda_tempestade",
+   "t": 18.24,
+   "rel": -16
+  },
+  {
+   "arq": "trovao",
+   "t": 19.14,
+   "rel": -18
+  },
+  {
+   "arq": "raspao_rocha",
+   "t": 20.26,
+   "rel": -20
+  },
+  {
+   "arq": "clique_lanterna",
+   "t": 22.84,
+   "rel": -17
+  },
+  {
+   "arq": "bolhas",
+   "t": 40.32,
+   "rel": -17
+  },
+  {
+   "arq": "mergulho",
+   "t": 38.32,
+   "rel": -19
+  },
+  {
+   "arq": "riacho",
+   "t": 32.16,
+   "rel": -24,
+   "dur": 10.72,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "onda_tempestade",
+   "t": 42.88,
+   "rel": -20
+  },
+  {
+   "arq": "grilos_noite",
+   "t": 53.04,
+   "rel": -24,
+   "dur": 6.12,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "casco_metal",
+   "t": 59.56,
+   "rel": -17
+  },
+  {
+   "arq": "grilos_noite",
+   "t": 62.96,
+   "rel": -24,
+   "dur": 3.16,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "nado_rapido",
+   "t": 69.82,
+   "rel": -20
+  },
+  {
+   "arq": "mergulho",
+   "t": 69.72,
+   "rel": -17
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 79.67,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "carimbo",
+   "t": 84.62,
+   "rel": -17
+  },
+  {
+   "arq": "riacho",
+   "t": 88.56,
+   "rel": -24,
+   "dur": 3.2,
+   "entra": 0.3,
+   "sai": 0.4
+  }
+ ]
+}

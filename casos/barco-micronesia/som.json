@@ -1,0 +1,92 @@
+{
+ "trilha_rel": -21,
+ "silencios_trilha": [
+  [
+   39.74,
+   40.44
+  ],
+  [
+   70.5,
+   70.8
+  ]
+ ],
+ "efeitos": [
+  {
+   "arq": "riacho",
+   "t": 0,
+   "rel": -24,
+   "dur": 20.4,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 6.3,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "onda_tempestade",
+   "t": 20.6,
+   "rel": -16
+  },
+  {
+   "arq": "trovao",
+   "t": 21.6,
+   "rel": -18
+  },
+  {
+   "arq": "onda_tempestade",
+   "t": 24.64,
+   "rel": -18
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 18.92,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "tique_taque",
+   "t": 37.6,
+   "rel": -20,
+   "dur": 1.8,
+   "sai": 0.3
+  },
+  {
+   "arq": "carimbo",
+   "t": 42.56,
+   "rel": -17
+  },
+  {
+   "arq": "grilos_noite",
+   "t": 44.56,
+   "rel": -24,
+   "dur": 2.4,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "riacho",
+   "t": 47.12,
+   "rel": -24,
+   "dur": 15.92,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 57.56,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "riacho",
+   "t": 75.84,
+   "rel": -24,
+   "dur": 7.28,
+   "entra": 0.3,
+   "sai": 0.4
+  }
+ ]
+}
