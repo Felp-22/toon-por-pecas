@@ -8,6 +8,12 @@
 - **Servidor interno no render (`filmar.mjs`).** Usa porta livre automática; a raiz é o repositório, então nada fora dele pode ser lido. A opção `lidos=` grava a lista de arquivos usados.
 - **Núcleo, papéis e documentos do método: não mudaram.** Uma peça só vai para o núcleo depois de servir a uma segunda história [I-15].
 
+## Vídeo inteiro e dois idiomas (22/12, noite)
+- **O texto saiu do desenho.** Antes, `'MINUTO 10'` estava dentro do código; agora é `TX.minuto10`, lido de `idiomas/pt.json` ou `de.json`.
+- **A ação segue a palavra.** Antes: "em 28,54 s o lacre bate". Agora: o lacre bate no marco `teve`; em alemão, o mesmo marco aponta para outra palavra, em outro segundo. O código dos planos é um só.
+- **Texto que encolhe para caber (`txt`)**: palavra comprida em alemão nunca vaza da placa.
+- **`filmar.mjs` para na hora quando há erro no código**, em vez de esperar 2 minutos.
+
 ## Antes e depois
 Não existe "antes" deste caso: é novo. O trecho e a comparação com a referência ficam só no PC, porque o repositório não recebe vídeo nem imagem da referência:
 - trecho: `C:\Trabalho\producao-voce-escolhe\previa\previa.mp4`
