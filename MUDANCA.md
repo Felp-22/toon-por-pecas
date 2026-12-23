@@ -36,3 +36,9 @@ Os outros 4 vídeos do perfil reaproveitam homem, cadeira, sala, relógio, medid
 
 ## Vídeo 2: final da colmeia (23/12)
 - **A colmeia venceu a votação e foi renderizada em 1080x1920 a partir do commit 2bf8d43,** em 4 pedaços. Nenhum desenho mudou desde a prévia revisada.
+
+## Vídeo 3: o tanque (23/12)
+- **Caso novo `tanque-2d`.** Nenhum arquivo dos vídeos 1 e 2 mudou: ele só importa as peças deles.
+- **Vidro em perspectiva (`palco_tanque.js`).** Um vidro visto de lado seria só um risco. A divisória foi desenhada como faixa inclinada, e tudo que acontece nela (brilho, trinca, buraco) passa por uma função só, `noVidro`.
+- **Água como função do tempo:** `nivE(t)` e `nivD(t)` dizem a altura de cada lado. Antes, cada plano teria o seu nível; assim, a água nunca pula entre cortes.
+- **Peixes com casa fixa (`CASA`):** dá para contar cinco e notar que falta justamente a de nadadeira torta.
