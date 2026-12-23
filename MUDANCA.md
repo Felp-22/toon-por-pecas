@@ -1,3 +1,25 @@
+# MUDANÇA: branch `ainda-vivo/casos-sobrevivencia`
+
+Sai do `ainda-vivo/caso-mergulhador-60h`.
+
+## O que mudou
+
+- **Casos novos:** `juliane-p1`, `juliane-p2` e as versões `-v2`, `barco-micronesia`, `alvarenga`, `mineiros-chile`, `joe-simpson`, `caverna-tailandia`, `shackleton` (cenas, tempos da narração, som e scripts).
+- **Peças comuns:** `casos/cena2d.js` (tela cheia), `mundo.js` (câmera, rocha, luz), `mar.js`, `selva2.js`.
+- **Roteiros:** `casos/ROTEIROS_26-29.md`, `ROTEIROS_30-02.md` e `aron-ralston/ROTEIRO.md` (descartado, sem vídeo).
+- **Scripts:** revisão por quadros (`rev.sh`, `um_por_seg.sh`, `trechos.sh`) e render final.
+- O núcleo não mudou.
+
+## Por quê
+
+Guardar o código dos vídeos aprovados até 02/01 e o padrão novo (mundo contínuo com câmera e luz).
+
+## Fora do git
+
+Vídeos, narração, efeitos e imagens ficam só no PC; sem eles, o render não roda em outra máquina.
+
+---
+
 # MUDANÇA: branch `ainda-vivo/caso-mergulhador-60h`
 
 ## O que mudou
