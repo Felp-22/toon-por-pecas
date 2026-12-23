@@ -16,7 +16,7 @@ const cenas = [
   () => { S.cinza = 1; L.campo(); em(500, 905, 0, .94, () => K.emPe({ exp: K.EXP.deboche, gesto: { ang: 2.3 } })); },
   () => { L.campo(); em(560, 700, 0, 1.5, () => K.maoLado(bola)); em(560, 1200, .1, 1.5, () => K.maoLado(null, 1)); },
   () => { L.campo(); C.cobre(.16, 0, (x, y, r, i) => em(x, y, 0, r / 60, () => M.abelha(1, i, 2))); },
-  () => cam(512, 984, 1.05, 0, () => palcoEscolha(0, { exp: { ...K.EXP.medo, gx: .8 } }, () => { }, { a: t => M.tanque(1, { x: 20, y: -110, boca: .4 }), b: t => C.espelho(1, () => em(0, -120, 0, .62, () => { K.cabecaNoCorpo({ exp: { ...K.EXP.medo, open: 0 }, dx: 0 }); })) })),
+  () => cam(512, 984, 1.05, 0, () => palcoEscolha(0, { exp: { ...K.EXP.medo, gx: .8 } }, () => { }, { a: t => C.roda(.2), b: t => C.espelho(1, () => em(0, 30, 0, .66, () => { K.cabecaNoCorpo({ exp: { ...K.EXP.medo, open: 0 }, dx: 0 }); })) })),
 ];
 window.frame = n => { X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, W, H); base(); cenas[Math.round(n)](); base(); vinheta(W, H, .4); return cv.toDataURL('image/jpeg', .93); }; window.READY = true;
 </script>

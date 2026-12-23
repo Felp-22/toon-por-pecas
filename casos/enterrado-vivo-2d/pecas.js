@@ -33,7 +33,7 @@ function boca(e) {
     f(p, '#5a1722', 0);
     dentro(p, () => {
       if (e.o > .3) f(elip(2, bot * .98, w * .55, 15 + e.o * 6), '#d9727a', 2.5);
-      const fecha = e.o < (e.fala ? .1 : .3), dh = fecha ? 60 : 17, lt = x => { const u = (x + w) / (2 * w); return lerp(lerp(cl, top, u), lerp(top, cr, u), u); };
+      const fecha = e.cerra || e.o < (e.fala ? .1 : .3), dh = fecha ? 60 : 17, lt = x => { const u = (x + w) / (2 * w); return lerp(lerp(cl, top, u), lerp(top, cr, u), u); };
       const n = 8, tp = []; for (let i = 0; i <= n; i++) { const x = lerp(-w, w, i / n); tp.push([x, lt(x) - 2]); } const bt = tp.map(q => [q[0], q[1] + dh]).reverse(); f(poli([...tp, ...bt]), '#fbf3dc', fecha ? 0 : 2.6);
       const a = lerp(-w, w, 5 / n), b = lerp(-w, w, 6 / n); f(poli([[a, lt(a)], [b, lt(b)], [b, lt(b) + dh], [a, lt(a) + dh]]), '#aebcc4', 0);
       for (let i = 1; i < n; i++) { const x = lerp(-w, w, i / n); lin(poli([[x, lt(x)], [x, lt(x) + dh]], false), 2); }
