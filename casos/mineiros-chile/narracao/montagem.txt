@@ -1,0 +1,25 @@
+1 0.0 5.36 Trinta e três homens ficaram presos a mais de seiscentos metros debaixo da terra.
+2 5.4 9.84 Por dezessete dias, ninguém sabia se eles estavam vivos.
+3 9.92 12.88 Chile, 5 de agosto de 2010.
+4 12.92 16.16 Um desabamento fechou a saída da mina San José.
+5 16.2 18.48 Os mineiros correram para um abrigo.
+6 18.56 20.8 Lá embaixo fazia muito calor.
+7 20.84 24.24 E a comida de emergência dava para apenas dois dias.
+8 24.36 26.24 Então eles fizeram um acordo.
+9 26.32 32.88 A cada quarenta e oito horas, cada um comia duas colheres de atum, um pouco de leite e meio biscoito.
+10 33.0 35.44 Em cima, as famílias esperavam.
+11 35.52 39.12 Máquinas perfuravam a rocha, tentando achar o abrigo.
+12 39.2 41.68 Várias tentativas erraram o alvo.
+13 41.72 46.32 No dia vinte e dois de agosto, uma sonda voltou com um bilhete preso nela.
+14 46.4 48.64 Em letras vermelhas, estava escrito:
+15 48.72 51.92 "Estamos bem no abrigo, os trinta e três".
+16 51.96 54.24 O país inteiro comemorou.
+17 54.32 57.08 Mas tirar todos de lá ainda ia demorar.
+18 57.28 61.2 Por um tubo estreito, eles começaram a receber comida e água.
+19 61.32 66.72 Até que ficou pronta uma cápsula chamada Fênix, pouco mais larga que os ombros de um homem.
+20 66.8 68.96 Um de cada vez, eles subiram.
+21 69.04 72.56 O último foi o chefe do turno, Luis Urzúa.
+22 72.68 77.72 Depois de sessenta e nove dias, os trinta e três estavam do lado de fora.
+23 77.76 79.2 Todos vivos.
+24 79.28 81.36 Segue o perfil pra não perder o próximo.
+dur 82.08

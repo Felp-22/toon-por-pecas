@@ -1,0 +1,115 @@
+{
+ "trilha_rel": -21,
+ "silencios_trilha": [
+  [
+   48.33,
+   49.33
+  ],
+  [
+   57.54,
+   57.84
+  ]
+ ],
+ "efeitos": [
+  {
+   "arq": "vento_montanha",
+   "t": 0,
+   "rel": -25,
+   "dur": 28.21,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "corda_corta",
+   "t": 1.7,
+   "rel": -16
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 3.9,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 16.18,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "vento_montanha",
+   "t": 28.21,
+   "rel": -20,
+   "dur": 21.04,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "raspao_rocha",
+   "t": 25.16,
+   "rel": -20
+  },
+  {
+   "arq": "raspao_rocha",
+   "t": 31.44,
+   "rel": -20
+  },
+  {
+   "arq": "corda_corta",
+   "t": 48.53,
+   "rel": -16
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 50.13,
+   "rel": -17,
+   "sai": 0.8
+  },
+  {
+   "arq": "vento_montanha",
+   "t": 49.25,
+   "rel": -25,
+   "dur": 18.67,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "gota_caverna",
+   "t": 55.72,
+   "rel": -17
+  },
+  {
+   "arq": "raspao_rocha",
+   "t": 61.64,
+   "rel": -20
+  },
+  {
+   "arq": "raspao_rocha",
+   "t": 63.75,
+   "rel": -20
+  },
+  {
+   "arq": "grilos_noite",
+   "t": 67.92,
+   "rel": -26,
+   "dur": 11.28,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "passos_terra",
+   "t": 69.42,
+   "rel": -20,
+   "dur": 1.6,
+   "sai": 0.3
+  },
+  {
+   "arq": "vento_montanha",
+   "t": 79.1,
+   "rel": -26,
+   "dur": 4.42,
+   "entra": 0.3,
+   "sai": 0.4
+  }
+ ]
+}

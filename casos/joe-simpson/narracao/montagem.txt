@@ -1,0 +1,26 @@
+1 0.0 1.48 O amigo cortou a corda.
+2 1.54 4.32 E ele caiu dentro de uma fenda no gelo.
+3 4.373 7.253 Peru, 1985.
+4 7.28 14.64 Joe Simpson e Simon Yates tinham acabado de subir uma montanha de mais de seis mil metros, a Siula Grande.
+5 14.68 17.84 Na descida, Joe caiu e quebrou a perna.
+6 17.96 21.52 Ali em cima, isso quase sempre significa morrer.
+7 21.6 24.08 Mas Simon não abandonou o amigo.
+8 24.16 28.187 Ele começou a baixar Joe pela corda, um trecho de cada vez.
+9 28.213 29.8 O tempo piorou.
+10 29.84 31.0 Ficou escuro.
+11 31.04 35.147 Sem enxergar, Simon baixou Joe para além de um penhasco.
+12 35.2 37.44 Joe ficou pendurado no ar.
+13 37.52 39.04 Ele não conseguia subir.
+14 39.12 42.453 E Simon, lá em cima, não conseguia segurar.
+15 42.507 46.8 Então Simon fez a única coisa que podia: cortou a corda.
+16 46.84 49.227 Joe caiu dentro de uma fenda.
+17 49.253 54.64 No dia seguinte, Simon viu aquele buraco e teve certeza de que o amigo tinha morrido.
+18 54.72 57.76 Mas Joe tinha parado numa saliência de gelo.
+19 57.84 61.0 Ele conta que achou uma rampa que levava para fora.
+20 61.04 62.72 E começou a se arrastar.
+21 62.747 67.88 Sem comida, sem água e com a perna quebrada, por mais de três dias.
+22 67.92 71.787 Ele chegou ao acampamento de noite, chamando pelo amigo.
+23 71.813 73.98 Simon já pensava em ir embora.
+24 74.0 79.12 Mais tarde, Joe defendeu o amigo: cortar a corda era o certo.
+25 79.2 82.8 Segue o perfil pra não perder o próximo.
+dur 83.52

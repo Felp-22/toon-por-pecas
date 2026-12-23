@@ -1,0 +1,159 @@
+{
+ "trilha_rel": -21,
+ "silencios_trilha": [
+  [
+   12.82,
+   13.42
+  ],
+  [
+   41.42,
+   41.72
+  ],
+  [
+   51.61,
+   51.96
+  ]
+ ],
+ "efeitos": [
+  {
+   "arq": "mergulho",
+   "t": 0.7,
+   "rel": -20
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 3.9,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "ambiente_gruta",
+   "t": 3.9,
+   "rel": -25,
+   "dur": 6.02,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "gota_caverna",
+   "t": 6.4,
+   "rel": -17
+  },
+  {
+   "arq": "desabamento",
+   "t": 13.22,
+   "rel": -16
+  },
+  {
+   "arq": "passos_terra",
+   "t": 16.4,
+   "rel": -20,
+   "dur": 2.2,
+   "sai": 0.3
+  },
+  {
+   "arq": "ambiente_gruta",
+   "t": 16.2,
+   "rel": -25,
+   "dur": 16.8,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 23.44,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "clique_lanterna",
+   "t": 28.92,
+   "rel": -17
+  },
+  {
+   "arq": "clique_lanterna",
+   "t": 30.52,
+   "rel": -17
+  },
+  {
+   "arq": "clique_lanterna",
+   "t": 31.72,
+   "rel": -17
+  },
+  {
+   "arq": "grilos_noite",
+   "t": 33.0,
+   "rel": -24,
+   "dur": 2.52,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "perfuratriz",
+   "t": 35.52,
+   "rel": -20,
+   "dur": 5.28,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 40.8,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "perfuratriz",
+   "t": 42.12,
+   "rel": -19,
+   "corte": 1.6,
+   "sai": 0.3
+  },
+  {
+   "arq": "raspao_rocha",
+   "t": 44.72,
+   "rel": -20
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 50.92,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "comemoracao",
+   "t": 51.96,
+   "rel": -17
+  },
+  {
+   "arq": "ambiente_gruta",
+   "t": 57.28,
+   "rel": -25,
+   "dur": 11.76,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "raspao_rocha",
+   "t": 63.52,
+   "rel": -20
+  },
+  {
+   "arq": "nado_lento",
+   "t": 67.4,
+   "rel": -22,
+   "dur": 2.0,
+   "sai": 0.4
+  },
+  {
+   "arq": "comemoracao",
+   "t": 69.64,
+   "rel": -18
+  },
+  {
+   "arq": "comemoracao",
+   "t": 77.76,
+   "rel": -17
+  }
+ ]
+}
