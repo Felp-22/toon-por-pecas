@@ -1,5 +1,6 @@
 /* Quadros de teste ou vídeo, com servidor interno (raiz = repositório; nada fora dele pode ser lido).
    node filmar.mjs pagina=galeria.html w=1600 h=1200 t=0,1 saida=pasta/nome
+   caso=colmeia-2d troca a pasta da página (padrão: enterrado-vivo-2d)
    node filmar.mjs pagina=filme.html w=540 h=960 de=0 ate=19.5 fps=30 video=saida.mp4 */
 import http from 'http'; import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url'; import { spawn } from 'child_process';
 import puppeteer from 'puppeteer-core'; import { args } from '../../nucleo/navegador.mjs';
@@ -10,7 +11,7 @@ await new Promise(k => sv.listen(0, '127.0.0.1', k)); const porta = sv.address()
 const exe = [process.env.CHROME, 'C:/Program Files/Google/Chrome/Application/chrome.exe', '/usr/bin/google-chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].filter(Boolean).find(p => fs.existsSync(p));
 let b, pg, pronto = false; for (let k = 1; ; k++) { try { // com o PC cheio o navegador demora a abrir: 2 min por tentativa, 3 tentativas
   b = await puppeteer.launch({ executablePath: exe, headless: 'new', timeout: 120000, protocolTimeout: 240000, args: ['--no-sandbox', '--ignore-gpu-blocklist', '--disable-extensions', '--no-first-run'] }); pg = await b.newPage(); pg.on('pageerror', e => { console.log('ERRO', e.message); if (!pronto) process.exit(2); }); pg.on('console', m => { if (m.type() === 'error') console.log('CONSOLE', m.text()); });
-  await pg.goto(`http://127.0.0.1:${porta}/casos/enterrado-vivo-2d/${a.pagina}?w=${W}&h=${H}&lang=${a.lang || 'pt'}`, { timeout: 120000 }); await pg.waitForFunction('window.READY===true', { timeout: 120000 }); pronto = true; break; } catch (e) { console.log('tentativa', k, 'FALHOU', e.message); try { await b?.close(); } catch {} if (k === 3) process.exit(1); } }
+  await pg.goto(`http://127.0.0.1:${porta}/casos/${a.caso || 'enterrado-vivo-2d'}/${a.pagina}?w=${W}&h=${H}&lang=${a.lang || 'pt'}`, { timeout: 120000 }); await pg.waitForFunction('window.READY===true', { timeout: 120000 }); pronto = true; break; } catch (e) { console.log('tentativa', k, 'FALHOU', e.message); try { await b?.close(); } catch {} if (k === 3) process.exit(1); } }
 const quadro = async t => Buffer.from((await pg.evaluate(t => window.frame(t), t)).split(',')[1], 'base64');
 if (a.t) for (const t of a.t.split(',').map(Number)) fs.writeFileSync(`${a.saida}_${t.toFixed(2)}.jpg`, await quadro(t));
 else { const fps = +(a.fps || 30), i0 = Math.round(+a.de * fps), i1 = Math.round(+a.ate * fps), tmp = a.video.replace(/\.mp4$/, '.tmp.mp4'), t0 = Date.now();
