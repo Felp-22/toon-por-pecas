@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf8"><link rel="icon" href="data:,"><style>body{margin:0;background:#000}</style><canvas id="c"></canvas><script type="module">
+// Prova das peças comuns: window.frame(n) desenha a cena n (0 a 11) em quadro parado.
+import { COR } from './estilo.js'; import { S, em, ss, lerp, vinheta, elip, f, lin } from './traco.js'; import * as K from './pecas.js'; import * as L from './cenarios.js'; import * as C from './comuns.js';
+import { X, cv, W, H, base, cam, X0, A0, maos } from './palco.js'; import * as M from './mesa.js'; import { palcoEscolha } from './planos_21_42.js';
+const sent = o => em(X0, A0, 0, 1, () => { K.sombraCadeira(-64, 26, '#3a2415', .75); L.sombraChao(-10, 338, 270, 30, .9); K.sentado(o); }), bola = () => { f(elip(20, 0, 46), COR.vermelho, 5); lin('M-20,-12 Q20,14 62,-8', 3); };
+const cesta = () => { f(elip(0, 60, 60, 44), COR.mad, 5); };
+const cenas = [
+  () => { C.salaAlta(190, .4); sent({ exp: K.EXP.deboche }); },
+  () => { C.salaAlta(0); sent({ foge: -1, exp: { ...K.EXP.medo, gx: 1, yaw: .3 }, maos: maos(1, { forca: 1 }) }); },
+  () => { L.sala(); cam(X0, 742, 2.1, 0, () => { L.sala(); sent({ exp: { ...C.CALADO, ...C.olhosPulam(1, [[0, -.9, .2], [.5, .9, -.2]]), molhado: [C.MEL, 1] } }); }); },
+  () => cam(X0, 742, 2.1, 0, () => { L.sala(); sent({ exp: { ...C.ENTREDENTES, molhado: [C.AGUA, 1], suor: 1.2, t: 1 } }); }),
+  () => { L.sala(); C.pagina({ titulo: 'REVISTA', ano: '2005' }, () => M.abelha(1, 0, 5)); },
+  () => { L.sala(); C.pagina({ titulo: 'REVISTA', ano: '2011' }, () => M.piranha(1, .5, 2.2), 3); },
+  () => { L.campo(); em(560, 1050, 0, 1.1, () => K.cao(.12, 0, false, 21)); em(560, 520, -.28, .8, () => K.cao(.05, 0, false, 21, .4)); },
+  () => { L.campo(); em(420, 996, 0, 1.1, () => K.cao(.3, 0, false, 4, 1)); },
+  () => { S.cinza = 1; L.campo(); em(500, 905, 0, .94, () => K.emPe({ exp: K.EXP.deboche, gesto: { ang: 2.3 } })); },
+  () => { L.campo(); em(560, 700, 0, 1.5, () => K.maoLado(bola)); em(560, 1200, .1, 1.5, () => K.maoLado(null, 1)); },
+  () => { L.campo(); C.cobre(.16, 0, (x, y, r, i) => em(x, y, 0, r / 60, () => M.abelha(1, i, 2))); },
+  () => cam(512, 984, 1.05, 0, () => palcoEscolha(0, { exp: { ...K.EXP.medo, gx: .8 } }, () => { }, { a: t => M.tanque(1, { x: 20, y: -110, boca: .4 }), b: t => C.espelho(1, () => em(0, -120, 0, .62, () => { K.cabecaNoCorpo({ exp: { ...K.EXP.medo, open: 0 }, dx: 0 }); })) })),
+];
+window.frame = n => { X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, W, H); base(); cenas[Math.round(n)](); base(); vinheta(W, H, .4); return cv.toDataURL('image/jpeg', .93); }; window.READY = true;
+</script>
