@@ -52,7 +52,8 @@ export function covaFundo(t) {
 }
 /* terra que sobe: nível = altura do topo no mundo */
 const alto = L => ss(1130, 1010, L);
-const topo = (x, L, s) => L + Math.sin(x * .021 + s) * 9 + Math.sin(x * .057 + 1) * 6 + (Math.abs(x - 505) / 340) ** 2 * -26 * (1 - alto(L)) + alto(L) * (34 * ss(110, 230, Math.abs(x - 505)) - 46 * Math.exp(-(((x - 505) / 120) ** 2)));
+const raso = L => ss(1000, 890, L); // perto do peito o monte fica plano
+export const topo = (x, L, s) => L + Math.sin(x * .021 + s) * 9 + Math.sin(x * .057 + 1) * 6 + (Math.abs(x - 505) / 340) ** 2 * -26 * (1 - alto(L)) + alto(L) * (lerp(34, 10, raso(L)) * ss(110, 230, Math.abs(x - 505)) - lerp(46, 9, raso(L)) * Math.exp(-(((x - 505) / 120) ** 2)));
 export function monteCova(L, s = 0) {
   const C = COVA, pts = []; for (let x = C.x0; x <= C.x1; x += 17) pts.push([x, topo(x, L, s) + ((x * 7 | 0) % 11) - 5]); const p = poli([...pts, [C.x1, 2300], [C.x0, 2300]]); f(p, COR.aba, 5); grav(p, [C.x0, L - 60, C.x1, L + 150], .75, 11, (x, y) => .62 * ss(L + 135, L + 60, y) + .12);
   const m = []; for (let x = C.x0; x <= C.x1; x += 34) m.push([x, lerp(topo(x, L, s), L + 8, .8 * alto(L)) + 92 + Math.sin(x * .03 + 2) * 22 + ((x * 13 | 0) % 17)]); const p2 = poli([...m, [C.x1, 2300], [C.x0, 2300]]); f(p2, COR.monte, 4.4);
