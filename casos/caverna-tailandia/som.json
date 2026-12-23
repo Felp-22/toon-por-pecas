@@ -1,0 +1,109 @@
+{
+ "trilha_rel": -21,
+ "silencios_trilha": [
+  [
+   44.58,
+   45.6
+  ],
+  [
+   52.34,
+   52.64
+  ]
+ ],
+ "efeitos": [
+  {
+   "arq": "ambiente_gruta",
+   "t": 0,
+   "rel": -23,
+   "dur": 6.0,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 4.0,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "chuva_forte",
+   "t": 19.0,
+   "rel": -20,
+   "dur": 5.88,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "ambiente_gruta",
+   "t": 24.88,
+   "rel": -25,
+   "dur": 40.08,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "gota_caverna",
+   "t": 27.44,
+   "rel": -17
+  },
+  {
+   "arq": "gota_caverna",
+   "t": 29.04,
+   "rel": -17
+  },
+  {
+   "arq": "mergulho",
+   "t": 42.2,
+   "rel": -17
+  },
+  {
+   "arq": "respirador",
+   "t": 43.6,
+   "rel": -17
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 45.8,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "respirador",
+   "t": 48.46,
+   "rel": -17
+  },
+  {
+   "arq": "respirador",
+   "t": 53.24,
+   "rel": -17
+  },
+  {
+   "arq": "respirador",
+   "t": 61.88,
+   "rel": -17
+  },
+  {
+   "arq": "bolhas",
+   "t": 65.56,
+   "rel": -17
+  },
+  {
+   "arq": "grilos_noite",
+   "t": 67.68,
+   "rel": -26,
+   "dur": 2.2,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "comemoracao",
+   "t": 68.88,
+   "rel": -17
+  },
+  {
+   "arq": "comemoracao",
+   "t": 70.28,
+   "rel": -18
+  }
+ ]
+}

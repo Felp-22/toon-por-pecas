@@ -1,0 +1,148 @@
+{
+ "trilha_rel": -21,
+ "silencios_trilha": [
+  [
+   37.3,
+   38.2
+  ],
+  [
+   85.97,
+   86.32
+  ]
+ ],
+ "efeitos": [
+  {
+   "arq": "vento_montanha",
+   "t": 0,
+   "rel": -25,
+   "dur": 9.36,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "gelo_range",
+   "t": 0.6,
+   "rel": -17
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 4.4,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "mar_bravo",
+   "t": 9.36,
+   "rel": -27,
+   "dur": 10.96,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "gelo_range",
+   "t": 21.92,
+   "rel": -17
+  },
+  {
+   "arq": "vento_montanha",
+   "t": 20.32,
+   "rel": -26,
+   "dur": 10.24,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "gelo_range",
+   "t": 30.76,
+   "rel": -16
+  },
+  {
+   "arq": "gelo_range",
+   "t": 32.96,
+   "rel": -17
+  },
+  {
+   "arq": "passos_terra",
+   "t": 33.96,
+   "rel": -20,
+   "dur": 2.0,
+   "sai": 0.3
+  },
+  {
+   "arq": "mergulho",
+   "t": 37.8,
+   "rel": -17
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 38.4,
+   "rel": -17,
+   "sai": 0.8
+  },
+  {
+   "arq": "vento_montanha",
+   "t": 39.84,
+   "rel": -23,
+   "dur": 6.88,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "gelo_range",
+   "t": 48.12,
+   "rel": -17
+  },
+  {
+   "arq": "mar_bravo",
+   "t": 50.72,
+   "rel": -17
+  },
+  {
+   "arq": "mar_bravo",
+   "t": 56.56,
+   "rel": -20,
+   "dur": 9.84,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "vento_montanha",
+   "t": 67.84,
+   "rel": -23,
+   "dur": 7.52,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "passos_terra",
+   "t": 68.64,
+   "rel": -20,
+   "dur": 3.0,
+   "sai": 0.4
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 76.56,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "comemoracao",
+   "t": 80.72,
+   "rel": -18
+  },
+  {
+   "arq": "comemoracao",
+   "t": 86.62,
+   "rel": -17
+  },
+  {
+   "arq": "mar_bravo",
+   "t": 88.78,
+   "rel": -27,
+   "dur": 3.22,
+   "entra": 0.3,
+   "sai": 0.4
+  }
+ ]
+}

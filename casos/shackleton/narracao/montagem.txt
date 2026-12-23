@@ -1,0 +1,26 @@
+1 0.0 3.6 Vinte e oito homens ficaram presos no gelo da Antártida.
+2 4.0 5.6 O navio afundou.
+3 5.84 8.8 E ninguém no mundo sabia onde eles estavam.
+4 9.36 11.68 Dezembro de 1914.
+5 12.08 17.32 O explorador Ernest Shackleton partiu da ilha Geórgia do Sul no navio Endurance.
+6 17.52 20.04 Ele queria atravessar a Antártida a pé.
+7 20.32 25.32 Mas, em janeiro de 1915, o gelo se fechou em volta do navio.
+8 25.52 27.08 E não soltou mais.
+9 27.28 30.16 Por meses, eles ficaram ali, esperando.
+10 30.56 32.76 O gelo foi esmagando o casco.
+11 32.96 36.56 Em outubro, Shackleton mandou todos abandonarem o navio.
+12 36.8 39.36 Semanas depois, o Endurance afundou.
+13 39.84 44.32 Sem navio e sem como pedir ajuda, eles acamparam em cima do gelo.
+14 44.48 46.48 Comiam focas e pinguins.
+15 46.72 54.0 Em abril de 1916, o gelo começou a se partir, e eles remaram em três botes até a ilha Elefante.
+16 54.32 56.36 Terra firme, mas deserta.
+17 56.56 63.84 Então Shackleton pegou um dos botes e, com mais cinco homens, atravessou mais de mil e duzentos quilômetros de mar bravo.
+18 64.16 65.92 Eles chegaram à Geórgia do Sul.
+19 66.4 67.44 Mas do lado errado.
+20 67.84 75.2 Shackleton e outros dois cruzaram as montanhas geladas, andando por trinta e seis horas, até uma estação de baleeiros.
+21 75.36 78.52 O resgate dos que ficaram falhou três vezes.
+22 78.72 82.32 Na quarta, em agosto, o navio chileno Yelcho chegou.
+23 82.64 85.92 Os vinte e dois homens da ilha ainda estavam vivos.
+24 86.32 88.64 Todos os vinte e oito sobreviveram.
+25 88.88 91.28 Segue o perfil pra não perder o próximo.
+dur 92.0
