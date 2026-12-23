@@ -24,7 +24,7 @@ export const treme = (t, t0, a, d = .3) => t < t0 || t > t0 + d ? [0, 0] : [Math
 export const pisca = (e, t, em_) => { let k = 1; for (const b of em_) k = Math.min(k, clamp(Math.abs(t - b) / .07)); return { ...e, open: e.open * k }; };
 export const X0 = 505, A0 = 1000; // assento do homem no mundo
 /* ---- cova ---- */
-export const nivel = t => 1372 - 112 * ss(11.95, 13.0, t) - 105 * ss(15.75, 16.6, t) - 136 * ss(16.8, 17.6, t) - 140 * ss(31.45, 32.4, t) - 66 * ss(36.2, 37.35, t) - 36 * ss(40.55, 41.25, t);
+export const nivel = t => 1372 - 112 * ss(11.95, 13.0, t) - 105 * ss(15.75, 16.6, t) - 136 * ss(16.8, 17.6, t) - 140 * ss(31.45, 32.4, t) - 66 * ss(36.2, 37.35, t) - 50 * ss(40.5, 41.2, t);
 export function pazada(t, t0, lado = 1) { // a pá aparece na borda, despeja e sai
   const u = ss(t0 - .22, t0, t), s = ss(t0 + .32, t0 + .55, t); if (u <= 0 || s >= 1) return; em(X0 + lado * lerp(210, 105, u), lerp(-60, 330, u) - 520 * s, lado * lerp(.15, .5 + .75 * ss(t0, t0 + .2, t), u), 1.02, () => K.paDespeja(1 - ss(t0, t0 + .3, t)));
 }

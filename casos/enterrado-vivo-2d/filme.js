@@ -2,7 +2,7 @@
 import { COR, LEG } from './estilo.js';
 import { S, P, f, lin, em, rect, lerp, clamp, ss, eo, back, rnd } from './traco.js';
 import * as K from './pecas.js'; import * as A from './planos_01_20.js'; import * as B from './planos_21_42.js';
-import { X, cv, W, H, E, ID, TX, base, roteiro, falada } from './palco.js';
+import { X, cv, W, H, E, ID, TX, base, roteiro, real } from './palco.js';
 /* ---- relógio de bolso à esquerda, medidor de dor à direita ---- */
 const DOR = [[12.6, 1], [15.9, 2], [17.2, 3], [18, 4], [22.98, 5], [31.0, 6], [33.0, 7], [34.32, 8], [38.4, 9], [46.4, 10]], HORA = [[10.06, 'minuto1', .017, .017], [15.5, 'minuto10', .017, .17], [30.5, 'hora1', .17, 1], [35.2, 'hora2', 0, 1]];
 const MOSTRA = [[10.06, 23.38], [30.42, 51.72], [53.52, 54.6]];
@@ -16,11 +16,12 @@ function hud(t) {
 }
 /* ---- legenda: blocos e destaque vêm da tabela do idioma ---- */
 const PAL = ID.palavras, [AB, FE] = ID.aspas;
-const blocos = []; { let i = 0; for (const [n, y] of ID.blocos) { const g = PAL.slice(i, i + n); i += n; const a = blocos.length && g[0].a - blocos[blocos.length - 1].b < .5 ? g[0].a : g[0].a; let s = g.map(p => p.w).join(' '); if (g[0].h && !PAL[i - n - 1]?.h) s = AB + s; if (g[0].h && !PAL[i]?.h) s += FE; blocos.push({ s: y ? s.toLocaleUpperCase(ID.lingua) : s, y, a, b: g[n - 1].b }); } blocos.forEach((b, j) => { const p = blocos[j + 1]; b.f = p && p.a - b.b < .45 ? p.a : b.b + .25; }); }
+const blocos = []; { let i = 0; for (const [n, y] of ID.blocos) { const g = PAL.slice(i, i + n); i += n; const a = blocos.length && g[0].a - blocos[blocos.length - 1].b < .5 ? g[0].a : g[0].a; let s = g.map(p => p.w).join(' '); if (g[0].h && !PAL[i - n - 1]?.h) s = AB + s; if (g[0].h && !PAL[i]?.h) s += FE; blocos.push({ s: y ? s.toLocaleUpperCase(ID.lingua) : s, y, a, b: g[n - 1].b }); } blocos.forEach((b, j) => { const p = blocos[j + 1]; b.f = p && p.a - b.b < .45 ? p.a : b.b + .25; }); } // a legenda sai junto com o corte de plano
+const CORTES = [2.5, 3.58, 5.5, 7.5, 9.02, 10.04, 23.38, 30.42, 42.34, 42.96, 43.74, 48.88, 49.84, 51.72, 53.52, 54.6, 57.28, 59.32, 60.74].map(real); blocos.forEach(b => { const c = CORTES.find(c => c > b.b - .06 && c < b.f); if (c) b.f = c + .02; });
 function legenda(t) { const b = blocos.find(b => t >= b.a - .02 && t < b.f - .02); if (!b) return; const k = lerp(.86, 1, back(b.a - .02, b.a + .1, t)); X.save(); X.translate(LEG.x, LEG.y); X.font = `800 ${LEG.size}px Poppins`; const w = X.measureText(b.s).width, e = k * Math.min(1, LEG.larg / (w + 26)); X.scale(e, e); X.textAlign = 'center'; X.textBaseline = 'middle'; X.lineJoin = 'round'; X.strokeStyle = '#17120f'; X.lineWidth = 25; X.strokeText(b.s, 0, 6); X.strokeText(b.s, 0, 0); X.fillStyle = b.y ? COR.amarelo : '#fffdf6'; X.fillText(b.s, 0, 0); X.restore(); }
 /* ---- montagem ---- */
 const PL = [[0, A.gancho], [2.5, A.esteCara], [3.58, A.cadeira], [5.5, A.enterro], [7.5, A.arrepender], [8.46, A.relance], [9.02, A.confia], [10.04, A.minutoUm], [11.2, A.sapatos], [13.36, A.poca], [15.44, A.minutoDez], [16.62, A.joelhos], [18.0, A.para],
-  [19.52, B.silencio], [20.85, B.espera], [23.38, B.romaCartaz], [26.5, B.lamparina], [27.86, B.sentenca], [30.42, B.horaUm], [32.7, B.dor], [35.1, B.horaDois], [38.4, B.mentira], [40.4, B.labiosNaTerra], [42.34, B.lembra], [43.74, B.malRespira], [46.32, B.semAr], [48.88, B.paraDeNovo], [49.84, B.folego], [53.52, B.fuiEu], [54.6, B.escrito], [56.5, B.vivo], [57.28, B.escolha], [59.32, B.aColmeia], [60.74, B.oTanque]];
+  [19.52, B.silencio], [20.85, B.espera], [23.38, B.romaCartaz], [26.5, B.lamparina], [27.86, B.sentenca], [30.42, B.horaUm], [32.7, B.dor], [35.1, B.horaDois], [38.4, B.mentira], [40.4, B.labiosNaTerra], [42.34, B.lembra], [43.74, B.malRespira], [46.32, B.semAr], [48.88, B.paraDeNovo], [49.84, B.folego], [53.52, B.fuiEu], [54.6, B.escrito], [57.28, B.escolha], [59.32, B.aColmeia], [60.74, B.oTanque]];
 const plano = t => { let r = PL[0]; for (const p of PL) if (t >= p[0]) r = p; return r[1]; };
 function chicote(t) { // passagem do monte para o homem: a câmera sobe num golpe
   const u = ss(2.4, 2.62, t); X.save(); X.translate(0, 1920 * u); A.gancho(Math.min(t, 2.5)); base(); X.translate(0, 1920 * u); X.fillStyle = `rgba(30,24,28,${ss(.1, .8, u)})`; X.fillRect(0, -10, 1080, 1940); X.restore(); base(); X.save(); X.translate(0, -1920 * (1 - u)); X.beginPath(); X.rect(0, 0, 1080, 1920); X.clip(); A.esteCara(Math.max(t, 2.5)); X.restore(); S.cinza = 0; }

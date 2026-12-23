@@ -33,7 +33,7 @@ function boca(e) {
     f(p, '#5a1722', 0);
     dentro(p, () => {
       if (e.o > .3) f(elip(2, bot * .98, w * .55, 15 + e.o * 6), '#d9727a', 2.5);
-      const fecha = e.o < .3, dh = fecha ? 60 : 17, lt = x => { const u = (x + w) / (2 * w); return lerp(lerp(cl, top, u), lerp(top, cr, u), u); };
+      const fecha = e.o < (e.fala ? .1 : .3), dh = fecha ? 60 : 17, lt = x => { const u = (x + w) / (2 * w); return lerp(lerp(cl, top, u), lerp(top, cr, u), u); };
       const n = 8, tp = []; for (let i = 0; i <= n; i++) { const x = lerp(-w, w, i / n); tp.push([x, lt(x) - 2]); } const bt = tp.map(q => [q[0], q[1] + dh]).reverse(); f(poli([...tp, ...bt]), '#fbf3dc', fecha ? 0 : 2.6);
       const a = lerp(-w, w, 5 / n), b = lerp(-w, w, 6 / n); f(poli([[a, lt(a)], [b, lt(b)], [b, lt(b) + dh], [a, lt(a) + dh]]), '#aebcc4', 0);
       for (let i = 1; i < n; i++) { const x = lerp(-w, w, i / n); lin(poli([[x, lt(x)], [x, lt(x) + dh]], false), 2); }
@@ -61,6 +61,7 @@ export function cabeca(e, luz = -1) {
     for (const d of [-1, 1]) em(F(-5) * 1, 0, 0, [d * (1 - .06 * y * d), 1], () => { f(SUICA, COR.cabelo, 4.5); grav(SUICA, [-130, -70, -50, 126], 1.25, 9, (a, b) => .28 + .35 * ss(-90, -122, a), COR.cabeloE); grav(SUICA, [-130, -70, -50, 126], 1.05, 9, d === luz ? li(-128, 0, -84, 0, .8) : li(-128, 0, -108, 0, .5)); });
   });
   const pt = e.pit || 0; X.save(); X.translate(0, -pt * 15);
+  if (e.molhado) { const [c, k] = e.molhado; X.globalAlpha = .34 * k; f(P('M-88,-70 C-70,-128 60,-138 90,-72 C70,-96 30,-104 0,-98 C-40,-104 -70,-90 -88,-70Z'), c, 0); X.globalAlpha = k; for (const d of ['M-58,-104 C-40,-120 -14,-126 4,-124', 'M20,-122 C36,-120 50,-112 60,-102', 'M-84,-40 q-4,20 0,36', 'M86,-30 q5,18 1,34']) { lin(d, 8, c); lin(d, 3.4, '#ffffff'); } X.globalAlpha = 1; }
   if (e.suja) { X.globalAlpha = .34 * e.suja; for (const [a, b, c, d, g] of [[-66, 66, 26, 15, -.4], [70, 52, 22, 13, .5], [-40, -92, 30, 12, -.2], [54, -84, 24, 10, .3], [10, 122, 34, 10, 0]]) f(elip(a, b, c, d, g), '#6b3d2c', 0); X.globalAlpha = 1; }
   // testa
   const u = clamp(e.bY / 20); for (let i = 0; i < 3; i++) lin(P(`M${-40 + F(14) + i * 3},${-76 - i * 11 - u * 4} Q${F(16)},${-83 - i * 11 - u * 7} ${40 + F(14) - i * 4},${-75 - i * 11 - u * 4}`), 2.4, '#8d5334');
@@ -138,18 +139,19 @@ export function sombraCadeira(dx, dy, cor = T, al = .62) { em(dx, dy, 0, 1, () =
 export function sentado(p) {
   encosto(); frenteCadeira(); bracosCadeira();
   const o = p.ombro || [0, 0], om = (o[0] + o[1]) / 2, mx = p.mexe || 0;
-  em(0, 26 + (p.bob || 0), (o[0] - o[1]) * .0022, [1, 1 + om / 240], () => em(0, -26, 0, 1, () => tronco()));
+  em(0, 26 + (p.bob || 0), (o[0] - o[1]) * .0022 + (p.foge || 0) * .05, [1, 1 + om / 240], () => em(0, -26, 0, 1, () => tronco()));
   em(0, (p.bob || 0) * .5, 0, 1, () => { braco(-1, p.punho ?? 1, o[0], p.maos?.[0]); braco(1, p.punho ?? 1, o[1], p.maos?.[1]); }); correiaPeito(p.peito ?? 1, o);
   em(mx, 0, mx * .004, 1, () => perna(1, p.peD ?? 1, p.sujo || 0, p.nu)); em(-mx * .7, 0, 0, 1, () => perna(-1, p.peE ?? 1, p.sujo || 0, p.nu));
   if (p.terra) { const q = rnd(8); for (let i = 0; i < 22; i++) { const d = q() < .5 ? -1 : 1, u = q(); if (i / 22 < p.terra) seixo(d * lerp(74, 186, u), lerp(-196, -128, u * u) + q() * 12, 5 + q() * 9, i, '#8a5640', '#472519'); } }
   cabecaNoCorpo(p);
 }
-export function cabecaNoCorpo(p) { em(0, p.bob || 0, 0, 1, () => { gola(); em((p.dx || 0), -196 - (p.hy || 0), p.tilt || 0, 1, () => { S.X.save(); S.X.translate(0, -122); cabeca(p.exp); S.X.restore(); }); }); }
+export function cabecaNoCorpo(p) { em(0, p.bob || 0, 0, 1, () => { gola(); em((p.dx || 0) + (p.foge || 0) * 34, -196 - (p.hy || 0), (p.tilt || 0) + (p.foge || 0) * .2, 1, () => { S.X.save(); S.X.translate(0, -122); cabeca(p.exp); S.X.restore(); }); }); }
 /* homem em pé com a pá */
 export function emPe(p) {
   for (const d of [1, -1]) em(0, 0, 0, [d, 1], () => { em(-66, 372, .05, 1, () => { f('M-40,-30 C-54,0 -60,20 -50,32 C-30,42 30,42 46,32 C56,20 50,0 38,-30Z', COR.sapato, 5); f('M-38,-2 C-50,16 -50,30 -46,32 C-28,41 26,41 42,32 C50,28 48,14 36,-2 C18,-12 -20,-12 -38,-2Z', COR.sapatoC, 4); f('M-50,30 C-30,40 30,40 48,30 L48,40 C30,50 -30,50 -50,40Z', '#2b1a14', 3.4); }); const q = 'M-146,10 L0,30 L-10,120 L-22,346 L-112,346 C-126,240 -140,120 -146,10Z'; f(q, COR.calca, 5.5); dentro(q, () => { S.X.globalAlpha = .22; for (let x = -150; x < 10; x += 30) lin(poli([[x, 0], [x + 14, 350]], false), 3, COR.xadrez); for (let y = 20; y < 350; y += 34) lin(poli([[-150, y], [0, y + 5]], false), 3, COR.xadrez); S.X.globalAlpha = 1; }); grav(q, [-148, 0, 4, 350], .75, 9.5, d > 0 ? li(-150, 0, -92, 0, .8) : li(-6, 0, -58, 0, .8)); lin('M-70,60 C-74,160 -70,260 -68,336', 2.6, '#125658'); });
   tronco();
   const pend = 'M-112,-186 C-164,-180 -190,-140 -204,-60 C-212,-10 -214,40 -210,84 L-154,84 C-150,20 -146,-40 -134,-88Z'; em(-184, 112, 0, 1, () => mao(-1)); f(pend, COR.paleto, 5.5); xadrez(pend, 0, -.05); grav(pend, [-216, -190, -110, 90], .75, 9, li(-214, 0, -166, 0, .8)); f('M-212,78 L-152,78 L-153,94 L-211,94Z', COR.camisa, 4);
+  if (p.gesto) { gestoEmPe(p.gesto); cabecaNoCorpo(p); return; }
   em(262, -66, 0, 1, () => pa(1));
   const alto = 'M112,-186 C160,-182 190,-150 204,-104 C216,-68 226,-46 236,-56 L276,-20 C262,24 222,34 196,8 C166,-24 148,-60 134,-88Z'; f(alto, COR.paleto, 5.5); xadrez(alto, 0, .2); grav(alto, [110, -190, 280, 34], .75, 9, li(0, 34, 0, -34, .8)); em(262, -50, -.2, 1, () => mao(-1));
   cabecaNoCorpo(p);
@@ -184,8 +186,8 @@ export function coleira(giro, abre) { // giro = rotação no plano; abre = achat
 /* ---------- cachorro caramelo ---------- */
 function pata(x, y, a1, a2, l1, l2, g, cor, esc) { const X = S.X, kx = x + Math.sin(a1) * l1, ky = y + Math.cos(a1) * l1, px = kx + Math.sin(a2) * l2, py = ky + Math.cos(a2) * l2; const n = (xa, ya, xb, yb, r) => { const d = Math.hypot(xb - xa, yb - ya) || 1; return [-(yb - ya) / d * r, (xb - xa) / d * r]; }; const A = n(x, y, kx, ky, g), B = n(x, y, px, py, g * .62), C = n(kx, ky, px, py, g * .5);
   const p = P(`M${x + A[0]},${y + A[1]} Q${kx + B[0]},${ky + B[1]} ${px + C[0]},${py + C[1]} L${px - C[0]},${py - C[1]} Q${kx - B[0]},${ky - B[1]} ${x - A[0]},${y - A[1]}Z`); const pe = P(`M${px - g * .6},${py - 6} C${px - g * .9},${py + 18} ${px - 4},${py + 19} ${px + g * .9},${py + 16} C${px + g * 1.5},${py + 8} ${px + g},${py - 8} ${px + g * .5},${py - 9}Z`); f(pe, '#f6ead2', 4.6); lin(P(`M${px + g * .5},${py + 15} q1,-7 4,-9 M${px + g * .05},${py + 16} q1,-7 4,-9`), 2.4); f(p, cor, 0); lin(P(`M${x + A[0]},${y + A[1]} Q${kx + B[0]},${ky + B[1]} ${px + C[0]},${py + C[1]} L${px - C[0]},${py - C[1]} Q${kx - B[0]},${ky - B[1]} ${x - A[0]},${y - A[1]}`), 5); grav(p, [Math.min(x, kx, px) - g, y, Math.max(x, kx, px) + g, py], .75, 8.5, esc); }
-export function cao(t, susto = 0, semColeira = false) {
-  const c = '#d58b42', e = '#b36c2c', an = t * 13, q = (f0, a) => Math.sin(an + f0) * a * (1 - susto) + susto * (Math.sin(t * 46 + f0 * 2.2) * .75 + (f0 > 3 ? .35 : -.35)); const bob = Math.sin(an * 2) * 3 * (1 - susto);
+export function cao(t, susto = 0, semColeira = false, passo = 13, olha = 0) { // passo maior = corre; olha > 0 = focinho para cima
+  const c = '#d58b42', e = '#b36c2c', an = t * passo, amp = passo > 16 ? 1.55 : 1, q = (f0, a) => Math.sin(an + f0) * a * amp * (1 - susto) + susto * (Math.sin(t * 46 + f0 * 2.2) * .75 + (f0 > 3 ? .35 : -.35)); const bob = Math.sin(an * 2) * 3 * (1 - susto);
   em(0, bob, 0, 1, () => {
     pata(-112, -20, q(1.4, .42) - .1, q(1.0, .5) - .15, 96, 92, 30, e, .55); pata(116, -10, q(4.6, .45), q(4.2, .5) - .12, 88, 92, 26, e, .55);
     em(-164, -88, Math.sin(t * 22) * .22 - .3 - susto * .5, 1, () => { const r = 'M8,14 C-30,-6 -66,-52 -58,-112 C-56,-126 -40,-126 -36,-112 C-34,-72 -10,-40 22,-22Z'; f(r, c, 5); grav(r, [-68, -126, 24, 16], .75, 9, li(-60, 0, -20, 0, .6)); f('M-58,-104 C-56,-128 -40,-128 -36,-110 C-42,-102 -50,-100 -58,-104Z', '#f6ead2', 3.6); });
@@ -194,7 +196,7 @@ export function cao(t, susto = 0, semColeira = false) {
     pata(-132, -30, q(4.5, .42) - .05, q(4.1, .5) - .2, 102, 96, 35, c, li(-190, 0, -110, 0, .6)); pata(98, -6, q(1.5, .48) + .05, q(1.1, .55) - .1, 90, 94, 29, c, li(60, 0, 104, 0, .6));
     const nk = 'M74,-138 C96,-176 118,-214 126,-246 L196,-206 C190,-170 186,-130 176,-88Z'; f(nk, c, 0); lin('M74,-138 C96,-176 118,-214 126,-246 M196,-206 C190,-170 186,-130 176,-88', 5.2); grav(nk, [74, -246, 198, -86], .75, 9, li(198, 0, 150, 0, .7));
     if (!semColeira) { lin('M104,-196 Q140,-150 190,-160', 31); lin('M104,-196 Q140,-150 190,-160', 22, COR.vermelho); lin('M108,-198 Q142,-156 186,-166', 3.2, '#ff8b86'); f(elip(164, -132, 16), COR.ouro, 4.4); lin('M160,-138 v12', 2.6, '#7d5410'); }
-    em(158, -256, -.06 + Math.sin(an) * .03 - susto * .35, 1.06, () => {
+    em(158, -256, -.06 + Math.sin(an) * .03 - susto * .35 - olha * .55, 1.06, () => {
       em(-34, -50, -.25 - susto * .4, 1, () => { f('M-20,14 C-34,-22 -30,-66 -8,-84 C14,-66 26,-30 22,6Z', e, 5); f('M-10,4 C-18,-20 -14,-44 -5,-58 C8,-40 12,-18 10,2Z', '#e8b59a', 0); });
       const h = 'M-60,-6 C-64,-58 -22,-80 20,-68 C46,-60 56,-42 72,-36 L122,-24 C138,-20 138,2 124,8 L64,24 C42,46 -10,52 -38,38 C-54,28 -60,12 -60,-6Z';
       if (susto < .5) { f('M46,26 C70,30 96,22 112,12 C106,34 84,46 60,42Z', '#5a1722', 4); f('M70,30 C86,26 100,22 104,18 C108,44 98,64 86,60 C76,56 74,42 70,30Z', '#e57f86', 3.6); }
@@ -222,3 +224,9 @@ export function medidor(v, trinca = 0) { // v 0..10; meia-lua com cinco rostos
 }
 /* texto que cabe na largura pedida: palavra comprida encolhe, nunca vaza */
 export function txt(s, x, y, tam, { cor = T, larg = 9999, peso = 700, fonte = 'Georgia', ital = '', borda = 0, corB = T, alinha = 'center' } = {}) { const X = S.X; X.save(); X.translate(x, y); X.font = `${ital} ${peso} ${tam}px ${fonte}`; const w = X.measureText(s).width, e = Math.min(1, larg / w); X.scale(e, e); X.textAlign = alinha; X.textBaseline = 'middle'; X.lineJoin = 'round'; if (borda) { X.strokeStyle = corB; X.lineWidth = borda; X.strokeText(s, 0, 0); } X.fillStyle = cor; X.fillText(s, 0, 0); X.restore(); return w * e; }
+/* gesto de pé: { ang: ângulo do braço (0 = para baixo, 3.1 = para o alto), objeto(): desenho na mão } */
+function gestoEmPe({ ang = 2, objeto }) { em(134, -150, -ang, 1, () => { const m = 'M-34,-26 C-14,-46 24,-40 34,-10 L28,150 L-28,150Z'; if (objeto) em(0, 196, 0, 1, objeto); em(0, 176, 0, 1, () => mao(-1, { abre: objeto ? 0 : 1, sobe: [0, 0, 0, 0], forca: objeto ? 1 : 0 })); f(m, COR.paleto, 0); xadrez(m, 0, .05); lustre(m, [-36, -46, 36, 150], .9); lin(m, 5.5); grav(m, [-36, -46, 36, 150], .75, 9, li(-34, 0, 10, 0, .75)); f('M-31,142 L31,142 L30,160 L-30,160Z', COR.camisa, 4); }); }
+/* mão com a manga xadrez que entra pelo lado da tela; objeto() fica na palma. x cresce para dentro */
+export function maoLado(objeto, abre = 0) { const m = P('M-520,-74 L-70,-56 L-70,58 L-520,86Z'); f(m, COR.paleto, 0); dentro(m, () => { S.X.globalAlpha = .34; for (let x = -520; x < -60; x += 38) lin(poli([[x, -90], [x + 6, 96]], false), 4, COR.xadrez); for (let y = -80; y < 96; y += 38) lin(poli([[-520, y], [-60, y]], false), 4, COR.xadrez); S.X.globalAlpha = 1; }); lustre(m, [-520, -80, -70, 90]); lin(m, 6); grav(m, [-520, -80, -70, 90], .75, 10, li(0, 90, 0, 10, .8)); f(rect(-76, -62, 34, 126, 8), COR.camisa, 5);
+  if (abre < .5) { f('M-46,-46 C-10,-66 40,-64 62,-44 L62,44 C40,66 -10,62 -46,48Z', COR.pele, 5.5); objeto?.(); for (let i = 0; i < 4; i++) { const p = rect(6 + i * 2, -50 + i * 25, 66 - Math.abs(i - 1.2) * 6, 25, 12); f(p, COR.pele, 4.6); grav(p, [0, -50 + i * 25, 76, -25 + i * 25], .75, 8, li(0, -25 + i * 25, 0, -42 + i * 25, .5)); } f('M-30,-44 C0,-84 44,-78 50,-58 C40,-44 8,-46 -8,-30Z', COR.pele, 4.8); }
+  else { f('M-46,-46 C-10,-60 30,-56 44,-40 L44,42 C20,58 -10,60 -46,48Z', COR.pele, 5.5); for (let i = 0; i < 4; i++) em(38, -34 + i * 24, (i - 1.5) * .2, 1, () => { const p = rect(-6, -11, 92 - Math.abs(i - 1.3) * 12, 22, 11); f(p, COR.pele, 4.6); lin('M34,-6 v12', 2.2); }); em(-10, -44, -1.0, 1, () => f(rect(-6, -13, 74, 26, 13), COR.pele, 4.8)); objeto?.(); } }

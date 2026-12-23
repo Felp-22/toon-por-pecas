@@ -14,7 +14,7 @@ let b, pg, pronto = false; for (let k = 1; ; k++) { try { // com o PC cheio o na
 const quadro = async t => Buffer.from((await pg.evaluate(t => window.frame(t), t)).split(',')[1], 'base64');
 if (a.t) for (const t of a.t.split(',').map(Number)) fs.writeFileSync(`${a.saida}_${t.toFixed(2)}.jpg`, await quadro(t));
 else { const fps = +(a.fps || 30), i0 = Math.round(+a.de * fps), i1 = Math.round(+a.ate * fps), tmp = a.video.replace(/\.mp4$/, '.tmp.mp4'), t0 = Date.now();
-  const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-threads', '2', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', tmp]);
+  const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-threads', '2', '-preset', 'veryfast', '-crf', a.crf || '16', '-pix_fmt', 'yuv420p', tmp]);
   for (let i = i0; i < i1; i++) { const q = await quadro(i / fps + 1e-4); if (!ff.stdin.write(q)) await new Promise(k => ff.stdin.once('drain', k)); if ((i - i0) % 30 === 29) console.log(i + 1, ((Date.now() - t0) / (i - i0 + 1)).toFixed(0) + ' ms/quadro'); }
   ff.stdin.end(); const c = await new Promise(k => ff.on('close', k)); if (c === 0) fs.renameSync(tmp, a.video); console.log('fim', c); }
 if (a.lidos) fs.writeFileSync(a.lidos, [...lidos].sort().join('\n')); await b.close(); sv.close(); process.exit(0);
