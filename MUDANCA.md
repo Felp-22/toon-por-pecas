@@ -1,3 +1,14 @@
+# Caso monte-kappa (22/12/2026)
+- **O que mudou:** só a pasta nova `casos/monte-kappa`. Nada do núcleo nem dos outros casos foi alterado.
+- **Por quê:** segundo vídeo da linha "Build a X". Pede personagem que muda de corpo (cabeça vira tigela, dedos esticam, nasce bico), e a casca por grade do besouro não servia.
+- **Peça nova que pode servir a outros casos:** `forma()` e `Boneco` em `util.js`.
+```js
+// antes (besouro): cada parte é uma grade, com emenda aparente
+new Malha([{ nu, nv }])
+// depois (kappa): uma pele só, tirada de uma fórmula, presa a um esqueleto
+const geo = forma(fCorpo, min, max, celula, cor), corpo = new Boneco(geo, ossos, pecas, material);
+```
+
 # MUDANCA · monte-o-bicho/refeito-besouro
 
 O main não foi alterado. O núcleo também não: tudo está em `casos/monte-besouro/`, mais uma fonte em `package.json`.
