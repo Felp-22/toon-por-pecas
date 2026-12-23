@@ -1,0 +1,105 @@
+{
+ "trilha_rel": -21,
+ "silencios_trilha": [
+  [
+   25.78,
+   26.08
+  ],
+  [
+   33.34,
+   33.94
+  ]
+ ],
+ "efeitos": [
+  {
+   "arq": "corrente_forte",
+   "t": 0.2,
+   "rel": -18
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 3.2,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "selva_passaros",
+   "t": 5.6,
+   "rel": -23,
+   "dur": 6.96,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "tique_taque",
+   "t": 19.66,
+   "rel": -20,
+   "dur": 2.0,
+   "sai": 0.3
+  },
+  {
+   "arq": "trovao",
+   "t": 22.76,
+   "rel": -16
+  },
+  {
+   "arq": "trovao",
+   "t": 24.38,
+   "rel": -16
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 26.68,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "corrente_forte",
+   "t": 28.68,
+   "rel": -18
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 33.24,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "selva_passaros",
+   "t": 33.44,
+   "rel": -23,
+   "dur": 30.32,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "passos_terra",
+   "t": 52.0,
+   "rel": -20,
+   "dur": 2.4,
+   "sai": 0.4
+  },
+  {
+   "arq": "ambiente_mata",
+   "t": 63.96,
+   "rel": -25,
+   "dur": 11.04,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "riacho",
+   "t": 75.0,
+   "rel": -22,
+   "dur": 9.16,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 80.28,
+   "rel": -17,
+   "sai": 0.6
+  }
+ ]
+}

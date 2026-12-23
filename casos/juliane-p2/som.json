@@ -1,0 +1,138 @@
+{
+ "trilha_rel": -21,
+ "silencios_trilha": [
+  [
+   29.7,
+   30.0
+  ],
+  [
+   72.0,
+   73.8
+  ]
+ ],
+ "efeitos": [
+  {
+   "arq": "selva_passaros",
+   "t": 0,
+   "rel": -23,
+   "dur": 7.48,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "riacho",
+   "t": 7.48,
+   "rel": -23,
+   "dur": 7.08,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "mergulho",
+   "t": 11.84,
+   "rel": -19
+  },
+  {
+   "arq": "ambiente_mata",
+   "t": 14.56,
+   "rel": -24,
+   "dur": 16.28,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 21.94,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "riacho",
+   "t": 30.84,
+   "rel": -23,
+   "dur": 1.8,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "passos_terra",
+   "t": 31.04,
+   "rel": -20,
+   "dur": 1.6,
+   "sai": 0.3
+  },
+  {
+   "arq": "selva_passaros",
+   "t": 32.64,
+   "rel": -23,
+   "dur": 4.8,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "riacho",
+   "t": 37.44,
+   "rel": -22,
+   "dur": 6.12,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "impacto_grave",
+   "t": 39.84,
+   "rel": -17,
+   "sai": 0.6
+  },
+  {
+   "arq": "gota_caverna",
+   "t": 48.88,
+   "rel": -17
+  },
+  {
+   "arq": "grilos_noite",
+   "t": 52.88,
+   "rel": -23,
+   "dur": 1.98,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "selva_passaros",
+   "t": 54.68,
+   "rel": -23,
+   "dur": 4.24,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "passos_terra",
+   "t": 56.86,
+   "rel": -20,
+   "dur": 1.8,
+   "sai": 0.3
+  },
+  {
+   "arq": "nado_lento",
+   "t": 64.4,
+   "rel": -20,
+   "dur": 3.0,
+   "sai": 0.4
+  },
+  {
+   "arq": "grilos_noite",
+   "t": 77.24,
+   "rel": -24,
+   "dur": 3.12,
+   "entra": 0.3,
+   "sai": 0.4
+  },
+  {
+   "arq": "selva_passaros",
+   "t": 80.28,
+   "rel": -23,
+   "dur": 2.84,
+   "entra": 0.3,
+   "sai": 0.4
+  }
+ ]
+}
