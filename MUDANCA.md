@@ -9,6 +9,8 @@
 3. Um vídeo por página: o corte segue o tempo da palavra, então trocar a voz refaz os cortes sozinho.
 4. `abrir.mjs`: usa 127.0.0.1 e mostra erro da página na hora, em vez de esperar 60 s.
 
+5. `render.mjs` em trechos de 8 s com retomada: a placa de vídeo reiniciou no meio e o render antigo seguia gravando quadros vazios sem avisar. Agora ele para, reabre o navegador e refaz só o trecho.
+
 **Antes e depois:** antes, a referência; depois, o nosso: `C:\Trabalho\producao-jules\lado_a_lado.mp4` (arquivo local, fora do git).
 
 **Efeito nos próximos vídeos:** personagens, cenários e celular já servem para os próximos roteiros deste nicho.
