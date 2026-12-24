@@ -140,7 +140,7 @@ export function personagem(E) {
     if (m.r) mao.rotation.set(...m.r); else { mao.quaternion.setFromUnitVectors(UP, w2.clone().sub(e2).normalize()); mao.rotateY(-1.2); } mao.fecha(m.f ?? .4);
     if (cel.brilho) { const k = p.brilho ?? 1; cel.brilho.scale.set(.46 * k, .46 * k, 1); cel.ponto.intensity = (p.luz ?? 1) * .55; }
   };
-  g.cab = C; g.cel = cel; g.up = up; return g;
+  g.mao = mao; g.cab = C; g.cel = cel; g.up = up; return g;
 }
 const cachos = (C, { pedra, loft, E }) => {
   loft([[.5, .455, .3, -.15], [.7, .47, .36, -.09], [.88, .44, .39, -.04], [1.03, .3, .29, -.02], [1.08, .12, .12]], E.cabelo, { n: 12, em: C });
