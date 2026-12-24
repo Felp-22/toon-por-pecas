@@ -1,17 +1,17 @@
-# Caso: sino-2d
+# Caso: telefone-2d
 
-Vídeo 7 da série "Você escolhe". Homem, cadeira, relógio, medidor, legenda, mesa e página vêm de `enterrado-vivo-2d`; o cachorro sentado e a correia que voa vêm de `espelho-2d` (`pecas_espelho.js` é cópia); o telefone vem de `roda-2d`.
+Vídeo 8 da série "Você escolhe". Homem, cadeira, relógio, medidor, legenda, mesa e página vêm de `enterrado-vivo-2d`; o cachorro sentado, a correia que voa e os braços livres vêm de `espelho-2d` (`pecas_espelho.js` é cópia); o elevador e o globo de neve vêm de `sino-2d` (`objetos_mesa.js` é cópia); o sino da mesa vem de `roda-2d`.
 
-- **Tempo:** manda a narração. `idiomas/pt.json` (o telefone ou o elevador), `b.json` (o telefone ou o globo de neve) e `reserva.json` (o elevador ou o globo de neve) são gerados por `sino\tabela.py`. Até 61,86 s os três são idênticos: só o fim é renderizado três vezes (`lang=b`, `lang=reserva`).
-- **Um mundo só:** (0,0) é o assento dele, no alto da torre; o chão da rua fica em `GR` e o porão em `PORAO`. A corda desce sempre em `x = CX`. Por fora (`fachada`), por dentro (`camara`) e em corte (`corte`) é a mesma torre, então a câmera desce de verdade pela corda.
-- **A regra da história está em `PARES` (`palco_sino.js`):** cada par é [rangido, toque]. O toque puxa a corda, inclina o sino, atrasa o badalo e sacode o homem, tudo a partir desses instantes. O par sem toque é a hora um: o cachorro só segurou a ponta.
-- **Pistas honestas:** a corda entra no chão ao lado do alçapão (frase 1) e some no furo ao lado da cadeira; nunca há mão nela; NHEC sempre antes de BLÉM.
-- **Cuidados:** o cachorro escorrega por uma rampa e aparece bem, no feno, com água e biscoitos; o som nunca toca o ouvido do homem; Pavlov usa um metrônomo, e a fala diz "um som"; a página não mostra laboratório.
+- **Tempo:** manda a narração. `idiomas/pt.json` (o sino ou o elevador), `b.json` (o sino ou o globo de neve) e `reserva.json` (o elevador ou o globo de neve) são gerados por `telefone\tabela.py`. Até 60,5 s os três são idênticos: só o fim é renderizado três vezes.
+- **Um mundo só:** (0,0) é o assento dele; a mesinha fica em `x = MX` e o fio corre pelo chão até `PONTA`. A tomada arrancada está em `TOMADA`.
+- **A virada:** `errado(t)` é a pose da frase 9. A metade esquerda da tela dividida chama a MESMA função, com o tempo da frase 9. As frases 8 e 24 usam a mesma câmera (`OUVE`) e as mesmas ondas (`ondasFone`).
+- **Os ecos:** são cópias da própria voz, feitas em `telefone\motor_som.py` com os tempos de `telefone\voz\ecos.json`. A súplica da 8 passa por um filtro de 170 a 520 Hz (nota-se a urgência, não as palavras); a risada da 24, por um de telefone.
+- **Pistas honestas:** um punho preso e uma mão livre; ele atende, desliga e disca na tela; a ponta solta aparece na 12 e na 21; o telefone que recomeça a tocar na 28 é a cena da frase 6.
+- **Cuidados:** VENDE-SE fica menos de 2 segundos, sem preço nem contato; o cachorro some da cena sem susto e volta com VENDA CANCELADA; a nota na mão dele é inventada; o inventor é desenho nosso, sem nome, com a etiqueta QUASE CERTO.
 
 | Arquivo | O que tem |
 |---|---|
-| `pecas_sino.js` | sino, roldana, corda, câmara, fachada, praça, alçapão, pote, torre em corte, porão, cachorro com a corda, homem que se encolhe, babador, dente, página de Pavlov |
-| `palco_sino.js` | rangidos e toques, luz da hora, enquadramentos, tela dividida |
-| `objetos_sino.js` | elevador de grade e globo de neve |
-| `planos_a.js` / `planos_b.js` / `planos_fim.js` | frases 1 a 14 / 15 a 30 / 31 a 33 |
+| `pecas_telefone.js` | telefone com e sem fone, fio, ponta solta, luva, homem com a mão livre, ondas, etiquetas, rua e janela, menina, senhor, disco de velocidade, inventor e máquina |
+| `palco_telefone.js` | luz da hora, sala, enquadramentos, pose da frase 9, tela dividida |
+| `planos_a.js` / `planos_b.js` / `planos_fim.js` | frases 1 a 13 / 14 a 28 / 29 a 31 |
 | `prova.html` | folha de peças |

@@ -50,3 +50,8 @@ Os outros 4 vídeos do perfil reaproveitam homem, cadeira, sala, relógio, medid
 - **Tela dividida** (`painel`): dois enquadramentos do mesmo mundo no mesmo instante, para mostrar causa embaixo e efeito em cima.
 - **Som escrito** (NHEC, BLÉM): quem vê sem áudio também percebe que o rangido vem antes.
 - **Armadilha:** bater o sino em cima da palavra "sino" esconde a voz. O toque cai no fim da palavra e os efeitos abaixam na fala seguinte.
+
+## Vídeo 8: o telefone (24/12)
+- **Mão livre com lugares marcados.** Antes, os dois braços ficavam presos. Agora `entre(GANCHO, ORELHA, u)` leva punho, cotovelo e fone de um lugar a outro, e o mesmo par serve para atender e desligar.
+- **Virada pela mesma função.** A tela dividida não redesenha a frase 9: chama `errado(t)` de novo, então a pose é idêntica.
+- **Som repetido sem gerar de novo.** Os dois ecos são recortes da própria gravação, filtrados na mixagem.
