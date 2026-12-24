@@ -4,7 +4,7 @@ import { S, P, f, lin, em, dentro, grav, li, ra, poli, elip, rect, lerp, clamp, 
 import * as K from '../enterrado-vivo-2d/pecas.js'; import * as L from '../enterrado-vivo-2d/cenarios.js'; import * as C from '../enterrado-vivo-2d/comuns.js';
 import { X, W, H, maos, respira, cam } from '../enterrado-vivo-2d/palco.js'; import * as Q from './pecas_espelho.js';
 export const pulso = (t, t0, d = .3) => Math.sin(clamp((t - t0) / d) * Math.PI), vin = v => vinheta(W, H, v), A0 = 1000;
-export const luz = t => t < 28.9 ? 0 : t < 43.1 ? .85 : 1.75; // dia, fim de tarde, noite
+export const luz = t => t < 28.99 ? 0 : t < 43.19 ? .85 : 1.75; // dia, fim de tarde, noite
 const corpo = (t, h) => ({ ombro: [0, 1].map(i => 5 + respira(t) + 2 * Math.sin(t * 6 + i * 2.6)), maos: maos(t, { abre: .2, treme: .2 }), ...h });
 /* a sala com (0,0) no assento, na luz da hora */
 export function salaEm(t, k = luz(t)) { em(-505, -A0, 0, 1, () => { L.sala(); C.luzSala(k); }); }

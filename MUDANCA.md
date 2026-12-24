@@ -43,3 +43,9 @@ Os outros 4 vídeos do perfil reaproveitam homem, cadeira, sala, relógio, medid
 - **Água como função do tempo:** `nivE(t)` e `nivD(t)` dizem a altura de cada lado. Antes, cada plano teria o seu nível; assim, a água nunca pula entre cortes.
 - **Peixes com casa fixa (`CASA`):** dá para contar cinco e notar que falta justamente a de nadadeira torta.
 - **Final renderizado em 1080x1920 a partir do commit df696b8,** em 4 pedaços, depois de uma rodada de correção. O que mudou nela: a contagem dos peixes cabe num quadro só, a câmera de "entre as pernas" fica nas canelas, a roda da mesa virou roda de carroça com correias.
+
+## Vídeo 5: o espelho (23/12)
+- **Caso novo `espelho-2d`.** O reflexo não é um segundo desenho: é o mesmo boneco com escala x negativa, em outra pose ou outro instante. Antes: `K.sentado(h)`. Agora, dentro do vidro: `em(x, y, 0, [-s, s], () => K.sentado(r))`.
+- **Dois finais no mesmo código (`planos_lista.js`).** Antes, a reserva trocava a voz e a tabela. Agora `filme(FIM, tempos)` e `filme(FIMR, tempos)` dividem os 33 planos do corpo, e só o fim é renderizado duas vezes.
+- **Uma cena, duas câmeras (`cenaDaFoto`).** O começo e a virada filmam a mesma função; por isso a pista do começo é verdadeira.
+- **Nada mudou nas peças comuns.**
