@@ -29,3 +29,4 @@ Problemas que já custaram tempo, com a correção. Número entre colchetes = in
 - [Vídeo completo, PC] A ponte com o PC recusa arquivos acima de cerca de 25 MB; os recortes da referência são a maior parte do pacote. Levar só os recortes do papel (prefixo).
 - [Vídeo completo, PC] O PowerShell do PC cai por tempo esgotado em chamadas longas (esperando a fila de render). Rodar no PC com `Start-Process` em segundo plano gravando log, e ler o log depois.
 - [Vídeo completo, PC] O shell Linux do PC (device_bash) não abre: a virtualização está desligada. Usar o PowerShell.
+- [caso: ce-ta-chapado] `Reflector` com `camera.setViewOffset` estica a borda da reflexão (a lente deixa de ser simétrica). Em plano com superfície refletora, chamar `clearViewOffset()` e corrigir o enquadramento pela mira.
