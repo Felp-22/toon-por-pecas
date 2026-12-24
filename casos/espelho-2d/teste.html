@@ -1,4 +1,0 @@
-<!doctype html><meta charset="utf8"><link rel="icon" href="data:,"><style>body{margin:0;background:#000}</style><canvas id="c"></canvas><script type="module">
-import {X,cam,base} from '../enterrado-vivo-2d/palco.js'; import * as M from '../enterrado-vivo-2d/mesa.js'; import * as L from '../enterrado-vivo-2d/cenarios.js'; import {em} from '../enterrado-vivo-2d/traco.js'; import {telefone} from './objeto_telefone.js';
-window.frame=t=>{base();cam(540,900,t<1?1:1.9,0,()=>{L.sala();M.mesa();em(540,1084,0,1,()=>telefone(t,t%1>.4?1:0,t*.6));});return document.getElementById('c').toDataURL('image/jpeg',.93);};
-new FontFace('Poppins','url(../../node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)',{weight:'800'}).load().then(x=>{document.fonts.add(x);window.READY=true;});</script>
