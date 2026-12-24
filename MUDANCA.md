@@ -43,3 +43,10 @@ Os outros 4 vídeos do perfil reaproveitam homem, cadeira, sala, relógio, medid
 - **Água como função do tempo:** `nivE(t)` e `nivD(t)` dizem a altura de cada lado. Antes, cada plano teria o seu nível; assim, a água nunca pula entre cortes.
 - **Peixes com casa fixa (`CASA`):** dá para contar cinco e notar que falta justamente a de nadadeira torta.
 - **Final renderizado em 1080x1920 a partir do commit df696b8,** em 4 pedaços, depois de uma rodada de correção. O que mudou nela: a contagem dos peixes cabe num quadro só, a câmera de "entre as pernas" fica nas canelas, a roda da mesa virou roda de carroça com correias.
+
+## Vídeo 7: o sino (24/12)
+- **A torre é um mundo só** (`pecas_sino.js`): por fora, por dentro e em corte usam as mesmas coordenadas. Antes, cada lugar era um cenário solto; agora a câmera sobe a fachada, entra na câmara do sino e depois desce de verdade pela corda até o porão.
+- **A regra da história virou dado** (`PARES` em `palco_sino.js`): cada linha é [rangido, toque]. Mudar um instante move corda, roldana, sino, badalo, homem e o som escrito juntos.
+- **Tela dividida** (`painel`): dois enquadramentos do mesmo mundo no mesmo instante, para mostrar causa embaixo e efeito em cima.
+- **Som escrito** (NHEC, BLÉM): quem vê sem áudio também percebe que o rangido vem antes.
+- **Armadilha:** bater o sino em cima da palavra "sino" esconde a voz. O toque cai no fim da palavra e os efeitos abaixam na fala seguinte.
