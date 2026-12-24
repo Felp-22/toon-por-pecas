@@ -7,12 +7,14 @@ export const pulso = (t, t0, d = .3) => Math.sin(clamp((t - t0) / d) * Math.PI),
 export const luz = t => t < 28.99 ? 0 : t < 43.19 ? .85 : 1.75; // dia, fim de tarde, noite
 const corpo = (t, h) => ({ ombro: [0, 1].map(i => 5 + respira(t) + 2 * Math.sin(t * 6 + i * 2.6)), maos: maos(t, { abre: .2, treme: .2 }), ...h });
 /* a sala com (0,0) no assento, na luz da hora */
-export function salaEm(t, k = luz(t)) { em(-505, -A0, 0, 1, () => { L.sala(); C.luzSala(k); }); }
-export function homem(t, h) { K.sombraCadeira(-60, 24, '#3a2415', .7); L.sombraChao(-10, 338, 270, 30, .9); K.sentado(corpo(t, h)); }
+export function salaEm(t, k = luz(t)) { em(-505, -A0, 0, 1, () => { L.sala(); C.luzSala(k); if (k > 1.2) noite(k); }); }
+/* noite de verdade: azul no resto e o cone da luminária sobre a cadeira */
+function noite(k) { const a = clamp((k - 1.2) * 2); X.save(); X.globalCompositeOperation = 'multiply'; X.fillStyle = `rgb(${[lerp(255, 118, a), lerp(255, 128, a), lerp(255, 184, a)].map(Math.round)})`; X.fillRect(-500, -900, 2100, 3400); X.globalCompositeOperation = 'screen'; const g = X.createLinearGradient(0, 260, 0, 1420); g.addColorStop(0, `rgba(255,214,120,${.2 * a})`); g.addColorStop(1, `rgba(255,190,100,${.075 * a})`); X.fillStyle = g; for (let i = 0; i < 5; i++) { X.beginPath(); X.moveTo(744 - i * 3, 268); X.lineTo(828 + i * 3, 268); X.lineTo(1130 + i * 38, 1420); X.lineTo(230 - i * 38, 1420); X.closePath(); X.fill(); } X.fillStyle = `rgba(255,236,170,${.8 * a})`; X.beginPath(); X.arc(786, 276, 44, 0, 7); X.fill(); X.restore(); f(P('M700,268 C706,214 744,206 786,206 C828,206 866,214 872,268Z'), '#7c2331', 5); f('M756,268 a30,26 0 0 0 60,0Z', '#fff6cf', 4.4); }
+export function homem(t, h) { K.sombraCadeira(-60, 24, '#3a2415', .7); L.sombraChao(-10, 338, 270, 30, .9); K.sentado(corpo(t, h)); if ((h.peito ?? 1) >= 1) Q.remendo(); }
 /* o que o espelho mostra. (x, y) = onde cai o assento do reflexo; s = tamanho; r = pose; atras/frente = o que mais existe do lado de lá */
 export function mundoDeLa(t, { x = 0, y = 0, s = 1, r, atras, frente, k }) { em(x, y, 0, [-s, s], () => { salaEm(t, k); atras?.(); if (r) homem(t, r); frente?.(); }); }
 /* ele à esquerda e o espelho à direita, lado a lado. hx = assento dele no mundo; m = { x, y, rx, ry, s, ry0 } */
-export const PERTO = { x: 312, y: -212, rx: 152, ry: 292, s: .87, sy: -40 }, LARGO = { x: 452, y: -150, rx: 188, ry: 306, s: .74, sy: 42 };
+export const PERTO = { x: 312, y: -168, rx: 152, ry: 286, s: .87, sy: -40 }, LARGO = { x: 452, y: -138, rx: 188, ry: 300, s: .74, sy: 42 };
 export function dupla(t, h, r, m = PERTO, o = {}) { salaEm(t); homem(t, h); em(m.x, m.y, 0, 1, () => Q.espelhao({ rx: m.rx, ry: m.ry, chao: 330 - m.y, brilho: o.brilho }, () => mundoDeLa(t, { y: m.sy - m.y, s: m.s, r, atras: o.atras, frente: o.frenteR }))); o.frente?.(); }
 export const olhoR = m => [m.x, m.sy - 332 * m.s]; // altura dos olhos do reflexo
 /* só o espelho, de frente; nuca dele em primeiro plano se nu = [x, y, escala] */
