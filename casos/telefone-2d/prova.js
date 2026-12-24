@@ -1,0 +1,10 @@
+// folha de peças: filmar.mjs caso=telefone-2d pagina=prova.html t=N   (N = número da folha)
+import { f, rect, em } from '../enterrado-vivo-2d/traco.js'; import { cv, base, cam } from '../enterrado-vivo-2d/palco.js'; import * as K from '../enterrado-vivo-2d/pecas.js';
+import * as Z from './pecas_telefone.js'; import * as Q from './pecas_espelho.js'; import { cena, errado, largo, naOrelha, LARGO, ROSTO, MEIO } from './palco_telefone.js'; const E = K.EXP;
+const FOLHAS = [t => cam(...LARGO, 0, () => cena(t, { exp: E.deboche }, { k: 0 })), t => cam(...ROSTO, 0, () => { errado(17.1); Z.ondasFone(200, -330, 1, 1); }), t => cam(...MEIO, 0, () => cena(t, { exp: E.deboche, mao: Z.GANCHO }, { k: 0 })),
+  t => cam(...MEIO, 0, () => cena(t, { exp: { ...E.medo, t }, tilt: .16, escora: Z.ESCORA, mao: { ...Z.DISCO, dedo: [Z.dial[0] - 30, Z.dial[1] - 14] } }, { k: 1.75 })), t => cam(900, 200, 1.6, 0, () => { cena(t, { exp: E.medo }, { k: .85, ergue: 1 }); Z.maoLuva(Z.PONTA[0] + 40, 190, .6); }),
+  t => cam(540, 960, 1, 0, () => { Z.rua(1, () => 0); em(520, 760, 0, .8, () => Z.aparelho(t, { no: 0, sombra: 0 })); em(330, 1130, 0, 1.12, () => Q.caoSentado(t, .3)); em(480, 1010, 0, .8, () => Z.etiqueta(['VENDE-SE'])); em(500, 1000, 0, .8, () => Z.carimbo('VENDIDO', 1)); }),
+  t => { Z.folhaEscura(90, 300, 800, 1000); Z.risco(110, 870, 1180, 0, 40); em(300, 1000, 0, 1, () => Z.menina(.2)); em(660, 1000, 0, .95, () => Z.senhor(.3)); em(240, 1500, 0, 1, () => Z.velocidade(1)); em(600, 1500, 0, 1, () => Z.altoFalante(t)); Z.notinha(800, 500); em(850, 1500, 0, 1, () => Z.nota()); em(500, 1750, 0, 1, () => Z.dedoPonta()); },
+  t => { em(260, 600, 0, 1.3, () => Z.inventor(t, 1)); em(700, 700, 0, 1.3, () => Z.maquina(t)); em(400, 1200, 0, 1, () => Z.etiqueta(['VENDA', 'CANCELADA'], { cor: '#d3182b' })); }];
+window.frame = t => { base(); f(rect(0, 0, 1080, 1920), '#c9b48a', 0); FOLHAS[Math.floor(t)](t % 1); base(); return cv.toDataURL('image/jpeg', .93); };
+await new FontFace('Poppins', 'url(../../node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)', { weight: '800' }).load().then(x => document.fonts.add(x)); window.READY = true;
