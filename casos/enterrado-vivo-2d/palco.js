@@ -3,7 +3,7 @@ import { COR, LEG } from './estilo.js';
 import { S, P, f, lin, em, poli, lerp, clamp, ss, ei } from './traco.js';
 import * as K from './pecas.js'; import * as L from './cenarios.js';
 const q = new URLSearchParams(location.search); export const LING = q.get('lang') || 'pt';
-const le = async l => (await fetch(`./idiomas/${l}.json`)).json(), REF = await le('pt'); export const ID = LING === 'pt' ? REF : await le(LING), TX = ID.textos;
+const le = async l => (await fetch(`./idiomas/${l}.json`)).json(), PT = await le('pt'); export const ID = LING === 'pt' ? PT : await le(LING), TX = ID.textos; const REF = ID.base && ID.base !== 'pt' ? await le(ID.base) : PT; // base: qual final em português serviu de molde
 /* Os planos são escritos no tempo da narração em português. Cada marco é uma palavra falada: noutro idioma,
    a ação acontece quando a palavra equivalente é dita. roteiro(real) e real(roteiro) fazem a troca. */
 const marca = (d, [i, l]) => d.palavras[i][l], PARES = Object.keys(REF.marcos).filter(k => ID.marcos[k]).map(k => [marca(ID, ID.marcos[k]), marca(REF, REF.marcos[k])]).sort((a, b) => a[0] - b[0]);
