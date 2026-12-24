@@ -1,0 +1,10 @@
+// folha de peças: filmar.mjs caso=sino-2d pagina=prova.html t=N   (N = número da folha)
+import { f, rect, em } from '../enterrado-vivo-2d/traco.js'; import { cv, base, cam } from '../enterrado-vivo-2d/palco.js'; import * as K from '../enterrado-vivo-2d/pecas.js';
+import * as Z from './pecas_sino.js'; import * as O from './objetos_sino.js'; const E = K.EXP;
+const topo = (h, o) => { Z.camara(o); K.sombraCadeira(-60, 24, '#1a1020', .5); Z.sentado(h); };
+const FOLHAS = [t => cam(60, -95, .85, 0, () => topo({ exp: E.deboche }, {})), t => cam(60, -95, .85, 0, () => { topo({ exp: { ...E.medo, open: 0 }, ombro: [40, 40], hy: -30, pes: 1, babador: 1 }, { hora: 2, ang: .24, puxa: 50, folga: 0 }); Z.aneis(.5); }),
+  t => cam(0, 2435, 1, 0, () => { Z.fora(); Z.fundoTerreo(); Z.cordaP([[Z.CX, 1900], [Z.CX, Z.GR - 36]]); Z.fachada(); Z.praca(); Z.furo(Z.GR - 36); Z.alcapao(1); Z.pote(30, 2500, .4); Z.biscoito(-400, Z.GR + 10); }), t => cam(0, 1100, .27, 0, () => { Z.fora(); Z.fundoTerreo(); topo({ exp: E.deboche }, {}); Z.fachada(); Z.praca(); }),
+  t => cam(100, 3205, 1.05, 0, () => Z.corte(t, 3205, 960, { bicho: () => Z.caoCorda(t, { morde: 1, puxa: 1 }) })), t => cam(0, 1200, .27, 0, () => Z.corte(t, 1200, 4000, { topo: () => topo({ exp: E.medo }, { hora: 2 }), bicho: () => Z.caoCorda(t, {}) })),
+  t => { cam(0, 0, 1, 0, () => Z.bocaDeBaixo(t, .3)); }, t => { em(250, 500, 0, 1.4, () => Z.pavlov(t)); em(700, 500, 0, 1.4, () => Z.metronomo(.3, 1)); em(900, 800, 0, 1, () => Z.caoBabador(t, 1, .5)); Z.tigela(250, 900); em(280, 1400, 0, 1.2, () => O.elevador(t, 1)); em(760, 1400, 0, 1.2, () => O.globo(t, 1)); Z.onoma('NHEC', 300, 1600, .4); Z.onoma('BLÉM!', 700, 1600, .4); }];
+window.frame = t => { base(); f(rect(0, 0, 1080, 1920), '#f1e0bd', 0); FOLHAS[Math.floor(t)](t % 1); base(); return cv.toDataURL('image/jpeg', .93); };
+await new FontFace('Poppins', 'url(../../node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)', { weight: '800' }).load().then(x => document.fonts.add(x)); window.READY = true;
