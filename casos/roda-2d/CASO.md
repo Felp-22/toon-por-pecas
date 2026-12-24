@@ -13,3 +13,5 @@ Vídeo 4 da série "Você escolhe". Homem, relógio, medidor, legenda, mesa, esp
 | `palco_roda.js` | praça, povo, luz do dia que cai, a cena inteira |
 | `planos_a.js` / `planos_b.js` | frases 1 a 14 / 15 a 33 |
 | `prova.html` | folha de peças |
+
+**Entregue em 24/12/2026.** Principal 64,2 s, reserva 63,8 s, 1080x1920, -14,1 LUFS.
