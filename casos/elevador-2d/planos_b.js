@@ -22,7 +22,7 @@ export function folha(t) { const en = eo(46.62, 46.84, t), ca = t < CAR - .1 ? 0
 /* ---- 23 a 26. arrebenta, cai, só uns centímetros, o freio ---- */
 const ROMPE = 49.06; export function arrebenta(t) { if (t < 49.42) { const k = clamp((t - ROMPE) / .34), [a, b] = treme(t, ROMPE, 24, .35); cam(a, 40 + b, 1.34, 0, () => { N.tetoCabine(t, 0); N.cordaFios(t, [1, k, 1], k); N.gancho(); N.banho(1.4, 1); }); vin(.6); return; }
   const u = eo(49.42, 49.9, t); cam(0, -270, 1.6, .02 * Math.sin(t * 40), () => frente(t, { exp: cansado({ ...E.pavor, o: .2, gy: -.6 }, t), y: -24 * u, voa: [lerp(-10, -160, u), lerp(-150, -330, u), .5 + .4 * u], ombro: 12, b: { E: { ...N.SOLTO, E: [250, -80], W: [lerp(204, 262, u), lerp(78, -40, u)], r: 0 }, D: { ...N.SOLTO, E: [250, -80], W: [lerp(204, 262, u), lerp(78, -40, u)] } } })); vin(.64); }
-const SOLTOU = { E: [232, -34], W: [204, -206], m: 'aberta', abre: 1, v: 1 };
+const SOLTOU = { E: [218, -34], W: [183, -206], m: 'aberta', abre: .7, v: 1 };
 const noAr = (t, o = {}) => ({ exp: { ...E.grita, t: 50.3, olheira: 1, suor: 1.4 }, b: { E: SOLTOU, D: SOLTOU }, abrePerna: -.11, ombro: 14, ...o });
 /* vento: riscos que sobem dos dois lados e embaixo dele; al = força */
 const ventania = al => { if (al <= 0) return; X.globalAlpha = al; for (const [x, y, h] of [[-292, 60, 210], [-262, -330, 150], [-176, 250, 120], [-60, 352, 84], [30, 340, 96], [118, 344, 80], [186, 230, 130], [268, -20, 220], [296, -400, 160], [262, 250, 90]]) for (const [g, c] of [[15, COR.tinta], [7.5, '#fffdf0']]) lin(`M${x},${y} v${-h}`, g, c); X.globalAlpha = 1; };
