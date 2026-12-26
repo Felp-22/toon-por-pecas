@@ -28,7 +28,7 @@ export const tijDesce = t => 1500 * (lerp(0, 1, clamp((t - 9.6) / (PARA - 9.6)) 
 export function minutoUm(t) { cam(0, Y0 - 60, 1.0, 0, () => dentroDele(t, { dial: { g: G.t }, tij: 0, dy: 1500, ele: ELE(t) })); X.globalAlpha = .38 * (1 - ss(9.24, 9.46, t)); X.fillStyle = '#120a0a'; X.fillRect(0, 0, 1080, 1920); X.globalAlpha = 1; vin(.42); }
 export function desce(t) { const y = t < PARA ? 1.6 * Math.sin(t * 50) : tranco(t, PARA, 15); cam(0, Y0 - 60 + y, lerp(1.0, 1.05, ss(9.5, 11.2, t)), 0, () => dentroDele(t, { dial: { g: lerp(G.t, G.p, ss(9.6, PARA, t)), txt: TX.andar, ant: TX.terreo, vira: clamp((t - PARA) / .16) }, tij: -tijDesce(t), dy: descendo(t), ele: ELE(t) })); vin(.45); }
 export const PARADO = -1500; // daqui em diante, nenhum tijolo se mexe
-export function abrePorta(t, a, z0, z1, o = {}) { const k = abre(t, a), z = lerp(z0, z1, ss(a, a + 1.2, t)); cam(0, lerp(Y0 - 60, -84, ss(a, a + 1.2, t)) + tranco(t, a + .34, 6), z, 0, () => dentroDele(t, { grade: k, aberta: 1, ele: o.semEle ? null : ELE(t, 470 + 260 * ss(a + .5, a + 1.2, t)), ...o })); vin(.45); }
+export function abrePorta(t, a, z0, z1, o = {}) { const k = abre(t, a), z = lerp(z0, z1, ss(a, a + 1.2, t)) + .05 * clamp((t - a - 1) / 1.6); cam(0, lerp(Y0 - 60, -84, ss(a, a + 1.2, t)) + tranco(t, a + .34, 6), z, 0, () => dentroDele(t, { grade: k, aberta: 1, ele: o.semEle ? null : ELE(t, 470 + 260 * ss(a + .5, a + 1.2, t)), ...o })); vin(.45); }
 export function corredor1(t) { if (t < 11.62) return desce(t); abrePorta(t, 11.62, 1.05, 1.22); }
 export function poteVermelho(t) { cam(N.POTE[0] - 30, N.POTE[1] - 60, lerp(2.7, 2.9, ss(13.9, 15.3, t)), 0, () => dentroDele(t, { grade: 0, aberta: 1 })); vin(.5); }
 /* ---- 8. que gracinha: ele fala para nós, por trás da grade recolhida ---- */
