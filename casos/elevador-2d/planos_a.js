@@ -7,7 +7,7 @@ import { E, G, pulso, vin, cansado, frente, dentroDele, abre } from './palco_ele
 export const tranco = (t, t0, a = 9) => t < t0 ? 0 : Math.sin((t - t0) * 60) * a * Math.exp(-(t - t0) * 16);
 export const brilho = (t, t0, x, y, s = 1) => { const b = clamp((t - t0) / .32); if (b > 0 && b < 1) em(x, y, b * 1.2, Math.sin(b * 3.14) * s, () => { X.fillStyle = '#fff'; X.fill(P('M0,-60 L7,-7 L60,0 L7,7 L0,60 L-7,7 L-60,0 L-7,-7Z')); }); };
 /* ---- 1. o caramelo entra sozinho atrás do biscoito; o dedo dele aperta o P; o ponteiro desce ---- */
-const AP = 1.12, FE = [1.36, 1.72], SOBE = 2.5, HX = 905; // ele está ao lado dos botões
+const AP = 1.12, FE = [1.36, 1.72], SOBE = 2.5, HX = 960; // ele está ao lado dos botões
 export function porao(t) { const u = ss(SOBE, SOBE + .42, t), cz = ss(2.12, 2.24, t), al = ss(.72, AP, t), solta = ss(1.3, 1.62, t), aperta = pulso(t, AP - .02, .26), v = ss(.0, .95, t), dist = 340 * v, x = -235 + dist * .74, desce = 980 * Math.pow(clamp((t - 1.78) / .62), 1.7), oi = t > 2.72 ? 1 : 0, e = ss(3.24, 3.42, t), ha = Math.abs(Math.sin((t - 2.6) * 12)) * (1 - e); S.cinza = cz;
   cam(lerp(lerp(156, 148, ss(0, 2.3, t)), HX - 10, u), lerp(lerp(-10, -2, ss(0, 2.3, t)), -250, u), lerp(lerp(.96, 1.0, ss(0, 2.4, t)), 1.36, u) + .05 * ss(2.9, 3.7, t), 0, () => {
     N.saguao(t, { grade: ss(FE[0], FE[1], t), dial: { g: lerp(G.t, G.p, ss(1.78, 2.2, t)) }, aceso: ss(AP, AP + .06, t), desce }, () => { if (desce < 900) { em(0, 0, 0, 1, () => { L.sombraChao(x + 10, 380, 170, 14, .7); N.biscoito(198, 372, -.2, .62); em(x, 378 - 176 * .74, 0, .74, () => D.cao(t, 0, false, 0, .12 * ss(1.2, 1.4, t), dist)); }); } });
