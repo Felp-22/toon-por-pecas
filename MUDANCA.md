@@ -55,3 +55,10 @@ Os outros 4 vídeos do perfil reaproveitam homem, cadeira, sala, relógio, medid
 - **Mão livre com lugares marcados.** Antes, os dois braços ficavam presos. Agora `entre(GANCHO, ORELHA, u)` leva punho, cotovelo e fone de um lugar a outro, e o mesmo par serve para atender e desligar.
 - **Virada pela mesma função.** A tela dividida não redesenha a frase 9: chama `errado(t)` de novo, então a pose é idêntica.
 - **Som repetido sem gerar de novo.** Os dois ecos são recortes da própria gravação, filtrados na mixagem.
+
+## Vídeo 10: o globo de neve (26/12)
+- **Relógio por palavra** (`tempos.js`): os planos dizem `T(frase, palavra)` em vez de segundos escritos à mão. Antes, regravar a voz obrigava a mudar cada plano; agora desenho, som e idiomas seguem a tabela. O `som.py` lê os mesmos instantes.
+- **Boca por letra** (`cabeca.js`): antes, a boca só abria e fechava. Agora cada som tem largura, altura, redondeza, dentes e lábios próprios, com m, b e p fechando de verdade. O "m" no fim de palavra não fecha, porque em português só anasala.
+- **Uma cena, três usos:** `cena1Mundo(u)` desenha a frase 1, a frase 27 e o globinho em cima da mesa. O mundo cabe exato dentro da bola (`MR`), então o mergulho da câmera termina no primeiro quadro do vídeo sem emenda.
+- **Mãos novas** (`maos.js`): espalmada, por cima da cúpula, segurar bola por baixo, caneca pela asa. Ao segurar algo com o braço dobrado, a mão é desenhada entre o braço e o antebraço.
+- **Armadilha:** `globalAlpha` não serve para esmaecer uma peça inteira, porque as peças o devolvem a 1; o vidro aparece por recorte.
