@@ -24,5 +24,6 @@ for i,l in enumerate(R):
     fr=[p for p in pal if p[3]==i]; frases.append({'a':round(fr[0][1],3),'b':round(fr[-1][2],3)})
     for bl in l.split('|'): m=len(bl.split()); g=pal[k:k+m]; k+=m; lg.append({'txt':leg(bl),'cor':2 if '!' in bl else 1 if '*' in bl else 0,'a':round(g[0][1],3),'b':round(g[-1][2],3)})
 for i,x in enumerate(lg): x['f']=round(min(x['b']+0.6,lg[i+1]['a'] if i+1<len(lg) else dur),3)
-json.dump({'dur':dur,'frases':frases,'palavras':[[w,round(a,3),round(b,3),i] for w,a,b,i in pal],'legenda':lg},open(A+'/tempos.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)
+letras=[[c.lower(),round(a,3),round(b,3)] for c,a,b in zip(al['characters'],al['character_start_times_seconds'],al['character_end_times_seconds']) if c.isalpha()]
+json.dump({'letras':letras,'dur':dur,'frases':frases,'palavras':[[w,round(a,3),round(b,3),i] for w,a,b,i in pal],'legenda':lg},open(A+'/tempos.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)
 print('ok',dur,len(lg)); print('\n'.join(f"{i+1} {f['a']} {f['b']} {limpo(R[i]).replace('|',' ')}" for i,f in enumerate(frases))); print([x['txt'] for x in lg])

@@ -2,7 +2,7 @@
 const W = 720, H = 1500, A = 'Arial, sans-serif'; export const TAM = [W, H];
 const rr = (x, a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r); x.fill(); }, bola = (x, a, b, r) => { x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); };
 const tx = (x, s, a, b, f, cor, al = 'left') => { x.font = `${f} ${A}`; x.fillStyle = cor; x.textAlign = al; x.fillText(s, a, b); };
-export const COR = { E: '#e2322f', B: '#7a4fd6', C: '#12a99c', X: '#8b8592', J: '#ff8420' }; const NOME = { E: 'Eu', B: 'Bia', C: 'Carol', X: 'NÃO RESPONDE', J: 'Jéssica' };
+export const COR = { E: '#e2322f', B: '#7a4fd6', C: '#12a99c', X: '#8b8592', J: '#ff8420', D: '#e2322f' }; const NOME = { E: 'Eu', B: 'Bia', C: 'Carol', X: 'NÃO RESPONDE', J: 'Jéssica', D: 'Duda' };
 const av = (x, k, a, b, r) => { x.fillStyle = COR[k]; bola(x, a, b, r); tx(x, k, a, b + r * 0.36, `bold ${Math.round(r)}px`, '#fff', 'center'); };
 function barra(x, hora, cor) { tx(x, hora, 70, 78, 'bold 38px', cor); x.fillStyle = '#0c0a10'; rr(x, 250, 34, 220, 62, 31); x.fillStyle = cor; for (let i = 0; i < 4; i++) rr(x, 540 + i * 13, 72 - i * 7, 9, 10 + i * 7, 3); rr(x, 608, 50, 54, 28, 8); }
 const ease = u => 1 - Math.pow(1 - Math.min(Math.max(u, 0), 1), 3);
