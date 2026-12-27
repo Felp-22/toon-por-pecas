@@ -1,0 +1,30 @@
+// O palco do globo: jeito de cair da neve em cada momento, o homem com frio, a cena 1 (que volta três vezes) e o globo na mesa.
+import { COR } from '../enterrado-vivo-2d/estilo.js'; import { S, P, f, lin, em, dentro, grav, li, ra, poli, elip, rect, lerp, clamp, ss, eo, ei, back, rnd, vinheta } from '../enterrado-vivo-2d/traco.js';
+import * as K from '../enterrado-vivo-2d/pecas.js'; import * as L from '../enterrado-vivo-2d/cenarios.js'; import * as C from '../enterrado-vivo-2d/comuns.js'; import * as R from '../enterrado-vivo-2d/roma.js';
+import { X, W, H, TX, voz, respira, base, cam, treme, pisca } from '../enterrado-vivo-2d/palco.js'; import * as N from './pecas_homem.js'; import * as M from './maos.js'; import * as D from './pecas_cao.js'; import * as G from './pecas_cao2.js'; import * as Z from './cenario.js'; import { falando, labio } from './cabeca.js'; import { T, Z as fim, FIM } from './tempos.js';
+export const E = K.EXP, pulso = (t, t0, d = .3) => Math.sin(clamp((t - t0) / d) * Math.PI), vin = v => vinheta(W, H, v), zoom = (a, b, u) => a * Math.pow(b / a, u);
+export const brilho = (t, t0, x, y, s = 1) => { const b = clamp((t - t0) / .32); if (b > 0 && b < 1) em(x, y, b * 1.2, Math.sin(b * 3.14) * s, () => { X.fillStyle = '#fff'; X.fill(P('M0,-60 L7,-7 L60,0 L7,7 L0,60 L-7,7 L-60,0 L-7,-7Z')); }); };
+/* desenha na cabeça do homem, com a inclinação dela */
+export const naCabeca = (p, fn) => em(0, p.bob || 0, 0, 1, () => em(p.dx || 0, -196 - (p.hy || 0), p.tilt || 0, 1, () => em(0, -122, 0, 1, fn)));
+/* frio: nariz vermelho 0..1; neve: montinho na cabeça 0..1; ombros: neve nos ombros 0..1 */
+export const frio = (p, { nariz = 0, neve = 0, ombros = 0 } = {}) => { const y = p.exp.yaw || 0; if (ombros > 0) for (const d of [-1, 1]) G.montinho(d * 122, -182 + (p.bob || 0), 46 * ombros, 20 * ombros); naCabeca(p, () => { if (nariz > 0) { X.globalAlpha = .62 * nariz; f(elip(y * 38, 32, 34, 23), '#e0323a', 0); X.globalAlpha = .9 * nariz; f(elip(y * 38 + 9, 22, 7, 5, -.4), '#ffd9d0', 0); X.globalAlpha = 1; } if (neve > 0) G.montinho(2, -112, 74 * neve, 50 * neve); }); };
+/* ---------- a cena 1. u = segundos desde o começo dela. É esta função que toca na frase 1, na 27 e dentro do globinho ---------- */
+export const TR = T(1, 5) + .02, TROCA = T(1, 10) - .12; // TR: "trancado"; TROCA: a câmera entra pela janela em "este cara"
+export const sobeCai = u => u < .72 ? -520 * u + 520 * u * u : -104.8 + 229 * (u - .72);
+export const CAO1 = [-272, 318, .74];
+export function cena1Mundo(u, o = {}) { const fecha = ss(TR - .42, TR - .1, u), vira = ss(TR, TR + .14, u), cz = o.cinza ?? ss(T(1, 7), T(1, 7) + .3, u); S.cinza = cz; Z.mundo(u, { casa: { porta: .34 * (1 - fecha), disco: vira, janela: o.janela || rindo(u), pula: 3 * pulso(u, TR - .1, .12) }, meio: () => { const [x, y, s] = CAO1; L.sombraChao(x + 70, 424, 120, 12, .6); em(x, y, 0, s, () => G.caoNeve(u, .3 + .12 * ss(TR, TR + .3, u), 1)); }, neve: sobeCai(u), ...o.mundo }); S.cinza = 0; }
+/* ele na janela, com a caneca, na frase 1 */
+export const rindo = u => { const h = Math.abs(Math.sin((u - 4) * 13)) * ss(4.1, 4.3, u) * (1 - ss(4.62, 4.72, u)), m = ss(4.05, 4.25, u) * (1 - ss(4.62, 4.74, u)), v = ss(4.0, 4.2, u), H_ = { exp: { ...K.mix(E.deboche, E.ri, m), t: u, gx: lerp(-.9, 0, v), yaw: lerp(-.3, .05, v), ...(h > 0 ? { o: .15 + .5 * h } : {}) }, tilt: .04 * Math.sin(u * 5), bob: -6 * h, ombro: 4, b: { E: segura(), D: N.SOLTO } }; return janelaCom(u, H_, () => em(-122, -120, 0, [-1, 1], () => { M.caneca(); M.vapor(u, -68, -70, .8); })); };
+export const CAM1 = u => [lerp(-20, -36, ss(0, 3.6, u)), lerp(-40, -20, ss(0, 3.6, u)), lerp(.92, 1.0, ss(0, 3.6, u))];
+/* ele atrás da janela: (0,0) = quadril, no parapeito */
+export const NAJAN = [240, 82, .84];
+export const janelaCom = (t, h, caneca) => () => { em(300, -110, 0, .62, () => Z.interior(t, { caneca: 0 })); em(NAJAN[0], NAJAN[1], 0, NAJAN[2], () => { N.homem({ semSombra: 1, ...h }); caneca?.(); N.garras(h); }); };
+/* o braço sobe por fora, do lado do corpo até a mão no alto: k 0..1; E1 = cotovelo no fim; ang = ângulo do antebraço no fim */
+export const leva = (k, E1 = [262, -70], ang = -1.5, L1 = 122) => { const E_ = [lerp(222, E1[0], k), lerp(-40, E1[1], k)], q = lerp(1.72, ang, k), l = lerp(119, L1, k); return { E: E_, W: [E_[0] + Math.cos(q) * l, E_[1] + Math.sin(q) * l], m: k > .3 ? 'aberta' : 'relaxada', v: k > .3 ? 1 : -1, abre: .3 + .5 * k }; };
+export const segura = (x = 122, y = -120, abre = 0) => ({ dobrado: 1, E: [x + 44, y + 232], W: [x - 12, y + 88], haste: [x, y], abre });
+/* ---------- o globo na mesa da sua sala. Bola de raio 128*GS com centro em (GX, GY - 186*GS) ---------- */
+export const GX = 700, GY = 1086, GS = 1.1, BR = 128 * GS, BY = GY - 186 * GS;
+export function salaMesa(t, noite = 0) { L.sala(); f(P('M-60,120 H250 V560 H-60Z'), '#e8dcb8', 5.4); f(rect(-34, 146, 258, 388), '#7ba0c8', 5); dentro(rect(-34, 146, 258, 388), () => { f(P('M-60,470 Q100,380 300,470 V560 H-60Z'), '#f4f9fd', 4); for (let i = 0; i < 26; i++) f(elip(-30 + (i * 67 % 250), 146 + ((i * 97 + t * 70) % 390), 5), '#fff', 1.6, '#8fb0cc'); }); lin('M95,146 V534 M-34,340 H224', 9); lin('M95,146 V534 M-34,340 H224', 4.6, '#e8dcb8'); if (noite) C.luzSala(noite); }
+export function naMesa(t, x, giro, miolo, o = {}) { em(GX, GY, 0, GS, () => { X.globalAlpha = .4; f(elip(-10, 6, 130, 14), '#2a120c', 0); X.globalAlpha = 1; Z.base(o.vazia || 0); }); if (!o.semBola) em(x ?? GX, o.y ?? BY, 0, 1, () => Z.bola(BR, giro || 0, miolo, o)); }
+/* a almofada no chão, à direita da mesa; aperta 0..1 */
+export const ALM = [1235, 1424]; export function almofada(ap = 0) { em(ALM[0], ALM[1], 0, [1 + .05 * ap, 1 - .25 * ap], () => { X.globalAlpha = .4; f(elip(0, 8, 230, 20), '#1a0c08', 0); X.globalAlpha = 1; const p = P('M-210,0 C-236,-50 -200,-92 -160,-84 C-60,-108 60,-108 160,-84 C204,-92 236,-50 210,0 C160,20 -160,20 -210,0Z'); f(p, '#7c2331', 5.5); grav(p, [-230, -108, 230, 16], .75, 9.5, li(0, 14, 0, -50, .8)); lin('M-190,-8 C-90,10 90,10 190,-8', 3, '#c4566a'); }); }
