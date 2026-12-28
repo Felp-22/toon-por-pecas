@@ -62,3 +62,10 @@ Os outros 4 vídeos do perfil reaproveitam homem, cadeira, sala, relógio, medid
 - **Uma cena, três usos:** `cena1Mundo(u)` desenha a frase 1, a frase 27 e o globinho em cima da mesa. O mundo cabe exato dentro da bola (`MR`), então o mergulho da câmera termina no primeiro quadro do vídeo sem emenda.
 - **Mãos novas** (`maos.js`): espalmada, por cima da cúpula, segurar bola por baixo, caneca pela asa. Ao segurar algo com o braço dobrado, a mão é desenhada entre o braço e o antebraço.
 - **Armadilha:** `globalAlpha` não serve para esmaecer uma peça inteira, porque as peças o devolvem a 1; o vidro aparece por recorte.
+
+## Vídeo 11: o foguete (28/12/2026)
+- **Lugar com medida real (`foguete-2d/cenario.js`).** 100 unidades = 1 metro: foguete de 13 m, torre de 14 m, gente de 1,75 m. A mesma base serve para dia, tarde, noite e amanhecer; só trocam o céu e a luz.
+- **Número sempre visível.** O painel de dentro e o do pátio mostram a mesma contagem, então quem vê sem som acompanha.
+- **A pista fica na tela desde o começo:** a luz do microfone acende em cada grito. A plaquinha com a regra só entra no quadro na virada.
+- **Voz da base:** é a voz do narrador com som de alto-falante, feita na mesa de som (`foguete/tabela.py`).
+- **Capacete por cima da cabeça comum (`capacete.js`)**, para o homem e para o caramelo, sem mexer nas peças antigas.
