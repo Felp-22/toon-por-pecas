@@ -15,3 +15,8 @@ Vídeo 8 da série "Você escolhe". Homem, cadeira, relógio, medidor, legenda, 
 | `palco_telefone.js` | luz da hora, sala, enquadramentos, pose da frase 9, tela dividida |
 | `planos_a.js` / `planos_b.js` / `planos_fim.js` | frases 1 a 13 / 14 a 28 / 29 a 31 |
 | `prova.html` | folha de peças |
+
+## Finais novos (28/12)
+- `c.json` (o globo de neve ou o foguete) e `d.json` (o foguete ou o eco) são gerados por `telefone\final_novo.py`, sem gravar voz: a frase inteira vem da narração do elevador e do globo. `base` aponta para o próprio arquivo, então os instantes não são convertidos.
+- `objetos_novos.js`: o foguete e o eco, cópia sem mudança de `globo-2d`.
+- Só o trecho de 60,5 s em diante foi renderizado; o corpo é copiado de `_b` sem recomprimir, porque há um quadro-chave em 60,5 s.
