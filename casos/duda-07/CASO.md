@@ -1,5 +1,7 @@
-# Caso duda-06: "vocês tão de carro" (Duda, ep. 6)
-Vídeo vertical 1080x1920, 30 fps, 75,2 s, 34 planos. Continua o duda-05.
-- `cenarios.js`: `patio()` (fila do drive-thru e vaga dois), `guiche()`, `ladeira()` (`anda(d)`), `carro()`, `guincho()` (`move`), `lanterna()` (`liga`), batata, sacola, bloco.
-- `planos.js`: `sentar()` (sentada no nada), `fila()` e `vaga()` (a formação do carro), `empurra()`, `agacha()`, `labios()`.
-- `testa.mjs`: roda todos os planos sem placa de vídeo e diz qual rosto fica perto da borda.
+# Caso duda-07: "mãe, hoje eu volto cedo" (Duda, ep. 5 novo)
+Vídeo vertical 1080x1920, 30 fps, 80,8 s, 37 planos.
+- `casa.js`: `cozinha()`, `quarto()`, `sala()` em metros; balde, pão com prato, caneca, copo, bolsa, relógio.
+- `materia.js`: `S(cor, tipo)` dá veio, grão, mancha e relevo; `assar()` junta o que está parado.
+- `pecas.js`: mão de cinco dedos com poses, pé descalço, sandália, roupão, cabelo preso.
+- `video.js`: média de N desenhos com sol, céu, foco e lente variando: sombra macia e fundo desfocado.
+- `testa.mjs`: roda tudo sem placa; aponta rosto na borda e mão que não alcança. `fotos.mjs`: imagens paradas em 1080x1920.
