@@ -69,3 +69,4 @@ Os outros 4 vídeos do perfil reaproveitam homem, cadeira, sala, relógio, medid
 - **A pista fica na tela desde o começo:** a luz do microfone acende em cada grito. A plaquinha com a regra só entra no quadro na virada.
 - **Voz da base:** é a voz do narrador com som de alto-falante, feita na mesa de som (`foguete/tabela.py`).
 - **Capacete por cima da cabeça comum (`capacete.js`)**, para o homem e para o caramelo, sem mexer nas peças antigas.
+- **Relógio que bate com a etiqueta (`montagem.js`, `pecas.js`).** `horas` aceita os dois ângulos dos ponteiros; sem eles, continua girando livre como nos vídeos antigos.

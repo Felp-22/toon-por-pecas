@@ -208,10 +208,10 @@ export function cao(t, susto = 0, semColeira = false, passo = 13, olha = 0) { //
   });
 }
 /* ---------- relógio de bolso e medidor de dor ---------- */
-export function relogio(fatia, pont) { // fatia 0..1 em vermelho
+export function relogio(fatia, pont, hora) { // fatia 0..1 em vermelho
   f(elip(0, -122, 17), null, 9); f(elip(0, -122, 17), null, 4.4, COR.ouro); f(rect(-13, -110, 26, 20, 5), COR.ouro, 4.6); f(elip(5, 6, 93), 'rgba(0,0,0,.35)', 0); f(elip(0, 0, 92), COR.ouro, 5.4); grav(elip(0, 0, 92), [-92, -92, 92, 92], .75, 7, li(-70, 70, 10, -10, .8), '#6f4a10'); f(elip(0, 0, 74), COR.creme, 5);
   if (fatia > 0) { const p = new Path2D(); p.moveTo(0, 0); p.arc(0, 0, 70, -Math.PI / 2, -Math.PI / 2 + Math.max(.13, fatia * 6.283)); p.closePath(); f(p, COR.vermelho, 0); }
-  for (let i = 0; i < 12; i++) em(0, 0, i * Math.PI / 6, 1, () => f(rect(-2.6, -68, 5.2, i % 3 ? 10 : 17), T, 0)); em(0, 0, pont, 1, () => f('M-3.4,12 L3.4,12 L1.8,-60 L-1.8,-60Z', T, 0)); em(0, 0, pont / 12 + 1.2, 1, () => f('M-5,10 L5,10 L2.6,-40 L-2.6,-40Z', T, 0)); f(elip(0, 0, 8), T, 0);
+  for (let i = 0; i < 12; i++) em(0, 0, i * Math.PI / 6, 1, () => f(rect(-2.6, -68, 5.2, i % 3 ? 10 : 17), T, 0)); em(0, 0, pont, 1, () => f('M-3.4,12 L3.4,12 L1.8,-60 L-1.8,-60Z', T, 0)); em(0, 0, hora ?? pont / 12 + 1.2, 1, () => f('M-5,10 L5,10 L2.6,-40 L-2.6,-40Z', T, 0)); f(elip(0, 0, 8), T, 0);
 }
 export function placa(txt, cor = '#1a1412', tam = 40) { const X = S.X; X.font = `700 ${tam}px Georgia`; const w = X.measureText(txt).width; f(rect(-w / 2 - 17, -tam * .72, w + 34, tam * 1.42, 6), cor, 0); X.fillStyle = COR.creme; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(txt, 0, 2); X.textBaseline = 'alphabetic'; }
 const CARAS = [['deboche', .1], ['duvida', 0], ['medo', .2], ['medo', 1], ['pavor', 1.4]];
