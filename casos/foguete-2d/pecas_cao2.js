@@ -1,4 +1,4 @@
-// O caramelo na neve, de toalha, dormindo; e o focinho gigante visto de dentro do globo.
+// O cachorro na neve, de toalha, dormindo; e o focinho gigante visto de dentro do globo.
 import { COR } from '../enterrado-vivo-2d/estilo.js'; import { S, P, f, lin, em, dentro, grav, li, ra, poli, elip, rect, lerp, clamp, ss, rnd } from '../enterrado-vivo-2d/traco.js'; import * as D from './pecas_cao.js'; import * as M from './maos.js';
 const T = COR.tinta, AZ = '#2f6fae';
 const naCabeca = (olha, fn) => em(158, -256, -.06 - olha * .55, 1.06, fn);

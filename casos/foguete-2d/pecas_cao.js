@@ -1,4 +1,4 @@
-// O caramelo: cópia da peça comum, com patas novas. As patas de apoio ficam paradas no chão: o passo é medido pela distância andada, não pelo tempo.
+// O cachorro: cópia da peça comum, com patas novas. As patas de apoio ficam paradas no chão: o passo é medido pela distância andada, não pelo tempo.
 import { COR } from '../enterrado-vivo-2d/estilo.js'; import { S, P, f, lin, em, dentro, grav, li, elip, rect, poli, lerp, clamp } from '../enterrado-vivo-2d/traco.js'; import * as M from './maos.js';
 const T = COR.tinta; export const CHAO = 176, PASSADA = 170; let SALTO = 0, DESCE = 0; export function saltando(k, d, fn) { SALTO = k; DESCE = d; fn(); SALTO = 0; DESCE = 0; } /* k = pernas esticadas no ar; d 0..1 = descendo: as da frente procuram o chão */ // chão do cachorro em pé; passada em unidades dele
 /* perna com joelho: quadril (x, y), pata em x = apoio +- meia passada; no apoio (60% do ciclo) o pé não sai do lugar no chão */
