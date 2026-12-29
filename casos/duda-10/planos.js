@@ -91,7 +91,7 @@ export function montarPlanos(cena, T) { const todos = [], add = o => { cena.add(
   /* mão da amiga: entra por baixo, palma para cima. x em metros, u de 0 a 1 */
   const entra = (b, x, u, t, o = {}) => { on(b); const tr = o.treme ? 0.006 * sen(t * 9) : 0; b.userData.poe(wv(x + tr, CH, mix(-0.42, o.z ?? 0.13, u)), [o.dx || 0, 0.08, 1], [0, 1, -0.05], [o.vx || 0, 0.0, -1], o.pose || 'palma', o.R); };
   /* a mão da Duda desce e segura */
-  const seguraMao = (b, x, u, lado, z = 0.13) => { on(b); b.userData.poe(wv(x + lado * mix(0.16, 0.052, u), mix(0.42, CH + 0.066, u), z + mix(0.16, 0.055, u)), [-lado * 0.92, -0.1, -0.2], [0, -1, -0.05], [lado * 0.72, 0.62, 0.42], u > 0.55 ? 'agarra' : 'aberta'); };
+  const seguraMao = (b, x, u, lado, z = 0.13) => { on(b); b.userData.poe(wv(x + lado * mix(0.16, 0.075, u), mix(0.42, CH + 0.079, u), z + mix(0.16, 0.05, u)), [-lado * 0.92, -0.12, 0.25], [0, -1, -0.05], [lado * 0.72, 0.62, 0.42], u > 0.55 ? 'cobre' : 'aberta'); };
   const camF = (l, h, o = {}) => cam([o.x || 0, o.y ?? 0.15, 0.12], h, l, { yaw: o.yaw ?? 0.05, pitch: o.pitch ?? 0.3, zoom: o.zoom ?? 0.03, sy: o.sy ?? 790, ab: 0.012 });
   const M1 = p(16, 1) + 0.1; plano(26, p(16), (l, t) => { const L_ = fresta(t); entra(bc, -0.1, ease((t - M1) / 0.9), t); return { cam: camF(l, 0.86, { x: 0, y: 0.2 }), luz: L_ }; });
   const S1 = p(17, 7); plano(27, p(17), (l, t) => { const L_ = fresta(t), u = ease((t - S1 + 0.25) / 0.45), w = 0.35 * sen(l * 11) * (1 - seg(l, 0.7, 0.9)); entra(bc, -0.1, 1, t, { pose: Math.floor(l * 5) % 2 && l < 0.8 ? 'solta' : 'palma', dx: 0 }); if (t > S1 - 0.35) seguraMao(v0, -0.1, u, -1); return { cam: camF(l, 0.7, { x: -0.08, y: 0.13, yaw: -0.08 }), luz: L_ }; });
