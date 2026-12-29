@@ -1,0 +1,10 @@
+/* Estilo do caso: o mesmo 3D macio dos eps. 1 a 5, num escritório brasileiro de dia. Rosa-choque só na pulseirinha (por isso a capa do celular da Duda não aparece). */
+const DUDA = { pele: '#eeb08c', cabelo: '#8a3f1f', estilo: 'ondas', palpebra: '#c08cc0', batom: '#c8324a', rasgo: 0, rimel: 0.55, pulseira: ['#241d2a', '#f2c94c'], risca: 0.12, unha: '#d2263c', capa: '#333333', banda: 1 };
+export const ELENCO = {
+  voce: { ...DUDA, social: 1, roupa: '#3f69c4', gola: '#345ab0', punho: '#345ab0', calca: '#3a3d4c', sapato: '#f4efe4', sola: '#fffaf0', cracha: ['DUDA', 'Atendimento'], cordao: '#1f7a5c', mangaPadrao: 0.42 },
+  banho: { ...DUDA, rimel: 0, toalha: 1, turbante: '#f4d35e', roupa: '#f4d35e', calca: '#eeb08c', sapato: '#eeb08c', sola: '#f4efe4' },
+  fin: { pele: '#8f5637', cabelo: '#2a1a1c', estilo: 'puff', palpebra: '#d9a441', batom: '#a8402f', social: 1, roupa: '#f0b93a', gola: '#fbf4e6', punho: '#fbf4e6', calca: '#3b5a52', sapato: '#7a3f26', sola: '#4a2a1a', unha: '#e9a23a', rimel: 0, pulseira: ['#8f5637', '#8f5637'], capa: '#333333', cracha: ['TATI', 'Financeiro'], cordao: '#1f7a5c', mangaPadrao: 1 },
+  colega: { pele: '#e2a47c', cabelo: '#3a2a24', estilo: 'curto', palpebra: '#d3946e', batom: '#b5705c', social: 1, roupa: '#e9e4d8', gola: '#d8d2c4', calca: '#5a6270', sapato: '#3a2a24', sola: '#26201e', unha: '#e2a47c', rimel: 0, pulseira: ['#e2a47c', '#e2a47c'], capa: '#333333', cracha: ['NELSON', 'Logística'], cordao: '#1f7a5c', mangaPadrao: 1, semCilios: 1 },
+  chefe: { pele: '#f0c09c', cabelo: '#d2a558', mecha: '#f3e6c8', estilo: 'chanel', risca: -0.3, palpebra: '#9fb3a4', batom: '#9c2f3a', social: 1, blazer: 1, roupa: '#343244', gola: '#46435c', punho: '#343244', calca: '#343244', sapato: '#201d28', sola: '#201d28', unha: '#9c2f3a', rimel: 0, pulseira: ['#f0c09c', '#f0c09c'], capa: '#333333', oculos: '#5a2f22', banda: 0, mangaPadrao: 1 } };
+export const LEGENDA = { x: 478, y: 1440, tamanho: 82, largura: 780, cores: ['#fffaf0', '#ffc53d', '#ff6a55'], contorno: '#1a1020' };
+export const FOV = 24;

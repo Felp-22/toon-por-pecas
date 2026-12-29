@@ -1,0 +1,2 @@
+/* Imagens paradas em 1080x1920, sem legenda: node casos/duda-08/fotos.mjs pasta=... nome=t nome2=t2 */
+import fs from 'fs'; import { abrir, args } from './abrir.mjs'; const { pasta, ...L } = args(); fs.mkdirSync(pasta, { recursive: true }); const { b, quadro } = await abrir('casos/duda-08/video.html', 1080, 1920, '&n=16&leg=0'); for (const [n, t] of Object.entries(L)) { const a = Date.now(); fs.writeFileSync(`${pasta}/${n}.jpg`, await quadro(+t)); console.log(n, t, Date.now() - a, 'ms'); } await b.close(); process.exit(0);
