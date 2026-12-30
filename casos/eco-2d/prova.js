@@ -1,0 +1,9 @@
+// folha de peças
+import { COR } from '../enterrado-vivo-2d/estilo.js'; import { S, f, rect, em } from '../enterrado-vivo-2d/traco.js'; import { cv, base, cam } from '../enterrado-vivo-2d/palco.js'; import * as Q from './tanque.js'; import * as G from './povo.js'; import * as N from '../foguete-2d/pecas_homem.js'; import * as K from '../enterrado-vivo-2d/pecas.js'; import { E as EX, leva } from '../foguete-2d/palco_foguete.js';
+const H = (t, p) => N.homem({ exp: { ...EX.deboche, t }, ...p }), tapa = d => ({ E: [292, -196], W: [178, -262], m: 'espalmada', abre: .2, dobrado: 1 });
+const L = [t => cam(0, -330, .62, 0, () => { Q.tanque(t); em(0, 140, 0, .207, () => H(t)); }),
+ t => cam(40, 40, .8, 0, () => { Q.noHomem(() => Q.tanque(t)); Q.caidas(8); H(t, { exp: { ...EX.pavor, t }, b: { E: tapa(), D: tapa() } }); }),
+ t => cam(0, -40, .82, 0, () => { Q.noHomem(() => Q.tanque(t)); G.plateia(t); H(t, { exp: { ...EX.pavor, t } }); }),
+ t => cam(0, -40, .82, 0, () => { Q.noHomem(() => Q.tanque(t, { luz: .3 })); f(rect(-2000, -2600, 4000, 4000), 'rgba(6,10,16,.8)', 0); G.plateia(t, { vulto: 1, quem: p => ({ olho: p.n % 3 ? 1 : 0 }) }); H(t, { exp: { ...EX.medo, t } }); }),
+ t => cam(0, -600, .42, 0, () => Q.fora(t)), t => cam(0, -300, 1.0, 0, () => { f(rect(-900, -1500, 1800, 2600), '#6b7a80', 0); G.pessoa(t, 1, {}); em(-300, 0, 0, 1, () => G.pessoa(t, 2, { pipoca: 1, fala: .8 })); em(300, 0, 0, 1, () => G.caoCadeira(t)); em(-250, 520, 0, 1, () => [0, 1, 2, 3].forEach(i => em(i * 120, 0, 0, 1, () => G.andante(t, i, 20 + i * 14)))); Q.palavra('POVO!', 0, -900, 160, -.1); })];
+window.frame = t => { base(); L[Math.floor(t)](t % 1 + 3); base(); return cv.toDataURL('image/jpeg', .93); }; new FontFace('Poppins', 'url(../../node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)', { weight: '800' }).load().then(x => { document.fonts.add(x); window.READY = true; });
