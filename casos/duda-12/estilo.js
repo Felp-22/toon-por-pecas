@@ -13,5 +13,5 @@ export const ELENCO = {
   ganza: { ...B, pele: '#d9a27a', cabelo: '#b9b3b6', estilo: 'curto', semCilios: 1, bigode: 1, camisa: 1, roupa: '#2f9a83', gola: '#fbf0dc', palpebra: '#c08a68', batom: '#a86a58', chapeu: '#3a2c28', fita: '#e8b83a', calca: '#6a5a4a', unha: '#e2b494' },
   amend: { ...B, pele: '#a5673f', cabelo: '#241613', estilo: 'curto', semCilios: 1, camisa: 1, roupa: '#ef7a4a', gola: '#fff0dc', palpebra: '#9a6040', batom: '#9a5548', bone: '#2456c8', calca: '#4a5a6a', unha: '#c98a6a' },
   moca: { pele: '#c98d63', cabelo: '#231a22', estilo: 'preso', jovem: 1, palpebra: '#c98a5a', batom: '#b0483c', social: 1, roupa: '#fbf4e6', gola: '#efe3cc', punho: '#efe3cc', avental: '#ef7a1c', faixaCab: '#ef7a1c', calca: '#3b4a66', sapato: '#26242e', sola: '#f4efe4', unha: '#c98d63', capa: '#333333', rimel: 0, pulseira: ['#c98d63', '#c98d63'], mangaPadrao: 0.42 } };
-export const LEGENDA = { x: 478, y: 1440, tamanho: 82, largura: 780, cores: ['#fffaf0', '#ffc53d', '#ff6a55'], contorno: '#1a1020' };
+export const LEGENDA = { x: 478, y: 1230, tamanho: 82, largura: 780, cores: ['#fffaf0', '#ffc53d', '#ff6a55'], contorno: '#1a1020' };
 export const FOV = 24;
