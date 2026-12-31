@@ -70,3 +70,8 @@ Os outros 4 vídeos do perfil reaproveitam homem, cadeira, sala, relógio, medid
 - **Voz da base:** é a voz do narrador com som de alto-falante, feita na mesa de som (`foguete/tabela.py`).
 - **Capacete por cima da cabeça comum (`capacete.js`)**, para o homem e para o caramelo, sem mexer nas peças antigas.
 - **Relógio que bate com a etiqueta (`montagem.js`, `pecas.js`).** `horas` aceita os dois ângulos dos ponteiros; sem eles, continua girando livre como nos vídeos antigos.
+
+## Legenda mais alta (31/12/2026)
+- A legenda foi de y 1440 para y 1230: o Instagram cobre a faixa de baixo com as fotos de quem republicou. Antes `LEG = { y: 1440 }`, depois `LEG = { y: 1230 }`.
+- As câmeras dos planos subiram e afastaram (`ZC = .84` na cabine) para a legenda não tapar o número, o foguete nem o cachorro.
+- A plaquinha da regra só aparece no plano dela (`regra: 1`); painel e piso foram estendidos para não mostrar a borda da hachura.

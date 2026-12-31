@@ -8,4 +8,4 @@ export const COR = {
   suor: '#cfeeee',
 };
 export const FONTE = 'Poppins', SERIFA = 'Georgia';
-export const LEG = { x: 478, y: 1440, larg: 780, size: 86 };
+export const LEG = { x: 478, y: 1230, larg: 780, size: 86 };
