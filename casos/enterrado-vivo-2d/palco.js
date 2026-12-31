@@ -19,7 +19,8 @@ export const tambor = (t, v = 9) => [0, 1, 2, 3].map(i => Math.max(0, Math.sin(t
 export const maos = (t, { toca = 0, abre = 0, forca = 0, treme: tr = 0 } = {}) => [0, 1].map(k => ({ abre: clamp(abre + tr * .16 * Math.sin(t * 41 + k * 2)), forca, sobe: tambor(t + k * .21).map((x, i) => x * toca + tr * .18 * (.5 + .5 * Math.sin(t * 47 + i * 1.7 + k))) }));
 export const respira = t => 3.5 * Math.sin(t * 3.4);
 export const base = () => { X.setTransform(E, 0, 0, E, 0, 0); X.globalAlpha = 1; S.z = 1; S.cinza = 0; };
-export function cam(x, y, z, r, fn) { X.save(); X.translate(540, 960); if (r) X.rotate(r); X.scale(z, z); X.translate(-x, -y); S.z = z; fn(); S.z = 1; X.restore(); }
+/* o palco: tudo encolhe para .9 e sobe, para a legenda (centro em 1230) não tapar a história; y na tela = .9 * antigo - 70 */ export const PAL = .9, PALY = 794;
+export function cam(x, y, z, r, fn) { z *= PAL; X.save(); X.translate(540, PALY); if (r) X.rotate(r); X.scale(z, z); X.translate(-x, -y); S.z = z; fn(); S.z = 1; X.restore(); }
 export const treme = (t, t0, a, d = .3) => t < t0 || t > t0 + d ? [0, 0] : [Math.sin((t - t0) * 90) * a * (1 - (t - t0) / d), Math.cos((t - t0) * 77) * a * (1 - (t - t0) / d)];
 export const pisca = (e, t, em_) => { let k = 1; for (const b of em_) k = Math.min(k, clamp(Math.abs(t - b) / .07)); return { ...e, open: e.open * k }; };
 export const X0 = 505, A0 = 1000; // assento do homem no mundo
