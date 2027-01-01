@@ -1,6 +1,7 @@
-# A planta carnívora (vídeo 13): o que mudou
-- Caso novo `casos/planta-2d`. Cabeça, mãos, homem e cachorro continuam importados de `foguete-2d`.
-- Lá só duas portas novas, que não mudam nada sem o parâmetro: `vesgo` no olho (cada olho para um lado) e `b.faz` no braço (mão desenhada por quem chama).
-- `pecas_planta.js`: quintal em três horas do dia, planta gigante (folha de trás, chão, folha da frente com `fe` 0..1 = quanto fechou), pelinhos que contam, placa de toques fixa na tela, mosca, gosma.
-- `pagina_2016.js`: bancada, cinco luzes, meio minuto e o quebra-cabeça da votação.
-- Os instantes da mosca, dos passos e do estalo saem das palavras; desenho e som usam as mesmas contas.
+# A caverna (vídeo 14): o que mudou
+- Caso novo `casos/caverna-2d`. Cabeça, mãos, homem e cachorro continuam importados de `foguete-2d`; o quebra-cabeça da votação vem de `planta-2d`.
+- `enterrado-vivo-2d/montagem.js`: uma porta nova, `horas[5]` = outro desenho para o relógio do canto. Sem ela, nada muda nos casos antigos.
+- `pecas_caverna.js`: a caverna por dentro e por fora, a porta redonda que rola, o lampião, os riscos, a placa JÁ VOLTO e o relógio de giz (mesmas medidas do relógio da série, traço branco e falhado; `borra` 0..1 = o dedo passando).
+- `pagina_1962.js`: a barraca na caverna e os dois cronômetros, com as duas datas.
+- A cena da hora quatro é a mesma no filme, no flashback e por fora: a porta fica fora do quadro na primeira vez e dentro dele na segunda.
+- `planos_fim.js`: montanha-russa nova; ele de pijama, touca e barba de giz.
