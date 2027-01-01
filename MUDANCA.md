@@ -5,3 +5,4 @@
 - `pagina_1962.js`: a barraca na caverna e os dois cronômetros, com as duas datas.
 - A cena da hora quatro é a mesma no filme, no flashback e por fora: a porta fica fora do quadro na primeira vez e dentro dele na segunda.
 - `planos_fim.js`: montanha-russa nova; ele de pijama, touca e barba de giz.
+- `foguete-2d/maos.js`: pose nova `apontaCostas` (dedo no ouvido, visto pelas costas da mão). `foguete-2d/pecas_cao.js`: `HUMOR.lingua = 0` fecha a boca do cachorro; o padrão continua igual.
