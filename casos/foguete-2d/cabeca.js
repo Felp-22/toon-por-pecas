@@ -18,7 +18,7 @@ function olho(lado, e) {
   if (e.open < .14) { if (e.s > .5) { lin(P('M-27,7 Q0,-17 27,7'), 6); lin(P('M-20,17 Q0,7 20,17 M24,2 l10,-7 M25,9 l11,1'), 2.6); return; } lin(P(`M${-26},2 Q0,12 26,0`), 5.5); lin(P('M-20,14 Q0,22 20,12'), 2.4); return; }
   const p = P(`M${(-27 * d).toFixed(1)},3 C${(-13 * d).toFixed(1)},${(-h * 1.25).toFixed(1)} ${(14 * d).toFixed(1)},${(-h * 1.3).toFixed(1)} ${(27 * d).toFixed(1)},-1 C${(14 * d).toFixed(1)},${(h * .72 + 2).toFixed(1)} ${(-13 * d).toFixed(1)},${(h * .8 + 2).toFixed(1)} ${(-27 * d).toFixed(1)},3Z`);
   f(p, '#fbf6e9', 0);
-  dentro(p, () => { const x = e.gx * 10, y = e.gy * 7 - 1; f(elip(x, y, 11.5), '#8a6a2c', 2.6); f(elip(x, y, 5.6), T, 0); f(elip(x - 4, y - 4, 2.6), '#fff', 0); grav(null, [-28, -24, 28, -2], .7, 6, li(0, -h * .95, 0, -h * .3, .55)); });
+  dentro(p, () => { const x = (e.gx - d * (e.vesgo || 0)) * 10, y = e.gy * 7 - 1; f(elip(x, y, 11.5), '#8a6a2c', 2.6); f(elip(x, y, 5.6), T, 0); f(elip(x - 4, y - 4, 2.6), '#fff', 0); grav(null, [-28, -24, 28, -2], .7, 6, li(0, -h * .95, 0, -h * .3, .55)); });
   lin(p, 2.6); lin(P(`M${(-28 * d).toFixed(1)},4 C${(-13 * d).toFixed(1)},${(-h * 1.27).toFixed(1)} ${(14 * d).toFixed(1)},${(-h * 1.32).toFixed(1)} ${(30 * d).toFixed(1)},-3`), 6);
   lin(P(`M${-22 * d},${(-h * .95 - 5).toFixed(1)} Q0,${(-h * 1.1 - 13).toFixed(1)} ${24 * d},${(-h * .8 - 7).toFixed(1)}`), 2);
   lin(P(`M-21,${(h * .55 + 9).toFixed(1)} Q0,${(h * .7 + 17).toFixed(1)} 21,${(h * .5 + 7).toFixed(1)}`), 2.6); lin(P(`M-13,${(h * .5 + 18).toFixed(1)} Q2,${(h * .6 + 25).toFixed(1)} 16,${(h * .45 + 15).toFixed(1)}`), 1.8);
